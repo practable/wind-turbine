@@ -1,0 +1,12 @@
+// control commands
+{"set":"yaw","to":<int>}	//between 0 - 180 deg
+{"set":"pitch","to":<int>}	//between 0 - 180 deg
+{"set":"speed","to":<int>}	//between 0 - 100 %
+
+// changing the state directly
+{"set":"state","to":"standby"}
+{"set":"state","to":"start"}
+{"set":"state","to":"setup"}
+
+//potential other commands
+{"set":"state","to":"reset"}

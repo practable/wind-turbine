@@ -1,0 +1,523 @@
+/*
+Development firmware for Wind Turbine remote lab. 
+
+- Brushless drone motor used as wind driver with speed control.
+- Pitot tube pressure difference measurement for wind speed
+- Control of blade pitch using a servo
+- Control of turbine yaw using a servo
+- Measurement of power generation using a brushless DC motor - this is performed using a picoscope and a separate, independent pico stream websocket. May be current sensing here though?
+
+david.reid@ed.ac.uk
+27/10/2025
+*/
+
+// IMPORT EXTERNAL LIBRARIES
+#include "ArduinoJson-v6.9.1.h"
+#include <Servo.h>
+#include "ms4525do.h"
+
+//JSON serialization
+#define COMMAND_SIZE 192  //originally 64 - increased for length of cal data + uuid authorization https://arduinojson.org/v6/assistant
+StaticJsonDocument<COMMAND_SIZE> doc;
+char command[COMMAND_SIZE];
+
+/*
+Control servos
+*/
+#define YAW_PIN 10
+#define PITCH_PIN 11
+Servo yawServo;
+Servo pitchServo;
+const int MAX_SERVO_PULSE_WIDTH = 2650;   //milliseconds
+const int MIN_SERVO_PULSE_WIDTH = 600;   //milliseconds
+
+/* 
+* An MS4525DO object
+*/
+bfs::Ms4525do pres;
+const float PRESSURE_PA_OFFSET = 125.73;  //pascals, this is the reading from the sensor in still air
+const float DENSITY_AIR = 1.20;               //kg/m3
+const float K = 1.00;                    //calibration coefficient for the pitot tube
+
+float avg_air_speed = 0;
+int avg_count = 0;
+const int NUM_AVERAGES = 10;
+float air_speeds[NUM_AVERAGES];
+
+// ESC
+#define ESC_PIN 9
+Servo esc;
+#define ESC_MAX_PULSE_WIDTH 2000
+#define ESC_MIN_PULSE_WIDTH 1000
+#define ESC_UPPER_LIMIT 180
+#define ESC_LOWER_LIMIT 0
+#define ESC_ZERO_uS 800
+#define ESC_OPEN_uS 2200
+float escSignal;
+
+//timing
+unsigned long previousControlTime = 0;
+const unsigned long controlTimeInterval = 10; //millis
+unsigned long previousReportTime = 0;
+const unsigned long reportTimeInterval = 500; //millis
+unsigned long previousReadTime = 0;
+const unsigned long readTimeInterval = 100; //millis
+
+// update flags
+bool shouldYawUpdate = false;
+bool shouldPitchUpdate = false;
+bool shouldSpeedUpdate = false;
+
+//variable values
+float currentYaw = 0;
+float currentPitch = 0;
+float currentSpeed = 0;
+
+//set values
+float setYaw = 0;
+float setPitch = 0;
+float setSpeed = 0;
+
+//max values
+//all based on the use of servo library with a write function expects 0 - 180. The pulse width equivalent for 0 and 180 are set when servo.attach is run
+const float MAX_YAW = 180;
+const float MAX_PITCH = 180;
+const float MAX_SPEED = 180;
+
+//min values
+const float MIN_YAW = 0;
+const float MIN_PITCH = 0;
+const float MIN_SPEED = 0;
+
+//scaling factors for speeding up or slowing down the updates of hardware
+// const float YAW_SCALE_FACTOR = 1;
+// const float PITCH_SCALE_FACTOR = 1;
+// const float SPEED_SCALE_FACTOR = 1;
+
+
+/**
+ * Defines the valid states for the state machine
+ * 
+ */
+typedef enum
+{
+  STATE_STANDBY = 0,        
+  STATE_SETUP = 1,           //perform one-off setup tasks that only run on a power cycle
+  STATE_CONTROLLER = 2,       //core state that runs the experiment, each other state returns to this one each loop.
+  STATE_READ_WIND_SPEED = 3,
+  STATE_UPDATE_MOTOR_SPEED = 4,
+  STATE_UPDATE_YAW = 5,
+  STATE_UPDATE_PITCH = 6,
+  
+} StateType;
+
+//state Machine function prototypes
+//these are the functions that run whilst in each respective state.
+void Sm_State_Standby(void);
+void Sm_State_Setup(void);
+void Sm_State_Controller(void);
+void Sm_State_Read_Wind_Speed(void);
+void Sm_State_Update_Motor_Speed(void);
+void Sm_State_Update_Yaw(void);
+void Sm_State_Update_Pitch(void);
+
+
+StateType readSerialJSON(StateType); //has to come after type definition
+
+/**
+ * Type definition used to define the state
+ */
+ 
+typedef struct
+{
+  StateType State; /**< Defines the command */
+  void (*func)(void); /**< Defines the function to run */
+} StateMachineType;
+
+/**
+ * A table that defines the valid states of the state machine and
+ * the function that should be executed for each state
+ */
+StateMachineType StateMachine[] =
+{
+  {STATE_STANDBY, Sm_State_Standby},
+  {STATE_SETUP, Sm_State_Setup},
+  {STATE_CONTROLLER, Sm_State_Controller},
+  {STATE_READ_WIND_SPEED, Sm_State_Read_Wind_Speed},
+  {STATE_UPDATE_MOTOR_SPEED, Sm_State_Update_Motor_Speed},
+  {STATE_UPDATE_YAW, Sm_State_Update_Yaw},
+  {STATE_UPDATE_PITCH, Sm_State_Update_Pitch},
+
+};
+ 
+int NUM_STATES = 7;
+
+/**
+ * Stores the current state of the state machine
+ */
+ 
+StateType SmState = STATE_SETUP;
+
+
+//DEFINE STATE MACHINE FUNCTIONS================================================================
+
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ STATE_STANDBY ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+//TRANSITION: STATE_STANDBY -> STATE_STANDBY
+void Sm_State_Standby(void){
+  
+  SmState = STATE_STANDBY;
+  
+}
+
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ STATE_SETUP ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+//TRANSITION: STATE_SETUP -> STATE_CONTROLLER
+// void Sm_State_Setup(void){
+
+//   for (int i=0; i<NUM_AVERAGES;i++){
+//     air_speeds[i] = 0.0;
+//   }
+
+//   pinMode(ESC_PIN, OUTPUT);
+//   pinMode(POT_PIN, INPUT);
+//   esc.attach(ESC_PIN, ESC_MIN_PULSE_WIDTH, ESC_MAX_PULSE_WIDTH);
+//   esc.write(0);
+//   delay(1000);
+
+//   Serial.begin(115200);
+//   while(!Serial);
+//   Wire.begin();
+//   Wire.setClock(400000);
+//   /* 
+//   * I2C address of 0x28, on bus 0, with a -1 to +1 PSI range
+//   */
+//   pres.Config(&Wire, 0x28, 1.0f, -1.0f);
+//   /* Starting communication with the pressure transducer */
+//   if (!pres.Begin()) {
+//     Serial.println("Error communicating with sensor");
+//     while(1){}
+//   }
+  
+//    SmState = STATE_CONTROLLER;
+  
+// }
+
+void Sm_State_Setup(void){
+
+  pinMode(ESC_PIN, OUTPUT);
+  esc.attach(ESC_PIN, ESC_MIN_PULSE_WIDTH, ESC_MAX_PULSE_WIDTH);
+  esc.write(0);
+
+  yawServo.attach(YAW_PIN, MIN_SERVO_PULSE_WIDTH, MAX_SERVO_PULSE_WIDTH);
+  pitchServo.attach(PITCH_PIN, MIN_SERVO_PULSE_WIDTH, MAX_SERVO_PULSE_WIDTH);
+
+  yawServo.write(0);
+  pitchServo.write(0);
+
+  delay(100);   //time for servos to reset to 0
+
+  Serial.begin(115200);
+  while(!Serial);
+  
+   SmState = STATE_CONTROLLER;
+  
+}
+
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ STATE_CONTROLLER ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+//TRANSITION: STATE_CONTROLLER -> STATE_CONTROLLER
+void Sm_State_Controller(void){
+
+  //UPDATING SIGNALS TO CONTROL HARDWARE HAPPENS ON AN INTERVAL
+  if(millis() - previousControlTime >= controlTimeInterval){
+    
+    if(shouldSpeedUpdate){
+      Sm_State_Update_Motor_Speed();
+    }
+
+    if(shouldPitchUpdate){
+      Sm_State_Update_Pitch();
+    }
+
+    if(shouldYawUpdate){
+      Sm_State_Update_Yaw();
+    }
+
+    previousControlTime = millis();
+  }
+
+  //READING HARDWARE HAPPENS ON AN INTERVAL
+  // if(millis() - previousReadTime >= readTimeInterval){
+    
+  //   Sm_State_Read_Wind_Speed();
+  //   previousReadTime = millis();
+    
+  // }
+
+  //REPORTING HAPPENS ON AN INTERVAL (DIFFERENT FROM READING AND CONTROLLING HARDWARE)
+  if(millis() - previousReportTime >= reportTimeInterval){
+
+    report();
+    previousReportTime = millis();
+    
+  }
+  
+   SmState = STATE_CONTROLLER;
+  
+}
+
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ STATE_READ_WIND_SPEED ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+//TRANSITION: STATE_SETUP -> STATE_CONTROLLER
+void Sm_State_Read_Wind_Speed(void){
+
+    if (pres.Read()) {
+        float airspeed = ConvertToAirSpeed(pres.pres_pa() + PRESSURE_PA_OFFSET);
+        avg_air_speed = MovingAverage(airspeed);
+    }
+
+   SmState = STATE_CONTROLLER;
+  
+}
+
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ STATE_UPDATE_MOTOR_SPEED ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+//TRANSITION: STATE_UPDATE_MOTOR_SPEED -> STATE_CONTROLLER
+void Sm_State_Update_Motor_Speed(void){
+
+  //escSignal = map(setSpeed, MIN_SPEED, MAX_SPEED, ESC_LOWER_LIMIT, ESC_UPPER_LIMIT);
+  if(currentSpeed > setSpeed){
+    currentSpeed -= 1;
+    esc.write(currentSpeed);
+    shouldSpeedUpdate = true;
+  } 
+  else if(currentSpeed < setSpeed){
+    currentSpeed += 1;
+    esc.write(currentSpeed);
+    shouldSpeedUpdate = true;
+  } 
+  else {
+    shouldSpeedUpdate = false;
+  }
+  
+   SmState = STATE_CONTROLLER;
+  
+}
+
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ STATE_UPDATE_YAW ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+//TRANSITION: STATE_UPDATE_YAW -> STATE_CONTROLLER
+void Sm_State_Update_Yaw(void){
+
+  if(currentYaw > setYaw){
+    currentYaw -= 1;
+    yawServo.write(currentYaw);
+    shouldYawUpdate = true;
+  } 
+  else if(currentYaw < setYaw){
+    currentYaw += 1;
+    yawServo.write(currentYaw);
+    shouldYawUpdate = true;
+  } 
+  else {
+    shouldYawUpdate = false;
+  }
+  
+   SmState = STATE_CONTROLLER;
+  
+}
+
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ STATE_UPDATE_PITCH ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+//TRANSITION: STATE_UPDATE_PITCH -> STATE_CONTROLLER
+void Sm_State_Update_Pitch(void){
+
+  if(currentPitch > setPitch){
+    currentPitch -= 1;
+    pitchServo.write(currentPitch);
+    shouldPitchUpdate = true;
+  } 
+  else if(currentPitch < setPitch){
+    currentPitch += 1;
+    pitchServo.write(currentPitch);
+    shouldPitchUpdate = true;
+  } 
+  else {
+    shouldPitchUpdate = false;
+  }
+  
+   SmState = STATE_CONTROLLER;
+  
+}
+
+
+
+
+//STATE MACHINE RUN FUNCTION
+void Sm_Run(void)
+{
+  if (SmState < NUM_STATES)
+  {
+    SmState = readSerialJSON(SmState);      
+    (*StateMachine[SmState].func)();        //reads the current state and then runs the associated function
+    
+  }
+  else{
+    Serial.println("Exception in State Machine");
+  }
+  
+}
+
+
+
+void setup() {
+
+  SmState = STATE_SETUP;
+  Sm_Run();
+
+}
+
+void loop() {
+
+  Sm_Run();
+
+}
+
+
+StateType readSerialJSON(StateType SmState){
+  if(Serial.available() > 0)
+  {
+    Serial.readBytesUntil(10, command, COMMAND_SIZE);
+    deserializeJson(doc, command);
+    
+    const char* set = doc["set"];
+    
+    if(strcmp(set, "yaw")==0)
+    {
+        float new_yaw = doc["to"];
+        
+        if(new_yaw >= MIN_YAW && new_yaw <= MAX_YAW)
+        {
+          setYaw = new_yaw;
+          shouldYawUpdate = true;
+        } 
+        else
+        {
+          Serial.println("{\"error\":\"outside position range for yaw\"}");
+        }
+  } 
+  else if(strcmp(set, "pitch")==0)
+    {
+        float new_pitch = doc["to"];
+        
+        if(new_pitch >= MIN_PITCH && new_pitch <= MAX_PITCH)
+        {
+          setPitch = new_pitch;
+          shouldPitchUpdate = true;
+        } 
+        else
+        {
+          Serial.println("{\"error\":\"outside position range for pitch\"}");
+        }
+  } 
+  else if(strcmp(set, "speed")==0)
+    {
+        float new_speed = doc["to"];
+        
+        if(new_speed >= MIN_SPEED && new_speed <= MAX_SPEED)
+        {
+          setSpeed = new_speed;
+          shouldSpeedUpdate = true;
+        } 
+        else
+        {
+          Serial.println("{\"error\":\"outside speed range for motor\"}");
+        }
+  } 
+    else if(strcmp(set, "state")==0)
+    {
+      
+      const char* new_state = doc["to"];
+
+        if(strcmp(new_state, "standby") == 0)
+        {
+          SmState = STATE_STANDBY;
+        } 
+        else if(strcmp(new_state, "start") == 0)
+        {
+          SmState = STATE_CONTROLLER;
+        }
+        else if(strcmp(new_state, "setup") == 0)
+        {
+          SmState = STATE_SETUP;
+        }
+    }  
+  }
+      return SmState;     //return whatever state it changed to or maintain the state.
+ } 
+
+// void report(){
+//   Serial.print("{\"t\":");
+//   Serial.print(millis());
+//   Serial.print(",\"pot\":");
+//   Serial.print(potValue);
+//   Serial.print(",\"esc\":");
+//   Serial.print(escSignal);
+//   Serial.print(",\"pa_raw\":");
+//   Serial.print(pres.pres_pa());
+//   Serial.print(",\"pa_corrected\":");
+//   Serial.print(pres.pres_pa() + PRESSURE_PA_OFFSET);
+//   Serial.print(",\"air_speed\":");
+//   Serial.print(ConvertToAirSpeed(min(pres.pres_pa() + PRESSURE_PA_OFFSET, 0)));
+//   Serial.print(",\"avg_air_speed\":");
+//   Serial.print(avg_air_speed);
+//   Serial.print(",\"temp\":");
+//   Serial.print(pres.die_temp_c());
+//   Serial.println("}");
+// }
+
+void report(){
+  Serial.print("{\"t\":");
+  Serial.print(millis());
+  Serial.print(",\"speed\":");
+  Serial.print(currentSpeed);
+  Serial.print(",\"pitch\":");
+  Serial.print(currentPitch);
+  Serial.print(",\"yaw\":");
+  Serial.print(currentYaw);
+  Serial.print(",\"speedUpdating\":");
+  Serial.print(shouldSpeedUpdate);
+  Serial.print(",\"pitchUpdating\":");
+  Serial.print(shouldPitchUpdate);
+  Serial.print(",\"yawUpdating\":");
+  Serial.print(shouldYawUpdate);
+  
+  Serial.println("}");
+}
+
+float ConvertToAirSpeed(float pa_diff){
+  return K * sqrt(2*abs(pa_diff)/DENSITY_AIR);
+}
+
+float RunningAverage(float airspeed){
+  float r_avg = (avg_air_speed*avg_count + 5*airspeed) / (avg_count + 5);
+  if(avg_count >= 1000){
+    avg_count = 0;
+    avg_air_speed = 0;
+  }
+  avg_count += 5;
+
+  return r_avg;
+}
+
+float Mean(float values[]){
+  float sum = 0;
+  for (int i=0; i<NUM_AVERAGES;i++){
+    sum += values[i];
+  }
+
+  return sum/NUM_AVERAGES;
+}
+
+float MovingAverage(float airspeed){
+  air_speeds[avg_count % NUM_AVERAGES] = airspeed;
+  float r_avg = Mean(air_speeds);
+
+  avg_count += 1;
+
+  return r_avg;
+}
