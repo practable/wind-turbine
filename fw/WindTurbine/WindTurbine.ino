@@ -24,12 +24,12 @@ char command[COMMAND_SIZE];
 /*
 Control servos
 */
-#define YAW_PIN 10
-#define PITCH_PIN 11
+#define YAW_PIN 5
+#define PITCH_PIN 6
 Servo yawServo;
 Servo pitchServo;
-const int MAX_SERVO_PULSE_WIDTH = 2650;   //milliseconds
-const int MIN_SERVO_PULSE_WIDTH = 600;   //milliseconds
+const int MAX_SERVO_PULSE_WIDTH = 2300;   //milliseconds
+const int MIN_SERVO_PULSE_WIDTH = 700;   //milliseconds
 
 /* 
 * An MS4525DO object
@@ -51,8 +51,8 @@ Servo esc;
 #define ESC_MIN_PULSE_WIDTH 1000
 #define ESC_UPPER_LIMIT 180
 #define ESC_LOWER_LIMIT 0
-#define ESC_ZERO_uS 800
-#define ESC_OPEN_uS 2200
+// #define ESC_ZERO_uS 800
+// #define ESC_OPEN_uS 2200
 float escSignal;
 
 //timing
@@ -80,8 +80,8 @@ float setSpeed = 0;
 
 //max values
 //all based on the use of servo library with a write function expects 0 - 180. The pulse width equivalent for 0 and 180 are set when servo.attach is run
-const float MAX_YAW = 180;
-const float MAX_PITCH = 180;
+const float MAX_YAW = 120;
+const float MAX_PITCH = 32;
 const float MAX_SPEED = 180;
 
 //min values
@@ -108,6 +108,7 @@ typedef enum
   STATE_UPDATE_MOTOR_SPEED = 4,
   STATE_UPDATE_YAW = 5,
   STATE_UPDATE_PITCH = 6,
+  STATE_STOP = 7
   
 } StateType;
 
@@ -120,6 +121,7 @@ void Sm_State_Read_Wind_Speed(void);
 void Sm_State_Update_Motor_Speed(void);
 void Sm_State_Update_Yaw(void);
 void Sm_State_Update_Pitch(void);
+void Sm_State_Stop(void);
 
 
 StateType readSerialJSON(StateType); //has to come after type definition
@@ -147,10 +149,11 @@ StateMachineType StateMachine[] =
   {STATE_UPDATE_MOTOR_SPEED, Sm_State_Update_Motor_Speed},
   {STATE_UPDATE_YAW, Sm_State_Update_Yaw},
   {STATE_UPDATE_PITCH, Sm_State_Update_Pitch},
+  {STATE_STOP, Sm_State_Stop},
 
 };
  
-int NUM_STATES = 7;
+int NUM_STATES = 8;
 
 /**
  * Stores the current state of the state machine
@@ -219,6 +222,27 @@ void Sm_State_Setup(void){
   while(!Serial);
   
    SmState = STATE_CONTROLLER;
+  
+}
+
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ STATE_STOP ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+//TRANSITION: STATE_STOP -> STATE_CONTROLLER
+void Sm_State_Stop(void){
+
+  //set all flags to appropriate values
+  shouldYawUpdate = false;      //want the yaw to stop where it is
+  shouldPitchUpdate = false;    //want the pitch to stop where it is
+  shouldSpeedUpdate = true;     //want the motor to slow to a stop
+
+  //stop motor speed
+  setSpeed = 0;
+
+  //set all other set to values to their current value
+  setYaw = currentYaw;        // stops them moving if the update flag changed
+  setPitch = currentPitch;    // stops them moving if the update flag changed
+  
+
+  SmState = STATE_CONTROLLER;
   
 }
 
@@ -444,6 +468,10 @@ StateType readSerialJSON(StateType SmState){
         else if(strcmp(new_state, "setup") == 0)
         {
           SmState = STATE_SETUP;
+        }
+        else if(strcmp(new_state, "stop") == 0)
+        {
+          SmState = STATE_STOP;
         }
     }  
   }
