@@ -40,6 +40,7 @@ const float DENSITY_AIR = 1.20;               //kg/m3
 const float K = 1.00;                    //calibration coefficient for the pitot tube
 
 float avg_air_speed = 0;
+float current_air_speed = 0;
 int avg_count = 0;
 const int NUM_AVERAGES = 10;
 float air_speeds[NUM_AVERAGES];
@@ -62,11 +63,14 @@ unsigned long previousReportTime = 0;
 const unsigned long reportTimeInterval = 500; //millis
 unsigned long previousReadTime = 0;
 const unsigned long readTimeInterval = 100; //millis
+unsigned long startBumpTime = 0;
+const unsigned long bumpTimeInterval = 500; //millis
 
 // update flags
 bool shouldYawUpdate = false;
 bool shouldPitchUpdate = false;
 bool shouldSpeedUpdate = false;
+bool shouldBump = false;
 
 //variable values
 float currentYaw = 0;
@@ -82,12 +86,15 @@ float setSpeed = 0;
 //all based on the use of servo library with a write function expects 0 - 180. The pulse width equivalent for 0 and 180 are set when servo.attach is run
 const float MAX_YAW = 120;
 const float MAX_PITCH = 32;
-const float MAX_SPEED = 180;
+const float MAX_SPEED = 80;
 
 //min values
 const float MIN_YAW = 0;
 const float MIN_PITCH = 0;
 const float MIN_SPEED = 0;
+
+//bump speed setting
+const float BUMP = 70;
 
 //scaling factors for speeding up or slowing down the updates of hardware
 // const float YAW_SCALE_FACTOR = 1;
@@ -108,7 +115,8 @@ typedef enum
   STATE_UPDATE_MOTOR_SPEED = 4,
   STATE_UPDATE_YAW = 5,
   STATE_UPDATE_PITCH = 6,
-  STATE_STOP = 7
+  STATE_STOP = 7,
+  STATE_BUMP = 8            //large increase in wind speed to get turbine moving
   
 } StateType;
 
@@ -122,6 +130,7 @@ void Sm_State_Update_Motor_Speed(void);
 void Sm_State_Update_Yaw(void);
 void Sm_State_Update_Pitch(void);
 void Sm_State_Stop(void);
+void Sm_State_Bump(void);
 
 
 StateType readSerialJSON(StateType); //has to come after type definition
@@ -150,10 +159,11 @@ StateMachineType StateMachine[] =
   {STATE_UPDATE_YAW, Sm_State_Update_Yaw},
   {STATE_UPDATE_PITCH, Sm_State_Update_Pitch},
   {STATE_STOP, Sm_State_Stop},
+  {STATE_BUMP, Sm_State_Bump},
 
 };
  
-int NUM_STATES = 8;
+int NUM_STATES = 9;
 
 /**
  * Stores the current state of the state machine
@@ -220,6 +230,23 @@ void Sm_State_Setup(void){
 
   Serial.begin(115200);
   while(!Serial);
+
+
+//setup for pitot tube
+  for (int i=0; i<NUM_AVERAGES;i++){
+    air_speeds[i] = 0.0;
+  }
+
+  Wire.begin();
+  Wire.setClock(400000);
+  /* 
+  * I2C address of 0x28, on bus 0, with a -1 to +1 PSI range
+  */
+  pres.Config(&Wire, 0x28, 1.0f, -1.0f);
+  /* Starting communication with the pressure transducer */
+  if (!pres.Begin()) {
+    Serial.println("{\"error\":\"cannot read from pitot tube\"}");
+  }
   
    SmState = STATE_CONTROLLER;
   
@@ -253,7 +280,7 @@ void Sm_State_Controller(void){
   //UPDATING SIGNALS TO CONTROL HARDWARE HAPPENS ON AN INTERVAL
   if(millis() - previousControlTime >= controlTimeInterval){
     
-    if(shouldSpeedUpdate){
+    if(shouldSpeedUpdate && !shouldBump){
       Sm_State_Update_Motor_Speed();
     }
 
@@ -265,16 +292,20 @@ void Sm_State_Controller(void){
       Sm_State_Update_Yaw();
     }
 
+    if(shouldBump){
+      Sm_State_Bump();
+    }
+
     previousControlTime = millis();
   }
 
   //READING HARDWARE HAPPENS ON AN INTERVAL
-  // if(millis() - previousReadTime >= readTimeInterval){
+  if(millis() - previousReadTime >= readTimeInterval){
     
-  //   Sm_State_Read_Wind_Speed();
-  //   previousReadTime = millis();
+    Sm_State_Read_Wind_Speed();
+    previousReadTime = millis();
     
-  // }
+  }
 
   //REPORTING HAPPENS ON AN INTERVAL (DIFFERENT FROM READING AND CONTROLLING HARDWARE)
   if(millis() - previousReportTime >= reportTimeInterval){
@@ -294,7 +325,11 @@ void Sm_State_Read_Wind_Speed(void){
 
     if (pres.Read()) {
         float airspeed = ConvertToAirSpeed(pres.pres_pa() + PRESSURE_PA_OFFSET);
+
+        current_air_speed = airspeed;
         avg_air_speed = MovingAverage(airspeed);
+
+        
     }
 
    SmState = STATE_CONTROLLER;
@@ -366,6 +401,27 @@ void Sm_State_Update_Pitch(void){
   
    SmState = STATE_CONTROLLER;
   
+}
+
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ STATE_BUMP ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+//TRANSITION: STATE_BUMP -> STATE_BUMP -> STATE_CONTROLLER
+void Sm_State_Bump(void){
+  // increase motor speed to large value for short time and then return to set motor speed
+  if(millis() - startBumpTime >= bumpTimeInterval){
+    
+    shouldBump = false;
+    shouldSpeedUpdate = true;
+    
+  } 
+  else
+  {
+    esc.write(BUMP);
+    currentSpeed = BUMP;  // so that when we leave bump state currentSpeed is not equal to setSpeed and motor will slow.
+    shouldBump = true;
+  }
+
+  SmState = STATE_CONTROLLER;
+
 }
 
 
@@ -452,6 +508,12 @@ StateType readSerialJSON(StateType SmState){
           Serial.println("{\"error\":\"outside speed range for motor\"}");
         }
   } 
+  else if(strcmp(set, "bump")==0)
+    {
+        shouldBump = true;
+        startBumpTime = millis();
+        
+    } 
     else if(strcmp(set, "state")==0)
     {
       
@@ -513,6 +575,10 @@ void report(){
   Serial.print(shouldPitchUpdate);
   Serial.print(",\"yawUpdating\":");
   Serial.print(shouldYawUpdate);
+  Serial.print(",\"airspeed\":");
+  Serial.print(current_air_speed);
+  Serial.print(",\"avgAirspeed\":");
+  Serial.print(avg_air_speed);
   
   Serial.println("}");
 }
