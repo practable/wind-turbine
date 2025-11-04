@@ -1,0 +1,506 @@
+//Vue3 update
+
+<template>
+<div class='container-fluid m-2 practable-component'>
+ 
+  <div class="row">
+    
+      <!-- CONTROL SLIDERS-->
+      <div class="d-flex flex-column col-lg-6 align-items-center justify-content-start">
+      
+        <div class="d-flex flex-row align-items-center justify-content-center">
+          <div class="col">
+               <label class="control-toggle-label-before">Fan Speed</label>
+              <div class="">
+                <input class="hardware-control-slider" type="range" id="speed-slider" style="width: 75%;"
+                    :min="getSpeedMin" 
+                    :max="getSpeedMax" 
+                    :step="getSpeedStep" 
+                    v-model="speed" 
+                    @mousedown="setDraggable(false)" 
+                    @mouseup="setDraggable(true); sendCommandUpdateSpeed()" 
+                    @mouseleave="setDraggable(true)">
+              </div>
+          </div>
+             
+              <div v-if="isMobile" class="d-flex flex-column mt-2">
+                <button id="speed-step-negative-10" class="button-control-panel-small" aria-label="decrease speed by 10 percent" @click="() => {speed -= Math.floor(10*getSpeedMax/100); sendCommandUpdateSpeed()}">-10</button>
+                <button id="speed-step-negative-1" class="button-control-panel-small" aria-label="decrease speed by 1 percent" @click="() => {speed -= Math.floor(getSpeedMax/100); sendCommandUpdateSpeed()}">-1</button>
+              </div>
+              <div v-else class="d-flex flex-column mt-2">
+                <button id="speed-step-positive-1" class="button-control-panel-small" aria-label="increase speed by 1 percent" @click="() => {speed += Math.floor(getSpeedMax/100); sendCommandUpdateSpeed()}">+</button>
+                <button id="speed-step-negative-1" class="button-control-panel-small" aria-label="decrease speed by 1 percent" @click="() => {speed -= Math.floor(getSpeedMax/100); sendCommandUpdateSpeed()}">-</button>
+              </div>
+
+              <seven-segment-display id="seven-segment-display-speed" 
+                  :value="100*getSpeed/getSpeedMax"
+                  :reportedValue="100*getReportedSpeed/getSpeedMax"
+                  unit="%"
+                  fontSize="1em"
+                  width="100"
+                  height="90"
+                  digitWidth="25"
+                  digitHeight="60"
+                  NDigits="3"
+                />
+
+                <div v-if="isMobile" class="d-flex flex-column mt-2">
+                  <button id="speed-step-positive-10" class="button-control-panel-small" aria-label="increase speed by 10 percent" @click="() => {speed += Math.floor(10*getSpeedMax/100); sendCommandUpdateSpeed()}">+10</button>
+                  <button id="speed-step-positive-1" class="button-control-panel-small" aria-label="increase speed by 1 percent" @click="() => {speed += Math.floor(getSpeedMax/100); sendCommandUpdateSpeed()}">+1</button>
+                </div>
+        </div>
+          
+
+        <div class="d-flex flex-row align-items-center justify-content-center mt-2">
+          <div class="col">
+              <label class="control-toggle-label-before me-2">Pitch</label>
+              <div class="">
+                <input class="hardware-control-slider" type="range" id="pitch-slider" style="width: 75%;"
+                    :min="getPitchMin" 
+                    :max="getPitchMax" 
+                    :step="getPitchStep" 
+                    v-model="pitch" 
+                    @mousedown="setDraggable(false)" 
+                    @mouseup="setDraggable(true); sendCommandUpdatePitch()" 
+                    @mouseleave="setDraggable(true)">
+              </div>
+          </div>
+              
+              <div v-if='isMobile' class="d-flex flex-column mt-2">
+                <button id="pitch-step-negative-10" class="button-control-panel-small" aria-label="decrease pitch by 10 percent" @click="() => {pitch -= Math.floor(10*getPitchMax/100); sendCommandUpdatePitch()}">-10</button>
+                <button id="pitch-step-negative-1" class="button-control-panel-small" aria-label="decrease pitch by 1 percent" @click="() => {pitch -= Math.floor(getPitchMax/100); sendCommandUpdatePitch()}">-1</button>
+              </div>
+              <div v-else class="d-flex flex-column mt-2">
+                <button id="pitch-step-positive-1" class="button-control-panel-small" aria-label="increase pitch by 1 percent" @click="() => {pitch += Math.floor(getPitchMax/100); sendCommandUpdatePitch()}">+</button>
+                <button id="pitch-step-negative-1" class="button-control-panel-small" aria-label="decrease pitch by 1 percent" @click="() => {pitch -= Math.floor(getPitchMax/100); sendCommandUpdatePitch()}">-</button>
+              </div>
+
+              <seven-segment-display id="seven-segment-display-pitch" 
+                  :value="100*getPitch/getPitchMax"
+                  :reportedValue="100*getReportedPitch/getPitchMax"
+                  unit="%"
+                  fontSize="1em"
+                  width="100"
+                  height="90"
+                  digitWidth="25"
+                  digitHeight="60"
+                  NDigits="3"
+                />
+
+                <div v-if='isMobile' class="d-flex flex-column mt-2">
+                <button id="pitch-step-positive-10" class="button-control-panel-small" aria-label="increase pitch by 10 percent" @click="() => {pitch += Math.floor(10*getPitchMax/100); sendCommandUpdatePitch()}">+10</button>
+                <button id="pitch-step-positive-1" class="button-control-panel-small" aria-label="increase pitch by 1 percent" @click="() => {pitch += Math.floor(getPitchMax/100); sendCommandUpdatePitch()}">+1</button>
+              </div>
+        </div>
+
+
+        <div class="d-flex flex-row align-items-center justify-content-center mt-2">
+          <div class="col">
+              <label class="control-toggle-label-before me-2">Yaw</label>
+              <div class="">
+                <input class="hardware-control-slider" type="range" id="yaw-slider" style="width: 75%;"
+                    :min="getYawMin" 
+                    :max="getYawMax" 
+                    :step="getYawStep" 
+                    v-model="yaw" 
+                    @mousedown="setDraggable(false)" 
+                    @mouseup="setDraggable(true); sendCommandUpdateYaw()" 
+                    @mouseleave="setDraggable(true)">
+              </div>
+          </div>
+              
+              <div v-if='isMobile' class="d-flex flex-column mt-2">
+                <button id="yaw-step-negative-10" class="button-control-panel-small" aria-label="decrease yaw by 10 percent" @click="() => {yaw -= Math.floor(10*getYawMax/100); sendCommandUpdateYaw()}">-10</button>
+                <button id="yaw-step-negative-1" class="button-control-panel-small" aria-label="decrease yaw by 1 percent" @click="() => {yaw -= Math.floor(getYawMax/100); sendCommandUpdateYaw()}">-1</button>
+              </div>
+              <div v-else class="d-flex flex-column mt-2">
+                <button id="yaw-step-positive-1" class="button-control-panel-small" aria-label="increase yaw by 1 percent" @click="() => {yaw += Math.floor(getYawMax/100); sendCommandUpdateYaw()}">+</button>
+                <button id="yaw-step-negative-1" class="button-control-panel-small" aria-label="decrease yaw by 1 percent" @click="() => {yaw -= Math.floor(getYawMax/100); sendCommandUpdateYaw()}">-</button>
+              </div>
+
+              <seven-segment-display id="seven-segment-display-yaw" 
+                  :value="100*getYaw/getYawMax"
+                  :reportedValue="100*getReportedYaw/getYawMax"
+                  unit="%"
+                  fontSize="1em"
+                  width="100"
+                  height="90"
+                  digitWidth="25"
+                  digitHeight="60"
+                  NDigits="3"
+                />
+
+                <div v-if='isMobile' class="d-flex flex-column mt-2">
+                <button id="yaw-step-positive-10" class="button-control-panel-small" aria-label="increase yaw by 10 percent" @click="() => {yaw += Math.floor(10*getYawMax/100); sendCommandUpdateYaw()}">+10</button>
+                <button id="yaw-step-positive-1" class="button-control-panel-small" aria-label="increase yaw by 1 percent" @click="() => {yaw += Math.floor(getYawMax/100); sendCommandUpdateYaw()}">+1</button>
+              </div>
+        </div>
+
+            
+
+      </div>
+
+
+      <!-- MODE BUTTONS-->
+      <div class="d-flex flex-column col-lg-4 align-items-center justify-content-start">
+
+      </div>
+
+
+  </div>
+
+   <div class="d-flex flex-row align-items-start justify-content-start">
+      <popup-help class="me-2" id="popup-help-control-panel">
+            <template v-slot:header>
+                <h5> Control Panel Help </h5>
+            </template>
+            <template v-slot:body>
+                Control panel help
+            </template>
+        </popup-help>
+  </div>
+
+</div>
+</template>
+
+<script>
+import { mapGetters, mapActions } from 'vuex';
+import PopupHelp from './elements/PopupHelp.vue';
+import SevenSegmentDisplay from './elements/SevenSegmentDisplay.vue';
+
+export default {
+
+  name: 'ControlPanel',
+  data () {
+    return {
+        message: "",
+        received_messages: [],
+    }
+  },
+  components: {
+    PopupHelp,
+    SevenSegmentDisplay
+  },
+  computed:{
+    ...mapGetters([
+      'getDataSocket',
+      'getDataURLObtained',
+      'getDataURL',
+      'getCurrentMode',
+      'getSpeed',
+      'getSpeedMin',
+      'getSpeedMax',
+      'getSpeedStep',
+      'getReportedSpeed',
+      'getPitch',
+      'getPitchMin',
+      'getPitchMax',
+      'getPitchStep',
+      'getReportedPitch',
+      'getYaw',
+      'getYawMin',
+      'getYawMax',
+      'getYawStep',
+      'getReportedYaw',
+      'isMobile'
+    ]),
+    yaw: {
+			get(){
+				return this.getYaw;
+			},
+			set(val){
+				this.updateYaw(val);
+			}
+		},
+    pitch: {
+			get(){
+				return this.getPitch;
+			},
+			set(val){
+				this.updatePitch(val);
+			}
+		},
+    speed: {
+			get(){
+				return this.getSpeed;
+			},
+			set(val){
+				this.updateSpeed(val);
+			}
+		},
+    // toggleStart: {
+		// 	get(){
+		// 		return this.getCurrentMode != 'stop'
+		// 	},
+		// 	set(val){
+    //     if(val){
+    //       this.setModeStart();
+    //       this.sendCommandStart();
+    //     } else{
+    //       this.setModeStop();
+    //       this.sendCommandStop();
+    //     }
+				
+		// 	}
+		// },
+  },
+  watch:{
+    getDataURLObtained(obtained){
+        try{
+          if(obtained){
+            this.connect();	
+          } else{
+            console.log('disconnecting: ');
+          }
+				
+			} catch(e){
+				console.log(e);
+			}
+		},
+  },
+  created(){
+      
+  },
+  mounted(){
+      
+
+  },
+  methods: {
+    ...mapActions([
+        'setDraggable',
+        'sendCommandStop',
+        'updateSpeed',
+        'updatePitch',
+        'updateYaw',
+        'sendCommandUpdateSpeed',
+        'sendCommandUpdatePitch',
+        'sendCommandUpdateYaw',
+    ]),
+      sendMessage(){
+        //this.getDataSocket.send(JSON.stringify(this.message));
+        this.getDataSocket.send(this.message);
+      },
+      clearMessage(){
+        this.message = ''
+      },
+      connect(){
+          let _this = this;
+          this.dataSocket = new WebSocket(this.getDataURL);
+          this.$store.dispatch('setDataSocket', this.dataSocket);
+          this.dataSocket.onopen = () =>  {
+             
+          };
+
+          this.dataSocket.onmessage = (event) =>  {
+              try {
+                  
+                let response = JSON.parse(event.data);
+
+                  if(_this.received_messages.length < 10){
+                    _this.received_messages.push(response);
+                  } else{
+                    _this.received_messages.push(response);
+                    _this.received_messages.splice(0,1);
+                  }
+      
+              } catch (e) {
+                  console.log(e)
+              }
+          }
+      },
+  }
+}
+</script>
+
+<style scoped>
+/* LARGE SCREENS */
+@media only screen and (min-width: 992px){
+.control-toggle-container{
+  width: 4em;
+  height: 2em;
+}
+
+.control-toggle-label-before{
+  font-size: 1.25em;
+  width: 8ch;
+  padding-right: 0.5em;
+  text-align: right;
+}
+
+.control-toggle-label-after{
+  font-size: 1.25em;
+  width: 8ch;
+  padding-left: 0.5em;
+  text-align: left;
+}
+
+#toggle-pulse-button{
+  width: 4em;
+  height:2em;
+}
+#toggle-start-button{
+  width: 4em;
+  height:2em;
+}
+
+.button-control-panel{
+    background-color: var(--background-color-secondary);
+    color: var(--text-color);
+    border-width: 1px;
+    border-style: solid;
+    border-color: var(--button-color-secondary);
+    border-radius: 4px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 1.5rem;
+    margin: 8px 8px;
+    padding: 0px 0px;
+    transition-duration: 0.2s;
+    cursor: pointer;
+    width: 80px;
+    height: 80px;
+    min-width: 40px;
+    min-height: 40px;
+    max-height: 80px;
+    max-width: 80px;
+}
+
+.button-control-panel:hover{
+    background-color: var(--button-color-hover);
+    color: var(--text-color-hover);
+}
+
+.button-control-panel-small{
+    background-color: var(--background-color-secondary);
+    color: var(--text-color);
+    border-width: 1px;
+    border-style: solid;
+    border-color: var(--button-color-secondary);
+    border-radius: 4px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 1rem;
+    margin: 4px 4px;
+    padding: 0px 0px;
+    transition-duration: 0.2s;
+    cursor: pointer;
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+    min-height: 40px;
+    max-height: 60px;
+    max-width: 60px;
+}
+
+.button-control-panel-small:hover{
+    background-color: var(--button-color-hover);
+    color: var(--text-color-hover);
+}
+
+}
+
+
+/* MOBILE SCREENS */
+@media only screen and (max-width: 992px){
+
+  /* No slider on mobile screens, just buttons to change freq*/
+.hardware-control-slider{
+  display: none;
+}
+
+.control-toggle-container{
+  width: 2em;
+  height: 1em;
+}
+
+.control-toggle-label-before{
+  font-size: 1em;
+  width: 8ch;
+  padding-right: 0.5em;
+  text-align: right;
+}
+
+.control-toggle-label-after{
+  font-size: 1em;
+  width: 8ch;
+  padding-left: 0.5em;
+  text-align: left;
+}
+
+#toggle-pulse-button{
+  width: 2em;
+  height:1em;
+}
+
+#toggle-start-button{
+  width: 2em;
+  height:1em;
+}
+
+.button-control-panel{
+    background-color: var(--background-color-secondary);
+    color: var(--text-color);
+    border-width: 1px;
+    border-style: solid;
+    border-color: var(--button-color-secondary);
+    border-radius: 4px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 1rem;
+    margin: 4px 4px;
+    padding: 0px 0px;
+    transition-duration: 0.2s;
+    cursor: pointer;
+    width: 60px;
+    height: 60px;
+    min-width: 40px;
+    min-height: 40px;
+    max-height: 60px;
+    max-width: 60px;
+}
+
+.button-control-panel:hover{
+    background-color: var(--button-color-hover);
+    color: var(--text-color-hover);
+}
+
+.button-control-panel-small{
+    background-color: var(--background-color-secondary);
+    color: var(--text-color);
+    border-width: 1px;
+    border-style: solid;
+    border-color: var(--button-color-secondary);
+    border-radius: 4px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 1rem;
+    margin: 4px 4px;
+    padding: 0px 0px;
+    transition-duration: 0.2s;
+    cursor: pointer;
+    width: 40px;
+    height: 40px;
+    min-width: 30px;
+    min-height: 30px;
+    max-height: 60px;
+    max-width: 60px;
+}
+
+.button-control-panel-small:hover{
+    background-color: var(--button-color-hover);
+    color: var(--text-color-hover);
+}
+
+
+}
+
+
+
+
+
+
+</style>
