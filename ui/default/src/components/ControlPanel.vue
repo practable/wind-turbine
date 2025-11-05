@@ -6,7 +6,7 @@
   <div class="row">
     
       <!-- CONTROL SLIDERS-->
-      <div class="d-flex flex-column col-lg-6 align-items-center justify-content-start">
+      <div class="d-flex flex-column col-lg-8 align-items-center justify-content-start">
       
         <div class="d-flex flex-row align-items-center justify-content-center">
           <div class="col">
@@ -143,7 +143,8 @@
 
       <!-- MODE BUTTONS-->
       <div class="d-flex flex-column col-lg-4 align-items-center justify-content-start">
-
+          <button type="button" class="button-hardware-command" id="stop-command-button" @click="sendCommandStop">Stop</button>
+          <button type="button" class="button-hardware-command" id="bump-command-button" @click="sendCommandBump">Bump</button>
       </div>
 
 
@@ -174,7 +175,7 @@ export default {
   data () {
     return {
         message: "",
-        received_messages: [],
+
     }
   },
   components: {
@@ -228,21 +229,7 @@ export default {
 				this.updateSpeed(val);
 			}
 		},
-    // toggleStart: {
-		// 	get(){
-		// 		return this.getCurrentMode != 'stop'
-		// 	},
-		// 	set(val){
-    //     if(val){
-    //       this.setModeStart();
-    //       this.sendCommandStart();
-    //     } else{
-    //       this.setModeStop();
-    //       this.sendCommandStop();
-    //     }
-				
-		// 	}
-		// },
+
   },
   watch:{
     getDataURLObtained(obtained){
@@ -269,12 +256,16 @@ export default {
     ...mapActions([
         'setDraggable',
         'sendCommandStop',
+        'sendCommandBump',
         'updateSpeed',
         'updatePitch',
         'updateYaw',
         'sendCommandUpdateSpeed',
         'sendCommandUpdatePitch',
         'sendCommandUpdateYaw',
+        'setCurrentTime',
+        'setPitotLatest',
+        'getPitot'
     ]),
       sendMessage(){
         //this.getDataSocket.send(JSON.stringify(this.message));
@@ -287,21 +278,22 @@ export default {
           let _this = this;
           this.dataSocket = new WebSocket(this.getDataURL);
           this.$store.dispatch('setDataSocket', this.dataSocket);
+
           this.dataSocket.onopen = () =>  {
-             
+             console.log('data socket connected');
           };
 
           this.dataSocket.onmessage = (event) =>  {
               try {
                   
                 let response = JSON.parse(event.data);
-
-                  if(_this.received_messages.length < 10){
-                    _this.received_messages.push(response);
-                  } else{
-                    _this.received_messages.push(response);
-                    _this.received_messages.splice(0,1);
-                  }
+                let time = response.t;
+                let pitot_a = response['current_air_speed'];
+                if(time != null){
+                  this.setCurrentTime(time);
+                  this.setPitotLatest({"pitot": "a", "value": pitot_a});
+                }
+                  
       
               } catch (e) {
                   console.log(e)
@@ -395,6 +387,28 @@ export default {
 }
 
 .button-control-panel-small:hover{
+    background-color: var(--button-color-hover);
+    color: var(--text-color-hover);
+}
+
+.button-hardware-command{
+    background-color: var(--background-color-secondary);
+    color: var(--text-color);
+    border-width: 3px;
+    border-style: solid;
+    border-color: var(--button-color-primary);
+    border-radius: 8px;
+    padding: 10px 20px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 1rem;
+    margin: 8px 4px;
+    transition-duration: 0.2s;
+    cursor: pointer;
+}
+
+.button-hardware-command:hover{
     background-color: var(--button-color-hover);
     color: var(--text-color-hover);
 }
@@ -495,6 +509,27 @@ export default {
     color: var(--text-color-hover);
 }
 
+.button-hardware-command{
+    background-color: var(--background-color-secondary);
+    color: var(--text-color);
+    border-width: 3px;
+    border-style: solid;
+    border-color: var(--button-color-primary);
+    border-radius: 8px;
+    padding: 10px 20px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 1rem;
+    margin: 8px 4px;
+    transition-duration: 0.2s;
+    cursor: pointer;
+}
+
+.button-hardware-command:hover{
+    background-color: var(--button-color-hover);
+    color: var(--text-color-hover);
+}
 
 }
 

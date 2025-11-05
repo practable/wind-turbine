@@ -12,6 +12,7 @@ const commandStore = {
             'max':100, 
             'min':0, 
             'step':1,       //for the input slider only, buttons can make the step smaller
+            'updating': false
         },
         pitch: {
             'set': 0, 
@@ -19,6 +20,7 @@ const commandStore = {
             'max':100, 
             'min':0, 
             'step':1,       //for the input slider only, buttons can make the step smaller
+            'updating': false
         },
         yaw:{
             'set': 0, 
@@ -26,21 +28,26 @@ const commandStore = {
             'max':100, 
             'min':0, 
             'step':1,       //for the input slider only, buttons can make the step smaller
+            'updating': false
         }
        }),
        mutations:{
         SET_DATA_SOCKET(state, socket){
             state.dataSocket = socket;
         },
-        // SET_STOP(state){
-        //     console.log('STOP MODE SET');
-        //     state.currentMode = 'stop';
-        // },
         COMMAND_STOP(state){
             console.log('STOP COMMAND SENT');
             if(state.dataSocket != null){
                 state.dataSocket.send(JSON.stringify({
                     set: "stop"
+                }));
+            }
+        },
+        COMMAND_BUMP(state){
+            console.log('BUMP COMMAND SENT');
+            if(state.dataSocket != null){
+                state.dataSocket.send(JSON.stringify({
+                    set: "bump"
                 }));
             }
         },
@@ -80,27 +87,34 @@ const commandStore = {
                 }));
             }
         },
-        //HERE
-        
         SET_REPORTED_SPEED(state, val){
-            state.fan.reported = val;
+            state.fan.reported = Number(val);
         },
         SET_REPORTED_PITCH(state, val){
-            state.pitch.reported = val;
+            state.pitch.reported = Number(val);
         },
         SET_REPORTED_YAW(state, val){
-            state.yaw.reported = val;
+            state.yaw.reported = Number(val);
         },
+        SET_SPEED_UPDATING(state, b){
+            state.fan.updating = b;
+        },
+        SET_PITCH_UPDATING(state, b){
+            state.pitch.updating = b;
+        },
+        SET_YAW_UPDATING(state, b){
+            state.yaw.updating = b;
+        }
        },
        actions:{
         setDataSocket(context, socket){
             context.commit("SET_DATA_SOCKET", socket);
         },
-        // setModeStop(context){
-        //     context.commit('SET_STOP');
-        // },
         sendCommandStop(context){
             context.commit('COMMAND_STOP');
+        },
+        sendCommandBump(context){
+            context.commit('COMMAND_BUMP');
         },
         updateSpeed(context, val){
             let to_set = val;
@@ -150,6 +164,15 @@ const commandStore = {
         setReportedYaw(context, val){
             context.commit('SET_REPORTED_YAW', val);
         },
+        setSpeedUpdating(context, b){
+            context.commit('SET_SPEED_UPDATING', b);
+        },
+        setPitchUpdating(context, b){
+            context.commit('SET_PITCH_UPDATING', b);
+        },
+        setYawUpdating(context, b){
+            context.commit('SET_YAW_UPDATING', b);
+        },
         
 
        },
@@ -160,6 +183,9 @@ const commandStore = {
         // getCurrentMode(state){
         //     return state.currentMode;
         // },
+        getSpeed(state){
+            return state.fan.set;
+        },
         getSpeedMin(state){
             return state.fan.min;
         },
@@ -169,11 +195,11 @@ const commandStore = {
         getSpeedStep(state){
             return state.fan.step;
         },
-        getSpeed(state){
-            return state.fan.set;
-        },
         getReportedSpeed(state){
             return state.fan.reported;
+        },
+        isSpeedUpdating(state){
+            return state.fan.updating;
         },
         getPitch(state){
             return state.pitch.set;
@@ -190,6 +216,12 @@ const commandStore = {
         getReportedPitch(state){
             return state.pitch.reported;
         },
+        isPitchUpdating(state){
+            return state.pitch.updating;
+        },
+        getYaw(state){
+            return state.yaw.set;
+        },
         getYawMin(state){
             return state.yaw.min;
         },
@@ -199,11 +231,11 @@ const commandStore = {
         getYawStep(state){
             return state.yaw.step;
         },
-        getYaw(state){
-            return state.yaw.set;
-        },
         getReportedYaw(state){
             return state.yaw.reported;
+        },
+        isYawUpdating(state){
+            return state.yaw.updating;
         },
           
        },  

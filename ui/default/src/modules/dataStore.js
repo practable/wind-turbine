@@ -4,6 +4,18 @@ const dataStore = {
    state: () => ({
      data: [],
      isRecording: false,
+     currentTime: 0,
+     pitot: {
+         "a": {
+            "latest": 0,
+            "average": 0
+         },
+         "b":{
+            "latest": 0,
+            "average": 0
+         }
+        
+     },
    }),
    mutations:{
       SET_IS_RECORDING(state, set){
@@ -17,6 +29,17 @@ const dataStore = {
       },
       DELETE_DATA(state, id){
          state.data.splice(id, 1);
+      },
+      SET_CURRENT_TIME(state, time){
+         state.currentTime = time;
+      },
+      // pitot_obj => {"pitot": "a", "value": 1}
+      SET_PITOT_LATEST(state, pitot_obj){
+         state.pitot[pitot_obj['pitot']]['latest'] = pitot_obj['value'];
+      },
+      // pitot_obj => {"pitot": "a", "value": 1}
+      SET_PITOT_AVERAGE(state, pitot_obj){
+         state.pitot[pitot_obj['pitot']]['average'] = pitot_obj['value'];
       }
 
    },
@@ -33,6 +56,15 @@ const dataStore = {
       deleteData (context, dataId) {
          context.commit('DELETE_DATA', dataId);
       },
+      setCurrentTime(context, time){
+         context.commit("SET_CURRENT_TIME", time);
+      },
+      setPitotLatest(context, pitot_obj){
+         context.commit("SET_PITOT_LATEST", pitot_obj);
+      },
+      setPitotAverage(context, pitot_obj){
+         context.commit("SET_PITOT_AVERAGE", pitot_obj);
+      }
    },
    getters:{
       getData(state){
@@ -43,12 +75,20 @@ const dataStore = {
       },
       getNumData(state){
          return state.data.length;
-     },
-     getDataSets(state){
+      },
+      getDataSets(state){
          let datasets = helpers.GetDataSets(state.data);
          return datasets;
-
-     }
+      },
+      getCurrentTime(state){
+         return state.currentTime;
+      },
+      getCurrentTime(state){
+         return state.currentTime;
+      },
+      getPitot(state){
+         return state.pitot;
+      }
    }
       
 }
