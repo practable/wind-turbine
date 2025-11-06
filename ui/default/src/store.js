@@ -5,7 +5,7 @@ import uiStore from './modules/uiStore.js'
 import commandStore from './modules/commandStore.js'
 import chatStore from './modules/chatStore.js'
 import loggingStore from './modules/logging.js'
-import picoStore from './modules/picoStore.js'
+// import picoStore from './modules/picoStore.js'
 
 const store = createStore({
     modules:{
@@ -15,7 +15,7 @@ const store = createStore({
         command: commandStore,
         chat: chatStore,
         logging: loggingStore,
-        pico: picoStore
+        // pico: picoStore
     }
 })
 

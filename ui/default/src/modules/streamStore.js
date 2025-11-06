@@ -20,8 +20,8 @@ const streamStore = {
         camera: '',
         sessionExpired: false,
         // Pico
-        picoDataURL: "",
-        picoDataURLObtained: false,
+        // picoDataURL: "",
+        // picoDataURLObtained: false,
       },
       mutations:{
           SET_CONNECTION_DROPPED_AT(state, when){
@@ -87,13 +87,13 @@ const streamStore = {
             state.sessionExpired = set;
           },
           // Pico
-          SET_PICO_DATA_URL(state, url){
-              state.picoDataURL = url;
-          },
+          // SET_PICO_DATA_URL(state, url){
+          //     state.picoDataURL = url;
+          // },
           
-          DELETE_PICO_DATA_URL(state){
-              state.picoDataURL = "";
-          },
+          // DELETE_PICO_DATA_URL(state){
+          //     state.picoDataURL = "";
+          // },
       },
       actions:{
           setConnectionDroppedAt(context, when){
@@ -151,13 +151,13 @@ const streamStore = {
               context.commit('SET_SESSION_EXPIRED', set);
             },
             // Pico
-            setPicoDataURL(context, url){
-                context.commit("SET_PICO_DATA_URL", url);
-            },
+            // setPicoDataURL(context, url){
+            //     context.commit("SET_PICO_DATA_URL", url);
+            // },
 
-            deletePicoDataURL(context){
-                context.commit("DELETE_PICO_DATA_URL");
-            },
+            // deletePicoDataURL(context){
+            //     context.commit("DELETE_PICO_DATA_URL");
+            // },
            
         },
       getters:{
@@ -230,13 +230,13 @@ const streamStore = {
           return state.sessionExpired;
         },
         // Pico
-        getPicoDataURL(state){
-            return state.picoDataURL;
-        },
+        // getPicoDataURL(state){
+        //     return state.picoDataURL;
+        // },
 
-        getPicoDataURLObtained(state){
-            return state.picoDataURLObtained;
-        },
+        // getPicoDataURLObtained(state){
+        //     return state.picoDataURLObtained;
+        // },
         
         
  

@@ -18,7 +18,7 @@
 
           <div class='d-flex' id='second-row'>
             <div class='drop-area drop-area-half' id='drop_1_0' :draggable='getDraggable' @dragstart="dragComponent" @drop='dropComponent' @dragover.prevent @dragenter='dragEnter' @dragleave="dragLeave"><control-panel id="control-panel" /></div>
-            <div class='drop-area drop-area-half' id='drop_1_1' :draggable='getDraggable' @dragstart="dragComponent" @drop='dropComponent' @dragover.prevent @dragenter='dragEnter' @dragleave="dragLeave"><picoscope-stream id='picoscope-stream' /> </div>
+            <div class='drop-area drop-area-half' id='drop_1_1' :draggable='getDraggable' @dragstart="dragComponent" @drop='dropComponent' @dragover.prevent @dragenter='dragEnter' @dragleave="dragLeave"></div>
           </div>
 
           <div class='d-flex' id='third-row'>
@@ -101,7 +101,7 @@ import StreamInformation from "./components/StreamInformation.vue";
 import ShowConfigFile from "./components/ShowConfigFile.vue";
 import Workspace from "./components/Workspace.vue";
 import DataDisplay from "./components/DataDisplay.vue";
-import PicoscopeStream from "./components/PicoscopeStream.vue";
+// import PicoscopeStream from "./components/PicoscopeStream.vue";
 
 export default {
   name: 'App',
@@ -115,7 +115,7 @@ export default {
     ShowConfigFile,
     Workspace,
     DataDisplay,
-    PicoscopeStream
+    // PicoscopeStream
 
   },
   mounted(){
