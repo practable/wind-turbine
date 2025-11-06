@@ -101,6 +101,13 @@ const float BUMP = 70;
 // const float PITCH_SCALE_FACTOR = 1;
 // const float SPEED_SCALE_FACTOR = 1;
 
+//voltage measurement
+#define VOLTAGE_PIN A0
+const float V_REF = 5;    //logic voltage of nano every, analogRead values between 0 - 1023 at 10bit resolution, 0 - 4095 for 12 bit
+const float R_BITS = 10.0;  
+const float ADC_STEPS = (1 << int(R_BITS)) - 1;   //number of analogRead steps equal to 2^R_BITS - 1
+const int NUM_SAMPLES = 500;
+float voltages[NUM_SAMPLES];                      //the sampled voltages as an array
 
 /**
  * Defines the valid states for the state machine
@@ -116,7 +123,8 @@ typedef enum
   STATE_UPDATE_YAW = 5,
   STATE_UPDATE_PITCH = 6,
   STATE_STOP = 7,
-  STATE_BUMP = 8            //large increase in wind speed to get turbine moving
+  STATE_BUMP = 8,            //large increase in wind speed to get turbine moving
+  STATE_SAMPLE_VOLTAGE = 9            //blocking state that collects a sample of analog voltage measurements
   
 } StateType;
 
@@ -131,6 +139,7 @@ void Sm_State_Update_Yaw(void);
 void Sm_State_Update_Pitch(void);
 void Sm_State_Stop(void);
 void Sm_State_Bump(void);
+void Sm_State_Sample_Voltage(void);
 
 
 StateType readSerialJSON(StateType); //has to come after type definition
@@ -160,10 +169,11 @@ StateMachineType StateMachine[] =
   {STATE_UPDATE_PITCH, Sm_State_Update_Pitch},
   {STATE_STOP, Sm_State_Stop},
   {STATE_BUMP, Sm_State_Bump},
+  {STATE_SAMPLE_VOLTAGE, Sm_State_Sample_Voltage},
 
 };
  
-int NUM_STATES = 9;
+int NUM_STATES = 10;
 
 /**
  * Stores the current state of the state machine
@@ -231,6 +241,10 @@ void Sm_State_Setup(void){
   Serial.begin(115200);
   while(!Serial);
 
+//setup for voltage measurements
+  for (int i=0; i<NUM_SAMPLES;i++){
+    voltages[i] = 0.0;
+  }
 
 //setup for pitot tube
   for (int i=0; i<NUM_AVERAGES;i++){
@@ -424,6 +438,20 @@ void Sm_State_Bump(void){
 
 }
 
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ STATE_SAMPLE_VOLTAGE ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+//TRANSITION: STATE_SAMPLE_VOLTAGE -> STATE_CONTROLLER
+void Sm_State_Sample_Voltage(void){
+
+  for(int i = 0; i < NUM_SAMPLES; i++){
+
+    voltages[i] = (analogRead(VOLTAGE_PIN) / ADC_STEPS) * V_REF;
+
+  }
+
+   SmState = STATE_CONTROLLER;
+  
+}
+
 
 
 
@@ -579,6 +607,8 @@ void report(){
   Serial.print(current_air_speed);
   Serial.print(",\"avgAirspeed\":");
   Serial.print(avg_air_speed);
+  Serial.print(",\"voltage_rms\":");
+  Serial.print(RMS(voltages, NUM_SAMPLES));
   
   Serial.println("}");
 }
@@ -614,4 +644,13 @@ float MovingAverage(float airspeed){
   avg_count += 1;
 
   return r_avg;
+}
+
+float RMS(float values[], int length){
+  float mean_square = 0;
+  for (int i=0; i<length;i++){
+    mean_square += (values[i] * values[i]);
+  }
+
+  return sqrt(mean_square);
 }
