@@ -8,9 +8,9 @@
             <div class="d-flex flex-wrap justify-content-between">
                 
                 <!-- Notebook Buttons -->
-                <div class="d-flex">
+                <!-- <div class="d-flex">
                     <screen-shot-button class="me-2" id="screenshot-picoscope-image" parentElementID="pico-component" parentComponentName="pico-display"></screen-shot-button>
-                </div>
+                </div> -->
 
                 <!-- Title -->
                 <div class="d-flex">
@@ -460,7 +460,7 @@ import { mapActions, mapGetters } from 'vuex';
 
 import DownloadImageButton from './elements/DownloadImageButton.vue';
 import PopupHelp from './elements/PopupHelp.vue';
-import ScreenShotButton from './elements/ScreenShotButton.vue';
+// import ScreenShotButton from './elements/ScreenShotButton.vue';
 
 export default {
 
@@ -469,7 +469,7 @@ export default {
     components: {
         DownloadImageButton,
         PopupHelp,
-        ScreenShotButton,
+        // ScreenShotButton,
     },
 
     props: {

@@ -19,6 +19,9 @@ const streamStore = {
         expiryTime: '',
         camera: '',
         sessionExpired: false,
+        // Pico
+        picoDataURL: "",
+        picoDataURLObtained: false,
       },
       mutations:{
           SET_CONNECTION_DROPPED_AT(state, when){
@@ -83,6 +86,14 @@ const streamStore = {
           SET_SESSION_EXPIRED(state, set){
             state.sessionExpired = set;
           },
+          // Pico
+          SET_PICO_DATA_URL(state, url){
+              state.picoDataURL = url;
+          },
+          
+          DELETE_PICO_DATA_URL(state){
+              state.picoDataURL = "";
+          },
       },
       actions:{
           setConnectionDroppedAt(context, when){
@@ -126,7 +137,7 @@ const streamStore = {
             },
            setDataRecorder(context, set){
             context.commit("SET_DATA_RECORDER", set);
-        },
+            },
             setDisableTooltips(context, set){
                 context.commit("SET_DISABLE_TOOLTIPS", set);
             },
@@ -138,7 +149,15 @@ const streamStore = {
             },
             setSessionExpired(context, set){
               context.commit('SET_SESSION_EXPIRED', set);
-            }
+            },
+            // Pico
+            setPicoDataURL(context, url){
+                context.commit("SET_PICO_DATA_URL", url);
+            },
+
+            deletePicoDataURL(context){
+                context.commit("DELETE_PICO_DATA_URL");
+            },
            
         },
       getters:{
@@ -209,7 +228,15 @@ const streamStore = {
         },
         getSessionExpired(state){
           return state.sessionExpired;
-        }
+        },
+        // Pico
+        getPicoDataURL(state){
+            return state.picoDataURL;
+        },
+
+        getPicoDataURLObtained(state){
+            return state.picoDataURLObtained;
+        },
         
         
  

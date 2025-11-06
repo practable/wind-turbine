@@ -3,9 +3,9 @@
 	<div class="container-fluid practable-component d-flex flex-column h-100 min-h-100">
 		
         <!-- Component Header -->
-        <header class="m-2" v-if="false">
+        <!-- <header class="m-2" v-if="false">
             <canvas id="smoothie-chart_angle" width="468" height="80"></canvas>
-        </header>
+        </header> -->
 		
         <!-- Component Body -->
         <article class="m-0 flex-grow-1">
@@ -13,9 +13,9 @@
         </article>
 
         <!-- Component Footer -->
-        <footer class="m-0" v-if="false">
+        <!-- <footer class="m-0" v-if="false">
             Here comes the footer
-        </footer>
+        </footer> -->
 
 	</div>
     

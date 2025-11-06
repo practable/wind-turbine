@@ -1,5 +1,5 @@
 {
-  "name": "ripple-tank",
+  "name": "wind-turbine",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -12,19 +12,20 @@
     "@cycjimmy/jsmpeg-player": "github:practable/jsmpeg-player",
     "@popperjs/core": "^2.9.2",
     "@vitejs/plugin-vue": "^1.6.1",
-    "axios": "1.6.8",
+    "axios": "^1.13.2",
     "bootstrap": "^5.0.2",
     "dayjs": "^1.10.4",
     "es6-promise": "^4.2.8",
-    "vite": "^2.9.15",
-    "vitest": "^0.29.1",
+    "html2canvas": "^1.4.1",
+    "vite": "^7.2.1",
+    "vitest": "^4.0.7",
     "vue": "^3.2.31",
     "vuex": "^4.0.0"
   },
   "devDependencies": {
     "@vue/compiler-sfc": "^3.2.20",
     "@vue/test-utils": "^2.0.0-rc.18",
-    "eslint": "^6.7.2",
+    "eslint": "^9.39.1",
     "eslint-plugin-vue": "^7.0.0",
     "jsdom": "^24.0.0",
     "typescript": "~3.9.3"
