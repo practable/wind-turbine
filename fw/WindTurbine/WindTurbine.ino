@@ -108,6 +108,16 @@ const float R_BITS = 10.0;
 const float ADC_STEPS = (1 << int(R_BITS)) - 1;   //number of analogRead steps equal to 2^R_BITS - 1
 const int NUM_SAMPLES = 500;
 float voltages[NUM_SAMPLES];                      //the sampled voltages as an array
+float Vrms = 0.0;
+
+// led indicators
+#define LED_LOW_PIN 10
+#define LED_MED_PIN 11
+#define LED_HIGH_PIN 12
+const float LED_LOW_VAL = 0.1;
+const float LED_MED_VAL = 0.2;
+const float LED_HIGH_VAL = 0.3;
+
 
 /**
  * Defines the valid states for the state machine
@@ -124,7 +134,8 @@ typedef enum
   STATE_UPDATE_PITCH = 6,
   STATE_STOP = 7,
   STATE_BUMP = 8,            //large increase in wind speed to get turbine moving
-  STATE_SAMPLE_VOLTAGE = 9            //blocking state that collects a sample of analog voltage measurements
+  STATE_SAMPLE_VOLTAGE = 9,            //blocking state that collects a sample of analog voltage measurements
+  STATE_SET_INDICATORS = 10
   
 } StateType;
 
@@ -140,6 +151,7 @@ void Sm_State_Update_Pitch(void);
 void Sm_State_Stop(void);
 void Sm_State_Bump(void);
 void Sm_State_Sample_Voltage(void);
+void Sm_State_Set_Indicators(void);
 
 
 StateType readSerialJSON(StateType); //has to come after type definition
@@ -170,10 +182,11 @@ StateMachineType StateMachine[] =
   {STATE_STOP, Sm_State_Stop},
   {STATE_BUMP, Sm_State_Bump},
   {STATE_SAMPLE_VOLTAGE, Sm_State_Sample_Voltage},
+  {STATE_SET_INDICATORS, Sm_State_Set_Indicators},
 
 };
  
-int NUM_STATES = 10;
+int NUM_STATES = 11;
 
 /**
  * Stores the current state of the state machine
@@ -317,6 +330,7 @@ void Sm_State_Controller(void){
   if(millis() - previousReadTime >= readTimeInterval){
     
     Sm_State_Read_Wind_Speed();
+    Sm_State_Sample_Voltage();    //still testing the output from this
     previousReadTime = millis();
     
   }
@@ -325,6 +339,7 @@ void Sm_State_Controller(void){
   if(millis() - previousReportTime >= reportTimeInterval){
 
     report();
+    Sm_State_Set_Indicators();    //still testing this
     previousReportTime = millis();
     
   }
@@ -448,6 +463,32 @@ void Sm_State_Sample_Voltage(void){
 
   }
 
+   SmState = STATE_CONTROLLER;
+  
+}
+
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ STATE_SET_INDICATORS ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+//TRANSITION: STATE_SET_INDICATORS -> STATE_CONTROLLER
+void Sm_State_Set_Indicators(void){
+
+  if(Vrms >= LED_LOW_VAL){
+    digitalWrite(LED_LOW_PIN, HIGH);
+  } else {
+    digitalWrite(LED_LOW_PIN, LOW);
+  }
+
+  if(Vrms >= LED_MED_VAL){
+    digitalWrite(LED_MED_PIN, HIGH);
+  } else {
+    digitalWrite(LED_MED_PIN, LOW);
+  }
+
+  if(Vrms >= LED_HIGH_VAL){
+    digitalWrite(LED_HIGH_PIN, HIGH);
+  } else {
+    digitalWrite(LED_HIGH_PIN, LOW);
+  }
+  
    SmState = STATE_CONTROLLER;
   
 }
@@ -609,7 +650,6 @@ void report(){
   Serial.print(avg_air_speed);
   Serial.print(",\"voltage_rms\":");
   Serial.print(RMS(voltages, NUM_SAMPLES));
-  
   Serial.println("}");
 }
 
@@ -652,5 +692,9 @@ float RMS(float values[], int length){
     mean_square += (values[i] * values[i]);
   }
 
-  return sqrt(mean_square);
+  mean_square = mean_square / length;
+
+  Vrms = sqrt(mean_square);
+
+  return Vrms;
 }
