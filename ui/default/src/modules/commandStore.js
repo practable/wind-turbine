@@ -9,7 +9,7 @@ const commandStore = {
         fan: {
             'set': 0, 
             'reported': 0, 
-            'max':100, 
+            'max':80, 
             'min':0, 
             'step':1,       //for the input slider only, buttons can make the step smaller
             'updating': false
@@ -17,7 +17,7 @@ const commandStore = {
         pitch: {
             'set': 0, 
             'reported': 0, 
-            'max':100, 
+            'max':32, 
             'min':0, 
             'step':1,       //for the input slider only, buttons can make the step smaller
             'updating': false
@@ -25,10 +25,10 @@ const commandStore = {
         yaw:{
             'set': 0, 
             'reported': 0, 
-            'max':100, 
+            'max':120, 
             'min':0, 
             'step':1,       //for the input slider only, buttons can make the step smaller
-            'updating': false
+            'updating': false           
         }
        }),
        mutations:{
@@ -39,7 +39,8 @@ const commandStore = {
             console.log('STOP COMMAND SENT');
             if(state.dataSocket != null){
                 state.dataSocket.send(JSON.stringify({
-                    set: "stop"
+                    set: "state",
+                    to: "stop"
                 }));
             }
         },

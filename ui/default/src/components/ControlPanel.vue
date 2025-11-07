@@ -68,11 +68,11 @@
               
               <div v-if='isMobile' class="d-flex flex-column mt-2">
                 <button id="pitch-step-negative-10" class="button-control-panel-small" aria-label="decrease pitch by 10 percent" @click="() => {pitch -= Math.floor(10*getPitchMax/100); sendCommandUpdatePitch()}">-10</button>
-                <button id="pitch-step-negative-1" class="button-control-panel-small" aria-label="decrease pitch by 1 percent" @click="() => {pitch -= Math.floor(getPitchMax/100); sendCommandUpdatePitch()}">-1</button>
+                <button id="pitch-step-negative-1" class="button-control-panel-small" aria-label="decrease pitch by 3 percent" @click="() => {pitch -= Math.floor(5*getPitchMax/100); sendCommandUpdatePitch()}">-3</button>
               </div>
               <div v-else class="d-flex flex-column mt-2">
-                <button id="pitch-step-positive-1" class="button-control-panel-small" aria-label="increase pitch by 1 percent" @click="() => {pitch += Math.floor(getPitchMax/100); sendCommandUpdatePitch()}">+</button>
-                <button id="pitch-step-negative-1" class="button-control-panel-small" aria-label="decrease pitch by 1 percent" @click="() => {pitch -= Math.floor(getPitchMax/100); sendCommandUpdatePitch()}">-</button>
+                <button id="pitch-step-positive-1" class="button-control-panel-small" aria-label="increase pitch by 3 percent" @click="() => {pitch += Math.floor(5*getPitchMax/100); sendCommandUpdatePitch()}">+</button>
+                <button id="pitch-step-negative-1" class="button-control-panel-small" aria-label="decrease pitch by 3 percent" @click="() => {pitch -= Math.floor(5*getPitchMax/100); sendCommandUpdatePitch()}">-</button>
               </div>
 
               <seven-segment-display id="seven-segment-display-pitch" 
@@ -89,7 +89,7 @@
 
                 <div v-if='isMobile' class="d-flex flex-column mt-2">
                 <button id="pitch-step-positive-10" class="button-control-panel-small" aria-label="increase pitch by 10 percent" @click="() => {pitch += Math.floor(10*getPitchMax/100); sendCommandUpdatePitch()}">+10</button>
-                <button id="pitch-step-positive-1" class="button-control-panel-small" aria-label="increase pitch by 1 percent" @click="() => {pitch += Math.floor(getPitchMax/100); sendCommandUpdatePitch()}">+1</button>
+                <button id="pitch-step-positive-1" class="button-control-panel-small" aria-label="increase pitch by 3 percent" @click="() => {pitch += Math.floor(5*getPitchMax/100); sendCommandUpdatePitch()}">+3</button>
               </div>
         </div>
 
@@ -144,7 +144,7 @@
       <!-- MODE BUTTONS-->
       <div class="d-flex flex-column col-lg-4 align-items-center justify-content-start">
           <button type="button" class="button-hardware-command" id="stop-command-button" @click="sendCommandStop">Stop</button>
-          <button type="button" class="button-hardware-command" id="bump-command-button" @click="sendCommandBump">Bump</button>
+          <button type="button" class="button-hardware-command" id="bump-command-button" @click="sendCommandBump">Gust</button>
       </div>
 
 
@@ -203,6 +203,7 @@ export default {
       'getYawMax',
       'getYawStep',
       'getReportedYaw',
+      'getPitot',
       'isMobile'
     ]),
     yaw: {
@@ -265,7 +266,11 @@ export default {
         'sendCommandUpdateYaw',
         'setCurrentTime',
         'setPitotLatest',
-        'getPitot'
+        'setVoltage',
+        'setReportedPitch',
+        'setReportedYaw',
+        'setReportedSpeed'
+        
     ]),
       sendMessage(){
         //this.getDataSocket.send(JSON.stringify(this.message));
@@ -288,10 +293,18 @@ export default {
                   
                 let response = JSON.parse(event.data);
                 let time = response.t;
-                let pitot_a = response['current_air_speed'];
+                let pitch = response.pitch;
+                let yaw = response.yaw;
+                let speed = response.speed;
+                let pitot_a = response['airspeed'];
+                let voltage = response['voltage_rms'];
                 if(time != null){
                   this.setCurrentTime(time);
                   this.setPitotLatest({"pitot": "a", "value": pitot_a});
+                  this.setVoltage(voltage);
+                  this.setReportedPitch(pitch);
+                  this.setReportedYaw(yaw);
+                  this.setReportedSpeed(speed);
                 }
                   
       

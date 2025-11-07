@@ -14,8 +14,8 @@ const dataStore = {
             "latest": 0,
             "average": 0
          }
-        
      },
+     voltage: 0
    }),
    mutations:{
       SET_IS_RECORDING(state, set){
@@ -40,6 +40,9 @@ const dataStore = {
       // pitot_obj => {"pitot": "a", "value": 1}
       SET_PITOT_AVERAGE(state, pitot_obj){
          state.pitot[pitot_obj['pitot']]['average'] = pitot_obj['value'];
+      },
+      SET_VOLTAGE(state, val){
+         state.voltage = Number(val);
       }
 
    },
@@ -64,6 +67,9 @@ const dataStore = {
       },
       setPitotAverage(context, pitot_obj){
          context.commit("SET_PITOT_AVERAGE", pitot_obj);
+      },
+      setVoltage(context, val){
+         context.commit("SET_VOLTAGE", val);
       }
    },
    getters:{
@@ -83,11 +89,11 @@ const dataStore = {
       getCurrentTime(state){
          return state.currentTime;
       },
-      getCurrentTime(state){
-         return state.currentTime;
-      },
       getPitot(state){
          return state.pitot;
+      },
+      getVoltage(state){
+         return state.voltage;
       }
    }
       
