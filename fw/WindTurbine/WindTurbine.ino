@@ -54,6 +54,7 @@ Servo esc;
 #define ESC_LOWER_LIMIT 0
 // #define ESC_ZERO_uS 800
 // #define ESC_OPEN_uS 2200
+const float BLDC_MOTOR_KV = 1950;                 //rpm/V
 float escSignal;
 
 //timing
@@ -106,9 +107,12 @@ const float BUMP = 70;
 const float V_REF = 5;    //logic voltage of nano every, analogRead values between 0 - 1023 at 10bit resolution, 0 - 4095 for 12 bit
 const float R_BITS = 10.0;  
 const float ADC_STEPS = (1 << int(R_BITS)) - 1;   //number of analogRead steps equal to 2^R_BITS - 1
-const int NUM_SAMPLES = 500;
+const int NUM_SAMPLES = 200;
+const int SAMPLING_PERIOD = 100;                  //microseconds
 float voltages[NUM_SAMPLES];                      //the sampled voltages as an array
 float Vrms = 0.0;
+float Vpeak = 0;
+const float BLDC_GENERATOR_KV = 1350;                 //rpm/V
 
 // led indicators
 #define LED_LOW_PIN 10
@@ -460,6 +464,7 @@ void Sm_State_Sample_Voltage(void){
   for(int i = 0; i < NUM_SAMPLES; i++){
 
     voltages[i] = (analogRead(VOLTAGE_PIN) / ADC_STEPS) * V_REF;
+    delayMicroseconds(SAMPLING_PERIOD);
 
   }
 
@@ -644,19 +649,38 @@ void report(){
   Serial.print(shouldPitchUpdate);
   Serial.print(",\"yawUpdating\":");
   Serial.print(shouldYawUpdate);
+  Serial.print(",\"speed_rpm\":");
+  Serial.print(CalculateRPMFromESC(escSignal));
   Serial.print(",\"airspeed\":");
   Serial.print(current_air_speed);
   Serial.print(",\"avgAirspeed\":");
   Serial.print(avg_air_speed);
   Serial.print(",\"voltage_rms\":");
   Serial.print(RMS(voltages, NUM_SAMPLES));
+  Serial.print(",\"voltage_peak\":");
+  Serial.print(Maximum(voltages, NUM_SAMPLES));
+  Serial.print(",\"generator_rpm\":");
+  Serial.print(CalculateRPMFromVoltage(Vpeak));
+
+
   Serial.println("}");
+}
+
+// Helper functions
+
+float CalculateRPMFromVoltage(float vpeak){
+  return BLDC_GENERATOR_KV*vpeak;
+}
+
+float CalculateRPMFromESC(float escsignal){
+  return -1;
 }
 
 float ConvertToAirSpeed(float pa_diff){
   return K * sqrt(2*abs(pa_diff)/DENSITY_AIR);
 }
 
+// Currently unused
 float RunningAverage(float airspeed){
   float r_avg = (avg_air_speed*avg_count + 5*airspeed) / (avg_count + 5);
   if(avg_count >= 1000){
@@ -667,6 +691,7 @@ float RunningAverage(float airspeed){
 
   return r_avg;
 }
+
 
 float Mean(float values[]){
   float sum = 0;
@@ -683,6 +708,10 @@ float MovingAverage(float airspeed){
 
   avg_count += 1;
 
+  if(avg_count == 50){
+    avg_count = 0;
+  }
+
   return r_avg;
 }
 
@@ -697,4 +726,12 @@ float RMS(float values[], int length){
   Vrms = sqrt(mean_square);
 
   return Vrms;
+}
+
+float Maximum(float values[], int length){
+  float max_value = 0;
+  for (int i=0; i<length;i++){
+    max_value = max(values[i], max_value);
+  }
+  return max_value;
 }
