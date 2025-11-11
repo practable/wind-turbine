@@ -327,7 +327,13 @@
     },
     "net_colors": null,
     "netclass_assignments": {
-      "/12V_HIGH_CURRENT": [
+      "/12V_ESC": [
+        "power"
+      ],
+      "/12V_ESC_SWITCHED": [
+        "power"
+      ],
+      "/24V_HIGH_CURRENT": [
         "power"
       ],
       "GNDPWR": [
@@ -339,7 +345,7 @@
       "Net-(D8-A)": [
         "apwr"
       ],
-      "Net-(J9-Pin_2)": [
+      "Net-(J1-V+)": [
         "power"
       ],
       "Net-(Q1-D)": [
