@@ -24,6 +24,8 @@
                     <td class='current'>{{getReportedSpeed.toFixed(2)}}</td>
                     <td class='current'>{{getPitot.a.latest.toFixed(2)}}</td>
                     <td class='current'>{{getVoltage.toFixed(2)}}</td>
+                    <td class='current'>{{getFanRPM.toFixed(2)}}</td>
+                    <td class='current'>{{getTurbineRPM.toFixed(2)}}</td>
                 </tr>
             </tbody>
                             
@@ -107,7 +109,9 @@ export default {
             'getReportedYaw',
             'getReportedSpeed',
             'getPitot',
-            'getVoltage'
+            'getVoltage',
+            'getFanRPM',
+            'getTurbineRPM'
             
         ]),
     },

@@ -269,7 +269,9 @@ export default {
         'setVoltage',
         'setReportedPitch',
         'setReportedYaw',
-        'setReportedSpeed'
+        'setReportedSpeed',
+        'setFanRPM',
+        'setTurbineRPM'
         
     ]),
       sendMessage(){
@@ -297,7 +299,9 @@ export default {
                 let yaw = response.yaw;
                 let speed = response.speed;
                 let pitot_a = response['airspeed'];
-                let voltage = response['voltage_rms'];
+                let voltage = response['voltage_peak'];
+                let fan_rpm = response['motor_rpm'];
+                let turbine_rpm = response['generator_rpm'];
                 if(time != null){
                   this.setCurrentTime(time);
                   this.setPitotLatest({"pitot": "a", "value": pitot_a});
@@ -305,6 +309,8 @@ export default {
                   this.setReportedPitch(pitch);
                   this.setReportedYaw(yaw);
                   this.setReportedSpeed(speed);
+                  this.setFanRPM(fan_rpm);
+                  this.setTurbineRPM(turbine_rpm);
                 }
                   
       

@@ -15,7 +15,9 @@ const dataStore = {
             "average": 0
          }
      },
-     voltage: 0
+     voltage: 0,
+     fan_rpm: 0,
+     turbine_rpm: 0
    }),
    mutations:{
       SET_IS_RECORDING(state, set){
@@ -43,6 +45,12 @@ const dataStore = {
       },
       SET_VOLTAGE(state, val){
          state.voltage = Number(val);
+      },
+      SET_FAN_RPM(state, val){
+         state.fan_rpm = Number(val);
+      },
+      SET_TURBINE_RPM(state, val){
+         state.turbine_rpm = Number(val);
       }
 
    },
@@ -70,6 +78,12 @@ const dataStore = {
       },
       setVoltage(context, val){
          context.commit("SET_VOLTAGE", val);
+      },
+      setFanRPM(context, val){
+         context.commit("SET_FAN_RPM", val);
+      },
+      setTurbineRPM(context, val){
+         context.commit("SET_TURBINE_RPM", val);
       }
    },
    getters:{
@@ -94,6 +108,12 @@ const dataStore = {
       },
       getVoltage(state){
          return state.voltage;
+      },
+      getFanRPM(state){
+         return state.fan_rpm;
+      },
+      getTurbineRPM(state){
+         return state.turbine_rpm;
       }
    }
       
