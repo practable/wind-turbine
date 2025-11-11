@@ -54,8 +54,9 @@ Servo esc;
 #define ESC_LOWER_LIMIT 0
 // #define ESC_ZERO_uS 800
 // #define ESC_OPEN_uS 2200
-const float BLDC_MOTOR_KV = 1950;                 //rpm/V
-float escSignal;
+const float BLDC_MOTOR_KV = 400;                 //rpm/V
+const float V_MOTOR_SUPPLY = 24.0;
+//float escSignal;
 
 //timing
 unsigned long previousControlTime = 0;
@@ -73,10 +74,10 @@ bool shouldPitchUpdate = false;
 bool shouldSpeedUpdate = false;
 bool shouldBump = false;
 
-//variable values
-float currentYaw = 0;
-float currentPitch = 0;
-float currentSpeed = 0;
+//variable values - these are all raw servo values between 0 - 180 for zero to max duty cycle 
+float currentYaw = 0;               //between 0 - 120 hardware limit
+float currentPitch = 0;             // between 0 - 32 hardware limit
+float currentSpeed = 0;             // between 0 - 180 (but with a soft limit of 80 set)
 
 //set values
 float setYaw = 0;
@@ -95,7 +96,7 @@ const float MIN_PITCH = 0;
 const float MIN_SPEED = 0;
 
 //bump speed setting
-const float BUMP = 70;
+const float BUMP = 80;
 
 //scaling factors for speeding up or slowing down the updates of hardware
 // const float YAW_SCALE_FACTOR = 1;
@@ -110,17 +111,20 @@ const float ADC_STEPS = (1 << int(R_BITS)) - 1;   //number of analogRead steps e
 const int NUM_SAMPLES = 200;
 const int SAMPLING_PERIOD = 100;                  //microseconds
 float voltages[NUM_SAMPLES];                      //the sampled voltages as an array
-float Vrms = 0.0;
-float Vpeak = 0;
+//float times[NUM_SAMPLES];                      // times when sampled voltages taaken
+float Vrms = 0.00;
+float Vpeak = 0.00;
+const float V_DIODE_FORWARD = 0.5;                //voltage drop across 1 diode in half bridge rectifier
 const float BLDC_GENERATOR_KV = 1350;                 //rpm/V
+const float V_NOISE_RANGE = 0.02;                 // value below which is considered electrical noise only and the measured V is still 0
 
 // led indicators
 #define LED_LOW_PIN 10
 #define LED_MED_PIN 11
 #define LED_HIGH_PIN 12
-const float LED_LOW_VAL = 0.1;
-const float LED_MED_VAL = 0.2;
-const float LED_HIGH_VAL = 0.3;
+const float LED_LOW_VAL = 1.2;
+const float LED_MED_VAL = 1.5;
+const float LED_HIGH_VAL = 2.0;
 
 
 /**
@@ -261,6 +265,7 @@ void Sm_State_Setup(void){
 //setup for voltage measurements
   for (int i=0; i<NUM_SAMPLES;i++){
     voltages[i] = 0.0;
+    //times[i] = 0.0;
   }
 
 //setup for pitot tube
@@ -342,6 +347,17 @@ void Sm_State_Controller(void){
   //REPORTING HAPPENS ON AN INTERVAL (DIFFERENT FROM READING AND CONTROLLING HARDWARE)
   if(millis() - previousReportTime >= reportTimeInterval){
 
+    //first, calculate appropriate voltage values from the sampled voltage data and set global variables that will be reported
+    //Vrms = RMS(voltages, NUM_SAMPLES);
+    float Vmax = Maximum(voltages, NUM_SAMPLES);    //get measured maximum voltage
+    if(Vmax > V_NOISE_RANGE){
+      Vpeak = Vmax + V_DIODE_FORWARD;               //total generated voltage, including the drop across diodes
+    } else{
+      Vpeak = 0.00;                                 // else we are not outside the noise range so set Vpeak to 0.
+    }
+    
+
+    //then report
     report();
     Sm_State_Set_Indicators();    //still testing this
     previousReportTime = millis();
@@ -464,7 +480,8 @@ void Sm_State_Sample_Voltage(void){
   for(int i = 0; i < NUM_SAMPLES; i++){
 
     voltages[i] = (analogRead(VOLTAGE_PIN) / ADC_STEPS) * V_REF;
-    delayMicroseconds(SAMPLING_PERIOD);
+    //times[i] = micros();
+    delayMicroseconds(SAMPLING_PERIOD);   //although this sampling period delay is set, each sample typically takes longer approx 260us
 
   }
 
@@ -476,19 +493,19 @@ void Sm_State_Sample_Voltage(void){
 //TRANSITION: STATE_SET_INDICATORS -> STATE_CONTROLLER
 void Sm_State_Set_Indicators(void){
 
-  if(Vrms >= LED_LOW_VAL){
+  if(Vpeak >= LED_LOW_VAL){
     digitalWrite(LED_LOW_PIN, HIGH);
   } else {
     digitalWrite(LED_LOW_PIN, LOW);
   }
 
-  if(Vrms >= LED_MED_VAL){
+  if(Vpeak >= LED_MED_VAL){
     digitalWrite(LED_MED_PIN, HIGH);
   } else {
     digitalWrite(LED_MED_PIN, LOW);
   }
 
-  if(Vrms >= LED_HIGH_VAL){
+  if(Vpeak >= LED_HIGH_VAL){
     digitalWrite(LED_HIGH_PIN, HIGH);
   } else {
     digitalWrite(LED_HIGH_PIN, LOW);
@@ -617,24 +634,32 @@ StateType readSerialJSON(StateType SmState){
 // void report(){
 //   Serial.print("{\"t\":");
 //   Serial.print(millis());
-//   Serial.print(",\"pot\":");
-//   Serial.print(potValue);
-//   Serial.print(",\"esc\":");
-//   Serial.print(escSignal);
-//   Serial.print(",\"pa_raw\":");
-//   Serial.print(pres.pres_pa());
-//   Serial.print(",\"pa_corrected\":");
-//   Serial.print(pres.pres_pa() + PRESSURE_PA_OFFSET);
-//   Serial.print(",\"air_speed\":");
-//   Serial.print(ConvertToAirSpeed(min(pres.pres_pa() + PRESSURE_PA_OFFSET, 0)));
-//   Serial.print(",\"avg_air_speed\":");
-//   Serial.print(avg_air_speed);
-//   Serial.print(",\"temp\":");
-//   Serial.print(pres.die_temp_c());
-//   Serial.println("}");
+//   Serial.print(",\"voltages\":");
+//   for (int i=0; i<NUM_SAMPLES;i++){
+//     Serial.print(voltages[i]);
+//     Serial.print(",");
+//   }
+
+//   Serial.print(",\"times\":");
+//   for (int i=0; i<NUM_SAMPLES;i++){
+//     Serial.print(times[i]);
+//     Serial.print(",");
+//   }
+
+//   Serial.print(",\"voltage_rms\":");
+//   Serial.print(Vrms);                            //Vpeak has been set globally before this report
+//   Serial.print(",\"voltage_peak\":");
+//   Serial.print(Vpeak);                            //Vpeak has been set globally before this report
+//   Serial.print(",\"generator_rpm\":");
+//   Serial.print(CalculateRPMFromVoltage(Vpeak));   //Vpeak has been set globally before this report
+//   Serial.print(",\"motor_rpm\":");
+//   Serial.print(CalculateRPMFromESC(currentSpeed));
+
+//     Serial.println("}");
 // }
 
 void report(){
+
   Serial.print("{\"t\":");
   Serial.print(millis());
   Serial.print(",\"speed\":");
@@ -649,18 +674,18 @@ void report(){
   Serial.print(shouldPitchUpdate);
   Serial.print(",\"yawUpdating\":");
   Serial.print(shouldYawUpdate);
-  Serial.print(",\"speed_rpm\":");
-  Serial.print(CalculateRPMFromESC(escSignal));
   Serial.print(",\"airspeed\":");
   Serial.print(current_air_speed);
   Serial.print(",\"avgAirspeed\":");
   Serial.print(avg_air_speed);
-  Serial.print(",\"voltage_rms\":");
-  Serial.print(RMS(voltages, NUM_SAMPLES));
+  // Serial.print(",\"voltage_rms\":");
+  // Serial.print(Vrms);                            //Vpeak has been set globally before this report
   Serial.print(",\"voltage_peak\":");
-  Serial.print(Maximum(voltages, NUM_SAMPLES));
+  Serial.print(Vpeak);                            //Vpeak has been set globally before this report
   Serial.print(",\"generator_rpm\":");
-  Serial.print(CalculateRPMFromVoltage(Vpeak));
+  Serial.print(CalculateRPMFromVoltage(Vpeak));   //Vpeak has been set globally before this report
+  Serial.print(",\"motor_rpm\":");
+  Serial.print(CalculateRPMFromESC(currentSpeed));
 
 
   Serial.println("}");
@@ -673,7 +698,7 @@ float CalculateRPMFromVoltage(float vpeak){
 }
 
 float CalculateRPMFromESC(float escsignal){
-  return -1;
+  return BLDC_MOTOR_KV * (escsignal/ESC_UPPER_LIMIT) * V_MOTOR_SUPPLY;
 }
 
 float ConvertToAirSpeed(float pa_diff){
@@ -716,16 +741,14 @@ float MovingAverage(float airspeed){
 }
 
 float RMS(float values[], int length){
-  float mean_square = 0;
+  float rms = 0.00;
   for (int i=0; i<length;i++){
-    mean_square += (values[i] * values[i]);
+    rms += (values[i] * values[i]);
   }
 
-  mean_square = mean_square / length;
+  rms = rms / length;
 
-  Vrms = sqrt(mean_square);
-
-  return Vrms;
+  return rms;
 }
 
 float Maximum(float values[], int length){
@@ -733,5 +756,6 @@ float Maximum(float values[], int length){
   for (int i=0; i<length;i++){
     max_value = max(values[i], max_value);
   }
+
   return max_value;
 }
