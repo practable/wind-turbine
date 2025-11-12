@@ -4,6 +4,7 @@ const dataStore = {
    state: () => ({
      data: [],
      isRecording: false,
+     startTime: 0,         //updated on page load
      currentTime: 0,
      pitot: {
          "a": {
@@ -34,6 +35,9 @@ const dataStore = {
       },
       SET_CURRENT_TIME(state, time){
          state.currentTime = time;
+      },
+      SET_START_TIME(state, time){
+         state.startTime = time;
       },
       // pitot_obj => {"pitot": "a", "value": 1}
       SET_PITOT_LATEST(state, pitot_obj){
@@ -69,6 +73,9 @@ const dataStore = {
       },
       setCurrentTime(context, time){
          context.commit("SET_CURRENT_TIME", time);
+      },
+      setStartTime(context, time){
+         context.commit("SET_START_TIME", time);
       },
       setPitotLatest(context, pitot_obj){
          context.commit("SET_PITOT_LATEST", pitot_obj);
@@ -114,6 +121,9 @@ const dataStore = {
       },
       getTurbineRPM(state){
          return state.turbine_rpm;
+      },
+      getSecondsSinceStart(state){
+         return (Number(state.currentTime) - Number(state.startTime)) / 1000.0;
       }
    }
       

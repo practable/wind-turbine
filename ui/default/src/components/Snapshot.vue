@@ -18,14 +18,14 @@
                 </tr>
 
                 <tr>
-                    <td class='current'>{{getCurrentTime.toFixed(2)}}</td>
-                    <td class='current'>{{getReportedPitch.toFixed(2)}}</td>
-                    <td class='current'>{{getReportedYaw.toFixed(2)}}</td>
-                    <td class='current'>{{getReportedSpeed.toFixed(2)}}</td>
-                    <td class='current'>{{getPitot.a.latest.toFixed(2)}}</td>
+                    <td class='current'>{{getSecondsSinceStart.toFixed(0)}}</td>
+                    <td class='current'>{{getReportedPitch.toFixed(0)}}</td>
+                    <td class='current'>{{getReportedYaw.toFixed(0)}}</td>
+                    <td class='current'>{{getReportedSpeed.toFixed(0)}}</td>
+                    <td class='current'>{{getPitot.a.latest.toFixed(1)}}</td>
                     <td class='current'>{{getVoltage.toFixed(2)}}</td>
-                    <td class='current'>{{getFanRPM.toFixed(2)}}</td>
-                    <td class='current'>{{getTurbineRPM.toFixed(2)}}</td>
+                    <td class='current'>{{getFanRPM.toFixed(0)}}</td>
+                    <td class='current'>{{getTurbineRPM.toFixed(0)}}</td>
                 </tr>
             </tbody>
                             
@@ -97,12 +97,13 @@ export default {
     data(){
         return{
             snaps: [],
-            showResetConfirmModal: false
+            showResetConfirmModal: false,
         }
     },
     computed:{
         ...mapGetters([
             'getCurrentTime',
+            'getSecondsSinceStart',
             'getIsRecording',
             'getDarkTheme',
             'getReportedPitch',
@@ -118,7 +119,7 @@ export default {
     methods: {
         takeSnapshot(){
             
-            let new_snap = {time: (this.getCurrentTime).toFixed(2), pitch: (this.getReportedPitch).toFixed(2), yaw: (this.getReportedYaw).toFixed(2), speed: (this.getReportedSpeed).toFixed(2), pitot: (this.getPitot.a.latest).toFixed(2), voltage: (this.getVoltage).toFixed(2)};
+            let new_snap = {time: (this.getSecondsSinceStart).toFixed(0), pitch: (this.getReportedPitch).toFixed(0), yaw: (this.getReportedYaw).toFixed(0), speed: (this.getReportedSpeed).toFixed(0), pitot: (this.getPitot.a.latest).toFixed(2), voltage: (this.getVoltage).toFixed(2), fanRPM: (this.getFanRPM).toFixed(0), turbineRPM: (this.getTurbineRPM).toFixed(0)};
             this.snaps.push(new_snap);
             
         },
@@ -132,9 +133,10 @@ export default {
           let csv = '';
           let filename = '';
             let date = new Date();
-            filename = 'SNAPSHOTs_' + date.getDate().toString() + (date.getMonth() + 1).toString() + date.getFullYear().toString();
+            filename = 'WindTurbine_' + date.getDate().toString() + (date.getMonth() + 1).toString() + date.getFullYear().toString();
           
-              csv = 'Time/s,pitch/deg,yaw/deg,speed[rpm],pitot[m/s],voltage[V]\n';
+              //csv = 'Time/s,pitch/deg,yaw/deg,speed[rpm],pitot[m/s],voltage[V]\n';
+              csv = 'Timestamp[s],Pitch[raw],Yaw[raw],Fan[raw],AirSpeed[m/s],ε[V],Fan[RPM],Turbine[RPM]\n';
             
             this.snaps.forEach(function(d){
                 csv += d.time.toString();
@@ -148,6 +150,10 @@ export default {
                 csv += d.pitot.toString();
                 csv += ',';
                 csv += d.voltage.toString();
+                csv += ',';
+                csv += d.fanRPM.toString();
+                csv += ',';
+                csv += d.turbineRPM.toString();
                 
                 csv += "\n";
             });

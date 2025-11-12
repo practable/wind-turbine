@@ -11,7 +11,7 @@ const commandStore = {
             'reported': 0, 
             'max':80, 
             'min':0, 
-            'step':1,       //for the input slider only, buttons can make the step smaller
+            'step':1,       //smallest step that the hardware can receive
             'updating': false
         },
         pitch: {
@@ -19,7 +19,7 @@ const commandStore = {
             'reported': 0, 
             'max':32, 
             'min':0, 
-            'step':1,       //for the input slider only, buttons can make the step smaller
+            'step':1,       //smallest step that the hardware can receive
             'updating': false
         },
         yaw:{
@@ -27,7 +27,7 @@ const commandStore = {
             'reported': 0, 
             'max':120, 
             'min':0, 
-            'step':1,       //for the input slider only, buttons can make the step smaller
+            'step':1,       //smallest step that the hardware can receive
             'updating': false           
         }
        }),

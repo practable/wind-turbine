@@ -18,7 +18,7 @@
 
           <div class='d-flex' id='second-row'>
             <div class='drop-area drop-area-half' id='drop_1_0' :draggable='getDraggable' @dragstart="dragComponent" @drop='dropComponent' @dragover.prevent @dragenter='dragEnter' @dragleave="dragLeave"><control-panel id="control-panel" /></div>
-            <div class='drop-area drop-area-half' id='drop_1_1' :draggable='getDraggable' @dragstart="dragComponent" @drop='dropComponent' @dragover.prevent @dragenter='dragEnter' @dragleave="dragLeave"><snapshot id="snapshot" :headings="['Time', 'Pitch', 'Yaw', 'Fan ESC', 'Wind Speed', 'Back EMF peak', 'Fan RPM', 'Turbine RPM']"/></div>
+            <div class='drop-area drop-area-half' id='drop_1_1' :draggable='getDraggable' @dragstart="dragComponent" @drop='dropComponent' @dragover.prevent @dragenter='dragEnter' @dragleave="dragLeave"><snapshot id="snapshot" :headings="['Timestamp\n[s]', 'Pitch\n[raw]', 'Yaw\n[raw]', 'Fan\n[raw]', 'AirSpeed\n[m/s]', 'ε\n[V]', 'Fan\n[RPM]', 'Turbine\n[RPM]']" /></div>
           </div>
 
           <div class='d-flex' id='third-row'>
