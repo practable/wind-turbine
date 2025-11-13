@@ -308,6 +308,9 @@ export default {
                   //This will reset when the page is refreshed and this component reloaded.
                   if(!this.firstMessageReceived){
                     this.setStartTime(time);
+                    this.updatePitch(pitch);
+                    this.updateYaw(yaw);
+                    this.updateSpeed(speed);
                     this.firstMessageReceived = true;
                   }
                   this.setCurrentTime(time);

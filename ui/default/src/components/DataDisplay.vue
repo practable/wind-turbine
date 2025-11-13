@@ -15,6 +15,8 @@
             />
         </svg>
 
+        <!-- <img class='wind-turbine-yaw' src='/images/wind-turbine.png' alt='image of wind turbine to display yaw'> -->
+
 
 
     </div>
@@ -88,5 +90,6 @@ export default {
     top: 0%;
     left: 33%;
 }
+
 
 </style>
