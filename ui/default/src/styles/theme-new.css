@@ -63,6 +63,7 @@ body.dark-theme {
         min-height: 20dvh;
         max-width: 100dvw;
         resize: vertical;
+        --row-one-height: 50dvh;
     }
 
     #second-row{
