@@ -117,14 +117,15 @@ float Vpeak = 0.00;
 const float V_DIODE_FORWARD = 0.5;                //voltage drop across 1 diode in half bridge rectifier
 const float BLDC_GENERATOR_KV = 1350;                 //rpm/V
 const float V_NOISE_RANGE = 0.02;                 // value below which is considered electrical noise only and the measured V is still 0
+const float V_PEAK_MIN = 0.05;                     //small peaks may be present in the noise background when measuring 0 volts, these need to be ignored
 
 // led indicators
 #define LED_LOW_PIN 10
 #define LED_MED_PIN 11
 #define LED_HIGH_PIN 12
-const float LED_LOW_VAL = 1.2;
-const float LED_MED_VAL = 1.5;
-const float LED_HIGH_VAL = 2.0;
+const float LED_LOW_VAL = 0.5;
+const float LED_MED_VAL = 1.0;
+const float LED_HIGH_VAL = 1.5;
 
 
 /**
@@ -349,7 +350,8 @@ void Sm_State_Controller(void){
 
     //first, calculate appropriate voltage values from the sampled voltage data and set global variables that will be reported
     //Vrms = RMS(voltages, NUM_SAMPLES);
-    float Vmax = Maximum(voltages, NUM_SAMPLES);    //get measured maximum voltage
+    //float Vmax = Maximum(voltages, NUM_SAMPLES);    //get measured maximum voltage
+    float Vmax = GetAveragePeak(voltages, NUM_SAMPLES); //rather than using the absolute max voltage measured, find an average of the peaks as they periodically fluctuate over a rotation
     if(Vmax > V_NOISE_RANGE){
       Vpeak = Vmax + V_DIODE_FORWARD;               //total generated voltage, including the drop across diodes
     } else{
@@ -758,4 +760,31 @@ float Maximum(float values[], int length){
   }
 
   return max_value;
+}
+
+float GetAveragePeak(float values[], int length){
+  float max_value = 0;
+  float min_value = INFINITY;
+  //the first and final values in the array cannot be checked as peaks, so leave them out
+  for (int i=1; i<length-1;i++){
+    //a value is a peak if the values either side of it are smaller
+    if(values[i-1] <= values[i] && values[i+1] <= values[i]){
+      //if this peak value is larger than the previous maximum peak value
+      if(values[i] > max_value){
+        max_value = values[i];
+      } 
+      //if this peak value is smaller than the previous minimum peak value but larger than a background minimum necessary to be considered a peak
+      else if(values[i] < min_value && values[i] > V_PEAK_MIN){
+        min_value = values[i];
+      }
+    }
+  }
+
+  if(min_value == INFINITY){
+    return 0.00;
+  } else{
+    return (max_value + min_value)/2;
+  }
+
+  
 }
