@@ -73,6 +73,7 @@ body.dark-theme {
         min-height: 20dvh;
         max-width: 100dvw;
         resize: vertical;
+        --row-two-height: 50dvh;
     }
 
     #third-row{
@@ -82,6 +83,7 @@ body.dark-theme {
         min-height: 20dvh;
         max-width: 100dvw;
         resize: vertical;
+        --row-three-height: 50dvh;
     }
 
     #fourth-row{

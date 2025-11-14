@@ -1,5 +1,5 @@
 <template>
-    <div class='d-flex flex-row align-items-top justify-content-center'>
+    <div class='d-flex flex-row'>
         <div class='col-lg-9'>
             <div class="d-flex parent-container">
         
@@ -20,22 +20,23 @@
             </div>
         </div>
 
-        <div class='col-lg-3'>
-            <div class='axes-container'>
-                    <div class='image-axes-container-one'>
-                        <img class='background-axes-one' id='pitch-background-axes' src='/images/background_axes.png' alt='background axes for pitch rotation'>
-                        <img :style="'rotate: z ' + getPitch + 'deg;'" class='wind-turbine-pitch' id='wind-turbine-pitch-display' src='/images/blade_profile_transparent_small.png' alt='image of wind turbine to display pitch'>
-                    </div>
-         
-                
-          
-                    <div class='image-axes-container-two'>
-                        <img :style="setTopProperty" class='background-axes-two' id='yaw-background-axes' src='/images/background_axes.png' alt='background axes for yaw rotation'>
-                        <img :style="'rotate: z ' + (getYaw - 16)*0.625 + 'deg;'" class='wind-turbine-yaw' id='wind-turbine-yaw-display' src='/images/yaw_profile_transparent_small.png' alt='image of wind turbine to display yaw'>
-                    </div>
-          
-                
-               
+        <div class='col-lg-3 image-container'>
+            <div class="image-wrapper">
+                <div>
+                    <img id='pitch-background-axes' src='/images/background_axes.png' alt='background axes for pitch rotation'>
+                    <img :style="'rotate: z ' + getPitch + 'deg;'" class='overlay' id='wind-turbine-pitch-display' src='/images/blade_profile_transparent_small.png' alt='image of wind turbine to display pitch'>
+                </div>
+            </div>
+
+            <div class='image-buffer'>
+                <p>Hidden</p>
+            </div>
+
+            <div class="image-wrapper">
+                <div>
+                    <img id='yaw-background-axes' src='/images/background_axes.png' alt='background axes for yaw rotation'>
+                    <img :style="'rotate: z ' + (getYaw - 16)*0.625 + 'deg;'" class='overlay' id='wind-turbine-yaw-display' src='/images/yaw_profile_transparent_small.png' alt='image of wind turbine to display yaw'>
+                </div>
             </div>
         </div>
        
@@ -88,9 +89,7 @@ export default {
         
     },
     watch:{
-        // getPitch(val){
-        //     let img = document.getElementById('wind-')
-        // }
+        
     },
     methods:{
         ...mapActions([
@@ -132,73 +131,45 @@ export default {
     left: 33%;
 }
 
-.axes-container{
+.image-container {
+  height: var(--row-one-height);
+  margin-top: 0px;
+}
+
+.image-wrapper {
+  height: auto;
+  margin-top: 20px;
+  flex-grow: 1;
+}
+
+.image-wrapper div {
+  position: relative;
+  display: flex;
+  align-items: left;
+  justify-content: left;
+  width: 100%;
+}
+
+.image-wrapper img {
+  width: 50%;
+  max-height: 100%;
+}
+
+.image-wrapper .overlay {
+  position: absolute;
+  width: 50%;
+  top: 0;
+  left: 0;
+}
+
+.image-buffer{
     position: relative;
     display: flex;
-    flex-direction: column;
+    height: 40px;
 }
 
-.image-axes-container-one{
-    position: relative;
-    height: calc(var(--row-one-height)/2)
-    /* margin: 10px;
-    padding: 10px; */
-    /* display: flex;
-    height: 50%; */
-    /* display: flex;
-    top: 0;
-    left: 0; */
-}
-
-.image-axes-container-two{
-    position: relative;
-    height: calc(var(--row-one-height)/2)
-    /* margin: 10px;
-    padding: 10px; */
-    /* display: flex;
-    height: 50%; */
-    /* display: flex;
-    flex: 0%;
-    top: 0;
-    left: 0; */
-}
-
-.background-axes-one{
-    position: absolute;
-    width: 60%;
-    /* height: 60%; */
-    top: 0;
-    left: 0;
-    
-}
-
-.background-axes-two{
-    position: absolute;
-    width: 60%;
-    /* height: 60%; */
-    /* top: 100%; */
-    top: 0;
-    left: 0;
-    
-}
-
-.wind-turbine-pitch{
-    position: absolute;
-    width: 60%;
-    /* height: 60%; */
-    top: 0;
-    left: 0;
-    /* rotate: z 0deg; */
-}
-
-.wind-turbine-yaw{
-    position: absolute;
-    width: 60%;
-    /* height: 60%; */
-    /* top: 100%; */
-    top: 0;
-    left: 0;
-    /* rotate: z 0deg; */
+.image-buffer p{
+    display: none;
 }
 
 </style>
