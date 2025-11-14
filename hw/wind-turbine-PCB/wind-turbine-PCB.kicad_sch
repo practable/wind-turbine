@@ -19518,7 +19518,7 @@
 		(uuid "45b20efd-011a-4935-84ed-f955afed8230")
 	)
 	(label "5V_MCU"
-		(at 259.08 203.2 180)
+		(at 256.54 203.2 180)
 		(effects
 			(font
 				(size 1.27 1.27)
