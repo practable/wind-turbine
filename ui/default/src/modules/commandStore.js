@@ -238,6 +238,12 @@ const commandStore = {
         isYawUpdating(state){
             return state.yaw.updating;
         },
+        getPitchInDeg(state){
+            return (Number(state.pitch.set) + 60);
+        },
+        getYawInDeg(state){
+            return (state.yaw.set - 16)*0.625;
+        }
           
        },  
   

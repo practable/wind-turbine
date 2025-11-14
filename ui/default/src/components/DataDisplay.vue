@@ -1,3 +1,5 @@
+//d="M50,20 V90 L45,90 L50,99 L55,90 H50 Z" path for arrow head
+
 <template>
     <div class='d-flex flex-row'>
         <div class='col-lg-9'>
@@ -5,15 +7,51 @@
         
                 <img id='data-display-image' src='/images/wind_tunnel_profile.png' alt='wind tunnel in profile'>
 
-                <img class='wind-speed-label' src='/images/speed_symbol_A.svg' alt='wind speed at position A label'>
-                <!-- <h5 class='wind-speed-label' id='wind-speed-title-A'>v<sub>A</sub>: {{ getPitot.a.latest }}</h5> -->
-
-                <svg class='svg-data-pointer' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+                <!-- Labels for measured values with an svg pointer to the position that value is measured if necessary-->
+                 <!-- Wind speed -->
+                 
+                <p class='wind-speed-label' id='wind-speed-label-A'>v<sub>A</sub>: {{ getPitot.a.latest }} m/s</p>
+                <svg class='svg-data-pointer-wind-speed-A' id='wind-speed-A-label-datapointer' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
                     <path
                         fill="black"
                         stroke="black"
                         stroke-width="1"
-                        d="M50,20 V90 L45,90 L50,99 L55,90 H50 Z"
+                        d="M50,20 V90 L47.5,90 L47.5,95 L52.5,95 L52.5,90 H50 Z"
+                    />
+                </svg>
+                 
+                
+
+                <!-- Turbine RPM -->
+                <p class='turbine-rpm-label' id='turbine-rpm-label'>{{ getTurbineRPM }} rpm</p>
+                <svg class='svg-data-pointer-turbine-rpm' id='turbine-rpm-label-datapointer' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+                    <path
+                        fill="black"
+                        stroke="black"
+                        stroke-width="1"
+                        d="M50,80 V10 L47.5,10 L47.5,5 L52.5,5 L52.5,10 H50 Z"
+                    />
+                </svg>
+
+                <!-- Generated Voltage -->
+                <p class='generated-voltage-label' id='generated-voltage-label'>{{ getVoltage }} V</p>
+                <svg class='svg-data-pointer-generated-voltage' id='generated-voltage-label-datapointer' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+                    <path
+                        fill="black"
+                        stroke="black"
+                        stroke-width="1"
+                        d="M50,80 V10 L47.5,10 L47.5,5 L52.5,5 L52.5,10 H50 Z"
+                    />
+                </svg>
+
+                <!-- Fan RPM -->
+                <p class='fan-rpm-label' id='fan-rpm-label'>{{ getFanRPM }} rpm</p>
+                <svg class='svg-data-pointer-fan-rpm' id='fan-rpm-label-datapointer' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+                    <path
+                        fill="black"
+                        stroke="black"
+                        stroke-width="1"
+                        d="M60,50 H90 L90,52.5 L95,52.5 L95,47.5 L90,47.5 V50 Z"
                     />
                 </svg>
 
@@ -24,7 +62,8 @@
             <div class="image-wrapper">
                 <div>
                     <img id='pitch-background-axes' src='/images/background_axes.png' alt='background axes for pitch rotation'>
-                    <img :style="'rotate: z ' + getPitch + 'deg;'" class='overlay' id='wind-turbine-pitch-display' src='/images/blade_profile_transparent_small.png' alt='image of wind turbine to display pitch'>
+                    <img :style="'rotate: z ' + getPitchInDeg + 'deg;'" class='overlay' id='wind-turbine-pitch-display' src='/images/blade_profile_transparent_small.png' alt='image of wind turbine to display pitch'>
+                    <p class='pitch-label' id='pitch-label'>{{ getPitchInDeg }} deg</p>
                 </div>
             </div>
 
@@ -35,7 +74,8 @@
             <div class="image-wrapper">
                 <div>
                     <img id='yaw-background-axes' src='/images/background_axes.png' alt='background axes for yaw rotation'>
-                    <img :style="'rotate: z ' + (getYaw - 16)*0.625 + 'deg;'" class='overlay' id='wind-turbine-yaw-display' src='/images/yaw_profile_transparent_small.png' alt='image of wind turbine to display yaw'>
+                    <img :style="'rotate: z ' + getYawInDeg + 'deg;'" class='overlay' id='wind-turbine-yaw-display' src='/images/yaw_profile_transparent_small.png' alt='image of wind turbine to display yaw'>
+                    <p class='yaw-label' id='yaw-label'>{{ getYawInDeg.toFixed(0) }} deg</p>
                 </div>
             </div>
         </div>
@@ -71,21 +111,13 @@ export default {
         ...mapGetters([
             'getPitot',
             'getPitch',
-            'getYaw'
+            'getYaw',
+            'getTurbineRPM',
+            'getVoltage',
+            'getFanRPM',
+            'getPitchInDeg',
+            'getYawInDeg'
         ]),
-        setTopProperty(){
-            this.$nextTick(() => {
-            if(document.getElementById('pitch-background-axes')){
-                console.log('top: ' + (document.getElementById('pitch-background-axes').width) + 'px;')
-                return 'top: ' + (document.getElementById('pitch-background-axes').width) + 'px;'
-            } else{
-                console.log('eh')
-                return 'top: 0;'
-            }
-            });
-            
-            
-        }
         
     },
     watch:{
@@ -118,17 +150,106 @@ export default {
 
 .wind-speed-label{
     position: absolute;
-    width: 5%;
+    font-size: 1em;
+    width: 20%;
     top: 0%;
-    left: 50%;
+    left: 43%;
+    border-style: solid;
+    border-color: var(--background-color-inverted);
+    border-radius: 4px;
+    padding: 2px;
 }
 
-.svg-data-pointer{
+.svg-data-pointer-wind-speed-A{
     position: absolute;
     width: 40%;
     height: 50%;
     top: 0%;
     left: 33%;
+}
+
+.turbine-rpm-label{
+    position: absolute;
+    font-size: 1em;
+    width: 20%;
+    top: 90%;
+    left: 40%;
+    border-style: solid;
+    border-color: var(--background-color-inverted);
+    border-radius: 4px;
+    padding: 2px;
+}
+
+.svg-data-pointer-turbine-rpm{
+    position: absolute;
+    width: 40%;
+    height: 50%;
+    top: 50%;
+    left: 23%;
+}
+
+.generated-voltage-label{
+    position: absolute;
+    font-size: 1em;
+    width: 20%;
+    top: 90%;
+    left: 15%;
+    border-style: solid;
+    border-color: var(--background-color-inverted);
+    border-radius: 4px;
+    padding: 2px;
+}
+
+.svg-data-pointer-generated-voltage{
+    position: absolute;
+    width: 40%;
+    height: 50%;
+    top: 50%;
+    left: 14%;
+}
+
+.fan-rpm-label{
+    position: absolute;
+    font-size: 1em;
+    width: 10%;
+    top: 46%;
+    left: 2%;
+    border-style: solid;
+    border-color: var(--background-color-inverted);
+    border-radius: 4px;
+    padding: 2px;
+}
+
+.svg-data-pointer-fan-rpm{
+    position: absolute;
+    width: 20%;
+    height: 50%;
+    top: 25%;
+    left: 0%;
+}
+
+.pitch-label{
+    position: absolute;
+    font-size: 1em;
+    width: 30%;
+    top: 40%;
+    left: 60%;
+    border-style: solid;
+    border-color: var(--background-color-inverted);
+    border-radius: 4px;
+    padding: 2px;
+}
+
+.yaw-label{
+    position: absolute;
+    font-size: 1em;
+    width: 30%;
+    top: 40%;
+    left: 60%;
+    border-style: solid;
+    border-color: var(--background-color-inverted);
+    border-radius: 4px;
+    padding: 2px;
 }
 
 .image-container {
