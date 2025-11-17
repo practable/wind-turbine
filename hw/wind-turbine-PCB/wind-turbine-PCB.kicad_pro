@@ -333,11 +333,17 @@
       "/12V_ESC_SWITCHED": [
         "power"
       ],
+      "/24V_ESC_SWITCHED": [
+        "power"
+      ],
       "/24V_HIGH_CURRENT": [
         "power"
       ],
       "GNDPWR": [
         "power_gnd"
+      ],
+      "Net-(D4-K)": [
+        "power"
       ],
       "Net-(D5-A)": [
         "power"
@@ -346,6 +352,15 @@
         "apwr"
       ],
       "Net-(J1-V+)": [
+        "power"
+      ],
+      "Net-(M1-M1)": [
+        "power"
+      ],
+      "Net-(M1-M2)": [
+        "power"
+      ],
+      "Net-(M1-M3)": [
         "power"
       ],
       "Net-(Q1-D)": [
@@ -488,6 +503,14 @@
     [
       "270e8b21-1c0c-4b8e-8f63-2eef9a58de7c",
       "Root"
+    ],
+    [
+      "5f139b8f-d159-4dee-99e2-9bd55b1ee82d",
+      "i2c-subsystem"
+    ],
+    [
+      "6cf664df-b8af-4c2c-bd8c-7017bfa2d676",
+      "generator-subsystem"
     ]
   ],
   "text_variables": {}
