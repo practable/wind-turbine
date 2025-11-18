@@ -8547,12 +8547,6 @@
 		(uuid "1ccf78d7-5148-4919-94e0-d2a234408dd8")
 	)
 	(junction
-		(at 179.07 49.53)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "1d77a334-ee7e-4394-a850-8c60556c26e9")
-	)
-	(junction
 		(at 41.91 81.28)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -8569,6 +8563,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "3ac5c86c-5925-46a6-aee7-abdde124a715")
+	)
+	(junction
+		(at 179.07 50.8)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "3e1674d0-7527-4c61-adc3-242578a794d3")
 	)
 	(junction
 		(at 74.93 134.62)
@@ -8740,7 +8740,7 @@
 	)
 	(wire
 		(pts
-			(xy 168.275 49.53) (xy 179.07 49.53)
+			(xy 168.275 50.8) (xy 179.07 50.8)
 		)
 		(stroke
 			(width 0.2)
@@ -8827,16 +8827,6 @@
 			(type default)
 		)
 		(uuid "05dffff9-e1bb-44b3-bacf-f29b1c9e9308")
-	)
-	(wire
-		(pts
-			(xy 179.07 49.53) (xy 179.07 50.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "077609d2-9d58-47f5-b11b-0d47845dfa4d")
 	)
 	(wire
 		(pts
@@ -9090,16 +9080,6 @@
 	)
 	(wire
 		(pts
-			(xy 179.07 49.53) (xy 179.07 50.8)
-		)
-		(stroke
-			(width 0.2)
-			(type default)
-		)
-		(uuid "1f9b7dfc-87fb-4b39-b1c4-4152d60b065c")
-	)
-	(wire
-		(pts
 			(xy 99.06 36.83) (xy 105.41 36.83)
 		)
 		(stroke
@@ -9190,6 +9170,16 @@
 	)
 	(wire
 		(pts
+			(xy 299.72 140.97) (xy 304.8 140.97)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2ec4135c-8df6-4643-8be4-076c746ba14b")
+	)
+	(wire
+		(pts
 			(xy 154.94 243.84) (xy 154.94 245.11)
 		)
 		(stroke
@@ -9270,6 +9260,16 @@
 	)
 	(wire
 		(pts
+			(xy 295.91 115.57) (xy 304.8 115.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3f6c1b2f-10be-44cb-82b4-0162b31dd1dc")
+	)
+	(wire
+		(pts
 			(xy 109.22 189.23) (xy 106.68 189.23)
 		)
 		(stroke
@@ -9307,6 +9307,16 @@
 			(type default)
 		)
 		(uuid "4555a3d0-6dbb-43cf-a3da-9fcde7e2077a")
+	)
+	(wire
+		(pts
+			(xy 304.8 113.03) (xy 293.37 113.03)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4895711f-53f8-425e-a53f-42c1fd18344e")
 	)
 	(wire
 		(pts
@@ -9387,6 +9397,16 @@
 			(type default)
 		)
 		(uuid "54b3f031-e617-4999-98e8-d40a9d102488")
+	)
+	(wire
+		(pts
+			(xy 299.72 138.43) (xy 304.8 138.43)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "55fdc37d-d330-4e3f-962a-87a772cd649e")
 	)
 	(wire
 		(pts
@@ -9730,6 +9750,16 @@
 	)
 	(wire
 		(pts
+			(xy 299.72 135.89) (xy 304.8 135.89)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "873ad0ff-b28e-4baf-993e-7912ec0b55ca")
+	)
+	(wire
+		(pts
 			(xy 191.77 54.61) (xy 191.77 58.42)
 		)
 		(stroke
@@ -9870,7 +9900,7 @@
 	)
 	(wire
 		(pts
-			(xy 168.275 53.34) (xy 168.275 49.53)
+			(xy 168.275 53.34) (xy 168.275 50.8)
 		)
 		(stroke
 			(width 0.2)
@@ -9990,7 +10020,7 @@
 	)
 	(wire
 		(pts
-			(xy 186.69 49.53) (xy 179.07 49.53)
+			(xy 179.07 50.8) (xy 187.96 50.8)
 		)
 		(stroke
 			(width 0)
@@ -10017,16 +10047,6 @@
 			(type default)
 		)
 		(uuid "a522c029-d63e-40ea-99e0-538b487dceea")
-	)
-	(wire
-		(pts
-			(xy 186.69 50.8) (xy 187.96 50.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a8d218fd-5695-4fb5-80d2-bf79bb955151")
 	)
 	(wire
 		(pts
@@ -10097,6 +10117,16 @@
 			(type default)
 		)
 		(uuid "ae00dbc0-bab5-4fc9-bd9d-f45ca44eebf3")
+	)
+	(wire
+		(pts
+			(xy 299.72 123.19) (xy 304.8 123.19)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "afb95ef2-040c-4307-bb96-45bd3a970a26")
 	)
 	(wire
 		(pts
@@ -10307,6 +10337,16 @@
 			(type default)
 		)
 		(uuid "c55237ba-c1e0-42ee-ade9-1ee1163d52bf")
+	)
+	(wire
+		(pts
+			(xy 299.72 130.81) (xy 304.8 130.81)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c6746b48-b77d-46b0-af8e-caa7d1f104c6")
 	)
 	(wire
 		(pts
@@ -10647,16 +10687,6 @@
 			(type default)
 		)
 		(uuid "f19400a6-d0ac-411b-9d6c-ac23e960cfee")
-	)
-	(wire
-		(pts
-			(xy 186.69 49.53) (xy 186.69 50.8)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f1f576ae-b6fd-44b8-9851-39f43a0782e1")
 	)
 	(wire
 		(pts
@@ -13887,6 +13917,16 @@
 		)
 		(uuid "45b20efd-011a-4935-84ed-f955afed8230")
 	)
+	(label "12V"
+		(at 293.37 113.03 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left bottom)
+		)
+		(uuid "4bd19c67-e0cb-4d78-bf15-73beb4dd7d81")
+	)
 	(label "24V_HIGH_CURRENT"
 		(at 123.19 228.6 0)
 		(effects
@@ -14016,16 +14056,6 @@
 			(justify right bottom)
 		)
 		(uuid "f26e4dde-a31f-4bf7-9068-550901f70185")
-	)
-	(label "12V_ESC"
-		(at 290.83 115.57 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right bottom)
-		)
-		(uuid "fc747f29-191d-4d5b-a7fe-4ba6ded56373")
 	)
 	(global_label "YELLOW_LED"
 		(shape input)
@@ -14159,6 +14189,28 @@
 			)
 		)
 	)
+	(global_label "LOAD_10K"
+		(shape input)
+		(at 299.72 140.97 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "3e2cffe6-96b3-4f30-aba7-30237a0da728")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 287.361 140.97 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
 	(global_label "YELLOW_LED"
 		(shape output)
 		(at 167.64 152.4 180)
@@ -14238,6 +14290,28 @@
 		(uuid "5dd36fca-86aa-4e73-bcd5-2da746b0deaa")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 149.2334 132.08 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "CAP_ENABLE"
+		(shape input)
+		(at 299.72 130.81 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "6236e8ed-88a8-48a4-a0ef-3af67da158ff")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 285.1234 130.81 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14401,6 +14475,28 @@
 			)
 		)
 	)
+	(global_label "LOAD_1K"
+		(shape input)
+		(at 299.72 138.43 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "b39a4db1-b6f1-4e9f-a152-ea14c7341aab")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 288.5705 138.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
 	(global_label "BLUE_LED"
 		(shape input)
 		(at 109.22 196.85 0)
@@ -14467,6 +14563,28 @@
 			)
 		)
 	)
+	(global_label "GENERATOR_VOLTAGE"
+		(shape output)
+		(at 299.72 123.19 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "c896d938-81e1-432c-bac9-68fbfb80da0d")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 277.0196 123.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
 	(global_label "SDA_MAIN"
 		(shape bidirectional)
 		(at 302.26 49.53 180)
@@ -14480,6 +14598,28 @@
 		(uuid "eb8e9194-160b-4393-a0a6-893915499255")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 289.1525 49.53 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+				(hide yes)
+			)
+		)
+	)
+	(global_label "LOAD_100R"
+		(shape input)
+		(at 299.72 135.89 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "f17ff697-118b-418b-98ea-45e1169e70df")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 286.1515 135.89 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17869,6 +18009,74 @@
 			(project "wind-turbine-PCB"
 				(path "/270e8b21-1c0c-4b8e-8f63-2eef9a58de7c"
 					(reference "#PWR038")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_name "GNDPWR_1")
+		(lib_id "power:GNDPWR")
+		(at 295.91 115.57 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "758f7938-1c55-4582-a3bb-2ce0ca3e8dd8")
+		(property "Reference" "#PWR013"
+			(at 290.83 115.57 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GNDPWR"
+			(at 292.1 115.4429 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" ""
+			(at 294.64 115.57 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 294.64 115.57 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GNDPWR\" , global ground"
+			(at 295.91 115.57 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "56738e5b-11f1-481f-b43c-69160a5563b2")
+		)
+		(instances
+			(project "wind-turbine-PCB"
+				(path "/270e8b21-1c0c-4b8e-8f63-2eef9a58de7c"
+					(reference "#PWR013")
 					(unit 1)
 				)
 			)
@@ -21951,6 +22159,76 @@
 					(size 1.27 1.27)
 				)
 				(justify left top)
+			)
+		)
+		(pin "12V_BUS" passive
+			(at 304.8 113.03 180)
+			(uuid "b19e2d63-4283-4293-88a3-17b163da2e78")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "CAP_ENABLE" input
+			(at 304.8 130.81 180)
+			(uuid "4e395745-864c-4e52-af9a-e23fe2543497")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "GENERATOR_POWER" output
+			(at 304.8 123.19 180)
+			(uuid "9a85adc4-9cc7-469a-9438-70b83ce9f868")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "LOAD_1K" input
+			(at 304.8 138.43 180)
+			(uuid "d7d2b32c-854b-4a27-8f31-17b65a4f5cad")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "LOAD_10K" input
+			(at 304.8 140.97 180)
+			(uuid "c2d9c0c3-dee0-4e9c-a887-b54bc1f0c22d")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "LOAD_100R" input
+			(at 304.8 135.89 180)
+			(uuid "a30b0396-654d-4c5e-a7f5-0775946dcce4")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(pin "P_GND" passive
+			(at 304.8 115.57 180)
+			(uuid "d94f20f8-8a93-4d5b-94ba-37b974104fc8")
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
 		)
 		(instances
