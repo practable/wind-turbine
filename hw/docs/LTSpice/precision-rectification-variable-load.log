@@ -1,70 +1,31 @@
 LTspice 24.0.12 for Windows
-Circuit: * C:\Users\iwheard\Documents\0000-kicad\projects\wind-turbine\hw\docs\precision-rectification-variable-load.asc
-Start Time: Tue Nov 18 13:04:35 2025
+Circuit: * C:\Users\iwheard\Documents\0000-kicad\projects\wind-turbine\hw\docs\LTSpice\precision-rectification-variable-load.asc
+Start Time: Wed Nov 19 14:58:16 2025
 solver = Normal
 Maximum thread count: 8
 tnom = 27
 temp = 27
 method = modified trap
-WARNING: Less than two connections to node nc_01.  This node is used by v3.
+WARNING: Specified period is not longer than the sum of Trise, Tfall, and Ton for v1.  Increasing period to 0.0031
 Direct Newton iteration failed to find .op point.  (Use ".option noopiter" to skip.)
 Starting Gmin stepping
-Increasing initial diagonal Gmin to 100
-Increasing initial diagonal Gmin to 1000
-Increasing initial diagonal Gmin to 10000
-Increasing initial diagonal Gmin to 100000
-Increasing initial diagonal Gmin to 1e+06
-Initial Gmin=1e+06 failed
-Gmin stepping failed
+Gmin = 10
+Gmin = 1.07374
+Gmin = 0.115292
+Gmin = 0.0123794
+Gmin = 0.00132923
+Gmin = 0.000142725
+Gmin = 1.5325e-05
+Gmin = 1.6455e-06
+Gmin = 1.76685e-07
+Gmin = 1.89714e-08
+Gmin = 2.03704e-09
+Gmin = 2.18725e-10
+Gmin = 2.34854e-11
+Gmin = 2.52173e-12
+Gmin = 2.70769e-13
+Gmin = 0
+Gmin stepping succeeded in finding the operating point.
 
-Starting source stepping with srcstepmethod=0
-Source Step = 3.0303%
-Source Step = 8.47538%
-Source Step = 8.94886%
-Source Step = 9.42235%
-Source Step = 9.89583%
-Source Step = 10.3693%
-vernier = 0.0234375
-Source Step = 10.8902%
-Source Step = 11.6004%
-Source Step = 12.3106%
-Source Step = 13.0208%
-Source Step = 13.7311%
-vernier = 0.0351562
-Source Step = 14.4768%
-Source Step = 15.5421%
-Source Step = 16.6075%
-Source Step = 17.6728%
-Source Step = 18.7382%
-Source Step = 19.8035%
-vernier = 0.0527344
-Source Step = 21.4015%
-Source Step = 22.9995%
-Source Step = 24.5975%
-Source Step = 26.1955%
-Source Step = 27.7936%
-vernier = 0.0791016
-Source Step = 30.1107%
-Source Step = 32.5077%
-Source Step = 34.9047%
-Source Step = 37.3017%
-Source Step = 39.6987%
-vernier = 0.118652
-Source Step = 43.0546%
-Source Step = 46.6501%
-Source Step = 50.2456%
-Source Step = 53.8411%
-Source Step = 57.4367%
-vernier = 0.177979
-Source Step = 62.2906%
-Source Step = 67.6839%
-Source Step = 73.0772%
-Source Step = 78.4705%
-Source Step = 83.8638%
-vernier = 0.266968
-Source Step = 90.8751%
-Source Step = 98.965%
-Source stepping succeeded in finding the operating point.
-
-Total elapsed time: 0.357 seconds.
+Total elapsed time: 0.248 seconds.
 
