@@ -1,6 +1,6 @@
 LTspice 24.0.12 for Windows
 Circuit: * C:\Users\iwheard\Documents\0000-kicad\projects\wind-turbine\hw\docs\LTSpice\precision-rectification-variable-load.asc
-Start Time: Wed Nov 19 14:58:16 2025
+Start Time: Thu Nov 20 11:24:10 2025
 solver = Normal
 Maximum thread count: 8
 tnom = 27
@@ -27,5 +27,5 @@ Gmin = 2.70769e-13
 Gmin = 0
 Gmin stepping succeeded in finding the operating point.
 
-Total elapsed time: 0.248 seconds.
+Total elapsed time: 0.275 seconds.
 
