@@ -1,4 +1,4 @@
-22893184339326736
+22894960407340557
 000-circuit-protection-immo
 littlefuse-154-nano-block-holster
 Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC_7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing), generated with kicad-footprint-generator
@@ -164,6 +164,13 @@ Through hole pin header THT 1x03 2.54mm single row
 SolderJumper-2_P1.3mm_Bridged_RoundedPad1.0x1.5mm
 SMD Solder Jumper, 1x1.5mm, rounded Pads, 0.3mm gap, bridged with 1 copper strip
 net tie solder jumper bridged
+0
+2
+2
+000-jumpers-immo
+SolderJumper-2_P6mm_Open_TrianglePad1.0x6mm_HIGHCURRENT
+SMD Solder Jumper, 1x1.5mm Triangular Pads, 0.3mm gap, open
+solder jumper open
 0
 2
 2

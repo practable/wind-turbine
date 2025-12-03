@@ -475,9 +475,19 @@
       },
       {
         "clearance": 0.15,
+        "name": "6Agnd",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 0,
+        "schematic_color": "rgb(94, 27, 21)",
+        "track_width": 6.0,
+        "via_diameter": 2.0,
+        "via_drill": 1.8
+      },
+      {
+        "clearance": 0.15,
         "name": "mcu-power",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 1,
+        "priority": 3,
         "schematic_color": "rgb(63, 145, 84)",
         "track_width": 0.8,
         "via_diameter": 0.8,
@@ -489,7 +499,7 @@
         "diff_pair_width": 0.2,
         "name": "power",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 3,
+        "priority": 5,
         "schematic_color": "rgb(255, 113, 23)",
         "track_width": 1.9,
         "via_diameter": 1.0,
@@ -498,11 +508,21 @@
       },
       {
         "clearance": 0.15,
+        "name": "power6A",
+        "pcb_color": "rgba(0, 0, 0, 0.000)",
+        "priority": 1,
+        "schematic_color": "rgb(255, 81, 27)",
+        "track_width": 6.0,
+        "via_diameter": 2.0,
+        "via_drill": 1.8
+      },
+      {
+        "clearance": 0.15,
         "diff_pair_gap": 0.25,
         "diff_pair_width": 0.2,
         "name": "power_gnd",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 2,
+        "priority": 4,
         "schematic_color": "rgb(164, 55, 18)",
         "track_width": 2.1,
         "via_diameter": 1.0,
@@ -512,7 +532,7 @@
       {
         "name": "servo",
         "pcb_color": "rgba(0, 0, 0, 0.000)",
-        "priority": 0,
+        "priority": 2,
         "schematic_color": "rgb(255, 23, 213)"
       }
     ],
@@ -531,13 +551,16 @@
         "power"
       ],
       "/24V_ESC_SWITCHED": [
-        "power"
+        "power6A"
       ],
       "/24V_HIGH_CURRENT": [
-        "power"
+        "power6A"
       ],
       "/5V_SERVO": [
         "servo"
+      ],
+      "/6A_GND": [
+        "6Agnd"
       ],
       "GNDPWR": [
         "power_gnd"
@@ -558,25 +581,25 @@
         "apwr"
       ],
       "Net-(J1-Pin_2)": [
-        "power"
+        "power6A"
       ],
       "Net-(J1-V+)": [
         "power"
       ],
       "Net-(M1-M1)": [
-        "power"
+        "power6A"
       ],
       "Net-(M1-M2)": [
-        "power"
+        "power6A"
       ],
       "Net-(M1-M3)": [
-        "power"
+        "power6A"
       ],
       "Net-(Q1-D)": [
         "power"
       ],
       "Net-(Q2-D)": [
-        "power"
+        "power6A"
       ],
       "Net-(U10-OUT)": [
         "apwr"
