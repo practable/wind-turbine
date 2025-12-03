@@ -15375,7 +15375,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "Jumper_3_Open"
+		(property "Value" "i2c_V_{main}"
 			(at 304.8 39.3699 90)
 			(effects
 				(font

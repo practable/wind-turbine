@@ -627,7 +627,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "000_Resistors_Immo:Resistor_0805"
+		(symbol "000_Resistors_Immo:Resistor_0603"
 			(pin_numbers
 				(hide yes)
 			)
@@ -646,7 +646,7 @@
 					(justify left)
 				)
 			)
-			(property "Value" "Resistor_0805"
+			(property "Value" "Resistor_0603"
 				(at -5.08 2.54 0)
 				(effects
 					(font
@@ -655,7 +655,7 @@
 					(justify left)
 				)
 			)
-			(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+			(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 				(at 0 -1.778 0)
 				(effects
 					(font
@@ -700,7 +700,7 @@
 					(hide yes)
 				)
 			)
-			(symbol "Resistor_0805_0_1"
+			(symbol "Resistor_0603_0_1"
 				(rectangle
 					(start 2.54 -1.016)
 					(end -2.54 1.016)
@@ -713,7 +713,7 @@
 					)
 				)
 			)
-			(symbol "Resistor_0805_1_1"
+			(symbol "Resistor_0603_1_1"
 				(pin passive line
 					(at -3.81 0 0)
 					(length 1.27)
@@ -2224,6 +2224,12 @@
 		(uuid "1a8ae676-8673-494a-935c-d52f535d237c")
 	)
 	(junction
+		(at 80.01 78.74)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "2ab8a107-a432-4ea4-afa8-df6854f27a6d")
+	)
+	(junction
 		(at 191.77 62.23)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2264,6 +2270,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "3dc6c708-7839-4b78-9ed7-378e4c3b2fff")
+	)
+	(junction
+		(at 99.06 97.79)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "543ea8e6-ba47-445b-a7ca-8f7448a9c0e6")
 	)
 	(junction
 		(at 127 107.95)
@@ -2410,12 +2422,6 @@
 		(uuid "ca1ca4bc-7d4b-4646-8f22-934a77af89c6")
 	)
 	(junction
-		(at 99.06 97.79)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "d11fbc29-d93c-4d3f-976e-d327a0065a8a")
-	)
-	(junction
 		(at 100.33 140.97)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2458,16 +2464,6 @@
 			(type default)
 		)
 		(uuid "04170513-7bc6-4439-97cd-bf2bb67a9d95")
-	)
-	(wire
-		(pts
-			(xy 99.06 97.79) (xy 146.05 97.79)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0503795e-32c2-4ae9-874b-b3e61d9de2ff")
 	)
 	(wire
 		(pts
@@ -2838,6 +2834,16 @@
 			(type default)
 		)
 		(uuid "3ce8ac66-f0d2-4a9c-ab9f-70436789341d")
+	)
+	(wire
+		(pts
+			(xy 99.06 97.79) (xy 146.05 97.79)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3ef51582-ae96-4a0d-a477-2ace93bd5742")
 	)
 	(wire
 		(pts
@@ -3218,6 +3224,16 @@
 			(type default)
 		)
 		(uuid "7aedf127-333e-4a9d-a471-e68d630d5514")
+	)
+	(wire
+		(pts
+			(xy 80.01 74.93) (xy 80.01 71.12)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7b5f298c-0747-4472-9cd1-dfe7d1ced78e")
 	)
 	(wire
 		(pts
@@ -3668,6 +3684,16 @@
 			(type default)
 		)
 		(uuid "da901dc7-0b9d-4acc-8d5d-701544d1daff")
+	)
+	(wire
+		(pts
+			(xy 80.01 77.47) (xy 80.01 78.74)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dae61175-69cc-4f2d-bc61-f2cb5785d0d0")
 	)
 	(wire
 		(pts
@@ -4347,6 +4373,17 @@
 	)
 	(hierarchical_label "GND"
 		(shape passive)
+		(at 80.01 71.12 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "c312664a-01a3-4087-8a2c-cf6733bd22a4")
+	)
+	(hierarchical_label "GND"
+		(shape passive)
 		(at 248.92 48.26 270)
 		(effects
 			(font
@@ -4401,7 +4438,7 @@
 		(uuid "f429fa3a-4e31-422a-ac8d-1f4414b1531e")
 	)
 	(symbol
-		(lib_id "000_Resistors_Immo:Resistor_0805")
+		(lib_id "000_Resistors_Immo:Resistor_0603")
 		(at 100.33 135.89 270)
 		(unit 1)
 		(exclude_from_sim no)
@@ -4425,7 +4462,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 98.552 135.89 0)
 			(effects
 				(font
@@ -4537,7 +4574,7 @@
 		)
 	)
 	(symbol
-		(lib_id "000_Resistors_Immo:Resistor_0805")
+		(lib_id "000_Resistors_Immo:Resistor_0603")
 		(at 142.24 135.89 90)
 		(mirror x)
 		(unit 1)
@@ -4562,7 +4599,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 144.018 135.89 0)
 			(effects
 				(font
@@ -4605,7 +4642,76 @@
 		)
 	)
 	(symbol
-		(lib_id "000_Resistors_Immo:Resistor_0805")
+		(lib_id "000_Capacitor_Film_Immo:cap_film_0805_mini")
+		(at 80.01 76.2 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "19ef239d-421e-4efe-b6fc-ff0922ddc22e")
+		(property "Reference" "C6"
+			(at 75.184 75.184 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100nF"
+			(at 72.898 76.962 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
+			(at 81.28 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 80.01 76.454 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 80.01 76.2 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "2"
+			(uuid "26752f75-b290-4479-b30c-466b025215b7")
+		)
+		(pin "1"
+			(uuid "47d86166-a524-4836-aa74-09da7db8f699")
+		)
+		(instances
+			(project "wind-turbine-PCB"
+				(path "/270e8b21-1c0c-4b8e-8f63-2eef9a58de7c/5f139b8f-d159-4dee-99e2-9bd55b1ee82d"
+					(reference "C6")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "000_Resistors_Immo:Resistor_0603")
 		(at 93.98 135.89 270)
 		(unit 1)
 		(exclude_from_sim no)
@@ -4629,7 +4735,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 92.202 135.89 0)
 			(effects
 				(font
@@ -4741,7 +4847,7 @@
 		)
 	)
 	(symbol
-		(lib_id "000_Resistors_Immo:Resistor_0805")
+		(lib_id "000_Resistors_Immo:Resistor_0603")
 		(at 135.89 135.89 270)
 		(unit 1)
 		(exclude_from_sim no)
@@ -4765,7 +4871,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 134.112 135.89 0)
 			(effects
 				(font
@@ -4896,7 +5002,7 @@
 		)
 	)
 	(symbol
-		(lib_id "000_Resistors_Immo:Resistor_0805")
+		(lib_id "000_Resistors_Immo:Resistor_0603")
 		(at 120.65 83.82 90)
 		(unit 1)
 		(exclude_from_sim no)
@@ -4920,7 +5026,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 122.428 83.82 0)
 			(effects
 				(font
@@ -4963,7 +5069,7 @@
 		)
 	)
 	(symbol
-		(lib_id "000_Resistors_Immo:Resistor_0805")
+		(lib_id "000_Resistors_Immo:Resistor_0603")
 		(at 114.3 135.89 270)
 		(unit 1)
 		(exclude_from_sim no)
@@ -4987,7 +5093,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 112.522 135.89 0)
 			(effects
 				(font
@@ -5123,7 +5229,7 @@
 		)
 	)
 	(symbol
-		(lib_id "000_Resistors_Immo:Resistor_0805")
+		(lib_id "000_Resistors_Immo:Resistor_0603")
 		(at 58.42 83.82 90)
 		(unit 1)
 		(exclude_from_sim no)
@@ -5147,7 +5253,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 60.198 83.82 0)
 			(effects
 				(font
@@ -5190,7 +5296,7 @@
 		)
 	)
 	(symbol
-		(lib_id "000_Resistors_Immo:Resistor_0805")
+		(lib_id "000_Resistors_Immo:Resistor_0603")
 		(at 129.54 135.89 270)
 		(unit 1)
 		(exclude_from_sim no)
@@ -5214,7 +5320,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 127.762 135.89 0)
 			(effects
 				(font
@@ -5257,7 +5363,7 @@
 		)
 	)
 	(symbol
-		(lib_id "000_Resistors_Immo:Resistor_0805")
+		(lib_id "000_Resistors_Immo:Resistor_0603")
 		(at 92.71 83.82 90)
 		(unit 1)
 		(exclude_from_sim no)
@@ -5281,7 +5387,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 94.488 83.82 0)
 			(effects
 				(font
@@ -5324,7 +5430,7 @@
 		)
 	)
 	(symbol
-		(lib_id "000_Resistors_Immo:Resistor_0805")
+		(lib_id "000_Resistors_Immo:Resistor_0603")
 		(at 66.04 83.82 90)
 		(unit 1)
 		(exclude_from_sim no)
@@ -5348,7 +5454,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 67.818 83.82 0)
 			(effects
 				(font
@@ -5391,7 +5497,7 @@
 		)
 	)
 	(symbol
-		(lib_id "000_Resistors_Immo:Resistor_0805")
+		(lib_id "000_Resistors_Immo:Resistor_0603")
 		(at 99.06 83.82 90)
 		(unit 1)
 		(exclude_from_sim no)
@@ -5415,7 +5521,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 100.838 83.82 0)
 			(effects
 				(font
@@ -5458,7 +5564,7 @@
 		)
 	)
 	(symbol
-		(lib_id "000_Resistors_Immo:Resistor_0805")
+		(lib_id "000_Resistors_Immo:Resistor_0603")
 		(at 107.95 135.89 270)
 		(unit 1)
 		(exclude_from_sim no)
@@ -5482,7 +5588,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 106.172 135.89 0)
 			(effects
 				(font
@@ -5525,7 +5631,7 @@
 		)
 	)
 	(symbol
-		(lib_id "000_Resistors_Immo:Resistor_0805")
+		(lib_id "000_Resistors_Immo:Resistor_0603")
 		(at 135.89 83.82 90)
 		(unit 1)
 		(exclude_from_sim no)
@@ -5549,7 +5655,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 137.668 83.82 0)
 			(effects
 				(font
@@ -5592,7 +5698,7 @@
 		)
 	)
 	(symbol
-		(lib_id "000_Resistors_Immo:Resistor_0805")
+		(lib_id "000_Resistors_Immo:Resistor_0603")
 		(at 106.68 83.82 90)
 		(unit 1)
 		(exclude_from_sim no)
@@ -5616,7 +5722,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 108.458 83.82 0)
 			(effects
 				(font
@@ -5659,7 +5765,7 @@
 		)
 	)
 	(symbol
-		(lib_id "000_Resistors_Immo:Resistor_0805")
+		(lib_id "000_Resistors_Immo:Resistor_0603")
 		(at 142.24 83.82 90)
 		(unit 1)
 		(exclude_from_sim no)
@@ -5683,7 +5789,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 144.018 83.82 0)
 			(effects
 				(font
@@ -5726,7 +5832,7 @@
 		)
 	)
 	(symbol
-		(lib_id "000_Resistors_Immo:Resistor_0805")
+		(lib_id "000_Resistors_Immo:Resistor_0603")
 		(at 52.07 83.82 90)
 		(unit 1)
 		(exclude_from_sim no)
@@ -5750,7 +5856,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 53.848 83.82 0)
 			(effects
 				(font
@@ -6090,7 +6196,7 @@
 		)
 	)
 	(symbol
-		(lib_id "000_Resistors_Immo:Resistor_0805")
+		(lib_id "000_Resistors_Immo:Resistor_0603")
 		(at 148.59 135.89 90)
 		(mirror x)
 		(unit 1)
@@ -6115,7 +6221,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 150.368 135.89 0)
 			(effects
 				(font
@@ -6158,7 +6264,7 @@
 		)
 	)
 	(symbol
-		(lib_id "000_Resistors_Immo:Resistor_0805")
+		(lib_id "000_Resistors_Immo:Resistor_0603")
 		(at 113.03 83.82 90)
 		(unit 1)
 		(exclude_from_sim no)
@@ -6182,7 +6288,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 114.808 83.82 0)
 			(effects
 				(font
@@ -6299,7 +6405,7 @@
 		)
 	)
 	(symbol
-		(lib_id "000_Resistors_Immo:Resistor_0805")
+		(lib_id "000_Resistors_Immo:Resistor_0603")
 		(at 127 83.82 90)
 		(unit 1)
 		(exclude_from_sim no)
@@ -6323,7 +6429,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 128.778 83.82 0)
 			(effects
 				(font
