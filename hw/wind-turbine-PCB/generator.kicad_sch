@@ -1802,6 +1802,284 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Comparator:LM393"
+			(pin_names
+				(offset 0.127)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(property "Reference" "U"
+				(at 3.81 3.81 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "LM393"
+				(at 6.35 -3.81 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Datasheet" "http://www.ti.com/lit/ds/symlink/lm393.pdf"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "Description" "Low-Power, Low-Offset Voltage, Dual Comparators, DIP-8/SOIC-8/TO-99-8"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_locked" ""
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "cmp open collector"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(property "ki_fp_filters" "SOIC*3.9x4.9mm*P1.27mm* DIP*W7.62mm* SOP*5.28x5.23mm*P1.27mm* VSSOP*3.0x3.0mm*P0.65mm* TSSOP*4.4x3mm*P0.65mm*"
+				(at 0 0 0)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+					(hide yes)
+				)
+			)
+			(symbol "LM393_1_1"
+				(polyline
+					(pts
+						(xy -5.08 5.08) (xy 5.08 0) (xy -5.08 -5.08) (xy -5.08 5.08)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(polyline
+					(pts
+						(xy 3.302 -0.508) (xy 2.794 -0.508) (xy 3.302 0) (xy 2.794 0.508) (xy 2.286 0) (xy 2.794 -0.508)
+						(xy 2.286 -0.508)
+					)
+					(stroke
+						(width 0.127)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin input line
+					(at -7.62 2.54 0)
+					(length 2.54)
+					(name "+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -7.62 -2.54 0)
+					(length 2.54)
+					(name "-"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin open_collector line
+					(at 7.62 0 180)
+					(length 2.54)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "LM393_2_1"
+				(polyline
+					(pts
+						(xy -5.08 5.08) (xy 5.08 0) (xy -5.08 -5.08) (xy -5.08 5.08)
+					)
+					(stroke
+						(width 0.254)
+						(type solid)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(polyline
+					(pts
+						(xy 3.302 -0.508) (xy 2.794 -0.508) (xy 3.302 0) (xy 2.794 0.508) (xy 2.286 0) (xy 2.794 -0.508)
+						(xy 2.286 -0.508)
+					)
+					(stroke
+						(width 0.127)
+						(type solid)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin input line
+					(at -7.62 2.54 0)
+					(length 2.54)
+					(name "+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "5"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin input line
+					(at -7.62 -2.54 0)
+					(length 2.54)
+					(name "_"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin open_collector line
+					(at 7.62 0 180)
+					(length 2.54)
+					(name "~"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "7"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(symbol "LM393_3_1"
+				(pin power_in line
+					(at -2.54 7.62 270)
+					(length 3.81)
+					(name "V+"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "8"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin power_in line
+					(at -2.54 -7.62 90)
+					(length 3.81)
+					(name "V-"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "4"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Connector:Conn_01x01_Male"
 			(pin_names
 				(offset 1.016)
@@ -2492,6 +2770,12 @@
 		(uuid "170d3c51-b7fd-4d98-878e-79dd72e167b2")
 	)
 	(junction
+		(at 147.32 93.98)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "290483dc-4a91-4ada-b0f4-3de43bbb7f74")
+	)
+	(junction
 		(at 111.76 55.88)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2520,12 +2804,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "40510c9e-f25a-4286-96c3-e4e26aecf23d")
-	)
-	(junction
-		(at 146.05 93.98)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "42784e7d-d929-4fb2-a76b-28bf3b58c2dc")
 	)
 	(junction
 		(at 191.77 73.66)
@@ -2570,6 +2848,12 @@
 		(uuid "69bcfbec-0f59-4af7-994a-100300f2323f")
 	)
 	(junction
+		(at 157.48 93.98)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "6b82261d-09d1-4346-8b5c-02da143e09b7")
+	)
+	(junction
 		(at 147.32 58.42)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2588,10 +2872,22 @@
 		(uuid "78060a9d-21eb-4152-b355-aba38a37ecfb")
 	)
 	(junction
+		(at 185.42 147.32)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "7c1266f2-954f-4e22-b175-7c4b88a7a40f")
+	)
+	(junction
 		(at 238.76 154.94)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "7ec261af-6f19-441b-a6e8-8c7489e63f6d")
+	)
+	(junction
+		(at 265.43 134.62)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "811323fb-2d64-4f62-a717-ba0096d31e29")
 	)
 	(junction
 		(at 54.61 175.26)
@@ -2636,6 +2932,12 @@
 		(uuid "a1bc8afe-812c-4902-8b2c-2f1c6f54c2c7")
 	)
 	(junction
+		(at 161.29 148.59)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "a2242ad7-096c-4f2a-9f16-4f006c58ed16")
+	)
+	(junction
 		(at 121.92 25.4)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2654,10 +2956,28 @@
 		(uuid "ac61d7f0-5dce-45b7-9fa5-592ac83ff45b")
 	)
 	(junction
+		(at 270.51 154.94)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "af15c8ee-aa55-4fa8-b367-91a42935b912")
+	)
+	(junction
 		(at 257.81 55.88)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "b2127627-e56d-4974-9faa-b7d08b3d4625")
+	)
+	(junction
+		(at 121.92 36.83)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "bb5ed6a9-0728-4ce7-8e42-b26ffbc9767a")
+	)
+	(junction
+		(at 265.43 154.94)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "befe542f-8c71-41e0-b775-80c0b1f90145")
 	)
 	(junction
 		(at 160.02 58.42)
@@ -2732,6 +3052,18 @@
 		(uuid "df6177b4-2b72-446f-9286-897e9c8c1111")
 	)
 	(junction
+		(at 270.51 134.62)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e006be8f-65fa-437e-8fe5-a1b26429aff6")
+	)
+	(junction
+		(at 90.17 36.83)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "e5833e1c-3109-4260-9290-d8acfad35bf6")
+	)
+	(junction
 		(at 110.49 110.49)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2748,6 +3080,24 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "eba396aa-b8b6-4ab5-aeef-7ebd6325a6ee")
+	)
+	(no_connect
+		(at 204.47 144.78)
+		(uuid "ad31957a-384a-4a7b-a10f-2362e2d1eaaf")
+	)
+	(no_connect
+		(at 177.8 146.05)
+		(uuid "d48d8452-8a2f-4941-abf3-425fbffae12a")
+	)
+	(wire
+		(pts
+			(xy 121.92 36.83) (xy 121.92 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "04783646-6bd4-4817-8ab2-55511d3f1ee3")
 	)
 	(wire
 		(pts
@@ -2831,7 +3181,7 @@
 	)
 	(wire
 		(pts
-			(xy 146.05 93.98) (xy 142.24 93.98)
+			(xy 142.24 93.98) (xy 147.32 93.98)
 		)
 		(stroke
 			(width 0)
@@ -2881,6 +3231,16 @@
 	)
 	(wire
 		(pts
+			(xy 274.32 154.94) (xy 274.32 153.67)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "102a984f-850c-4cc5-8552-269bae9234cb")
+	)
+	(wire
+		(pts
 			(xy 160.02 52.07) (xy 160.02 58.42)
 		)
 		(stroke
@@ -2888,6 +3248,16 @@
 			(type default)
 		)
 		(uuid "1047586b-0178-4121-8aff-df717a170aec")
+	)
+	(wire
+		(pts
+			(xy 161.29 148.59) (xy 162.56 148.59)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "104f4f3e-9d96-48de-a74a-f92d992dd207")
 	)
 	(wire
 		(pts
@@ -2911,6 +3281,16 @@
 	)
 	(wire
 		(pts
+			(xy 90.17 36.83) (xy 96.52 36.83)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1191184f-507c-47c2-aa31-ae946ed78b6d")
+	)
+	(wire
+		(pts
 			(xy 114.3 96.52) (xy 118.11 96.52)
 		)
 		(stroke
@@ -2928,6 +3308,16 @@
 			(type default)
 		)
 		(uuid "13289eac-2b30-44f0-bc3f-3795f7815eb0")
+	)
+	(wire
+		(pts
+			(xy 147.32 80.01) (xy 147.32 82.55)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "14896b64-f29a-4737-9840-a8494d225cd1")
 	)
 	(wire
 		(pts
@@ -2958,6 +3348,16 @@
 			(type default)
 		)
 		(uuid "1794de19-b219-4db9-a769-821e725456e9")
+	)
+	(wire
+		(pts
+			(xy 185.42 149.86) (xy 185.42 147.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "18d86bb5-4376-45e7-9952-9a0a1a262af1")
 	)
 	(wire
 		(pts
@@ -3018,6 +3418,16 @@
 			(type default)
 		)
 		(uuid "1f4928c4-511e-4c6f-ba60-1bf69a19c30e")
+	)
+	(wire
+		(pts
+			(xy 270.51 134.62) (xy 270.51 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1fcfc5c9-4789-4de9-b7e0-307d05a136c5")
 	)
 	(wire
 		(pts
@@ -3171,13 +3581,23 @@
 	)
 	(wire
 		(pts
-			(xy 121.92 33.02) (xy 121.92 55.88)
+			(xy 121.92 33.02) (xy 121.92 36.83)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "36e63dd3-1ccd-4a96-af96-ec8470ce33a1")
+	)
+	(wire
+		(pts
+			(xy 157.48 93.98) (xy 162.56 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3997fe2c-e609-4248-9b5b-81023b9e39b3")
 	)
 	(wire
 		(pts
@@ -3228,6 +3648,16 @@
 			(type default)
 		)
 		(uuid "461fe1eb-78f7-41ef-b501-1e967e708126")
+	)
+	(wire
+		(pts
+			(xy 121.92 81.28) (xy 121.92 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4898642d-4d53-4418-8c42-75d1c7671c70")
 	)
 	(wire
 		(pts
@@ -3301,6 +3731,16 @@
 	)
 	(wire
 		(pts
+			(xy 270.51 154.94) (xy 274.32 154.94)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "599955eb-0a3e-42fd-9755-8b81ec9f24bc")
+	)
+	(wire
+		(pts
 			(xy 123.19 168.91) (xy 124.46 168.91)
 		)
 		(stroke
@@ -3308,6 +3748,16 @@
 			(type default)
 		)
 		(uuid "59ee428c-383d-4461-91c3-bc55f9ecdc83")
+	)
+	(wire
+		(pts
+			(xy 161.29 143.51) (xy 162.56 143.51)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5a99d6f6-6962-4f3c-b36c-b5914d8718e9")
 	)
 	(wire
 		(pts
@@ -3411,6 +3861,36 @@
 	)
 	(wire
 		(pts
+			(xy 185.42 142.24) (xy 185.42 147.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "636eec9f-9d7e-49d9-9bf7-5e52cb8e7c29")
+	)
+	(wire
+		(pts
+			(xy 274.32 134.62) (xy 270.51 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "642272c0-265c-44cd-a0e3-b448be13c887")
+	)
+	(wire
+		(pts
+			(xy 147.32 93.98) (xy 157.48 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6519ceb4-ed09-4a64-b54d-0e07ce9e1529")
+	)
+	(wire
+		(pts
 			(xy 135.89 153.67) (xy 138.43 153.67)
 		)
 		(stroke
@@ -3428,6 +3908,16 @@
 			(type default)
 		)
 		(uuid "671a1631-02f4-4343-bb11-5ff41000c508")
+	)
+	(wire
+		(pts
+			(xy 161.29 143.51) (xy 161.29 148.59)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "67ad20a7-a323-4247-aa77-71a477e184e6")
 	)
 	(wire
 		(pts
@@ -3468,16 +3958,6 @@
 			(type default)
 		)
 		(uuid "6d68c21f-077b-4f6c-8c73-c85c10901f73")
-	)
-	(wire
-		(pts
-			(xy 146.05 93.98) (xy 156.21 93.98)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6e22e099-8740-4f07-8d0a-2de260c57210")
 	)
 	(wire
 		(pts
@@ -3528,6 +4008,16 @@
 			(type default)
 		)
 		(uuid "75fa35e8-3ed9-4430-9d8a-ef20414d701e")
+	)
+	(wire
+		(pts
+			(xy 121.92 55.88) (xy 127 55.88)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "76b85e5f-9ebd-498a-b4a9-3802dc079b85")
 	)
 	(wire
 		(pts
@@ -3601,16 +4091,6 @@
 	)
 	(wire
 		(pts
-			(xy 121.92 55.88) (xy 121.92 91.44)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "80843c1b-6597-4f00-a241-04566accbdca")
-	)
-	(wire
-		(pts
 			(xy 105.41 105.41) (xy 106.68 105.41)
 		)
 		(stroke
@@ -3648,6 +4128,16 @@
 			(type default)
 		)
 		(uuid "848831c5-3f60-46ae-8a06-a1569d86911c")
+	)
+	(wire
+		(pts
+			(xy 270.51 134.62) (xy 265.43 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "84cd8d47-16d5-462f-a041-a48915df43e1")
 	)
 	(wire
 		(pts
@@ -3751,13 +4241,13 @@
 	)
 	(wire
 		(pts
-			(xy 121.92 55.88) (xy 127 55.88)
+			(xy 147.32 90.17) (xy 147.32 93.98)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "8ca130f6-3d61-4b0a-957f-76542ec778a5")
+		(uuid "8c81dd28-6244-4235-b3e3-366a121af840")
 	)
 	(wire
 		(pts
@@ -3778,6 +4268,16 @@
 			(type default)
 		)
 		(uuid "8e8eeb7d-f80d-4646-abc1-f8043a90f85a")
+	)
+	(wire
+		(pts
+			(xy 185.42 147.32) (xy 189.23 147.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8eeacbca-db6e-4bac-a3bc-5f6b0e44fc0d")
 	)
 	(wire
 		(pts
@@ -3941,6 +4441,16 @@
 	)
 	(wire
 		(pts
+			(xy 189.23 142.24) (xy 185.42 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a99ea74c-e89f-42b5-9adb-9e8511764f00")
+	)
+	(wire
+		(pts
 			(xy 236.22 133.35) (xy 236.22 134.62)
 		)
 		(stroke
@@ -3961,6 +4471,16 @@
 	)
 	(wire
 		(pts
+			(xy 161.29 148.59) (xy 161.29 152.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "af9f24d7-1376-4238-a55b-059c43f9cb48")
+	)
+	(wire
+		(pts
 			(xy 90.17 53.34) (xy 90.17 45.72)
 		)
 		(stroke
@@ -3978,6 +4498,16 @@
 			(type default)
 		)
 		(uuid "b466c906-b366-48fe-adb8-917ccdcd4510")
+	)
+	(wire
+		(pts
+			(xy 270.51 149.86) (xy 270.51 154.94)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b533033c-afc0-4bf3-a0c2-9f9b3f2a66ec")
 	)
 	(wire
 		(pts
@@ -4011,7 +4541,7 @@
 	)
 	(wire
 		(pts
-			(xy 90.17 45.72) (xy 90.17 33.02)
+			(xy 90.17 45.72) (xy 90.17 36.83)
 		)
 		(stroke
 			(width 0)
@@ -4048,6 +4578,16 @@
 			(type default)
 		)
 		(uuid "bb28ad6b-d383-4ce8-ae39-742bb7bc947a")
+	)
+	(wire
+		(pts
+			(xy 121.92 88.9) (xy 121.92 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bbbae49c-9745-4ec5-af27-1b759c6a76cd")
 	)
 	(wire
 		(pts
@@ -4151,6 +4691,16 @@
 	)
 	(wire
 		(pts
+			(xy 104.14 36.83) (xy 121.92 36.83)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ca2b9293-b4ef-469a-bb6e-7c13a8722491")
+	)
+	(wire
+		(pts
 			(xy 104.14 33.02) (xy 121.92 33.02)
 		)
 		(stroke
@@ -4168,6 +4718,16 @@
 			(type default)
 		)
 		(uuid "cad8d3fc-9e5e-46f2-b406-0f6e3b8f04b7")
+	)
+	(wire
+		(pts
+			(xy 265.43 154.94) (xy 270.51 154.94)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cbac8c3c-1012-4257-aafc-2d68bcaae044")
 	)
 	(wire
 		(pts
@@ -4261,7 +4821,7 @@
 	)
 	(wire
 		(pts
-			(xy 146.05 91.44) (xy 146.05 93.98)
+			(xy 157.48 91.44) (xy 157.48 93.98)
 		)
 		(stroke
 			(width 0)
@@ -4351,6 +4911,16 @@
 	)
 	(wire
 		(pts
+			(xy 274.32 138.43) (xy 274.32 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d69daf7b-e95e-42ed-905c-c8b74866e9ae")
+	)
+	(wire
+		(pts
 			(xy 55.88 66.04) (xy 55.88 67.31)
 		)
 		(stroke
@@ -4418,6 +4988,16 @@
 			(type default)
 		)
 		(uuid "ded3c3d0-3640-47f9-90fc-a0d48d956f36")
+	)
+	(wire
+		(pts
+			(xy 90.17 36.83) (xy 90.17 33.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e19b4ce2-f514-4db2-818d-180784d6fd9b")
 	)
 	(wire
 		(pts
@@ -4792,6 +5372,17 @@
 	)
 	(hierarchical_label "P_GND"
 		(shape passive)
+		(at 161.29 152.4 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "1c8febc4-5b44-4ece-82e9-b4b4abb22e58")
+	)
+	(hierarchical_label "P_GND"
+		(shape passive)
 		(at 251.46 157.48 270)
 		(effects
 			(font
@@ -4811,6 +5402,17 @@
 			(justify right)
 		)
 		(uuid "4d629c1d-d031-4f93-91fe-70dbefc351d9")
+	)
+	(hierarchical_label "V_{MCU}"
+		(shape passive)
+		(at 147.32 80.01 90)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "5c5dc01a-3168-470c-a949-629065f4e586")
 	)
 	(hierarchical_label "GENERATOR_VOLTAGE"
 		(shape output)
@@ -4902,7 +5504,7 @@
 	)
 	(hierarchical_label "PULSE_OUTPUT"
 		(shape output)
-		(at 156.21 93.98 0)
+		(at 162.56 93.98 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -4932,6 +5534,17 @@
 			(justify left)
 		)
 		(uuid "f79e404a-b813-403c-be3c-acacb7d3a4b7")
+	)
+	(hierarchical_label "P_GND"
+		(shape passive)
+		(at 185.42 149.86 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "fb0bcaf8-023a-4538-ae05-89615fe27b28")
 	)
 	(symbol
 		(lib_id "000-op-amp-immo:LM358_SMD")
@@ -5066,41 +5679,34 @@
 		)
 	)
 	(symbol
-		(lib_id "000-op-amp-immo:LM358_SMD")
-		(at 134.62 93.98 0)
+		(lib_id "000_Resistors_Immo:1k")
+		(at 100.33 36.83 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "020477af-d984-458c-9872-3b929e87431b")
-		(property "Reference" "U9"
-			(at 132.842 86.868 0)
+		(uuid "0902fffe-33f9-42db-a47b-59f3307c74db")
+		(property "Reference" "R_{fdbk}"
+			(at 98.552 36.322 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
-		(property "Value" "LM358_SMD"
-			(at 136.652 88.646 0)
+		(property "Value" "?k"
+			(at 102.616 39.116 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
-		(property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
-			(at 134.62 93.98 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/lm2904-n.pdf"
-			(at 134.62 93.98 0)
+		(property "Footprint" "Resistor_THT:R_Axial_DIN0204_L3.6mm_D1.6mm_P7.62mm_Horizontal"
+			(at 100.33 38.608 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5108,8 +5714,8 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "Low-Power, Dual Operational Amplifiers, DIP-8/SOIC-8/TO-99-8"
-			(at 134.62 93.98 0)
+		(property "Datasheet" "~"
+			(at 100.33 36.83 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5117,8 +5723,8 @@
 				(hide yes)
 			)
 		)
-		(property "MFN" "LM358DR"
-			(at 134.62 93.98 0)
+		(property "Description" "Resistor"
+			(at 100.33 36.83 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5126,8 +5732,8 @@
 				(hide yes)
 			)
 		)
-		(property "JLCpart" "C5423"
-			(at 134.62 93.98 0)
+		(property "JLCpart" "C218388"
+			(at 101.6 39.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5135,195 +5741,26 @@
 				(hide yes)
 			)
 		)
-		(property "RSpart" ""
-			(at 134.62 93.98 0)
+		(property "Cost" "0.0082"
+			(at 100.33 39.37 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 				(hide yes)
 			)
-		)
-		(property "supplier" "https://jlcpcb.com/partdetail/TexasInstruments-LM358DR/C5423"
-			(at 134.62 93.98 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "cost" "0.0490"
-			(at 134.62 93.98 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "8"
-			(uuid "925cb013-b6f2-4f8d-aed9-95bfaae9ebf9")
-		)
-		(pin "2"
-			(uuid "bb22123b-1387-4821-abc6-8b91692a7b41")
-		)
-		(pin "6"
-			(uuid "0200cb64-1cbc-4fa9-91f6-5b621da41a28")
-		)
-		(pin "4"
-			(uuid "c64cbe54-8b5d-4326-a02e-730bed2de694")
-		)
-		(pin "3"
-			(uuid "d522f105-1079-42c6-9ae7-fafe4be9e8d5")
-		)
-		(pin "7"
-			(uuid "e0b8dff2-20c8-4699-b00e-5d7062a0135f")
 		)
 		(pin "1"
-			(uuid "5b4b7b35-b021-4493-92bc-bece6b1ee72d")
+			(uuid "a2038614-6eca-4ea3-a878-b81a57d5e05d")
 		)
-		(pin "5"
-			(uuid "82d430c6-ea1a-47c5-9b92-67616d6cc8b5")
+		(pin "2"
+			(uuid "515fb060-eb90-45f7-8b9d-e2ffce4c751b")
 		)
 		(instances
 			(project "wind-turbine-PCB"
 				(path "/270e8b21-1c0c-4b8e-8f63-2eef9a58de7c/6cf664df-b8af-4c2c-bd8c-7017bfa2d676"
-					(reference "U9")
+					(reference "R_{fdbk}")
 					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "000-op-amp-immo:LM358_SMD")
-		(at 241.3 55.88 0)
-		(mirror x)
-		(unit 2)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "020477af-d984-458c-9872-3b929e87431c")
-		(property "Reference" "U9"
-			(at 242.062 47.498 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "LM358_SMD"
-			(at 244.856 50.546 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
-			(at 241.3 55.88 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/lm2904-n.pdf"
-			(at 241.3 55.88 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Low-Power, Dual Operational Amplifiers, DIP-8/SOIC-8/TO-99-8"
-			(at 241.3 55.88 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "MFN" "LM358DR"
-			(at 241.3 55.88 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "JLCpart" "C5423"
-			(at 241.3 55.88 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "RSpart" ""
-			(at 241.3 55.88 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "supplier" "https://jlcpcb.com/partdetail/TexasInstruments-LM358DR/C5423"
-			(at 241.3 55.88 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "cost" "0.0490"
-			(at 241.3 55.88 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "8"
-			(uuid "925cb013-b6f2-4f8d-aed9-95bfaae9ebfa")
-		)
-		(pin "2"
-			(uuid "bb22123b-1387-4821-abc6-8b91692a7b42")
-		)
-		(pin "6"
-			(uuid "0200cb64-1cbc-4fa9-91f6-5b621da41a29")
-		)
-		(pin "4"
-			(uuid "c64cbe54-8b5d-4326-a02e-730bed2de695")
-		)
-		(pin "3"
-			(uuid "d522f105-1079-42c6-9ae7-fafe4be9e8d6")
-		)
-		(pin "7"
-			(uuid "e0b8dff2-20c8-4699-b00e-5d7062a01360")
-		)
-		(pin "1"
-			(uuid "5b4b7b35-b021-4493-92bc-bece6b1ee72e")
-		)
-		(pin "5"
-			(uuid "82d430c6-ea1a-47c5-9b92-67616d6cc8b6")
-		)
-		(instances
-			(project "wind-turbine-PCB"
-				(path "/270e8b21-1c0c-4b8e-8f63-2eef9a58de7c/6cf664df-b8af-4c2c-bd8c-7017bfa2d676"
-					(reference "U9")
-					(unit 2)
 				)
 			)
 		)
@@ -5625,7 +6062,7 @@
 	)
 	(symbol
 		(lib_id "Connector:TestPoint_Probe")
-		(at 146.05 91.44 0)
+		(at 157.48 91.44 0)
 		(mirror y)
 		(unit 1)
 		(exclude_from_sim no)
@@ -5634,7 +6071,7 @@
 		(dnp no)
 		(uuid "137fbc92-ef82-4f07-8a6a-0d746864a14a")
 		(property "Reference" "TP4"
-			(at 146.812 88.646 0)
+			(at 158.242 88.646 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5643,7 +6080,7 @@
 			)
 		)
 		(property "Value" "comp-pulse"
-			(at 146.812 91.186 0)
+			(at 158.242 91.186 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5652,7 +6089,7 @@
 			)
 		)
 		(property "Footprint" "TestPoint:TestPoint_Bridge_Pitch3.81mm_Drill1.3mm"
-			(at 140.97 91.44 0)
+			(at 152.4 91.44 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5661,7 +6098,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 140.97 91.44 0)
+			(at 152.4 91.44 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5670,7 +6107,7 @@
 			)
 		)
 		(property "Description" "test point (alternative probe-style design)"
-			(at 146.05 91.44 0)
+			(at 157.48 91.44 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6150,6 +6587,75 @@
 		)
 	)
 	(symbol
+		(lib_id "000_Capacitor_Film_Immo:cap_film_0805")
+		(at 270.51 146.05 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "169a356f-730d-4c05-8acf-9123fb1e15f4")
+		(property "Reference" "C7"
+			(at 267.716 144.018 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100n"
+			(at 265.43 148.082 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
+			(at 271.78 156.21 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 270.51 146.05 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 270.51 146.05 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "866cade0-c1ab-49b7-bd81-2bfd1bab966b")
+		)
+		(pin "2"
+			(uuid "c0808107-5d33-4ee5-a9f0-48c93bff4e34")
+		)
+		(instances
+			(project "wind-turbine-PCB"
+				(path "/270e8b21-1c0c-4b8e-8f63-2eef9a58de7c/6cf664df-b8af-4c2c-bd8c-7017bfa2d676"
+					(reference "C7")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "000_inductors_immo:3-phase-generator")
 		(at 41.91 179.07 0)
 		(unit 1)
@@ -6407,7 +6913,7 @@
 				)
 			)
 		)
-		(property "Value" "860k"
+		(property "Value" "680k"
 			(at 100.33 33.02 0)
 			(effects
 				(font
@@ -6453,6 +6959,92 @@
 				(path "/270e8b21-1c0c-4b8e-8f63-2eef9a58de7c/6cf664df-b8af-4c2c-bd8c-7017bfa2d676"
 					(reference "R40")
 					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Comparator:LM393")
+		(at 170.18 146.05 0)
+		(unit 2)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "20055088-b4cb-4c79-8236-8d46323bface")
+		(property "Reference" "U10"
+			(at 170.18 135.89 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "LM393"
+			(at 170.18 138.43 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
+			(at 170.18 146.05 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/lm393.pdf"
+			(at 170.18 146.05 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Low-Power, Low-Offset Voltage, Dual Comparators, DIP-8/SOIC-8/TO-99-8"
+			(at 170.18 146.05 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "4"
+			(uuid "d741fbf3-8f5d-4cd0-8c80-6e35361ffe73")
+		)
+		(pin "6"
+			(uuid "916c40ee-0739-4704-8953-6bfc809dc882")
+		)
+		(pin "7"
+			(uuid "672e3e2b-1d8a-4c3f-8da3-374f64d7ecff")
+		)
+		(pin "3"
+			(uuid "a33fc155-b39d-4f32-a206-0336a081508a")
+		)
+		(pin "8"
+			(uuid "22a6f4c2-96e3-4c19-b5df-b6b8a54619e6")
+		)
+		(pin "2"
+			(uuid "fd0d362f-39c3-46fa-a849-6a1029a741ca")
+		)
+		(pin "1"
+			(uuid "1f42d84c-eee9-4255-ba7f-bb9e00dc259e")
+		)
+		(pin "5"
+			(uuid "568fd5f4-5388-489d-8d05-7970475eb05a")
+		)
+		(instances
+			(project ""
+				(path "/270e8b21-1c0c-4b8e-8f63-2eef9a58de7c/6cf664df-b8af-4c2c-bd8c-7017bfa2d676"
+					(reference "U10")
+					(unit 2)
 				)
 			)
 		)
@@ -6519,6 +7111,94 @@
 				(path "/270e8b21-1c0c-4b8e-8f63-2eef9a58de7c/6cf664df-b8af-4c2c-bd8c-7017bfa2d676"
 					(reference "JP13")
 					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Comparator:LM393")
+		(at 276.86 146.05 0)
+		(unit 3)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "2653a74a-867c-4eb0-9bd3-2b27a29fca5c")
+		(property "Reference" "U10"
+			(at 275.59 144.7799 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "LM393"
+			(at 275.59 147.3199 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
+			(at 276.86 146.05 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/lm393.pdf"
+			(at 276.86 146.05 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Low-Power, Low-Offset Voltage, Dual Comparators, DIP-8/SOIC-8/TO-99-8"
+			(at 276.86 146.05 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "4"
+			(uuid "d741fbf3-8f5d-4cd0-8c80-6e35361ffe73")
+		)
+		(pin "6"
+			(uuid "916c40ee-0739-4704-8953-6bfc809dc882")
+		)
+		(pin "7"
+			(uuid "672e3e2b-1d8a-4c3f-8da3-374f64d7ecff")
+		)
+		(pin "3"
+			(uuid "a33fc155-b39d-4f32-a206-0336a081508a")
+		)
+		(pin "8"
+			(uuid "22a6f4c2-96e3-4c19-b5df-b6b8a54619e6")
+		)
+		(pin "2"
+			(uuid "fd0d362f-39c3-46fa-a849-6a1029a741ca")
+		)
+		(pin "1"
+			(uuid "1f42d84c-eee9-4255-ba7f-bb9e00dc259e")
+		)
+		(pin "5"
+			(uuid "568fd5f4-5388-489d-8d05-7970475eb05a")
+		)
+		(instances
+			(project ""
+				(path "/270e8b21-1c0c-4b8e-8f63-2eef9a58de7c/6cf664df-b8af-4c2c-bd8c-7017bfa2d676"
+					(reference "U10")
+					(unit 3)
 				)
 			)
 		)
@@ -6681,6 +7361,137 @@
 		)
 	)
 	(symbol
+		(lib_id "000-op-amp-immo:LM358_SMD")
+		(at 196.85 144.78 0)
+		(mirror x)
+		(unit 2)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "3073bc24-1fb4-46d3-84aa-fea52f7ba359")
+		(property "Reference" "U9"
+			(at 200.406 150.114 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "LM358_SMD"
+			(at 199.898 153.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
+			(at 196.85 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/lm2904-n.pdf"
+			(at 196.85 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Low-Power, Dual Operational Amplifiers, DIP-8/SOIC-8/TO-99-8"
+			(at 196.85 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MFN" "LM358DR"
+			(at 196.85 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "JLCpart" "C5423"
+			(at 196.85 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "RSpart" ""
+			(at 196.85 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "supplier" "https://jlcpcb.com/partdetail/TexasInstruments-LM358DR/C5423"
+			(at 196.85 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "cost" "0.0490"
+			(at 196.85 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "8"
+			(uuid "925cb013-b6f2-4f8d-aed9-95bfaae9ebfa")
+		)
+		(pin "2"
+			(uuid "bb22123b-1387-4821-abc6-8b91692a7b42")
+		)
+		(pin "6"
+			(uuid "df9748c4-095d-475b-9f67-9fbf68cde25c")
+		)
+		(pin "4"
+			(uuid "c64cbe54-8b5d-4326-a02e-730bed2de695")
+		)
+		(pin "3"
+			(uuid "d522f105-1079-42c6-9ae7-fafe4be9e8d6")
+		)
+		(pin "7"
+			(uuid "cf81ff7a-1a71-48f0-aa31-886c502349fe")
+		)
+		(pin "1"
+			(uuid "5b4b7b35-b021-4493-92bc-bece6b1ee72e")
+		)
+		(pin "5"
+			(uuid "62818cf7-afa1-4755-8a3e-984e10ed9e92")
+		)
+		(instances
+			(project "wind-turbine-PCB"
+				(path "/270e8b21-1c0c-4b8e-8f63-2eef9a58de7c/6cf664df-b8af-4c2c-bd8c-7017bfa2d676"
+					(reference "U9")
+					(unit 2)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Jumper:SolderJumper_2_Open")
 		(at 60.96 180.34 90)
 		(unit 1)
@@ -6808,6 +7619,136 @@
 			(project "wind-turbine-PCB"
 				(path "/270e8b21-1c0c-4b8e-8f63-2eef9a58de7c/6cf664df-b8af-4c2c-bd8c-7017bfa2d676"
 					(reference "TP2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "000-op-amp-immo:LM358_SMD")
+		(at 241.3 55.88 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "3aee928e-fd5e-43e6-a7e1-135f8c55d7ca")
+		(property "Reference" "U9"
+			(at 239.522 48.768 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "LM358_SMD"
+			(at 243.332 50.546 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
+			(at 241.3 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/lm2904-n.pdf"
+			(at 241.3 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Low-Power, Dual Operational Amplifiers, DIP-8/SOIC-8/TO-99-8"
+			(at 241.3 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "MFN" "LM358DR"
+			(at 241.3 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "JLCpart" "C5423"
+			(at 241.3 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "RSpart" ""
+			(at 241.3 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "supplier" "https://jlcpcb.com/partdetail/TexasInstruments-LM358DR/C5423"
+			(at 241.3 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "cost" "0.0490"
+			(at 241.3 55.88 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "8"
+			(uuid "925cb013-b6f2-4f8d-aed9-95bfaae9ebf9")
+		)
+		(pin "2"
+			(uuid "d4476228-34ab-432f-9e22-69437b7c145f")
+		)
+		(pin "6"
+			(uuid "0200cb64-1cbc-4fa9-91f6-5b621da41a28")
+		)
+		(pin "4"
+			(uuid "c64cbe54-8b5d-4326-a02e-730bed2de694")
+		)
+		(pin "3"
+			(uuid "e5866633-ba19-4309-b079-fd35c6d7e706")
+		)
+		(pin "7"
+			(uuid "e0b8dff2-20c8-4699-b00e-5d7062a0135f")
+		)
+		(pin "1"
+			(uuid "4207a016-0439-405c-b72c-ee14556fdbbb")
+		)
+		(pin "5"
+			(uuid "82d430c6-ea1a-47c5-9b92-67616d6cc8b5")
+		)
+		(instances
+			(project "wind-turbine-PCB"
+				(path "/270e8b21-1c0c-4b8e-8f63-2eef9a58de7c/6cf664df-b8af-4c2c-bd8c-7017bfa2d676"
+					(reference "U9")
 					(unit 1)
 				)
 			)
@@ -7242,6 +8183,92 @@
 		)
 	)
 	(symbol
+		(lib_id "Comparator:LM393")
+		(at 134.62 93.98 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(uuid "69d3bdfb-9db6-40ef-8978-bb2266254252")
+		(property "Reference" "U10"
+			(at 134.62 83.82 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "LM393"
+			(at 134.62 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
+			(at 134.62 93.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/lm393.pdf"
+			(at 134.62 93.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Low-Power, Low-Offset Voltage, Dual Comparators, DIP-8/SOIC-8/TO-99-8"
+			(at 134.62 93.98 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "4"
+			(uuid "d741fbf3-8f5d-4cd0-8c80-6e35361ffe73")
+		)
+		(pin "6"
+			(uuid "916c40ee-0739-4704-8953-6bfc809dc882")
+		)
+		(pin "7"
+			(uuid "672e3e2b-1d8a-4c3f-8da3-374f64d7ecff")
+		)
+		(pin "3"
+			(uuid "a33fc155-b39d-4f32-a206-0336a081508a")
+		)
+		(pin "8"
+			(uuid "22a6f4c2-96e3-4c19-b5df-b6b8a54619e6")
+		)
+		(pin "2"
+			(uuid "fd0d362f-39c3-46fa-a849-6a1029a741ca")
+		)
+		(pin "1"
+			(uuid "1f42d84c-eee9-4255-ba7f-bb9e00dc259e")
+		)
+		(pin "5"
+			(uuid "568fd5f4-5388-489d-8d05-7970475eb05a")
+		)
+		(instances
+			(project ""
+				(path "/270e8b21-1c0c-4b8e-8f63-2eef9a58de7c/6cf664df-b8af-4c2c-bd8c-7017bfa2d676"
+					(reference "U10")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "000_Resistors_Immo:Resistor_0805")
 		(at 193.04 88.9 90)
 		(unit 1)
@@ -7635,6 +8662,73 @@
 			(project "wind-turbine-PCB"
 				(path "/270e8b21-1c0c-4b8e-8f63-2eef9a58de7c/6cf664df-b8af-4c2c-bd8c-7017bfa2d676"
 					(reference "J17")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "000_Resistors_Immo:Resistor_0805")
+		(at 147.32 86.36 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "83ec0265-2baf-4c99-9320-4ff63aceaf8d")
+		(property "Reference" "R45"
+			(at 144.018 85.344 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 144.018 87.376 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+			(at 149.098 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 147.32 86.36 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 147.32 86.36 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "10bc9fa9-38b7-4e04-959b-73ead0c71d93")
+		)
+		(pin "2"
+			(uuid "e60cfa56-bcb9-4dc7-8213-51eb4ced84a6")
+		)
+		(instances
+			(project "wind-turbine-PCB"
+				(path "/270e8b21-1c0c-4b8e-8f63-2eef9a58de7c/6cf664df-b8af-4c2c-bd8c-7017bfa2d676"
+					(reference "R45")
 					(unit 1)
 				)
 			)
@@ -8791,6 +9885,73 @@
 			(project "wind-turbine-PCB"
 				(path "/270e8b21-1c0c-4b8e-8f63-2eef9a58de7c/6cf664df-b8af-4c2c-bd8c-7017bfa2d676"
 					(reference "R_{filter}1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "000_Resistors_Immo:Resistor_0805")
+		(at 121.92 85.09 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e0d9621f-08c6-460b-a3a8-6e27ab8a8cc9")
+		(property "Reference" "R38"
+			(at 118.618 84.074 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "330r"
+			(at 118.618 86.106 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+			(at 123.698 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 121.92 85.09 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 121.92 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "25f24c91-86d4-4fc1-bbc4-27897ae68bc3")
+		)
+		(pin "2"
+			(uuid "37dfa9d6-49f5-4231-ab76-dc1df06627fc")
+		)
+		(instances
+			(project "wind-turbine-PCB"
+				(path "/270e8b21-1c0c-4b8e-8f63-2eef9a58de7c/6cf664df-b8af-4c2c-bd8c-7017bfa2d676"
+					(reference "R38")
 					(unit 1)
 				)
 			)
