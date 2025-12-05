@@ -5,6 +5,8 @@
 
 {"set":"bump"}	//increases motor speed to get turbine going
 
+{"set":"load","to":<bool>}	//true then small load R gets added to circuit, false, then only large R.
+
 // changing the state directly
 {"set":"state","to":"stop"}
 {"set":"state","to":"standby"}

@@ -114,10 +114,12 @@ float voltages[NUM_SAMPLES];                      //the sampled voltages as an a
 //float times[NUM_SAMPLES];                      // times when sampled voltages taaken
 float Vrms = 0.00;
 float Vpeak = 0.00;
-const float V_DIODE_FORWARD = 0.5;                //voltage drop across 1 diode in half bridge rectifier
-const float BLDC_GENERATOR_KV = 1350;                 //rpm/V
-const float V_NOISE_RANGE = 0.02;                 // value below which is considered electrical noise only and the measured V is still 0
-const float V_PEAK_MIN = 0.05;                     //small peaks may be present in the noise background when measuring 0 volts, these need to be ignored
+float Vavg = 0.00;                                
+//const float V_DIODE_FORWARD = 0.5;                //voltage drop across 1 diode in half bridge rectifier
+const float GENERATOR_KV = 6600;                 //rpm/V, TEMP VALUE FOR THE TEST MOTOR - NEED TO UPDATE FOR CORRECT MOTOR
+const float AMPLIFIER_GAIN = 6.0;               // gain of the op-amp, SPECIFIED BY ELECTRONICS
+//const float V_NOISE_RANGE = 0.02;                 // value below which is considered electrical noise only and the measured V is still 0
+//const float V_PEAK_MIN = 0.05;                     //small peaks may be present in the noise background when measuring 0 volts, these need to be ignored
 
 // led indicators
 #define LED_LOW_PIN 10
@@ -127,6 +129,12 @@ const float LED_LOW_VAL = 0.5;
 const float LED_MED_VAL = 1.0;
 const float LED_HIGH_VAL = 1.5;
 
+// switching load state
+// for controlling the transistor to switch on/off the small load resistor R
+// NOT IMPLEMENTED IN ELECTRONICS YET
+#define LOAD_SWITCH 8
+bool shouldSwitchLoad = false;
+bool switchLoadTo = false;    //true -> small R connected into circuit, false -> small R disconnected, only large R left.
 
 /**
  * Defines the valid states for the state machine
@@ -144,7 +152,8 @@ typedef enum
   STATE_STOP = 7,
   STATE_BUMP = 8,            //large increase in wind speed to get turbine moving
   STATE_SAMPLE_VOLTAGE = 9,            //blocking state that collects a sample of analog voltage measurements
-  STATE_SET_INDICATORS = 10
+  STATE_SET_INDICATORS = 10,
+  STATE_SWITCH_LOAD = 11          //NOT IMPLEMENTED
   
 } StateType;
 
@@ -161,6 +170,7 @@ void Sm_State_Stop(void);
 void Sm_State_Bump(void);
 void Sm_State_Sample_Voltage(void);
 void Sm_State_Set_Indicators(void);
+void Sm_State_Switch_Load(void);
 
 
 StateType readSerialJSON(StateType); //has to come after type definition
@@ -192,10 +202,11 @@ StateMachineType StateMachine[] =
   {STATE_BUMP, Sm_State_Bump},
   {STATE_SAMPLE_VOLTAGE, Sm_State_Sample_Voltage},
   {STATE_SET_INDICATORS, Sm_State_Set_Indicators},
+  {STATE_SWITCH_LOAD, Sm_State_Switch_Load},
 
 };
  
-int NUM_STATES = 11;
+int NUM_STATES = 12;
 
 /**
  * Stores the current state of the state machine
@@ -252,6 +263,9 @@ void Sm_State_Setup(void){
   esc.attach(ESC_PIN, ESC_MIN_PULSE_WIDTH, ESC_MAX_PULSE_WIDTH);
   esc.write(0);
 
+  pinMode(LOAD_SWITCH, OUTPUT);
+  digitalWrite(LOAD_SWITCH, LOW);
+
   yawServo.attach(YAW_PIN, MIN_SERVO_PULSE_WIDTH, MAX_SERVO_PULSE_WIDTH);
   pitchServo.attach(PITCH_PIN, MIN_SERVO_PULSE_WIDTH, MAX_SERVO_PULSE_WIDTH);
 
@@ -274,6 +288,10 @@ void Sm_State_Setup(void){
     air_speeds[i] = 0.0;
   }
 
+  /*
+  IN DEVELOPMENT WHERE PITOT TUBE IS NOT CONNECTED THEN COMMENT OUT BETWEEN HERE =====
+  */
+
   Wire.begin();
   Wire.setClock(400000);
   /* 
@@ -284,6 +302,10 @@ void Sm_State_Setup(void){
   if (!pres.Begin()) {
     Serial.println("{\"error\":\"cannot read from pitot tube\"}");
   }
+
+  /*
+  ===== AND HERE
+  */
   
    SmState = STATE_CONTROLLER;
   
@@ -333,6 +355,11 @@ void Sm_State_Controller(void){
       Sm_State_Bump();
     }
 
+    if(shouldSwitchLoad){
+      Sm_State_Switch_Load();
+      shouldSwitchLoad = false;
+    }
+
     previousControlTime = millis();
   }
 
@@ -351,12 +378,14 @@ void Sm_State_Controller(void){
     //first, calculate appropriate voltage values from the sampled voltage data and set global variables that will be reported
     //Vrms = RMS(voltages, NUM_SAMPLES);
     //float Vmax = Maximum(voltages, NUM_SAMPLES);    //get measured maximum voltage
-    float Vmax = GetAveragePeak(voltages, NUM_SAMPLES); //rather than using the absolute max voltage measured, find an average of the peaks as they periodically fluctuate over a rotation
-    if(Vmax > V_NOISE_RANGE){
-      Vpeak = Vmax + V_DIODE_FORWARD;               //total generated voltage, including the drop across diodes
-    } else{
-      Vpeak = 0.00;                                 // else we are not outside the noise range so set Vpeak to 0.
-    }
+    // float Vmax = GetAveragePeak(voltages, NUM_SAMPLES); //rather than using the absolute max voltage measured, find an average of the peaks as they periodically fluctuate over a rotation
+    // if(Vmax > V_NOISE_RANGE){
+    //   Vpeak = Vmax + V_DIODE_FORWARD;               //total generated voltage, including the drop across diodes
+    // } else{
+    //   Vpeak = 0.00;                                 // else we are not outside the noise range so set Vpeak to 0.
+    // }
+
+    Vavg = Average(voltages, NUM_SAMPLES);
     
 
     //then report
@@ -495,24 +524,38 @@ void Sm_State_Sample_Voltage(void){
 //TRANSITION: STATE_SET_INDICATORS -> STATE_CONTROLLER
 void Sm_State_Set_Indicators(void){
 
-  if(Vpeak >= LED_LOW_VAL){
+  if(Vavg >= LED_LOW_VAL){
     digitalWrite(LED_LOW_PIN, HIGH);
   } else {
     digitalWrite(LED_LOW_PIN, LOW);
   }
 
-  if(Vpeak >= LED_MED_VAL){
+  if(Vavg >= LED_MED_VAL){
     digitalWrite(LED_MED_PIN, HIGH);
   } else {
     digitalWrite(LED_MED_PIN, LOW);
   }
 
-  if(Vpeak >= LED_HIGH_VAL){
+  if(Vavg >= LED_HIGH_VAL){
     digitalWrite(LED_HIGH_PIN, HIGH);
   } else {
     digitalWrite(LED_HIGH_PIN, LOW);
   }
   
+   SmState = STATE_CONTROLLER;
+  
+}
+
+//+++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++ STATE_SWITCH_LOAD ++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
+//TRANSITION: STATE_SWITCH_LOAD -> STATE_CONTROLLER
+void Sm_State_Switch_Load(void){
+
+  if(switchLoadTo){
+    digitalWrite(LOAD_SWITCH, HIGH);
+  } else{
+    digitalWrite(LOAD_SWITCH, LOW);
+  }
+
    SmState = STATE_CONTROLLER;
   
 }
@@ -601,6 +644,13 @@ StateType readSerialJSON(StateType SmState){
           Serial.println("{\"error\":\"outside speed range for motor\"}");
         }
   } 
+  else if(strcmp(set, "load")==0)
+    {
+        bool new_load = doc["to"];
+        
+        switchLoadTo = new_load;
+        shouldSwitchLoad = true;
+  } 
   else if(strcmp(set, "bump")==0)
     {
         shouldBump = true;
@@ -676,6 +726,8 @@ void report(){
   Serial.print(shouldPitchUpdate);
   Serial.print(",\"yawUpdating\":");
   Serial.print(shouldYawUpdate);
+  Serial.print(",\"loadOn\":");
+  Serial.print(switchLoadTo);
   Serial.print(",\"airspeed\":");
   Serial.print(current_air_speed);
   Serial.print(",\"avgAirspeed\":");
@@ -684,8 +736,10 @@ void report(){
   // Serial.print(Vrms);                            //Vpeak has been set globally before this report
   Serial.print(",\"voltage_peak\":");
   Serial.print(Vpeak);                            //Vpeak has been set globally before this report
+  Serial.print(",\"voltage_avg\":");
+  Serial.print(Vavg/AMPLIFIER_GAIN);                            //Vpeak has been set globally before this report
   Serial.print(",\"generator_rpm\":");
-  Serial.print(CalculateRPMFromVoltage(Vpeak));   //Vpeak has been set globally before this report
+  Serial.print(CalculateRPMFromVoltage(Vavg/AMPLIFIER_GAIN));   //Vpeak has been set globally before this report
   Serial.print(",\"motor_rpm\":");
   Serial.print(CalculateRPMFromESC(currentSpeed));
 
@@ -695,8 +749,8 @@ void report(){
 
 // Helper functions
 
-float CalculateRPMFromVoltage(float vpeak){
-  return BLDC_GENERATOR_KV*vpeak;
+float CalculateRPMFromVoltage(float voltage){
+  return GENERATOR_KV*voltage;
 }
 
 float CalculateRPMFromESC(float escsignal){
@@ -762,29 +816,38 @@ float Maximum(float values[], int length){
   return max_value;
 }
 
-float GetAveragePeak(float values[], int length){
-  float max_value = 0;
-  float min_value = INFINITY;
-  //the first and final values in the array cannot be checked as peaks, so leave them out
-  for (int i=1; i<length-1;i++){
-    //a value is a peak if the values either side of it are smaller
-    if(values[i-1] <= values[i] && values[i+1] <= values[i]){
-      //if this peak value is larger than the previous maximum peak value
-      if(values[i] > max_value){
-        max_value = values[i];
-      } 
-      //if this peak value is smaller than the previous minimum peak value but larger than a background minimum necessary to be considered a peak
-      else if(values[i] < min_value && values[i] > V_PEAK_MIN){
-        min_value = values[i];
-      }
-    }
+float Average(float values[], int length){
+  float sum = 0;
+  for (int i=0; i<length;i++){
+    sum += values[i];
   }
 
-  if(min_value == INFINITY){
-    return 0.00;
-  } else{
-    return (max_value + min_value)/2;
-  }
+  return sum/length;
+}
+
+// float GetAveragePeak(float values[], int length){
+//   float max_value = 0;
+//   float min_value = INFINITY;
+//   //the first and final values in the array cannot be checked as peaks, so leave them out
+//   for (int i=1; i<length-1;i++){
+//     //a value is a peak if the values either side of it are smaller
+//     if(values[i-1] <= values[i] && values[i+1] <= values[i]){
+//       //if this peak value is larger than the previous maximum peak value
+//       if(values[i] > max_value){
+//         max_value = values[i];
+//       } 
+//       //if this peak value is smaller than the previous minimum peak value but larger than a background minimum necessary to be considered a peak
+//       else if(values[i] < min_value && values[i] > V_PEAK_MIN){
+//         min_value = values[i];
+//       }
+//     }
+//   }
+
+//   if(min_value == INFINITY){
+//     return 0.00;
+//   } else{
+//     return (max_value + min_value)/2;
+//   }
 
   
-}
+// }
