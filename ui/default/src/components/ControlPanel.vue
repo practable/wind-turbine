@@ -300,7 +300,7 @@ export default {
                 let yaw = response.yaw;
                 let speed = response.speed;
                 let pitot_a = response['airspeed'];
-                let voltage = response['voltage_peak'];
+                let voltage = response['voltage_avg'];
                 let fan_rpm = response['motor_rpm'];
                 let turbine_rpm = response['generator_rpm'];
                 if(time != null){
