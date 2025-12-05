@@ -1,4 +1,4 @@
-22894994347306641
+22896816529970953
 000-circuit-protection-immo
 littlefuse-154-nano-block-holster
 Capacitor SMD 0805 (2012 Metric), square (rectangular) end terminal, IPC_7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf, https://docs.google.com/spreadsheets/d/1BsfQQcO9C6DZCsRaXUlFlo91Tg2WpOkGARC1WS5S8t0/edit?usp=sharing), generated with kicad-footprint-generator
@@ -1231,6 +1231,13 @@ aviation-pwr-ESC
 0
 8
 8
+000_Modules_Immo
+aviation-pwr-ESC_24v
+
+
+0
+7
+7
 000_Modules_Immo
 credit-card-screws
 

@@ -4581,7 +4581,7 @@
 				)
 			)
 			(property "Footprint" "000_mechanical_immo:MountingHole_3.2mm_M3_Pad_Via"
-				(at 0 0 0)
+				(at -0.254 -3.302 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -4599,7 +4599,7 @@
 				)
 			)
 			(property "Description" "Mounting Hole without connection"
-				(at 0 0 0)
+				(at 0 -4.064 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -4638,6 +4638,26 @@
 					)
 				)
 			)
+			(symbol "MountingHole_1_0"
+				(pin passive line
+					(at -2.54 0 0)
+					(length 2.54)
+					(name "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
 			(embedded_fonts no)
 		)
 		(symbol "000_Modules_Immo:24v-aviation-power-esc"
@@ -4652,7 +4672,7 @@
 					)
 				)
 			)
-			(property "Value" "aviation-power-esc"
+			(property "Value" "24v-aviation-power-esc"
 				(at 1.27 7.62 0)
 				(effects
 					(font
@@ -4660,7 +4680,7 @@
 					)
 				)
 			)
-			(property "Footprint" "000_Modules_Immo:aviation-pwr-ESC"
+			(property "Footprint" "000_Modules_Immo:aviation-pwr-ESC_24v"
 				(at 0 6.096 0)
 				(effects
 					(font
@@ -8569,12 +8589,6 @@
 		(uuid "39a4a2b4-7790-46db-a769-f63d759b88dc")
 	)
 	(junction
-		(at 231.14 261.62)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "3ac5c86c-5925-46a6-aee7-abdde124a715")
-	)
-	(junction
 		(at 179.07 50.8)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -8635,10 +8649,22 @@
 		(uuid "750efc09-2f64-4a9c-a7bc-e92b9b4150bd")
 	)
 	(junction
+		(at 231.14 254)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "7ab80ac4-910d-43d1-8ca2-190e89597e8e")
+	)
+	(junction
 		(at 334.01 243.84)
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "822ca2a1-7ccf-4b80-a397-8134bfdf68cc")
+	)
+	(junction
+		(at 93.98 44.45)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "8aaee5e3-0498-49b9-9f70-f5920797e9a8")
 	)
 	(junction
 		(at 59.69 127)
@@ -8651,12 +8677,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "8dc173cf-bce4-44c1-9119-30bc60702028")
-	)
-	(junction
-		(at 231.14 269.24)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "92ce4ace-5f34-43d0-9777-2090123f0922")
 	)
 	(junction
 		(at 199.39 58.42)
@@ -8681,6 +8701,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "9dab896d-7ced-401c-9af1-0f3fa367a061")
+	)
+	(junction
+		(at 73.66 278.13)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "a0775878-0737-4240-ae71-1362e5f64807")
 	)
 	(junction
 		(at 93.98 36.83)
@@ -8743,10 +8769,16 @@
 		(uuid "c01f2d9e-fcf5-4587-a2a5-e03617963276")
 	)
 	(junction
-		(at 231.14 254)
+		(at 231.14 269.24)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "d205b7bf-ee38-4207-8b49-30d502dc604d")
+		(uuid "c14c783c-9dc0-4810-8253-4147ce56fdfa")
+	)
+	(junction
+		(at 231.14 261.62)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "ce653881-0b68-4a41-bf58-40544f9ebe38")
 	)
 	(junction
 		(at 334.01 238.76)
@@ -8789,6 +8821,22 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "f6a41fba-c3bd-4161-8b7b-9b04b4bf32bd")
+	)
+	(no_connect
+		(at 176.53 273.05)
+		(uuid "24e0883b-7892-4eb1-a25f-e51ce004b602")
+	)
+	(no_connect
+		(at 158.75 273.05)
+		(uuid "8c9ba677-8d60-43ad-9795-0b8464326c9b")
+	)
+	(no_connect
+		(at 158.75 267.97)
+		(uuid "9a3f8049-9962-49d2-8675-92188636618b")
+	)
+	(no_connect
+		(at 176.53 267.97)
+		(uuid "cd7af81d-5117-41bf-b67b-0528de186cf4")
 	)
 	(wire
 		(pts
@@ -8839,6 +8887,16 @@
 			(type default)
 		)
 		(uuid "03302014-6fd0-4131-b1e5-1727f9b056f9")
+	)
+	(wire
+		(pts
+			(xy 261.62 254) (xy 266.7 254)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "03998306-b9dc-4569-a544-d81c86c574ee")
 	)
 	(wire
 		(pts
@@ -8939,6 +8997,16 @@
 			(type default)
 		)
 		(uuid "0917c854-e351-442e-8414-55c1cffe19ea")
+	)
+	(wire
+		(pts
+			(xy 231.14 254) (xy 231.14 261.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0a10902a-8ef8-4c81-8ab0-d8420b1671fc")
 	)
 	(wire
 		(pts
@@ -9052,16 +9120,6 @@
 	)
 	(wire
 		(pts
-			(xy 73.66 275.59) (xy 73.66 278.13)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1237be0a-e7ac-4497-8722-16d658375079")
-	)
-	(wire
-		(pts
 			(xy 226.06 171.45) (xy 228.6 171.45)
 		)
 		(stroke
@@ -9172,16 +9230,6 @@
 	)
 	(wire
 		(pts
-			(xy 245.11 254) (xy 254 254)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "1de6e49c-4481-4da0-8b68-3de561e5e065")
-	)
-	(wire
-		(pts
 			(xy 29.21 113.03) (xy 39.37 113.03)
 		)
 		(stroke
@@ -9262,16 +9310,6 @@
 	)
 	(wire
 		(pts
-			(xy 245.11 269.24) (xy 254 269.24)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "28c58c46-b990-4b20-8381-6794e1acfcb2")
-	)
-	(wire
-		(pts
 			(xy 59.69 158.75) (xy 66.04 158.75)
 		)
 		(stroke
@@ -9279,6 +9317,16 @@
 			(type default)
 		)
 		(uuid "298dc790-ac0d-4960-929c-fb450018278d")
+	)
+	(wire
+		(pts
+			(xy 261.62 246.38) (xy 266.7 246.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2a57186d-e4de-4284-a627-5fe88133fe89")
 	)
 	(wire
 		(pts
@@ -9402,6 +9450,16 @@
 	)
 	(wire
 		(pts
+			(xy 93.98 44.45) (xy 93.98 49.53)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3c2f9584-ec81-45aa-8d75-482d1cba636d")
+	)
+	(wire
+		(pts
 			(xy 205.74 147.32) (xy 213.36 147.32)
 		)
 		(stroke
@@ -9459,6 +9517,16 @@
 			(type default)
 		)
 		(uuid "42fa27ec-038a-4bbb-acc9-e508b709759a")
+	)
+	(wire
+		(pts
+			(xy 231.14 261.62) (xy 231.14 269.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "43da4059-2f63-4155-b6bb-bbcf01becf2a")
 	)
 	(wire
 		(pts
@@ -9562,6 +9630,16 @@
 	)
 	(wire
 		(pts
+			(xy 73.66 270.51) (xy 73.66 278.13)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "519779cc-7d41-4de5-a82b-02ac928292e0")
+	)
+	(wire
+		(pts
 			(xy 199.39 58.42) (xy 205.74 58.42)
 		)
 		(stroke
@@ -9642,13 +9720,13 @@
 	)
 	(wire
 		(pts
-			(xy 261.62 246.38) (xy 266.7 246.38)
+			(xy 248.92 269.24) (xy 254 269.24)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "57a43294-a6a5-4915-b6b3-170e785bfd2f")
+		(uuid "57ae4c80-a281-476d-b4fc-386e3a26cad8")
 	)
 	(wire
 		(pts
@@ -9699,6 +9777,16 @@
 			(type default)
 		)
 		(uuid "5a622f9d-f987-4f9a-be8e-5ce0927bfbf3")
+	)
+	(wire
+		(pts
+			(xy 248.92 246.38) (xy 254 246.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5abd1ef2-0169-4325-99e9-a57ef0407ffc")
 	)
 	(wire
 		(pts
@@ -9782,6 +9870,16 @@
 	)
 	(wire
 		(pts
+			(xy 248.92 261.62) (xy 254 261.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "639e4c1b-8470-439f-b27c-b4af8fe27390")
+	)
+	(wire
+		(pts
 			(xy 199.39 72.39) (xy 199.39 69.85)
 		)
 		(stroke
@@ -9839,6 +9937,16 @@
 			(type default)
 		)
 		(uuid "68c10fe7-ee5f-4fcc-bbf9-98872e5aab25")
+	)
+	(wire
+		(pts
+			(xy 231.14 261.62) (xy 241.3 261.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "691b3068-b0ee-4ff1-a634-4e087ec99316")
 	)
 	(wire
 		(pts
@@ -9972,16 +10080,6 @@
 	)
 	(wire
 		(pts
-			(xy 231.14 246.38) (xy 237.49 246.38)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "78901494-4d8b-4393-9082-40d8fed4b297")
-	)
-	(wire
-		(pts
 			(xy 35.56 81.28) (xy 36.83 81.28)
 		)
 		(stroke
@@ -10009,6 +10107,16 @@
 			(type default)
 		)
 		(uuid "7b0da3a4-c428-42ff-bb39-5c09aaef251a")
+	)
+	(wire
+		(pts
+			(xy 231.14 246.38) (xy 241.3 246.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7b8a4cef-68d7-46c8-8833-9abf94e8cc94")
 	)
 	(wire
 		(pts
@@ -10052,6 +10160,16 @@
 	)
 	(wire
 		(pts
+			(xy 91.44 44.45) (xy 93.98 44.45)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7e267846-ff6a-46d1-849e-d094ff771bf2")
+	)
+	(wire
+		(pts
 			(xy 307.34 24.13) (xy 307.34 31.75)
 		)
 		(stroke
@@ -10059,16 +10177,6 @@
 			(type default)
 		)
 		(uuid "7e5dc573-0dc4-4b00-826f-e7b42c11b26c")
-	)
-	(wire
-		(pts
-			(xy 73.66 270.51) (xy 73.66 273.05)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7e644bc9-ac8a-454c-b989-15d56125782a")
 	)
 	(wire
 		(pts
@@ -10102,6 +10210,26 @@
 	)
 	(wire
 		(pts
+			(xy 73.66 278.13) (xy 73.66 280.67)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "80826f6f-444c-4430-9502-cc1d3a4afc5a")
+	)
+	(wire
+		(pts
+			(xy 93.98 36.83) (xy 93.98 40.64)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "80bbc709-9841-4a9d-bc71-10a678030b1c")
+	)
+	(wire
+		(pts
 			(xy 312.42 38.1) (xy 312.42 116.84)
 		)
 		(stroke
@@ -10109,16 +10237,6 @@
 			(type default)
 		)
 		(uuid "813ae017-9484-4342-94bd-b22225c6918a")
-	)
-	(wire
-		(pts
-			(xy 261.62 269.24) (xy 266.7 269.24)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8314ebe0-fd40-49e4-bef5-7f99e1eb7c84")
 	)
 	(wire
 		(pts
@@ -10142,16 +10260,6 @@
 	)
 	(wire
 		(pts
-			(xy 231.14 254) (xy 237.49 254)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "853b10df-70a8-41d5-893c-f95cd6a875f8")
-	)
-	(wire
-		(pts
 			(xy 191.77 58.42) (xy 199.39 58.42)
 		)
 		(stroke
@@ -10159,16 +10267,6 @@
 			(type default)
 		)
 		(uuid "85c20a11-ebaa-4ac5-b887-539af932d6ff")
-	)
-	(wire
-		(pts
-			(xy 231.14 246.38) (xy 231.14 254)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "86af63a7-750b-4a82-bc76-89b070c50415")
 	)
 	(wire
 		(pts
@@ -10239,6 +10337,26 @@
 			(type default)
 		)
 		(uuid "8b082b56-1000-4571-9afc-9c837ffb1c0f")
+	)
+	(wire
+		(pts
+			(xy 248.92 254) (xy 254 254)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8b9fdaae-8322-443a-84ab-72c6e196c144")
+	)
+	(wire
+		(pts
+			(xy 231.14 269.24) (xy 241.3 269.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8bbf6b2e-ffe9-47a1-b2fe-1d880797b95a")
 	)
 	(wire
 		(pts
@@ -10442,16 +10560,6 @@
 	)
 	(wire
 		(pts
-			(xy 245.11 261.62) (xy 254 261.62)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9cebd8e1-e31e-4a48-be31-7704a05fca3b")
-	)
-	(wire
-		(pts
 			(xy 342.9 231.14) (xy 340.36 231.14)
 		)
 		(stroke
@@ -10509,6 +10617,16 @@
 			(type default)
 		)
 		(uuid "a395c88f-4e7a-4286-a152-370a223cf9dc")
+	)
+	(wire
+		(pts
+			(xy 261.62 269.24) (xy 266.7 269.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a3d4dad0-7115-4fa2-8f65-ea846c8c0bf0")
 	)
 	(wire
 		(pts
@@ -10642,16 +10760,6 @@
 	)
 	(wire
 		(pts
-			(xy 231.14 269.24) (xy 237.49 269.24)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b0b1c414-79f6-4f7f-ac78-573f5491e38c")
-	)
-	(wire
-		(pts
 			(xy 179.07 69.85) (xy 179.07 67.31)
 		)
 		(stroke
@@ -10712,6 +10820,16 @@
 	)
 	(wire
 		(pts
+			(xy 93.98 43.18) (xy 93.98 44.45)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b62dc80f-4ad6-4580-8ff2-fe579ce18ba4")
+	)
+	(wire
+		(pts
 			(xy 54.61 276.86) (xy 54.61 278.13)
 		)
 		(stroke
@@ -10732,13 +10850,13 @@
 	)
 	(wire
 		(pts
-			(xy 231.14 269.24) (xy 231.14 271.78)
+			(xy 261.62 261.62) (xy 266.7 261.62)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "b8b7ffb6-801a-41b3-84e6-61048483e339")
+		(uuid "b809dc9a-11f3-4cbe-a02c-79180fd81c71")
 	)
 	(wire
 		(pts
@@ -10789,16 +10907,6 @@
 			(type default)
 		)
 		(uuid "bcd5b31e-13d5-41de-9ebf-283b24096302")
-	)
-	(wire
-		(pts
-			(xy 261.62 254) (xy 266.7 254)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "be97bf08-dbf1-4879-9d2f-1a28387b9723")
 	)
 	(wire
 		(pts
@@ -10932,13 +11040,13 @@
 	)
 	(wire
 		(pts
-			(xy 261.62 261.62) (xy 266.7 261.62)
+			(xy 231.14 254) (xy 241.3 254)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "cdd0417c-ab19-4f53-be25-b38f38d39769")
+		(uuid "cd4d05fa-1844-4e1b-95c4-4b7a8059ea6c")
 	)
 	(wire
 		(pts
@@ -11032,6 +11140,16 @@
 	)
 	(wire
 		(pts
+			(xy 54.61 278.13) (xy 73.66 278.13)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d6b50ca3-1f5c-4d4b-9fe8-f8ba886c9bc3")
+	)
+	(wire
+		(pts
 			(xy 199.39 58.42) (xy 199.39 62.23)
 		)
 		(stroke
@@ -11039,16 +11157,6 @@
 			(type default)
 		)
 		(uuid "d9673aaa-8c1e-49d9-98b2-5147bc689a60")
-	)
-	(wire
-		(pts
-			(xy 231.14 261.62) (xy 237.49 261.62)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d9fa6e07-205e-4fc0-8c12-ceec7127de91")
 	)
 	(wire
 		(pts
@@ -11072,7 +11180,7 @@
 	)
 	(wire
 		(pts
-			(xy 231.14 261.62) (xy 231.14 269.24)
+			(xy 231.14 246.38) (xy 231.14 254)
 		)
 		(stroke
 			(width 0)
@@ -11099,16 +11207,6 @@
 			(type default)
 		)
 		(uuid "dfcd66c0-13ff-4b1f-a191-df84412003b8")
-	)
-	(wire
-		(pts
-			(xy 245.11 246.38) (xy 254 246.38)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "dfdabfeb-5a1c-4241-931f-d4946325be59")
 	)
 	(wire
 		(pts
@@ -11139,6 +11237,16 @@
 			(type default)
 		)
 		(uuid "e2d40887-1178-40a6-8b13-aed4cd078775")
+	)
+	(wire
+		(pts
+			(xy 231.14 269.24) (xy 231.14 271.78)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e4df1721-5e18-4ba6-9631-5ad9cfe52d47")
 	)
 	(wire
 		(pts
@@ -11209,26 +11317,6 @@
 			(type default)
 		)
 		(uuid "ea42fb6c-4294-4300-a183-9dd91ad83e46")
-	)
-	(wire
-		(pts
-			(xy 231.14 254) (xy 231.14 261.62)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "eb53af0b-3882-44a3-a5f1-a8cc6dea75e6")
-	)
-	(wire
-		(pts
-			(xy 93.98 36.83) (xy 93.98 49.53)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "eb54d192-6b1f-4e01-846c-d2589f93afd7")
 	)
 	(wire
 		(pts
@@ -12961,7 +13049,7 @@
 	)
 	(symbol
 		(lib_id "000_Diodes_Immo:LED_0805_red")
-		(at 257.81 246.38 0)
+		(at 245.11 246.38 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -12969,15 +13057,15 @@
 		(dnp no)
 		(uuid "09a0702f-11d0-4c98-ac76-aa1f21101261")
 		(property "Reference" "D8"
-			(at 256.032 241.808 0)
+			(at 243.332 241.808 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "LED_0805_red"
-			(at 256.286 243.84 0)
+		(property "Value" "red"
+			(at 243.586 243.84 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12985,7 +13073,7 @@
 			)
 		)
 		(property "Footprint" "Diode_SMD:D_0805_2012Metric_Pad1.15x1.40mm_HandSolder"
-			(at 259.08 254 0)
+			(at 246.38 254 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12994,7 +13082,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 255.27 255.27 0)
+			(at 242.57 255.27 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13003,7 +13091,7 @@
 			)
 		)
 		(property "Description" "Light emitting diode"
-			(at 257.81 246.38 0)
+			(at 245.11 246.38 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13012,7 +13100,7 @@
 			)
 		)
 		(property "MFid" " BL-HUF35A-AV-TRB"
-			(at 257.81 246.38 0)
+			(at 245.11 246.38 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13021,7 +13109,7 @@
 			)
 		)
 		(property "JLCpart" "C94741"
-			(at 257.81 246.38 0)
+			(at 245.11 246.38 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13030,7 +13118,7 @@
 			)
 		)
 		(property "Cost" "0.0227"
-			(at 257.81 246.38 0)
+			(at 245.11 246.38 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -13643,7 +13731,7 @@
 				)
 			)
 		)
-		(property "Footprint" "000_Modules_Immo:aviation-pwr-ESC"
+		(property "Footprint" "000_Modules_Immo:aviation-pwr-ESC_24v"
 			(at 168.91 240.284 0)
 			(effects
 				(font
@@ -14006,7 +14094,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "wind-driver"
+		(property "Value" "Fan Driver"
 			(at 207.01 249.2628 0)
 			(effects
 				(font
@@ -14283,7 +14371,7 @@
 	)
 	(symbol
 		(lib_id "000_Resistors_Immo:1k")
-		(at 241.3 261.62 0)
+		(at 257.81 261.62 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -14291,7 +14379,7 @@
 		(dnp no)
 		(uuid "2ad229a5-a7a5-4b57-a9a9-d7b47944fb78")
 		(property "Reference" "R13"
-			(at 241.3 259.588 0)
+			(at 257.81 259.588 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14299,7 +14387,7 @@
 			)
 		)
 		(property "Value" "1k"
-			(at 241.3 261.62 0)
+			(at 257.81 261.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14307,7 +14395,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
-			(at 241.3 263.398 0)
+			(at 257.81 263.398 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14316,7 +14404,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 241.3 261.62 90)
+			(at 257.81 261.62 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14325,7 +14413,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 241.3 261.62 0)
+			(at 257.81 261.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14334,7 +14422,7 @@
 			)
 		)
 		(property "JLCpart" "C218388"
-			(at 242.57 264.16 0)
+			(at 259.08 264.16 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14343,7 +14431,7 @@
 			)
 		)
 		(property "Cost" "0.0082"
-			(at 241.3 264.16 0)
+			(at 257.81 264.16 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14773,7 +14861,7 @@
 	)
 	(symbol
 		(lib_id "000_Diodes_Immo:LED_0805_Blue")
-		(at 257.81 269.24 0)
+		(at 245.11 269.24 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -14781,15 +14869,15 @@
 		(dnp no)
 		(uuid "3f6a182f-013e-4898-9750-5d29c3df0156")
 		(property "Reference" "D11"
-			(at 256.286 264.16 0)
+			(at 243.586 264.16 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "LED_0805_Blue"
-			(at 256.286 266.7 0)
+		(property "Value" "blu"
+			(at 243.586 266.7 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14797,7 +14885,7 @@
 			)
 		)
 		(property "Footprint" "Diode_SMD:D_0805_2012Metric_Pad1.15x1.40mm_HandSolder"
-			(at 259.08 276.86 0)
+			(at 246.38 276.86 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14806,7 +14894,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 255.27 278.13 0)
+			(at 242.57 278.13 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14815,7 +14903,7 @@
 			)
 		)
 		(property "Description" "Light emitting diode"
-			(at 257.81 269.24 0)
+			(at 245.11 269.24 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14824,7 +14912,7 @@
 			)
 		)
 		(property "JLCpart" "C84259"
-			(at 257.81 269.24 0)
+			(at 245.11 269.24 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14833,7 +14921,7 @@
 			)
 		)
 		(property "Cost" "0.0227"
-			(at 257.81 269.24 0)
+			(at 245.11 269.24 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15113,7 +15201,7 @@
 	)
 	(symbol
 		(lib_id "000_Utility_Immo:Net_Tie")
-		(at 73.66 274.32 90)
+		(at 93.98 41.91 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom no)
@@ -15122,7 +15210,7 @@
 		(fields_autoplaced yes)
 		(uuid "4924918f-4ec1-4e1b-b780-68ed1ae86c6e")
 		(property "Reference" "N3"
-			(at 74.93 273.0499 90)
+			(at 95.25 40.6399 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15131,7 +15219,7 @@
 			)
 		)
 		(property "Value" "Net_Tie"
-			(at 74.93 275.5899 90)
+			(at 95.25 43.1799 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15140,7 +15228,7 @@
 			)
 		)
 		(property "Footprint" "NetTie:NetTie-2_SMD_Pad0.5mm"
-			(at 76.2 274.32 0)
+			(at 96.52 41.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15149,7 +15237,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 72.39 274.32 0)
+			(at 92.71 41.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15158,7 +15246,7 @@
 			)
 		)
 		(property "Description" "Utility part to allow joining of nets with different properties."
-			(at 73.66 274.32 0)
+			(at 93.98 41.91 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15604,7 +15692,7 @@
 	)
 	(symbol
 		(lib_id "Connector:Conn_01x01_Male")
-		(at 93.98 25.4 270)
+		(at 86.36 44.45 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -15612,7 +15700,7 @@
 		(dnp yes)
 		(uuid "58f226b6-f8c0-4a5c-a2e2-40a9f3855aa6")
 		(property "Reference" "J7"
-			(at 93.98 20.955 90)
+			(at 81.915 44.45 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15620,7 +15708,7 @@
 			)
 		)
 		(property "Value" "24v"
-			(at 93.98 23.495 90)
+			(at 84.455 44.45 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15628,7 +15716,7 @@
 			)
 		)
 		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x01_P2.54mm_Vertical"
-			(at 93.98 25.4 0)
+			(at 86.36 44.45 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15637,7 +15725,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 93.98 25.4 0)
+			(at 86.36 44.45 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15646,7 +15734,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 93.98 25.4 0)
+			(at 86.36 44.45 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15667,7 +15755,7 @@
 	)
 	(symbol
 		(lib_id "000_Resistors_Immo:1k")
-		(at 241.3 269.24 0)
+		(at 257.81 269.24 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -15675,7 +15763,7 @@
 		(dnp no)
 		(uuid "5bf7bcc3-2d0a-4996-a6b1-c52d92b09fe5")
 		(property "Reference" "R14"
-			(at 241.3 267.208 0)
+			(at 257.81 267.208 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15683,7 +15771,7 @@
 			)
 		)
 		(property "Value" "2k2"
-			(at 241.3 269.24 0)
+			(at 257.81 269.24 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15691,7 +15779,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
-			(at 241.3 271.018 0)
+			(at 257.81 271.018 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15700,7 +15788,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 241.3 269.24 90)
+			(at 257.81 269.24 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15709,7 +15797,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 241.3 269.24 0)
+			(at 257.81 269.24 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15718,7 +15806,7 @@
 			)
 		)
 		(property "JLCpart" "C218388"
-			(at 242.57 271.78 0)
+			(at 259.08 271.78 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15727,7 +15815,7 @@
 			)
 		)
 		(property "Cost" "0.0082"
-			(at 241.3 271.78 0)
+			(at 257.81 271.78 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16023,6 +16111,9 @@
 				(hide yes)
 			)
 		)
+		(pin "1"
+			(uuid "acacf637-aab6-422b-ab2d-9aa47975518b")
+		)
 		(instances
 			(project "wind-turbine-PCB"
 				(path "/270e8b21-1c0c-4b8e-8f63-2eef9a58de7c"
@@ -16087,6 +16178,9 @@
 				(hide yes)
 			)
 		)
+		(pin "1"
+			(uuid "dbdb8bf0-9c4b-45a9-85a4-a63491986651")
+		)
 		(instances
 			(project "wind-turbine-PCB"
 				(path "/270e8b21-1c0c-4b8e-8f63-2eef9a58de7c"
@@ -16098,7 +16192,7 @@
 	)
 	(symbol
 		(lib_id "000_Resistors_Immo:1k")
-		(at 241.3 254 0)
+		(at 257.81 254 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -16106,7 +16200,7 @@
 		(dnp no)
 		(uuid "68e2b9b1-e47e-4e13-9f1a-3fdc0d4f2084")
 		(property "Reference" "R12"
-			(at 241.3 251.968 0)
+			(at 257.81 251.968 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16114,7 +16208,7 @@
 			)
 		)
 		(property "Value" "1k"
-			(at 241.3 254 0)
+			(at 257.81 254 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16122,7 +16216,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
-			(at 241.3 255.778 0)
+			(at 257.81 255.778 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16131,7 +16225,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 241.3 254 90)
+			(at 257.81 254 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16140,7 +16234,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 241.3 254 0)
+			(at 257.81 254 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16149,7 +16243,7 @@
 			)
 		)
 		(property "JLCpart" "C218388"
-			(at 242.57 256.54 0)
+			(at 259.08 256.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -16158,7 +16252,7 @@
 			)
 		)
 		(property "Cost" "0.0082"
-			(at 241.3 256.54 0)
+			(at 257.81 256.54 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17158,7 +17252,7 @@
 			)
 		)
 		(property "Value" "BZV55B10-500mA-22v"
-			(at 69.85 46.99 90)
+			(at 61.468 48.768 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -17861,6 +17955,9 @@
 				(hide yes)
 			)
 		)
+		(pin "1"
+			(uuid "ba25474b-501d-4a54-a5c7-50900ba31628")
+		)
 		(instances
 			(project ""
 				(path "/270e8b21-1c0c-4b8e-8f63-2eef9a58de7c"
@@ -18153,71 +18250,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 54.61 278.13 0)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "a98f4c3f-86dc-41fb-b869-b85f808cdd21")
-		(property "Reference" "#PWR05"
-			(at 54.61 284.48 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 54.61 281.94 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 54.61 278.13 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 54.61 278.13 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 54.61 278.13 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "bd74fe16-76a1-4971-a5c1-d8c0818b4ae9")
-		)
-		(instances
-			(project "wind-turbine-PCB"
-				(path "/270e8b21-1c0c-4b8e-8f63-2eef9a58de7c"
-					(reference "#PWR05")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "000_Diodes_Immo:LED_0805_Blue")
 		(at 74.93 185.42 90)
 		(unit 1)
@@ -18502,7 +18534,7 @@
 	)
 	(symbol
 		(lib_id "000_Diodes_Immo:LED_0805_green")
-		(at 257.81 261.62 0)
+		(at 245.11 261.62 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -18510,15 +18542,15 @@
 		(dnp no)
 		(uuid "aff1cab4-b73a-48b8-ab5b-3fd29682d5fe")
 		(property "Reference" "D10"
-			(at 256.286 257.048 0)
+			(at 243.586 257.048 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "LED_0805_green"
-			(at 256.54 259.08 0)
+		(property "Value" "grn"
+			(at 243.84 259.08 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -18526,7 +18558,7 @@
 			)
 		)
 		(property "Footprint" "Diode_SMD:D_0805_2012Metric_Pad1.15x1.40mm_HandSolder"
-			(at 259.08 269.24 0)
+			(at 246.38 269.24 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -18535,7 +18567,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 255.27 270.51 0)
+			(at 242.57 270.51 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -18544,7 +18576,7 @@
 			)
 		)
 		(property "Description" "Light emitting diode"
-			(at 257.81 261.62 0)
+			(at 245.11 261.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -18553,7 +18585,7 @@
 			)
 		)
 		(property "JLCpart" "C84257"
-			(at 257.81 261.62 0)
+			(at 245.11 261.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -18562,7 +18594,7 @@
 			)
 		)
 		(property "RSpart" ""
-			(at 257.81 261.62 0)
+			(at 245.11 261.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -18571,7 +18603,7 @@
 			)
 		)
 		(property "supplier" "https://www.lcsc.com/product-detail/Light-Emitting-Diodes-span-style-background-color-ff0-LED-span_Foshan-NationStar-Optoelectronics-NCD0805C1_C84257.html"
-			(at 257.81 261.62 0)
+			(at 245.11 261.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -18580,7 +18612,7 @@
 			)
 		)
 		(property "cost" "0.0166"
-			(at 257.81 261.62 0)
+			(at 245.11 261.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -19514,7 +19546,7 @@
 	)
 	(symbol
 		(lib_id "000_Resistors_Immo:1k")
-		(at 241.3 246.38 0)
+		(at 257.81 246.38 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -19522,7 +19554,7 @@
 		(dnp no)
 		(uuid "be189794-ef43-4b9f-9e97-8d5318b659bb")
 		(property "Reference" "R11"
-			(at 241.3 244.348 0)
+			(at 257.81 244.348 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -19530,7 +19562,7 @@
 			)
 		)
 		(property "Value" "1k"
-			(at 241.3 246.38 0)
+			(at 257.81 246.38 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -19538,7 +19570,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
-			(at 241.3 248.158 0)
+			(at 257.81 248.158 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -19547,7 +19579,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 241.3 246.38 90)
+			(at 257.81 246.38 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -19556,7 +19588,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 241.3 246.38 0)
+			(at 257.81 246.38 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -19565,7 +19597,7 @@
 			)
 		)
 		(property "JLCpart" "C218388"
-			(at 242.57 248.92 0)
+			(at 259.08 248.92 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -19574,7 +19606,7 @@
 			)
 		)
 		(property "Cost" "0.0082"
-			(at 241.3 248.92 0)
+			(at 257.81 248.92 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -20005,7 +20037,7 @@
 	(symbol
 		(lib_name "GNDPWR_1")
 		(lib_id "power:GNDPWR")
-		(at 73.66 278.13 0)
+		(at 73.66 280.67 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -20013,7 +20045,7 @@
 		(dnp no)
 		(uuid "cdd18923-d2a8-42b2-88ac-3c50b39e9eb9")
 		(property "Reference" "#PWR010"
-			(at 73.66 283.21 0)
+			(at 73.66 285.75 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -20022,7 +20054,7 @@
 			)
 		)
 		(property "Value" "GNDPWR"
-			(at 73.406 281.686 0)
+			(at 73.406 284.226 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -20030,7 +20062,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 73.66 279.4 0)
+			(at 73.66 281.94 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -20039,7 +20071,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 73.66 279.4 0)
+			(at 73.66 281.94 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -20048,7 +20080,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 73.66 278.13 0)
+			(at 73.66 280.67 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -20552,6 +20584,9 @@
 				)
 				(hide yes)
 			)
+		)
+		(pin "1"
+			(uuid "01fe5c05-1973-4a10-9e1c-26cb248efa9d")
 		)
 		(instances
 			(project "wind-turbine-PCB"
@@ -21266,7 +21301,7 @@
 	)
 	(symbol
 		(lib_id "000_Diodes_Immo:LED_0805_Yellow")
-		(at 257.81 254 0)
+		(at 245.11 254 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -21274,15 +21309,15 @@
 		(dnp no)
 		(uuid "face55e8-af61-4625-adc7-11ab8cc3a260")
 		(property "Reference" "D9"
-			(at 256.286 249.682 0)
+			(at 243.586 249.682 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "LED_0805_Yellow"
-			(at 256.286 251.714 0)
+		(property "Value" "ylw"
+			(at 243.586 251.714 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21290,7 +21325,7 @@
 			)
 		)
 		(property "Footprint" "Diode_SMD:D_0805_2012Metric_Pad1.15x1.40mm_HandSolder"
-			(at 259.08 261.62 0)
+			(at 246.38 261.62 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21299,7 +21334,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 255.27 262.89 0)
+			(at 242.57 262.89 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21308,7 +21343,7 @@
 			)
 		)
 		(property "Description" "Light emitting diode"
-			(at 257.81 254 0)
+			(at 245.11 254 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21317,7 +21352,7 @@
 			)
 		)
 		(property "JLCpart" "C84261"
-			(at 257.81 254 0)
+			(at 245.11 254 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -21326,7 +21361,7 @@
 			)
 		)
 		(property "Cost" "0.0158"
-			(at 257.81 254 0)
+			(at 245.11 254 0)
 			(effects
 				(font
 					(size 1.27 1.27)

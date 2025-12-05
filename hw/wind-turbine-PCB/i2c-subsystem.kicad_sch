@@ -6004,7 +6004,7 @@
 				)
 			)
 		)
-		(property "Value" "Pitot Tube"
+		(property "Value" "Pitot Tube A"
 			(at 228.854 78.994 0)
 			(effects
 				(font
@@ -6348,7 +6348,7 @@
 				)
 			)
 		)
-		(property "Value" "Pitot Tube"
+		(property "Value" "Pitot Tube B"
 			(at 228.854 99.314 0)
 			(effects
 				(font

@@ -2690,6 +2690,16 @@
 		)
 		(uuid "31c72ab7-00f1-4d60-a4fe-6de57e755d6e")
 	)
+	(text "corner frequency ~4Hz"
+		(exclude_from_sim no)
+		(at 173.482 55.372 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "593e78b3-580d-480f-9516-b1ea51597252")
+	)
 	(text "for 3/2P full bridge\nM1, M2 (M3) to 3P rect"
 		(exclude_from_sim no)
 		(at 81.788 160.02 0)
@@ -2870,12 +2880,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "78060a9d-21eb-4152-b355-aba38a37ecfb")
-	)
-	(junction
-		(at 185.42 147.32)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "7c1266f2-954f-4e22-b175-7c4b88a7a40f")
 	)
 	(junction
 		(at 238.76 154.94)
@@ -3081,8 +3085,14 @@
 		(color 0 0 0 0)
 		(uuid "eba396aa-b8b6-4ab5-aeef-7ebd6325a6ee")
 	)
+	(junction
+		(at 185.42 148.59)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "fb32dbac-fc9a-4269-981e-6575f0e0e380")
+	)
 	(no_connect
-		(at 204.47 144.78)
+		(at 204.47 146.05)
 		(uuid "ad31957a-384a-4a7b-a10f-2362e2d1eaaf")
 	)
 	(no_connect
@@ -3348,16 +3358,6 @@
 			(type default)
 		)
 		(uuid "1794de19-b219-4db9-a769-821e725456e9")
-	)
-	(wire
-		(pts
-			(xy 185.42 149.86) (xy 185.42 147.32)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "18d86bb5-4376-45e7-9952-9a0a1a262af1")
 	)
 	(wire
 		(pts
@@ -3861,7 +3861,7 @@
 	)
 	(wire
 		(pts
-			(xy 185.42 142.24) (xy 185.42 147.32)
+			(xy 185.42 143.51) (xy 185.42 148.59)
 		)
 		(stroke
 			(width 0)
@@ -4271,7 +4271,7 @@
 	)
 	(wire
 		(pts
-			(xy 185.42 147.32) (xy 189.23 147.32)
+			(xy 185.42 148.59) (xy 189.23 148.59)
 		)
 		(stroke
 			(width 0)
@@ -4441,7 +4441,7 @@
 	)
 	(wire
 		(pts
-			(xy 189.23 142.24) (xy 185.42 142.24)
+			(xy 189.23 143.51) (xy 185.42 143.51)
 		)
 		(stroke
 			(width 0)
@@ -4728,6 +4728,16 @@
 			(type default)
 		)
 		(uuid "cbac8c3c-1012-4257-aafc-2d68bcaae044")
+	)
+	(wire
+		(pts
+			(xy 185.42 148.59) (xy 185.42 152.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cbcc70a3-bb56-4fe1-b924-1e87a8e4a2e3")
 	)
 	(wire
 		(pts
@@ -5537,7 +5547,7 @@
 	)
 	(hierarchical_label "P_GND"
 		(shape passive)
-		(at 185.42 149.86 270)
+		(at 185.42 152.4 270)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5556,7 +5566,7 @@
 		(dnp no)
 		(uuid "020477af-d984-458c-9872-3b929e87431a")
 		(property "Reference" "U9"
-			(at 257.81 147.3201 0)
+			(at 257.81 146.05 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5565,7 +5575,7 @@
 			)
 		)
 		(property "Value" "LM358_SMD"
-			(at 257.81 144.7801 0)
+			(at 258.064 148.336 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5687,8 +5697,8 @@
 		(on_board yes)
 		(dnp no)
 		(uuid "0902fffe-33f9-42db-a47b-59f3307c74db")
-		(property "Reference" "R_{fdbk}"
-			(at 98.552 36.322 0)
+		(property "Reference" "R_{fdbk}1"
+			(at 97.79 35.052 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5697,7 +5707,7 @@
 			)
 		)
 		(property "Value" "?k"
-			(at 102.616 39.116 0)
+			(at 99.314 36.83 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -5759,7 +5769,7 @@
 		(instances
 			(project "wind-turbine-PCB"
 				(path "/270e8b21-1c0c-4b8e-8f63-2eef9a58de7c/6cf664df-b8af-4c2c-bd8c-7017bfa2d676"
-					(reference "R_{fdbk}")
+					(reference "R_{fdbk}1")
 					(unit 1)
 				)
 			)
@@ -6144,7 +6154,7 @@
 				)
 			)
 		)
-		(property "Value" "M1 3P rect"
+		(property "Value" "M1_{3P rect}"
 			(at 73.406 167.386 0)
 			(effects
 				(font
@@ -6665,7 +6675,7 @@
 		(dnp no)
 		(uuid "1a6c8932-6c8b-48db-a304-b4a8360a9bf7")
 		(property "Reference" "L2"
-			(at 32.258 178.308 0)
+			(at 33.274 178.054 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6673,8 +6683,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "3-phase-generator"
-			(at 16.256 180.594 0)
+		(property "Value" "Generator"
+			(at 26.416 179.578 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6780,7 +6790,7 @@
 				)
 			)
 		)
-		(property "Value" "M2 3P rect"
+		(property "Value" "M2_{3P rect}"
 			(at 73.406 172.466 0)
 			(effects
 				(font
@@ -6971,10 +6981,9 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "20055088-b4cb-4c79-8236-8d46323bface")
 		(property "Reference" "U10"
-			(at 170.18 135.89 0)
+			(at 171.196 138.176 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6982,7 +6991,7 @@
 			)
 		)
 		(property "Value" "LM393"
-			(at 170.18 138.43 0)
+			(at 171.196 140.716 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7066,7 +7075,7 @@
 				)
 			)
 		)
-		(property "Value" "single-diode-mode"
+		(property "Value" "half-bridge"
 			(at 102.362 175.768 0)
 			(effects
 				(font
@@ -7171,28 +7180,28 @@
 			)
 		)
 		(pin "4"
-			(uuid "d741fbf3-8f5d-4cd0-8c80-6e35361ffe73")
+			(uuid "d741fbf3-8f5d-4cd0-8c80-6e35361ffe74")
 		)
 		(pin "6"
-			(uuid "916c40ee-0739-4704-8953-6bfc809dc882")
+			(uuid "916c40ee-0739-4704-8953-6bfc809dc883")
 		)
 		(pin "7"
-			(uuid "672e3e2b-1d8a-4c3f-8da3-374f64d7ecff")
+			(uuid "672e3e2b-1d8a-4c3f-8da3-374f64d7ed00")
 		)
 		(pin "3"
-			(uuid "a33fc155-b39d-4f32-a206-0336a081508a")
+			(uuid "a33fc155-b39d-4f32-a206-0336a081508b")
 		)
 		(pin "8"
-			(uuid "22a6f4c2-96e3-4c19-b5df-b6b8a54619e6")
+			(uuid "22a6f4c2-96e3-4c19-b5df-b6b8a54619e7")
 		)
 		(pin "2"
-			(uuid "fd0d362f-39c3-46fa-a849-6a1029a741ca")
+			(uuid "fd0d362f-39c3-46fa-a849-6a1029a741cb")
 		)
 		(pin "1"
-			(uuid "1f42d84c-eee9-4255-ba7f-bb9e00dc259e")
+			(uuid "1f42d84c-eee9-4255-ba7f-bb9e00dc259f")
 		)
 		(pin "5"
-			(uuid "568fd5f4-5388-489d-8d05-7970475eb05a")
+			(uuid "568fd5f4-5388-489d-8d05-7970475eb05b")
 		)
 		(instances
 			(project ""
@@ -7362,7 +7371,7 @@
 	)
 	(symbol
 		(lib_id "000-op-amp-immo:LM358_SMD")
-		(at 196.85 144.78 0)
+		(at 196.85 146.05 0)
 		(mirror x)
 		(unit 2)
 		(exclude_from_sim no)
@@ -7371,7 +7380,7 @@
 		(dnp no)
 		(uuid "3073bc24-1fb4-46d3-84aa-fea52f7ba359")
 		(property "Reference" "U9"
-			(at 200.406 150.114 0)
+			(at 199.39 138.938 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7379,7 +7388,7 @@
 			)
 		)
 		(property "Value" "LM358_SMD"
-			(at 199.898 153.67 0)
+			(at 202.946 141.732 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7387,7 +7396,7 @@
 			)
 		)
 		(property "Footprint" "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm"
-			(at 196.85 144.78 0)
+			(at 196.85 146.05 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7396,7 +7405,7 @@
 			)
 		)
 		(property "Datasheet" "http://www.ti.com/lit/ds/symlink/lm2904-n.pdf"
-			(at 196.85 144.78 0)
+			(at 196.85 146.05 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7405,7 +7414,7 @@
 			)
 		)
 		(property "Description" "Low-Power, Dual Operational Amplifiers, DIP-8/SOIC-8/TO-99-8"
-			(at 196.85 144.78 0)
+			(at 196.85 146.05 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7414,7 +7423,7 @@
 			)
 		)
 		(property "MFN" "LM358DR"
-			(at 196.85 144.78 0)
+			(at 196.85 146.05 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7423,7 +7432,7 @@
 			)
 		)
 		(property "JLCpart" "C5423"
-			(at 196.85 144.78 0)
+			(at 196.85 146.05 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7432,7 +7441,7 @@
 			)
 		)
 		(property "RSpart" ""
-			(at 196.85 144.78 0)
+			(at 196.85 146.05 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7441,7 +7450,7 @@
 			)
 		)
 		(property "supplier" "https://jlcpcb.com/partdetail/TexasInstruments-LM358DR/C5423"
-			(at 196.85 144.78 0)
+			(at 196.85 146.05 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7450,7 +7459,7 @@
 			)
 		)
 		(property "cost" "0.0490"
-			(at 196.85 144.78 0)
+			(at 196.85 146.05 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7508,7 +7517,7 @@
 				)
 			)
 		)
-		(property "Value" "M3 gnd"
+		(property "Value" "M3_{gnd}"
 			(at 62.738 180.34 0)
 			(effects
 				(font
@@ -7576,7 +7585,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "comp-setpoint"
+		(property "Value" "comp_{setpoint}"
 			(at 101.092 94.742 0)
 			(effects
 				(font
@@ -7627,6 +7636,7 @@
 	(symbol
 		(lib_id "000-op-amp-immo:LM358_SMD")
 		(at 241.3 55.88 0)
+		(mirror x)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -7634,7 +7644,7 @@
 		(dnp no)
 		(uuid "3aee928e-fd5e-43e6-a7e1-135f8c55d7ca")
 		(property "Reference" "U9"
-			(at 239.522 48.768 0)
+			(at 239.522 62.992 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7642,7 +7652,7 @@
 			)
 		)
 		(property "Value" "LM358_SMD"
-			(at 243.332 50.546 0)
+			(at 243.332 61.214 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -7771,7 +7781,7 @@
 				)
 			)
 		)
-		(property "Value" "3P-rect-enable"
+		(property "Value" "3P_{enable}"
 			(at 48.006 55.118 0)
 			(effects
 				(font
@@ -8236,28 +8246,28 @@
 			)
 		)
 		(pin "4"
-			(uuid "d741fbf3-8f5d-4cd0-8c80-6e35361ffe73")
+			(uuid "d741fbf3-8f5d-4cd0-8c80-6e35361ffe75")
 		)
 		(pin "6"
-			(uuid "916c40ee-0739-4704-8953-6bfc809dc882")
+			(uuid "916c40ee-0739-4704-8953-6bfc809dc884")
 		)
 		(pin "7"
-			(uuid "672e3e2b-1d8a-4c3f-8da3-374f64d7ecff")
+			(uuid "672e3e2b-1d8a-4c3f-8da3-374f64d7ed01")
 		)
 		(pin "3"
-			(uuid "a33fc155-b39d-4f32-a206-0336a081508a")
+			(uuid "a33fc155-b39d-4f32-a206-0336a081508c")
 		)
 		(pin "8"
-			(uuid "22a6f4c2-96e3-4c19-b5df-b6b8a54619e6")
+			(uuid "22a6f4c2-96e3-4c19-b5df-b6b8a54619e8")
 		)
 		(pin "2"
-			(uuid "fd0d362f-39c3-46fa-a849-6a1029a741ca")
+			(uuid "fd0d362f-39c3-46fa-a849-6a1029a741cc")
 		)
 		(pin "1"
-			(uuid "1f42d84c-eee9-4255-ba7f-bb9e00dc259e")
+			(uuid "1f42d84c-eee9-4255-ba7f-bb9e00dc25a0")
 		)
 		(pin "5"
-			(uuid "568fd5f4-5388-489d-8d05-7970475eb05a")
+			(uuid "568fd5f4-5388-489d-8d05-7970475eb05c")
 		)
 		(instances
 			(project ""
@@ -8422,7 +8432,7 @@
 				)
 			)
 		)
-		(property "Value" "filter-bypss"
+		(property "Value" "filter_{bypss}"
 			(at 153.67 53.848 0)
 			(effects
 				(font
@@ -9571,7 +9581,7 @@
 				)
 			)
 		)
-		(property "Value" "M1 prec-rec"
+		(property "Value" "M1_{prec-rec}"
 			(at 62.738 157.734 0)
 			(effects
 				(font
@@ -9704,7 +9714,7 @@
 				)
 			)
 		)
-		(property "Value" "precision-bypass"
+		(property "Value" "prec_{bypass}"
 			(at 101.092 27.432 0)
 			(effects
 				(font
@@ -9974,7 +9984,7 @@
 				)
 			)
 		)
-		(property "Value" "M3 3P rect"
+		(property "Value" "M3_{3P rect}"
 			(at 73.66 177.546 0)
 			(effects
 				(font
@@ -10097,10 +10107,9 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "fbb36f28-1de2-4731-8a20-e2665420b402")
 		(property "Reference" "D12"
-			(at 100.33 39.37 0)
+			(at 103.124 42.926 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -10108,7 +10117,7 @@
 			)
 		)
 		(property "Value" "SM4001"
-			(at 100.33 41.91 0)
+			(at 105.664 44.45 0)
 			(effects
 				(font
 					(size 1.27 1.27)
