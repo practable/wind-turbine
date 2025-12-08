@@ -144,7 +144,8 @@
       <!-- MODE BUTTONS-->
       <div class="d-flex flex-column col-lg-4 align-items-center justify-content-start">
           <button type="button" class="button-hardware-command button-hardware-warning" id="stop-command-button" @click="sendCommandStop">Stop</button>
-          <button type="button" class="button-hardware-command" id="bump-command-button" @click="sendCommandBump">Gust</button>
+          <!-- <button type="button" class="button-hardware-command" id="bump-command-button" @click="sendCommandBump">Gust</button> -->
+           <button type="button" class="button-hardware-command button-hardware-primary" id="start-command-button" @click="sendCommandUpdateSpeed">Start</button>
       </div>
 
 

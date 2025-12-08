@@ -9,7 +9,7 @@ const commandStore = {
         fan: {
             'set': 0, 
             'reported': 0, 
-            'max':80, 
+            'max':20,               //at least a temporary limit during prototype testing
             'min':0, 
             'step':1,       //smallest step that the hardware can receive
             'updating': false
