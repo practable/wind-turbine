@@ -35,7 +35,7 @@ const int MIN_SERVO_PULSE_WIDTH = 700;   //milliseconds
 * An MS4525DO object
 */
 bfs::Ms4525do pres;
-const float PRESSURE_PA_OFFSET = 125.73;  //pascals, this is the reading from the sensor in still air
+const float PRESSURE_PA_OFFSET = 164.66;  //pascals, this is the reading from the sensor in still air
 const float DENSITY_AIR = 1.20;               //kg/m3
 const float K = 1.00;                    //calibration coefficient for the pitot tube
 
@@ -116,7 +116,7 @@ float Vrms = 0.00;
 float Vpeak = 0.00;
 float Vavg = 0.00;                                
 //const float V_DIODE_FORWARD = 0.5;                //voltage drop across 1 diode in half bridge rectifier
-const float GENERATOR_KV = 6600;                 //rpm/V, TEMP VALUE FOR THE TEST MOTOR - NEED TO UPDATE FOR CORRECT MOTOR
+const float GENERATOR_KV = 13600;                 //rpm/V, TEMP VALUE FOR THE TEST MOTOR - UPDATED FOR LATEST MOTOR BUT NOT ABSOLUTELY VALIDATED
 const float AMPLIFIER_GAIN = 6.0;               // gain of the op-amp, SPECIFIED BY ELECTRONICS
 //const float V_NOISE_RANGE = 0.02;                 // value below which is considered electrical noise only and the measured V is still 0
 //const float V_PEAK_MIN = 0.05;                     //small peaks may be present in the noise background when measuring 0 volts, these need to be ignored
@@ -125,9 +125,9 @@ const float AMPLIFIER_GAIN = 6.0;               // gain of the op-amp, SPECIFIED
 #define LED_LOW_PIN 10
 #define LED_MED_PIN 11
 #define LED_HIGH_PIN 12
-const float LED_LOW_VAL = 0.5;
-const float LED_MED_VAL = 1.0;
-const float LED_HIGH_VAL = 1.5;
+const float LED_LOW_VAL = 0.05;
+const float LED_MED_VAL = 0.1;
+const float LED_HIGH_VAL = 0.2;
 
 // switching load state
 // for controlling the transistor to switch on/off the small load resistor R
@@ -404,6 +404,7 @@ void Sm_State_Controller(void){
 void Sm_State_Read_Wind_Speed(void){
 
     if (pres.Read()) {
+        //Serial.println(pres.pres_pa());
         float airspeed = ConvertToAirSpeed(pres.pres_pa() + PRESSURE_PA_OFFSET);
 
         current_air_speed = airspeed;
@@ -750,7 +751,13 @@ void report(){
 // Helper functions
 
 float CalculateRPMFromVoltage(float voltage){
-  return GENERATOR_KV*voltage;
+  float rpm = GENERATOR_KV*voltage;
+  if(rpm < 100.0){
+    return 0.0;
+  } else{
+    return rpm;
+  }
+  
 }
 
 float CalculateRPMFromESC(float escsignal){
