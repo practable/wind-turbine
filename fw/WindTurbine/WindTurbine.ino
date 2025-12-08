@@ -136,6 +136,11 @@ const float LED_HIGH_VAL = 0.2;
 bool shouldSwitchLoad = false;
 bool switchLoadTo = false;    //true -> small R connected into circuit, false -> small R disconnected, only large R left.
 
+//FAN TIMEOUT VARIABLES
+const float FAN_TIMEOUT = 300000;   //5 min timeout on BLDC motor if command not received
+float FAN_TIMEOUT_START = 0;         // initialise the fan timeout current time to 0 but update in setup
+bool FAN_TIMEOUT_FLAG = false;        //has the fan timed out
+
 /**
  * Defines the valid states for the state machine
  * 
@@ -306,6 +311,8 @@ void Sm_State_Setup(void){
   /*
   ===== AND HERE
   */
+
+  FAN_TIMEOUT_START = millis();   //so that the timeout does not trigger straight away
   
    SmState = STATE_CONTROLLER;
   
@@ -394,8 +401,17 @@ void Sm_State_Controller(void){
     previousReportTime = millis();
     
   }
+
+
+  //check whether the FAN TIMEOUT has triggered and stop the fan if so
+  if(!FAN_TIMEOUT_FLAG && (millis() - FAN_TIMEOUT_START >= FAN_TIMEOUT)){
+    SmState = STATE_STOP;
+    FAN_TIMEOUT_FLAG = true;
+  } else{
+    SmState = STATE_CONTROLLER;
+  }
   
-   SmState = STATE_CONTROLLER;
+   
   
 }
 
@@ -606,6 +622,9 @@ StateType readSerialJSON(StateType SmState){
     if(strcmp(set, "yaw")==0)
     {
         float new_yaw = doc["to"];
+
+        FAN_TIMEOUT_START = millis();   //could shift to on any command received, but keeping in only the appropriate commands for now
+        FAN_TIMEOUT_FLAG = false;
         
         if(new_yaw >= MIN_YAW && new_yaw <= MAX_YAW)
         {
@@ -620,6 +639,9 @@ StateType readSerialJSON(StateType SmState){
   else if(strcmp(set, "pitch")==0)
     {
         float new_pitch = doc["to"];
+
+        FAN_TIMEOUT_START = millis();   //could shift to on any command received, but keeping in only the appropriate commands for now
+        FAN_TIMEOUT_FLAG = false;
         
         if(new_pitch >= MIN_PITCH && new_pitch <= MAX_PITCH)
         {
@@ -634,6 +656,9 @@ StateType readSerialJSON(StateType SmState){
   else if(strcmp(set, "speed")==0)
     {
         float new_speed = doc["to"];
+
+        FAN_TIMEOUT_START = millis();   //could shift to on any command received, but keeping in only the appropriate commands for now
+        FAN_TIMEOUT_FLAG = false;
         
         if(new_speed >= MIN_SPEED && new_speed <= MAX_SPEED)
         {
