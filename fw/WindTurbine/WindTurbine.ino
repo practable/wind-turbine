@@ -793,7 +793,7 @@ float CalculateRPMFromVoltage(float voltage){
 }
 
 float CalculateRPMFromESC(float escsignal){
-  if(escSignal < BLDC_MOTOR_CUTIN){
+  if(escsignal < BLDC_MOTOR_CUTIN){
     return 0.0;
   } else{
     return BLDC_MOTOR_KV * (escsignal/ESC_UPPER_LIMIT) * V_MOTOR_SUPPLY;
