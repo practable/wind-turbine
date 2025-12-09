@@ -773,6 +773,8 @@ void report(){
   Serial.print(CalculateRPMFromVoltage(Vavg/AMPLIFIER_GAIN));   //Vpeak has been set globally before this report
   Serial.print(",\"motor_rpm\":");
   Serial.print(CalculateRPMFromESC(currentSpeed));
+  Serial.print(",\"timeout_flag\":");
+  Serial.print(FAN_TIMEOUT_FLAG);
 
 
   Serial.println("}");
