@@ -137,7 +137,7 @@ bool shouldSwitchLoad = false;
 bool switchLoadTo = false;    //true -> small R connected into circuit, false -> small R disconnected, only large R left.
 
 //FAN TIMEOUT VARIABLES
-const float FAN_TIMEOUT = 300000;   //5 min timeout on BLDC motor if command not received
+const float FAN_TIMEOUT = 300000;   //5 minute timeout on BLDC motor if command not received
 float FAN_TIMEOUT_START = 0;         // initialise the fan timeout current time to 0 but update in setup
 bool FAN_TIMEOUT_FLAG = false;        //has the fan timed out
 
