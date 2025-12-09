@@ -141,6 +141,11 @@ const float FAN_TIMEOUT = 300000;   //5 min timeout on BLDC motor if command not
 float FAN_TIMEOUT_START = 0;         // initialise the fan timeout current time to 0 but update in setup
 bool FAN_TIMEOUT_FLAG = false;        //has the fan timed out
 
+//CUT-IN FAN AND GENERATOR VARIABLES
+// these could both be temporary until better electrical measures of actual movement are available e.g. via pulse counting
+const int BLDC_MOTOR_CUTIN = 6;       //as a raw ESC/PWM signal
+const float GENERATOR_RPM_CUTIN = 100.0;  //in rpm, the min speed that the calculated rpm must be before actually reporting that value instead of 0.
+
 /**
  * Defines the valid states for the state machine
  * 
@@ -777,7 +782,7 @@ void report(){
 
 float CalculateRPMFromVoltage(float voltage){
   float rpm = GENERATOR_KV*voltage;
-  if(rpm < 100.0){
+  if(rpm < GENERATOR_RPM_CUTIN){
     return 0.0;
   } else{
     return rpm;
@@ -786,7 +791,12 @@ float CalculateRPMFromVoltage(float voltage){
 }
 
 float CalculateRPMFromESC(float escsignal){
-  return BLDC_MOTOR_KV * (escsignal/ESC_UPPER_LIMIT) * V_MOTOR_SUPPLY;
+  if(escSignal < BLDC_MOTOR_CUTIN){
+    return 0.0;
+  } else{
+    return BLDC_MOTOR_KV * (escsignal/ESC_UPPER_LIMIT) * V_MOTOR_SUPPLY;
+  }
+ 
 }
 
 float ConvertToAirSpeed(float pa_diff){
