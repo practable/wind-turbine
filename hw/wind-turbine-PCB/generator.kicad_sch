@@ -6019,8 +6019,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100n"
-			(at 260.35 148.082 0)
+		(property "Value" "100nF"
+			(at 259.588 148.082 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -6614,7 +6614,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100n"
+		(property "Value" "100nF"
 			(at 265.43 148.082 0)
 			(effects
 				(font
@@ -9068,7 +9068,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100n"
+		(property "Value" "100nF"
 			(at 228.6 148.082 0)
 			(effects
 				(font
@@ -10184,7 +10184,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100n"
+		(property "Value" "100nF"
 			(at 173.99 68.072 0)
 			(effects
 				(font

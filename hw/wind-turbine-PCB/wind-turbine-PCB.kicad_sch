@@ -7527,189 +7527,6 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Jumper:SolderJumper_2_Open"
-			(pin_names
-				(offset 0)
-				(hide yes)
-			)
-			(exclude_from_sim no)
-			(in_bom yes)
-			(on_board yes)
-			(property "Reference" "JP"
-				(at 0 2.032 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Value" "SolderJumper_2_Open"
-				(at 0 -2.54 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-				)
-			)
-			(property "Footprint" ""
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Datasheet" "~"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "Description" "Solder Jumper, 2-pole, open"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "ki_keywords" "solder jumper SPST"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(property "ki_fp_filters" "SolderJumper*Open*"
-				(at 0 0 0)
-				(effects
-					(font
-						(size 1.27 1.27)
-					)
-					(hide yes)
-				)
-			)
-			(symbol "SolderJumper_2_Open_0_1"
-				(polyline
-					(pts
-						(xy -0.254 1.016) (xy -0.254 -1.016)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(arc
-					(start -0.254 -1.016)
-					(mid -1.2655 0)
-					(end -0.254 1.016)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(arc
-					(start -0.254 -1.016)
-					(mid -1.2655 0)
-					(end -0.254 1.016)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(arc
-					(start 0.254 1.016)
-					(mid 1.2655 0)
-					(end 0.254 -1.016)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(arc
-					(start 0.254 1.016)
-					(mid 1.2655 0)
-					(end 0.254 -1.016)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type outline)
-					)
-				)
-				(polyline
-					(pts
-						(xy 0.254 1.016) (xy 0.254 -1.016)
-					)
-					(stroke
-						(width 0)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-			)
-			(symbol "SolderJumper_2_Open_1_1"
-				(pin passive line
-					(at -3.81 0 0)
-					(length 2.54)
-					(name "A"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "1"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 3.81 0 180)
-					(length 2.54)
-					(name "B"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-			)
-			(embedded_fonts no)
-		)
 		(symbol "Regulator_Switching:LM2596S-ADJ"
 			(exclude_from_sim no)
 			(in_bom yes)
@@ -8990,6 +8807,16 @@
 	)
 	(wire
 		(pts
+			(xy 251.46 180.34) (xy 251.46 162.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "07b5d969-f464-444b-afb1-1ec017a2cc46")
+	)
+	(wire
+		(pts
 			(xy 205.74 157.48) (xy 213.36 157.48)
 		)
 		(stroke
@@ -8997,6 +8824,16 @@
 			(type default)
 		)
 		(uuid "0917c854-e351-442e-8414-55c1cffe19ea")
+	)
+	(wire
+		(pts
+			(xy 175.26 147.32) (xy 175.26 180.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "092d9d61-1bed-4d6f-a58d-e9dfba33cf3d")
 	)
 	(wire
 		(pts
@@ -9037,16 +8874,6 @@
 			(type default)
 		)
 		(uuid "0bf20c35-5c1d-4716-9358-b70ec21b4846")
-	)
-	(wire
-		(pts
-			(xy 134.62 254) (xy 156.21 254)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "0d1ce5c5-fe70-4915-8539-9759380b3206")
 	)
 	(wire
 		(pts
@@ -9170,6 +8997,16 @@
 	)
 	(wire
 		(pts
+			(xy 148.59 254) (xy 148.59 255.27)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "167e98ad-d5fb-449f-be17-4cdba3f3cb49")
+	)
+	(wire
+		(pts
 			(xy 345.44 184.15) (xy 359.41 184.15)
 		)
 		(stroke
@@ -9217,6 +9054,16 @@
 			(type default)
 		)
 		(uuid "1aec6847-47eb-4f03-bf55-02eea72993db")
+	)
+	(wire
+		(pts
+			(xy 175.26 180.34) (xy 251.46 180.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1c545c07-4df2-4987-8b19-52a94f51eb87")
 	)
 	(wire
 		(pts
@@ -9330,6 +9177,16 @@
 	)
 	(wire
 		(pts
+			(xy 267.97 149.86) (xy 271.78 149.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2b22d92d-4461-4436-8fd5-0871263e7bd5")
+	)
+	(wire
+		(pts
 			(xy 41.91 80.01) (xy 41.91 81.28)
 		)
 		(stroke
@@ -9337,6 +9194,26 @@
 			(type default)
 		)
 		(uuid "2c7dca19-32ca-4e03-ad77-248550658a5b")
+	)
+	(wire
+		(pts
+			(xy 177.8 137.16) (xy 213.36 137.16)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2d849f0f-af69-42dc-b246-e3677d58d2bd")
+	)
+	(wire
+		(pts
+			(xy 323.85 119.38) (xy 330.2 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "2e6f4d3c-a5bb-4325-93b0-02211e14a414")
 	)
 	(wire
 		(pts
@@ -9750,13 +9627,13 @@
 	)
 	(wire
 		(pts
-			(xy 209.55 134.62) (xy 213.36 134.62)
+			(xy 175.26 144.78) (xy 184.15 144.78)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "58d2d89f-ec5b-4d09-8764-da2a0e2d5a40")
+		(uuid "5851ff90-e096-4454-b804-079e06b26655")
 	)
 	(wire
 		(pts
@@ -9837,6 +9714,16 @@
 			(type default)
 		)
 		(uuid "5e23e271-f43d-416f-8716-7fdca3f625a6")
+	)
+	(wire
+		(pts
+			(xy 267.97 160.02) (xy 267.97 154.94)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5e3bb77e-1012-464a-b4b4-f5e693ca710e")
 	)
 	(wire
 		(pts
@@ -9947,6 +9834,16 @@
 			(type default)
 		)
 		(uuid "691b3068-b0ee-4ff1-a634-4e087ec99316")
+	)
+	(wire
+		(pts
+			(xy 148.59 254) (xy 156.21 254)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6a5d32e4-0011-4a26-bf7d-862426804190")
 	)
 	(wire
 		(pts
@@ -10090,6 +9987,16 @@
 	)
 	(wire
 		(pts
+			(xy 251.46 162.56) (xy 238.76 162.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7915959d-d326-4b7f-a749-fa07720501f5")
+	)
+	(wire
+		(pts
 			(xy 59.69 127) (xy 66.04 127)
 		)
 		(stroke
@@ -10117,6 +10024,16 @@
 			(type default)
 		)
 		(uuid "7b8a4cef-68d7-46c8-8833-9abf94e8cc94")
+	)
+	(wire
+		(pts
+			(xy 267.97 154.94) (xy 271.78 154.94)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "7c46d43b-de9b-4e89-99a9-ffcfa58227df")
 	)
 	(wire
 		(pts
@@ -10200,16 +10117,6 @@
 	)
 	(wire
 		(pts
-			(xy 250.19 162.56) (xy 254 162.56)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "7f3d371c-16cd-4d8a-ba18-ba861b37a285")
-	)
-	(wire
-		(pts
 			(xy 73.66 278.13) (xy 73.66 280.67)
 		)
 		(stroke
@@ -10240,13 +10147,23 @@
 	)
 	(wire
 		(pts
-			(xy 199.39 134.62) (xy 201.93 134.62)
+			(xy 199.39 134.62) (xy 213.36 134.62)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "8377d310-394a-45e7-923b-f2692e25d00d")
+	)
+	(wire
+		(pts
+			(xy 238.76 160.02) (xy 267.97 160.02)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8385e142-289b-4e51-85fd-ebac0cf52c0f")
 	)
 	(wire
 		(pts
@@ -10310,16 +10227,6 @@
 	)
 	(wire
 		(pts
-			(xy 238.76 162.56) (xy 242.57 162.56)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8aec5628-5802-41f9-8df2-e7312be2e345")
-	)
-	(wire
-		(pts
 			(xy 205.74 152.4) (xy 213.36 152.4)
 		)
 		(stroke
@@ -10380,6 +10287,16 @@
 	)
 	(wire
 		(pts
+			(xy 184.15 162.56) (xy 213.36 162.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8de726c5-c65f-400e-9c3c-8504798c4adb")
+	)
+	(wire
+		(pts
 			(xy 52.07 59.69) (xy 52.07 58.42)
 		)
 		(stroke
@@ -10417,16 +10334,6 @@
 			(type default)
 		)
 		(uuid "8f24eb7c-41b4-4b5b-8e95-5d7be1c734e5")
-	)
-	(wire
-		(pts
-			(xy 321.31 119.38) (xy 330.2 119.38)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8f58e4f5-27a2-4146-8555-f90032d8c136")
 	)
 	(wire
 		(pts
@@ -10820,6 +10727,16 @@
 	)
 	(wire
 		(pts
+			(xy 238.76 152.4) (xy 271.78 152.4)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b5f56d52-6e1c-4f50-88e9-d4946936957b")
+	)
+	(wire
+		(pts
 			(xy 93.98 43.18) (xy 93.98 44.45)
 		)
 		(stroke
@@ -11160,6 +11077,16 @@
 	)
 	(wire
 		(pts
+			(xy 238.76 147.32) (xy 267.97 147.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d991c5a0-4cea-418e-8b8c-73f6ec381e3f")
+	)
+	(wire
+		(pts
 			(xy 73.66 127) (xy 74.93 127)
 		)
 		(stroke
@@ -11247,6 +11174,16 @@
 			(type default)
 		)
 		(uuid "e4df1721-5e18-4ba6-9631-5ad9cfe52d47")
+	)
+	(wire
+		(pts
+			(xy 177.8 142.24) (xy 177.8 137.16)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e547b63b-a484-46f8-a5ba-3bdef22fad69")
 	)
 	(wire
 		(pts
@@ -11340,6 +11277,16 @@
 	)
 	(wire
 		(pts
+			(xy 267.97 147.32) (xy 267.97 149.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ef6fb489-fd7e-4114-9e16-ac5d07d3531e")
+	)
+	(wire
+		(pts
 			(xy 125.73 53.34) (xy 137.16 53.34)
 		)
 		(stroke
@@ -11347,6 +11294,16 @@
 			(type default)
 		)
 		(uuid "efb16d9d-1ddd-4d29-b96c-1456ed65363d")
+	)
+	(wire
+		(pts
+			(xy 175.26 142.24) (xy 177.8 142.24)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f06e07f1-70e0-4a81-a04a-c027eeb810de")
 	)
 	(wire
 		(pts
@@ -11417,6 +11374,16 @@
 			(type default)
 		)
 		(uuid "f479b08a-7633-45fb-87eb-ff6e96b5727d")
+	)
+	(wire
+		(pts
+			(xy 184.15 144.78) (xy 184.15 162.56)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f4fd2b37-c52e-4b41-acc6-8b042c6d41f5")
 	)
 	(wire
 		(pts
@@ -12038,29 +12005,7 @@
 			)
 		)
 	)
-	(global_label "COMPARATOR_INTERRUPT"
-		(shape input)
-		(at 254 162.56 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "75ab4635-e649-4a78-89eb-0508f9386fbd")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 280.45 162.56 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-				(hide yes)
-			)
-		)
-	)
-	(global_label "SERVO_AOA_PPM"
+	(global_label "SERVO_YAW_PPM"
 		(shape input)
 		(at 345.44 200.66 180)
 		(fields_autoplaced yes)
@@ -12072,7 +12017,7 @@
 		)
 		(uuid "779927f9-1de5-48e2-b2ab-e18fa3b652e0")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 326.9729 200.66 0)
+			(at 326.852 200.66 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -12082,7 +12027,7 @@
 			)
 		)
 	)
-	(global_label "SERVO_AOA_PPM"
+	(global_label "SERVO_YAW_PPM"
 		(shape output)
 		(at 205.74 144.78 180)
 		(fields_autoplaced yes)
@@ -12094,7 +12039,7 @@
 		)
 		(uuid "7e22a0bc-0bd9-418c-bc2c-48a64b24846d")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 187.2729 144.78 0)
+			(at 187.152 144.78 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -14772,8 +14717,8 @@
 				(justify left)
 			)
 		)
-		(property "Value" "1N5821_equ_SMB"
-			(at 161.544 68.58 90)
+		(property "Value" "SMAF"
+			(at 166.37 66.294 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -15839,72 +15784,6 @@
 		)
 	)
 	(symbol
-		(lib_name "GND_1")
-		(lib_id "power:GND")
-		(at 134.62 254 270)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "5ecc0643-b018-462f-9f54-d2b9fe8af77a")
-		(property "Reference" "#PWR019"
-			(at 128.27 254 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "GND"
-			(at 131.064 254 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 134.62 254 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 134.62 254 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GND\" , ground"
-			(at 134.62 254 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "e3fa1e8c-7274-4d3e-bfc4-cb1c74bee566")
-		)
-		(instances
-			(project "wind-turbine-PCB"
-				(path "/270e8b21-1c0c-4b8e-8f63-2eef9a58de7c"
-					(reference "#PWR019")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "000_Resistors_Immo:330r")
 		(at 59.69 63.5 90)
 		(unit 1)
@@ -16555,74 +16434,6 @@
 		)
 	)
 	(symbol
-		(lib_name "GNDPWR_1")
-		(lib_id "power:GNDPWR")
-		(at 321.31 119.38 270)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(fields_autoplaced yes)
-		(uuid "758f7938-1c55-4582-a3bb-2ce0ca3e8dd8")
-		(property "Reference" "#PWR027"
-			(at 316.23 119.38 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Value" "GNDPWR"
-			(at 317.5 119.2529 90)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-		(property "Footprint" ""
-			(at 320.04 119.38 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" ""
-			(at 320.04 119.38 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" "Power symbol creates a global label with name \"GNDPWR\" , global ground"
-			(at 321.31 119.38 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(pin "1"
-			(uuid "56738e5b-11f1-481f-b43c-69160a5563b2")
-		)
-		(instances
-			(project "wind-turbine-PCB"
-				(path "/270e8b21-1c0c-4b8e-8f63-2eef9a58de7c"
-					(reference "#PWR027")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_name "220uF - 50v_1")
 		(lib_id "000_Capacitor_Electrolytic_Immo:220uF - 50v")
 		(at 39.37 120.65 0)
@@ -16904,6 +16715,77 @@
 			(project "wind-turbine-PCB"
 				(path "/270e8b21-1c0c-4b8e-8f63-2eef9a58de7c"
 					(reference "Q2")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "000_Pin_Headers_Immo:Conn_01x03")
+		(at 170.18 144.78 0)
+		(mirror y)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "7a94509d-a17e-4b9c-8acb-fa060cb698a8")
+		(property "Reference" "J19"
+			(at 170.18 153.67 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GPIO"
+			(at 170.18 151.13 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
+			(at 170.18 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 170.18 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 170.18 144.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "8cae8413-d44a-416d-96d2-a61cab430120")
+		)
+		(pin "2"
+			(uuid "87395716-cd66-4622-baec-daf464ee2a92")
+		)
+		(pin "3"
+			(uuid "e1c4b4dd-2226-4d5a-ac32-760740a41e85")
+		)
+		(instances
+			(project "wind-turbine-PCB"
+				(path "/270e8b21-1c0c-4b8e-8f63-2eef9a58de7c"
+					(reference "J19")
 					(unit 1)
 				)
 			)
@@ -18654,7 +18536,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "servo-AOA"
+		(property "Value" "servo-yaw"
 			(at 375.92 204.0368 0)
 			(effects
 				(font
@@ -18863,72 +18745,6 @@
 			(project "wind-turbine-PCB"
 				(path "/270e8b21-1c0c-4b8e-8f63-2eef9a58de7c"
 					(reference "R16")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "Jumper:SolderJumper_2_Open")
-		(at 205.74 134.62 180)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "b1cf82a9-d802-458e-9eba-c0a994f1d461")
-		(property "Reference" "JP17"
-			(at 205.74 132.334 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "nano-intrupt"
-			(at 205.232 136.398 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm"
-			(at 205.74 134.62 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 205.74 134.62 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 205.74 134.62 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "5a43e2b2-f1aa-4e11-8d21-814f70624e0f")
-		)
-		(pin "2"
-			(uuid "2a73a2b2-32a9-4d3e-9da8-0eb674fbaf4a")
-		)
-		(instances
-			(project "wind-turbine-PCB"
-				(path "/270e8b21-1c0c-4b8e-8f63-2eef9a58de7c"
-					(reference "JP17")
 					(unit 1)
 				)
 			)
@@ -19836,72 +19652,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Jumper:SolderJumper_2_Open")
-		(at 246.38 162.56 180)
-		(unit 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(dnp no)
-		(uuid "c5fa2fbe-9292-4c82-9460-d013efe8d516")
-		(property "Reference" "JP16"
-			(at 246.38 160.274 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "iot33-intrupt"
-			(at 247.142 164.592 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Jumper:SolderJumper-2_P1.3mm_Open_RoundedPad1.0x1.5mm"
-			(at 246.38 162.56 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Datasheet" "~"
-			(at 246.38 162.56 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(hide yes)
-			)
-		)
-		(property "Description" ""
-			(at 246.38 162.56 0)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "5f70b7e7-80d6-4838-af74-eb917176d8aa")
-		)
-		(pin "2"
-			(uuid "8574cbfd-7c30-4fd4-b4f8-9231697e1ce4")
-		)
-		(instances
-			(project "wind-turbine-PCB"
-				(path "/270e8b21-1c0c-4b8e-8f63-2eef9a58de7c"
-					(reference "JP16")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "000-jumpers-immo:Jumper_2_Open_HC")
 		(at 104.14 242.57 0)
 		(unit 1)
@@ -20531,6 +20281,71 @@
 		)
 	)
 	(symbol
+		(lib_id "power:GND")
+		(at 323.85 119.38 270)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "dcc86ddc-fb91-4822-9f1e-19a5130fd5e0")
+		(property "Reference" "#PWR02"
+			(at 317.5 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GND"
+			(at 317.246 119.38 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 323.85 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 323.85 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 323.85 119.38 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "9d057c69-8586-47c9-9ace-b4a9b0e52509")
+		)
+		(instances
+			(project "wind-turbine-PCB"
+				(path "/270e8b21-1c0c-4b8e-8f63-2eef9a58de7c"
+					(reference "#PWR02")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "000_Mechanical_Immo:MountingHole")
 		(at 179.07 273.05 0)
 		(unit 1)
@@ -20762,6 +20577,76 @@
 			(project "wind-turbine-PCB"
 				(path "/270e8b21-1c0c-4b8e-8f63-2eef9a58de7c"
 					(reference "F1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "000_Pin_Headers_Immo:Conn_01x03")
+		(at 276.86 152.4 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e54891e5-eb3c-449e-ab3d-89ff145d7594")
+		(property "Reference" "J20"
+			(at 276.86 161.29 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "AIs"
+			(at 276.86 158.75 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical"
+			(at 276.86 152.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 276.86 152.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(at 276.86 152.4 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "3f93a566-0e1c-49c0-91e6-46d4d13af56e")
+		)
+		(pin "2"
+			(uuid "19ce1da5-1c57-4676-9ace-3a69a33ad386")
+		)
+		(pin "3"
+			(uuid "015ccc01-7558-4928-9ea4-56c3f3391f3f")
+		)
+		(instances
+			(project "wind-turbine-PCB"
+				(path "/270e8b21-1c0c-4b8e-8f63-2eef9a58de7c"
+					(reference "J20")
 					(unit 1)
 				)
 			)
@@ -21379,6 +21264,72 @@
 			(project ""
 				(path "/270e8b21-1c0c-4b8e-8f63-2eef9a58de7c"
 					(reference "D9")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_name "GNDPWR_1")
+		(lib_id "power:GNDPWR")
+		(at 148.59 255.27 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "fbf27ba7-1073-42da-b470-48b40c930ca6")
+		(property "Reference" "#PWR05"
+			(at 148.59 260.35 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GNDPWR"
+			(at 148.59 258.318 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 148.59 256.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 148.59 256.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Power symbol creates a global label with name \"GNDPWR\" , global ground"
+			(at 148.59 255.27 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "38fd2c0c-31ea-4012-af9f-9ab92436ad8f")
+		)
+		(instances
+			(project "wind-turbine-PCB"
+				(path "/270e8b21-1c0c-4b8e-8f63-2eef9a58de7c"
+					(reference "#PWR05")
 					(unit 1)
 				)
 			)
