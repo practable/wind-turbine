@@ -30,11 +30,7 @@
 | JP7   |  Short   | Always   |  Enable Precision Rectifier       |
 | JP8   |  Short   | Always   |  Enable Precision Rectifier (gnd)       |
 | JP15  |  Short   | Always   |  Precision Rectifier Dummy Load (helps model power supply ripple)      |        |           |         |
-|       |          |           |         |
-|       |          |           |         |
-|       |          |           |         |
-|       |          |           |         |
-|       |          |           |         |
+
 
 
 ## On Power Up:
