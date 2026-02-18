@@ -24,12 +24,12 @@
           </div>
              
               <div v-if="isMobile" class="d-flex flex-column mt-2">
-                <button id="speed-step-negative-10" class="button-control-panel-small" aria-label="decrease speed by 10 percent" @click="() => {speed -= Math.floor(8*getSpeedStep); sendCommandUpdateSpeed()}">-10</button>
-                <button id="speed-step-negative-1" class="button-control-panel-small" aria-label="decrease speed by 1 percent" @click="() => {speed -= Math.floor(getSpeedStep); sendCommandUpdateSpeed()}">-1</button>
+                <button id="speed-step-negative-10" class="button-control-panel-small" aria-label="decrease speed by 10 percent" @click="() => {speed -= Math.floor(2*getSpeedStep); sendCommandUpdateSpeed()}">-10</button>
+                <button id="speed-step-negative-1" class="button-control-panel-small" aria-label="decrease speed by 5 percent" @click="() => {speed -= Math.floor(getSpeedStep); sendCommandUpdateSpeed()}">-5</button>
               </div>
               <div v-else class="d-flex flex-column mt-2">
-                <button id="speed-step-positive-1" class="button-control-panel-small" aria-label="increase speed by 1 percent" @click="() => {speed += Math.floor(getSpeedStep); sendCommandUpdateSpeed()}">+</button>
-                <button id="speed-step-negative-1" class="button-control-panel-small" aria-label="decrease speed by 1 percent" @click="() => {speed -= Math.floor(getSpeedStep); sendCommandUpdateSpeed()}">-</button>
+                <button id="speed-step-positive-1" class="button-control-panel-small" aria-label="increase speed by 1 step" @click="() => {speed += Math.floor(getSpeedStep); sendCommandUpdateSpeed()}">+</button>
+                <button id="speed-step-negative-1" class="button-control-panel-small" aria-label="decrease speed by 1 step" @click="() => {speed -= Math.floor(getSpeedStep); sendCommandUpdateSpeed()}">-</button>
               </div>
 
               <seven-segment-display id="seven-segment-display-speed" 
@@ -45,8 +45,8 @@
                 />
 
                 <div v-if="isMobile" class="d-flex flex-column mt-2">
-                  <button id="speed-step-positive-10" class="button-control-panel-small" aria-label="increase speed by 10 percent" @click="() => {speed += Math.floor(8*getSpeedStep); sendCommandUpdateSpeed()}">+10</button>
-                  <button id="speed-step-positive-1" class="button-control-panel-small" aria-label="increase speed by 1 percent" @click="() => {speed += Math.floor(getSpeedStep); sendCommandUpdateSpeed()}">+1</button>
+                  <button id="speed-step-positive-10" class="button-control-panel-small" aria-label="increase speed by 10 percent" @click="() => {speed += Math.floor(2*getSpeedStep); sendCommandUpdateSpeed()}">+10</button>
+                  <button id="speed-step-positive-1" class="button-control-panel-small" aria-label="increase speed by 5 percent" @click="() => {speed += Math.floor(getSpeedStep); sendCommandUpdateSpeed()}">+5</button>
                 </div>
         </div>
           
@@ -157,7 +157,17 @@
                 <h5> Control Panel Help </h5>
             </template>
             <template v-slot:body>
-                Control panel help
+                Update the fan speed, pitch or yaw using the buttons or slider. If values are displayed in orange that means the set value and reported value are not 
+                yet equal as the update is in progress or you have stopped the hardware. After stopping the fan, to start again with the same settings click 'Start' or 
+                simply make a change to the fan speed using the buttons or slider.
+                <br>
+                Values are displayed here as a percentage of the maximum values that can be set. For pitch and yaw, the set position in degrees can be seen in the 
+                data display panel. For fan speed, the corresponding angular speed of the fan (in rpm) is displayed in the snapshot recorder.
+
+                <br>
+
+                <b>The maximum fan speed is currently limited to medium wind speeds for the production prototype.</b> This results in a value of 30% being required to get the fan 
+                running and ~50% required to start generator spinning (depending on pitch and yaw settings).
             </template>
         </popup-help>
   </div>
