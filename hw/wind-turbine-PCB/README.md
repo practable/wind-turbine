@@ -26,6 +26,7 @@
 | ID    | Action   | Condition | Purpose |
 |---    |---       |---        |---      |
 | JP3   | Short    | Always    | 5V power to MCU        |
+| JP4   | Short 2 & 3 | Always | Set i2c main power to 5v for MCU |
 | JP5   | Short 2 & 3 | Always | Set I2c Addr for BME280 |
 | JP7   |  Short   | Always   |  Enable Precision Rectifier       |
 | JP8   |  Short   | Always   |  Enable Precision Rectifier (gnd)       |
