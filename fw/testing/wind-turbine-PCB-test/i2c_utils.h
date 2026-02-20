@@ -2,7 +2,11 @@
 #include "globals.h"
 
 void setupMux() {
-  Wire.setClock(400000);  // 100kHz  / 100000
+  Wire.setClock(100000);             // 100kHz  / 100000  // 400000
+  digitalWrite(I2C_RESET_PIN, LOW);  // reset mux IC
+  delay(300);
+  digitalWrite(I2C_RESET_PIN, HIGH);
+  delay(300);
   Wire.begin();
 
   if (i2cMux.begin(0x70, Wire) == false) {

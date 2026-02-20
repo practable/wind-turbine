@@ -32,9 +32,10 @@ void sample_data() {
   ambient_press = pressure_event.pressure;
   ambient_humid = humidity_event.relative_humidity;
   i2cMux.setPort(1);
+  delay(400);
   sample_airspeed_one();
-  i2cMux.setPort(2);
-  sample_airspeed_two();
+  // i2cMux.setPort(2);
+  // sample_airspeed_two();
 }
 
 const int JSON_REPORT_SIZE = 300;
@@ -45,8 +46,8 @@ void print_data() {
   jsonReport[F("data")][F("temp")].set(ambient_temp);
   jsonReport[F("data")][F("press")].set(ambient_press);
   jsonReport[F("data")][F("humid")].set(ambient_humid);
-  jsonReport[F("data")][F("airspeed_one")].set(0);
-  jsonReport[F("data")][F("airspeed_two")].set(0);
+  jsonReport[F("data")][F("airspeed_one")].set(avg_air_speed_one);
+  jsonReport[F("data")][F("airspeed_two")].set(avg_air_speed_two);
   serializeJson(jsonReport, Serial);
   Serial.println("");
 }
@@ -61,6 +62,7 @@ void setup() {
   enable_smoothing();
   enable_load();
   //i2c_scanner();
+
   setupMux();
   i2cMux.setPort(0);
   if (bme.begin()) {
@@ -68,24 +70,27 @@ void setup() {
   }
   i2cMux.setPort(1);
   Serial.println("Looking for Pitots");
+  delay(400);
   /* 
   * I2C address of 0x28, on bus 1, with a -1 to +1 PSI range
   */
   pitotOne.Config(&Wire, 0x28, 1.0f, -1.0f);
+  delay(400);
+  Serial.println("Config pitot One");
   /* Starting communication with the pressure transducer */
   if (!pitotOne.Begin()) {
     Serial.println("{\"error\":\"cannot read from pitot tube One\"}");
   } else {
     Serial.println("Found Pitot One");
   }
-  i2cMux.setPort(2);
-  pitotTwo.Config(&Wire, 0x28, 1.0f, -1.0f);
+  // i2cMux.setPort(2);
+  //  pitotTwo.Config(&Wire, 0x28, 1.0f, -1.0f);
   /* Starting communication with the pressure transducer */
-  if (!pitotTwo.Begin()) {
-    Serial.println("{\"error\":\"cannot read from pitot tube Two\"}");
-  } else {
-    Serial.println("Found Pitot two");
-  }
+  // if (!pitotTwo.Begin()) {
+  //   Serial.println("{\"error\":\"cannot read from pitot tube Two\"}");
+  // } else {
+  //   Serial.println("Found Pitot two");
+  // }
   Serial.println("end of setup");
 }
 
