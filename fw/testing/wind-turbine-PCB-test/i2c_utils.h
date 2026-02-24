@@ -1,20 +1,29 @@
 
 #include "globals.h"
 
-void setupMux() {
-  Wire.setClock(100000);             // 100kHz  / 100000  // 400000
+
+uint8_t request_bytes() {
+  uint8_t bytes_rx = (Wire.requestFrom(0x28, sizeof(bytes_rx)));
+  Serial.println(bytes_rx);
+  return bytes_rx;
+}
+
+
+void reset_mux(){
   digitalWrite(I2C_RESET_PIN, LOW);  // reset mux IC
   delay(300);
   digitalWrite(I2C_RESET_PIN, HIGH);
   delay(300);
-  Wire.begin();
+}
 
-  if (i2cMux.begin(0x70, Wire) == false) {
+
+void setupMux() {  
+  reset_mux();
+  Wire.begin();
+  Wire.setClock(100000);  // 100kHz  / 100000  // 400000
+ // Wire.setWireTimeout(25, true);
+ while(i2cMux.begin(0x70, Wire) == false) {
     Serial.println(F("Mux not detected"));
-    while (1) {
-      Serial.println(F("Please Reset Arduino"));
-      delay(2000);
-    }
   }
   Serial.println("Mux detected");
   delay(50);

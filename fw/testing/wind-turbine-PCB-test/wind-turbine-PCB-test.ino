@@ -24,6 +24,7 @@ void setup_pins() {
 
 void sample_data() {
   i2cMux.setPort(0);
+  // delay(100);
   sensors_event_t temp_event, pressure_event, humidity_event;
   bme_temp->getEvent(&temp_event);
   bme_pressure->getEvent(&pressure_event);
@@ -32,71 +33,67 @@ void sample_data() {
   ambient_press = pressure_event.pressure;
   ambient_humid = humidity_event.relative_humidity;
   i2cMux.setPort(1);
-  delay(400);
   sample_airspeed_one();
+  busA_data = oversample_AI(GENERATOR_VOLTAGE_SENSE_PIN, 5.0, 4);
   // i2cMux.setPort(2);
   // sample_airspeed_two();
 }
 
-const int JSON_REPORT_SIZE = 300;
 
-void print_data() {
-  StaticJsonDocument<JSON_REPORT_SIZE> jsonReport;
-  jsonReport[F("timestamp")].set(millis());
-  jsonReport[F("data")][F("temp")].set(ambient_temp);
-  jsonReport[F("data")][F("press")].set(ambient_press);
-  jsonReport[F("data")][F("humid")].set(ambient_humid);
-  jsonReport[F("data")][F("airspeed_one")].set(avg_air_speed_one);
-  jsonReport[F("data")][F("airspeed_two")].set(avg_air_speed_two);
-  serializeJson(jsonReport, Serial);
-  Serial.println("");
-}
+
 
 
 void setup() {
   Serial.begin(115200);
   Serial.println("Wind Turbine PCB -> TEST FW");
-  delay(500);
+  // delay(500);
   setup_pins();
-  disable_fan();
+  disable_esc();
   enable_smoothing();
   enable_load();
-  //i2c_scanner();
-
   setupMux();
+  delay(300);
   i2cMux.setPort(0);
   if (bme.begin()) {
     Serial.println("{\"info\":\"Environment sensor found\"}");
   }
-  i2cMux.setPort(1);
-  Serial.println("Looking for Pitots");
-  delay(400);
-  /* 
-  * I2C address of 0x28, on bus 1, with a -1 to +1 PSI range
-  */
-  pitotOne.Config(&Wire, 0x28, 1.0f, -1.0f);
-  delay(400);
-  Serial.println("Config pitot One");
-  /* Starting communication with the pressure transducer */
-  if (!pitotOne.Begin()) {
-    Serial.println("{\"error\":\"cannot read from pitot tube One\"}");
-  } else {
-    Serial.println("Found Pitot One");
+  delay(200);
+  i2cMux.setPort(1);  // port 1 does not seem to be working
+                      //  Serial.println("Looking for Pitots");
+  delay(300);
+  // Serial.println("Config pitot One");
+
+  while (!pitot_A.Begin()) {
+    if (request_bytes()) {
+      Serial.println("Found Pitot A");
+    } else {
+      Serial.println("{\"error\":\"cannot read from pitot tube A\"}");
+    }
   }
-  // i2cMux.setPort(2);
-  //  pitotTwo.Config(&Wire, 0x28, 1.0f, -1.0f);
-  /* Starting communication with the pressure transducer */
-  // if (!pitotTwo.Begin()) {
-  //   Serial.println("{\"error\":\"cannot read from pitot tube Two\"}");
-  // } else {
-  //   Serial.println("Found Pitot two");
-  // }
+
+  //  setup_ESC();
   Serial.println("end of setup");
 }
 
+bool test_enable = true;
+
 void loop() {
-  if (sampleDelay.millisDelay(2000)) {
+  if (test_enable) {
+    enable_esc();
+    delay(2000);
+    esc.write(25);
+    delay(2000);
+    esc.write(0);
+    disable_esc();
+    test_enable = false;
+  }
+
+
+
+  if (sampleDelay.millisDelay(10)) {
     sample_data();
+  }
+  if (printDelay.millisDelay(500)) {
     print_data();
   }
 }
