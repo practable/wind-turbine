@@ -14,6 +14,8 @@ void setup_pins() {
   }
   // set up interrupt for frequency measurement
   pinMode(COMPARATOR_INTERRUPT_PIN, INPUT);  // should attach interrupt later
+
+  attachInterrupt(digitalPinToInterrupt(COMPARATOR_INTERRUPT_PIN), isr, FALLING);  // interrupt 0 is pin 2  // falling because waveform is cleaner
   // set up all other output pins
   for (uint16_t i = 0; i < sizeof(OUTPUT_PINS) / sizeof(OUTPUT_PINS[0]); i++) {
     pinMode(OUTPUT_PINS[i], OUTPUT);
@@ -35,6 +37,7 @@ void sample_data() {
   i2cMux.setPort(1);
   sample_airspeed_one();
   busA_data = oversample_AI(GENERATOR_VOLTAGE_SENSE_PIN, 5.0, 4);
+  calculate_frequency();
   // i2cMux.setPort(2);
   // sample_airspeed_two();
 }
@@ -71,6 +74,13 @@ void setup() {
     }
   }
 
+   yawServo.attach(YAW_PIN, MIN_SERVO_PULSE_WIDTH, MAX_SERVO_PULSE_WIDTH);
+  pitchServo.attach(PITCH_PIN, MIN_SERVO_PULSE_WIDTH, MAX_SERVO_PULSE_WIDTH);
+
+  yawServo.write(0);
+  pitchServo.write(0);
+
+
   //  setup_ESC();
   Serial.println("end of setup");
 }
@@ -78,6 +88,7 @@ void setup() {
 bool test_enable = true;
 
 void loop() {
+
   if (test_enable) {
     enable_esc();
     delay(2000);
@@ -90,10 +101,39 @@ void loop() {
 
 
 
-  if (sampleDelay.millisDelay(10)) {
+  if (sampleDelay.millisDelay(1000)) {
     sample_data();
   }
-  if (printDelay.millisDelay(500)) {
+  if (printDelay.millisDelay(1000)) {
     print_data();
   }
+  if (testDelay.millisDelay(5000)) {
+ //   int16_t randomPos = random(0, 180);
+  //  Serial.print("position: ");
+ //  Serial.println(randomPos);
+ //   yawServo.write(randomPos);
+  //  pitchServo.write(randomPos);
+  }
 }
+
+
+void isr() {
+  uint32_t currentMicros = micros();
+  duration += currentMicros - previous_rising_edge_us;
+  previous_rising_edge_us = currentMicros;
+  pulsecount++;
+  // have_detected = true;
+}
+
+
+
+/*
+  if (digitalRead(COMPARATOR_INTERRUPT_PIN)) {
+    detected_high = micros();
+    detect_high = true;
+  } else {
+    detected_low = micros();
+    detect_high = false;
+  }
+
+*/

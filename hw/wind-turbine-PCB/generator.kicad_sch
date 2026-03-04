@@ -2660,7 +2660,7 @@
 	)
 	(text "Once correct value IDed\nusing pot\nfuture builds can use\nfixed value"
 		(exclude_from_sim no)
-		(at 121.92 113.284 0)
+		(at 119.38 117.348 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2731,6 +2731,17 @@
 		)
 		(uuid "945d83ac-0a1f-400a-92fc-3294f42359b0")
 	)
+	(text "REVISON:\nAdd positive feedback via \n1M (~20mV)\n470k (~50-100mV) tried 430 and hysterysis is about 1v\n220k (~100-200mV)\nResistor\nbetween pin 1 & 3\nREVISION 2:\nAdd 15p cap to GND on output\n"
+		(exclude_from_sim no)
+		(at 156.21 111.252 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "fdfe7e15-66f8-4f85-85d3-4a25d506bb9b")
+	)
 	(junction
 		(at 111.76 181.61)
 		(diameter 0)
@@ -2780,10 +2791,10 @@
 		(uuid "170d3c51-b7fd-4d98-878e-79dd72e167b2")
 	)
 	(junction
-		(at 147.32 93.98)
+		(at 149.86 93.98)
 		(diameter 0)
 		(color 0 0 0 0)
-		(uuid "290483dc-4a91-4ada-b0f4-3de43bbb7f74")
+		(uuid "25d89cbe-9db7-4ca7-846b-cd8ff6c46508")
 	)
 	(junction
 		(at 111.76 55.88)
@@ -2856,6 +2867,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "69bcfbec-0f59-4af7-994a-100300f2323f")
+	)
+	(junction
+		(at 149.86 85.09)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "6a7598a5-f657-468a-b28d-f0fdd33695e1")
 	)
 	(junction
 		(at 157.48 93.98)
@@ -2976,6 +2993,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "bb5ed6a9-0728-4ce7-8e42-b26ffbc9767a")
+	)
+	(junction
+		(at 121.92 85.09)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "bb647525-f7ba-4b02-b37c-40c7c3eedade")
 	)
 	(junction
 		(at 265.43 154.94)
@@ -3191,7 +3214,7 @@
 	)
 	(wire
 		(pts
-			(xy 142.24 93.98) (xy 147.32 93.98)
+			(xy 142.24 93.98) (xy 149.86 93.98)
 		)
 		(stroke
 			(width 0)
@@ -3321,7 +3344,7 @@
 	)
 	(wire
 		(pts
-			(xy 147.32 80.01) (xy 147.32 82.55)
+			(xy 149.86 71.12) (xy 149.86 73.66)
 		)
 		(stroke
 			(width 0)
@@ -3531,6 +3554,16 @@
 	)
 	(wire
 		(pts
+			(xy 138.43 85.09) (xy 149.86 85.09)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3014bc63-6e96-4c21-8c90-e1ff9891ae55")
+	)
+	(wire
+		(pts
 			(xy 55.88 57.15) (xy 55.88 58.42)
 		)
 		(stroke
@@ -3611,6 +3644,16 @@
 	)
 	(wire
 		(pts
+			(xy 149.86 93.98) (xy 157.48 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "3e83c7b5-03f4-4bc5-afe8-ee1e5d495837")
+	)
+	(wire
+		(pts
 			(xy 184.15 69.85) (xy 184.15 73.66)
 		)
 		(stroke
@@ -3651,7 +3694,7 @@
 	)
 	(wire
 		(pts
-			(xy 121.92 81.28) (xy 121.92 55.88)
+			(xy 121.92 55.88) (xy 121.92 73.66)
 		)
 		(stroke
 			(width 0)
@@ -3881,13 +3924,13 @@
 	)
 	(wire
 		(pts
-			(xy 147.32 93.98) (xy 157.48 93.98)
+			(xy 121.92 85.09) (xy 130.81 85.09)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "6519ceb4-ed09-4a64-b54d-0e07ce9e1529")
+		(uuid "65a54cef-920c-4f93-a835-2bd6c6f9d7d0")
 	)
 	(wire
 		(pts
@@ -4241,7 +4284,7 @@
 	)
 	(wire
 		(pts
-			(xy 147.32 90.17) (xy 147.32 93.98)
+			(xy 149.86 81.28) (xy 149.86 85.09)
 		)
 		(stroke
 			(width 0)
@@ -4451,6 +4494,16 @@
 	)
 	(wire
 		(pts
+			(xy 149.86 107.95) (xy 149.86 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "aab04ac5-92ab-4c74-abb5-3f19408e8a64")
+	)
+	(wire
+		(pts
 			(xy 236.22 133.35) (xy 236.22 134.62)
 		)
 		(stroke
@@ -4551,6 +4604,16 @@
 	)
 	(wire
 		(pts
+			(xy 149.86 85.09) (xy 149.86 93.98)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b6f8a39e-8f33-451b-8eda-8b3b83964806")
+	)
+	(wire
+		(pts
 			(xy 215.9 58.42) (xy 207.01 58.42)
 		)
 		(stroke
@@ -4581,7 +4644,7 @@
 	)
 	(wire
 		(pts
-			(xy 121.92 88.9) (xy 121.92 91.44)
+			(xy 121.92 81.28) (xy 121.92 85.09)
 		)
 		(stroke
 			(width 0)
@@ -4961,6 +5024,16 @@
 	)
 	(wire
 		(pts
+			(xy 121.92 85.09) (xy 121.92 91.44)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "da9345c6-46d8-48e9-b4e2-ea13b326f1b7")
+	)
+	(wire
+		(pts
 			(xy 38.1 165.1) (xy 46.99 165.1)
 		)
 		(stroke
@@ -4991,7 +5064,7 @@
 	)
 	(wire
 		(pts
-			(xy 114.3 88.9) (xy 114.3 96.52)
+			(xy 114.3 81.28) (xy 114.3 96.52)
 		)
 		(stroke
 			(width 0)
@@ -5061,6 +5134,16 @@
 	)
 	(wire
 		(pts
+			(xy 149.86 93.98) (xy 149.86 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e7009adc-b5a7-43ea-8d57-329d6c0f797c")
+	)
+	(wire
+		(pts
 			(xy 46.99 165.1) (xy 60.96 165.1)
 		)
 		(stroke
@@ -5121,7 +5204,7 @@
 	)
 	(wire
 		(pts
-			(xy 114.3 77.47) (xy 114.3 81.28)
+			(xy 114.3 69.85) (xy 114.3 73.66)
 		)
 		(stroke
 			(width 0)
@@ -5371,6 +5454,17 @@
 	)
 	(hierarchical_label "P_GND"
 		(shape passive)
+		(at 149.86 107.95 270)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "03ca58f3-e1c0-4e27-82a4-bffc7a8204e4")
+	)
+	(hierarchical_label "P_GND"
+		(shape passive)
 		(at 60.96 186.69 270)
 		(effects
 			(font
@@ -5415,7 +5509,7 @@
 	)
 	(hierarchical_label "V_{MCU}"
 		(shape passive)
-		(at 147.32 80.01 90)
+		(at 149.86 71.12 90)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5459,7 +5553,7 @@
 	)
 	(hierarchical_label "V_{MCU}"
 		(shape passive)
-		(at 114.3 77.47 90)
+		(at 114.3 69.85 90)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -8200,10 +8294,9 @@
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(fields_autoplaced yes)
 		(uuid "69d3bdfb-9db6-40ef-8978-bb2266254252")
 		(property "Reference" "U10"
-			(at 134.62 83.82 0)
+			(at 140.208 96.774 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8211,7 +8304,7 @@
 			)
 		)
 		(property "Value" "LM393"
-			(at 134.62 86.36 0)
+			(at 139.446 99.314 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8679,7 +8772,7 @@
 	)
 	(symbol
 		(lib_id "000_Resistors_Immo:Resistor_0805")
-		(at 147.32 86.36 90)
+		(at 149.86 77.47 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -8687,7 +8780,7 @@
 		(dnp no)
 		(uuid "83ec0265-2baf-4c99-9320-4ff63aceaf8d")
 		(property "Reference" "R45"
-			(at 144.018 85.344 90)
+			(at 146.558 76.454 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8695,7 +8788,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 144.018 87.376 90)
+			(at 146.558 78.486 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8703,7 +8796,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
-			(at 149.098 86.36 0)
+			(at 151.638 77.47 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8712,7 +8805,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 147.32 86.36 90)
+			(at 149.86 77.47 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -8721,7 +8814,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 147.32 86.36 0)
+			(at 149.86 77.47 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9187,6 +9280,73 @@
 		)
 	)
 	(symbol
+		(lib_id "000_Resistors_Immo:Resistor_0805")
+		(at 134.62 85.09 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "a5294a86-ac76-405c-b6c9-75823229bd19")
+		(property "Reference" "R46"
+			(at 134.366 82.55 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "470k"
+			(at 134.366 85.344 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+			(at 134.62 86.868 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 134.62 85.09 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 134.62 85.09 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "e724ad59-46f4-4485-994c-4808184e6c27")
+		)
+		(pin "2"
+			(uuid "863a9295-0c2c-4157-9b43-b802456b958a")
+		)
+		(instances
+			(project "wind-turbine-PCB"
+				(path "/270e8b21-1c0c-4b8e-8f63-2eef9a58de7c/6cf664df-b8af-4c2c-bd8c-7017bfa2d676"
+					(reference "R46")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Diode:SM4001")
 		(at 135.89 176.53 270)
 		(unit 1)
@@ -9632,7 +9792,7 @@
 	)
 	(symbol
 		(lib_id "000_Resistors_Immo:Resistor_0805")
-		(at 114.3 85.09 90)
+		(at 114.3 77.47 90)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
@@ -9640,7 +9800,7 @@
 		(dnp no)
 		(uuid "d4909ad8-457e-4de3-a407-73a9b45be68d")
 		(property "Reference" "R41"
-			(at 110.998 84.074 90)
+			(at 110.998 76.454 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9648,7 +9808,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 110.998 86.106 90)
+			(at 110.998 78.486 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9656,7 +9816,7 @@
 			)
 		)
 		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
-			(at 116.078 85.09 0)
+			(at 116.078 77.47 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9665,7 +9825,7 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 114.3 85.09 90)
+			(at 114.3 77.47 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9674,7 +9834,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 114.3 85.09 0)
+			(at 114.3 77.47 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9901,32 +10061,34 @@
 		)
 	)
 	(symbol
-		(lib_id "000_Resistors_Immo:Resistor_0805")
-		(at 121.92 85.09 90)
+		(lib_id "000_Capacitor_Film_Immo:cap_film_0805")
+		(at 149.86 100.33 0)
 		(unit 1)
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
 		(dnp no)
-		(uuid "e0d9621f-08c6-460b-a3a8-6e27ab8a8cc9")
-		(property "Reference" "R38"
-			(at 118.618 84.074 90)
+		(uuid "de4a424b-2ba2-4e4d-9567-add6787c7a00")
+		(property "Reference" "C8"
+			(at 147.066 98.298 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
-		(property "Value" "330r"
-			(at 118.618 86.106 90)
+		(property "Value" "15pF"
+			(at 144.78 102.362 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
+				(justify left)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
-			(at 123.698 85.09 0)
+		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
+			(at 151.13 110.49 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9935,7 +10097,74 @@
 			)
 		)
 		(property "Datasheet" "~"
-			(at 121.92 85.09 90)
+			(at 149.86 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 149.86 100.33 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "e9a0f353-2b72-4c9f-927d-046c24761213")
+		)
+		(pin "2"
+			(uuid "87128075-ea7f-4727-8b50-54aadf41e39a")
+		)
+		(instances
+			(project "wind-turbine-PCB"
+				(path "/270e8b21-1c0c-4b8e-8f63-2eef9a58de7c/6cf664df-b8af-4c2c-bd8c-7017bfa2d676"
+					(reference "C8")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "000_Resistors_Immo:Resistor_0805")
+		(at 121.92 77.47 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "e0d9621f-08c6-460b-a3a8-6e27ab8a8cc9")
+		(property "Reference" "R38"
+			(at 118.618 76.454 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "330r"
+			(at 118.618 78.486 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+			(at 123.698 77.47 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 121.92 77.47 90)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -9944,7 +10173,7 @@
 			)
 		)
 		(property "Description" "Resistor"
-			(at 121.92 85.09 0)
+			(at 121.92 77.47 0)
 			(effects
 				(font
 					(size 1.27 1.27)

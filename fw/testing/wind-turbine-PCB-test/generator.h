@@ -1,3 +1,4 @@
+#include "HardwareSerial.h"
 #pragma once
 
 #include "globals.h"
@@ -7,16 +8,37 @@ void enable_smoothing() {
   digitalWrite(CAP_ENABLE_PIN, LOW);  // enable smoothing capacitor
 }
 
-void disable_smoothing(){
-   digitalWrite(CAP_ENABLE_PIN, HIGH);  // enable smoothing capacitor
+void disable_smoothing() {
+  digitalWrite(CAP_ENABLE_PIN, HIGH);  // enable smoothing capacitor
 }
 
 void enable_load() {
   digitalWrite(LOAD_ENABLE_PIN, LOW);  // enable load
 }
 
-void disable_load(){
-    digitalWrite(LOAD_ENABLE_PIN, HIGH);  // enable load
+void disable_load() {
+  digitalWrite(LOAD_ENABLE_PIN, HIGH);  // enable load
+}
+
+void calculate_frequency() {
+  noInterrupts();
+  uint32_t _duration = duration;  // need to buffer to avoid glitches
+  uint16_t _pulsecount = pulsecount;
+  duration = 0;
+  pulsecount = 0;
+  // have_detected = false;
+  interrupts();
+  float single_duration = float(_duration) / float(_pulsecount);
+  generator_frequency = float(1e6) / float(single_duration);  //float(_duration);
+                                                              //generator_frequency *= _pulsecount;
+  Serial.print("freq: ");
+  Serial.print(generator_frequency);
+  Serial.print(" duration: ");
+  Serial.print(_duration);
+  Serial.print(" single duration: ");
+  Serial.print(single_duration);
+  Serial.print(" pulse: ");
+  Serial.println(_pulsecount);
 }
 
 
@@ -36,6 +58,6 @@ analogData_t oversample_AI(const int adc_pin, const float Vref = 5.0, const int 
 
   dv = (dv / 10);
   dv = dv >> n;
-  analogData_t returnVals = { dv, ((Vref / adc_max) * dv)+voltage_correction };
+  analogData_t returnVals = { dv, ((Vref / adc_max) * dv) + voltage_correction };
   return returnVals;
 }

@@ -55,12 +55,18 @@ const int ESC_MIN_PULSE_WIDTH = 1000;
 const int ESC_UPPER_LIMIT = 180;
 const int ESC_LOWER_LIMIT = 0;
 
+// Servos
+Servo yawServo;
+Servo pitchServo;
+const int MAX_SERVO_PULSE_WIDTH = 2300;  //milliseconds
+const int MIN_SERVO_PULSE_WIDTH = 700;   //milliseconds
 
 
 
 // Object Definitions
 autoDelay sampleDelay;
 autoDelay printDelay;
+autoDelay testDelay;
 
 ledObject LEDS[4] = { ledObject(BLUE_LED_PIN), ledObject{ GREEN_LED_PIN }, ledObject(YELLOW_LED_PIN), ledObject(RED_LED_PIN) };
 
@@ -109,6 +115,15 @@ struct analogData_t {
 analogData_t busA_data;
 float voltage_correction = 0.02;
 
+// Generator Frequency Detection
+
+volatile bool have_detected = false;
+volatile uint32_t rising_edge_us = 0;
+volatile uint32_t previous_rising_edge_us = 0;
+volatile uint32_t duration = 0;
+volatile uint16_t pulsecount = 0;
+uint32_t _duration; // buffered value to avoid mid interrupt calculations
+float generator_frequency = 0;
 
 
 #include "esc.h"

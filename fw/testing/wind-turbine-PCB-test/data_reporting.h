@@ -18,6 +18,7 @@ void print_data() {
   //`jsonReport[F("data")][F("airspeed_two")].set(avg_air_speed_two);
   jsonReport[F("data")][F("generator")][F("adc")].set(busA_data.adcVal);
   jsonReport[F("data")][F("generator")][F("volts")].set(busA_data.voltage);
-  serializeJson(jsonReport, Serial);
-  Serial.println("");
+  jsonReport[F("data")][F("generator")][F("hz")].set(generator_frequency);
+  //serializeJson(jsonReport, Serial);
+  //Serial.println("");
 }
