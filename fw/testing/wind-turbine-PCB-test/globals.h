@@ -104,7 +104,6 @@ float air_speeds_one[NUM_AVERAGES];
 
 // Generator & Voltage Sensing
 float adc_max = 0;
-
 uint16_t busA_I_adc = 0;
 
 struct analogData_t {

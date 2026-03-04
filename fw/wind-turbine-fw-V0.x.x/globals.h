@@ -1,0 +1,241 @@
+/*  globals.h
+      Define all user set values, global constants, global vars, included libraries and global objects
+
+      Imogen Heard
+      21/03/2025
+*/
+
+#pragma once
+
+// Imported Libraries
+#include <ArduinoJson.h>  // installed version 6.21.5 [Arduino Library Manager]
+#include <ledObject.h>
+#include <autoDelay.h>
+#include <SPI.h>
+#include <Wire.h>
+#include <Adafruit_BME280.h>
+
+
+
+
+// Included Libraries
+
+// Included Headers (Called from within any JSON-state-machine header or class)
+
+
+// JSON-state-machine headers & libraries (Must be included in this order)
+#include "stateConfig.h"  // must always be first as jsonConfig uses variables within
+#include "jsonConfig.h"
+#include "jsonMessenger.h"  // jsonMessenger also relies on variables desifined in jsonConfig
+#include "cmds.h"           // must be after jsonConfig.h but before states.h
+// stateMachine is defined at the end of this file, as it needs access to all globals
+
+// Program Attributes
+#define EXPERIMENT_NAME "wind-turbine"
+#define FIRMWARE_VERSION "0.0.0"
+#define DEVELOPER "Imogen-Wren"
+
+
+// Hardware Definitions
+// Pins & IOs
+#define INTERRUPT_0_PIN 2
+#define INTERRUPT_1_PIN 3
+// input pin / interrupt
+const int COMPARATOR_INTERRUPT_PIN = 2;
+// output pins
+const int LOAD_ENABLE_PIN = 4;
+const int YAW_PIN = 5;
+const int PITCH_PIN = 6;
+const int CAP_ENABLE_PIN = 7;
+const int ESC_ENABLE_PIN = 8;
+const int ESC_SPEED_PPM_PIN = 9;
+const int I2C_RESET_PIN = 13;
+
+const int OUTPUT_PINS[] = { LOAD_ENABLE_PIN, YAW_PIN, PITCH_PIN, CAP_ENABLE_PIN, ESC_ENABLE_PIN, ESC_SPEED_PPM_PIN, I2C_RESET_PIN };  // array to allow looping through o/p pins
+
+
+// LED / Indicators
+//#define LED_BUILTIN 13
+const int BLUE_LED_PIN = 12;    // Used as visible UI element, flashes when CMD received
+const int GREEN_LED_PIN = 11;   // Power generation level indicator
+const int YELLOW_LED_PIN = 10;  // Power generation level indicator
+const int RED_LED_PIN = A2;     // Power generation level indicator
+// LED pins will all be treated as ledObject::LEDS
+
+
+// Hardware Consts
+//spi
+#define CS 10
+#define MOSI 11
+#define MISO 12
+#define SCK 13
+
+
+// Limits & Timeouts
+#define LIMITS_ENABLED true
+
+// User Options & Program Config
+// JSON Reporting
+#define PRINT_JSON true
+#define PRETTY_PRINT_JSON false
+#define JSON_TX_BUFFER_SIZE 500
+
+
+// Sample & Printing Rates
+#define INIT_SAMPLE_RATE_Hz 1
+#define INIT_PRINT_RATE_Hz 1
+
+
+// Utility
+#define EEPROM_ADDRESS 0xFF  // EEPROM location for calibration data if required
+
+// Debugging
+#define DEBUG_STATES false
+#define DEBUG_STATE_MACHINE false
+
+
+
+// Object Declaration (+ associated global vars)
+// Indicator LEDs
+ledObject LEDS[4] = { ledObject(BLUE_LED_PIN), ledObject{ GREEN_LED_PIN }, ledObject(YELLOW_LED_PIN), ledObject(RED_LED_PIN) };
+// jsonMessenger Object to handle incoming Serial JSON commands
+jsonMessenger jsonRX;  // create a jsonMessenger object to handle commands received over Serial connection
+// Delay Objects
+autoDelay sampleDelay;
+autoDelay printDelay;
+// i2C Mux
+QWIICMUX i2cMux;
+// Environment Sensing
+Adafruit_BME280 bme;  // use I2C interface
+Adafruit_Sensor *bme_temp = bme.getTemperatureSensor();
+Adafruit_Sensor *bme_pressure = bme.getPressureSensor();
+Adafruit_Sensor *bme_humidity = bme.getHumiditySensor();
+
+float ambient_temp = 0;
+float ambient_press = 0;
+float ambient_humid = 0;
+
+// Airspeed Sensor MS4525DO object
+bfs::Ms4525do pitot_A(&Wire, 0x28, 1.0f, -1.0f);
+//bfs::Ms4525do pitotTwo(&Wire, 0x28, 1.0f, -1.0f);
+const float PRESSURE_PA_OFFSET = 164.66;  //pascals, this is the reading from the sensor in still air
+const float DENSITY_AIR = 1.20;           //kg/m3
+const float K = 1.00;                     //calibration coefficient for the pitot tube
+const float pitot_offset = -15.5;
+
+float avg_air_speed_one = 0;
+float current_air_speed_one = 0;
+int avg_count = 0;
+const int NUM_AVERAGES = 10;
+float air_speeds_one[NUM_AVERAGES];
+
+
+// ESC consts
+Servo esc;
+const int ESC_MAX_PULSE_WIDTH = 2000;
+const int ESC_MIN_PULSE_WIDTH = 1000;
+const int ESC_UPPER_LIMIT = 180;
+const int ESC_LOWER_LIMIT = 0;
+
+// Example of state enum, can be more useful than bools as easily expanded to additional states
+typedef enum {
+  ESC_INIT,        // Initial State
+  ESC_DISABLED,
+  ESC_ENABLED,
+  ESC_RUNNING,
+  ESC_BUMP,
+  ESC_STOPPED
+} escStatus_t;
+
+tankStatus_t escStatus = ESC_INIT;
+
+
+// Servos
+Servo yawServo;
+Servo pitchServo;
+const int MAX_SERVO_PULSE_WIDTH = 2300;  //milliseconds
+const int MIN_SERVO_PULSE_WIDTH = 700;   //milliseconds
+
+
+// Generator & Voltage Sensing
+float adc_max = 0;
+uint16_t busA_I_adc = 0;
+
+struct analogData_t {
+  int32_t adcVal;
+  float voltage;
+};
+
+analogData_t gen_sense_data;
+float voltage_correction = 0.02;
+
+// Generator Frequency Detection
+volatile bool have_detected = false;
+volatile uint32_t rising_edge_us = 0;
+volatile uint32_t previous_rising_edge_us = 0;
+volatile uint32_t duration = 0;
+volatile uint16_t pulsecount = 0;
+uint32_t _duration; // buffered value to avoid mid interrupt calculations
+float generator_frequency = 0;
+
+
+
+
+
+
+
+
+
+
+
+
+// Sampling Vars
+bool streaming_active = false;
+bool snapshop_active = false;
+uint16_t snapshot_timer_mS = 25000;
+uint32_t snapshot_starttime_mS;
+
+#define SAMPLE_DELAY_OFFSET 0  // offset in mS
+
+uint16_t sampleRate_Hz = INIT_SAMPLE_RATE_Hz;
+//uint32_t sampleDelay_mS = uint32_t(1000 / sampleRate_Hz) - 4;  // added -5 to make the delay just a little shorter, and ensure we get all samples in before they are sent.
+uint32_t sampleDelay_mS = uint32_t(1E3 / sampleRate_Hz) - SAMPLE_DELAY_OFFSET;  //
+// The function will stop sampling once buffer it full, so this should make more consistant outputs
+
+
+
+uint16_t print_rate_Hz = INIT_PRINT_RATE_Hz;
+uint32_t print_delay_mS = uint32_t(1000 / print_rate_Hz);
+
+uint8_t num_samples_req = uint8_t(sampleRate_Hz / print_rate_Hz);  // Number of samples required to collect between each print cycle
+
+
+
+#define DATA_ARRAY_SIZE 2
+
+uint32_t timestamp_array[DATA_ARRAY_SIZE];
+float ambient_temp[DATA_ARRAY_SIZE];
+float ambient_press[DATA_ARRAY_SIZE];
+float ambient_humid[DATA_ARRAY_SIZE];
+
+void init_arrays() {
+  for (int i = 0; i < DATA_ARRAY_SIZE; i++) {
+    timestamp_array[i] = 0;
+    ambient_temp[i] = 0;
+    ambient_press[i] = 0;
+    ambient_humid[i] = 0;
+  }
+}
+
+int16_t samples_written = 0;
+
+
+// Include headers that need to pull from globals right at the end
+// Include headers that stateMachine needs before stateMachine
+#include "esc.h"
+#include "pitot.h"
+#include "generator.h"
+#include "i2c_utils.h"
+#include "jsonReporter.h"
+#include "utilityFunctions.h"
+#include "stateMachine.h"  // State machine pulls from globals and headers describing hardware functions

@@ -1,0 +1,47 @@
+
+#include "globals.h"
+
+#pragma once
+
+void print_info() {
+  Serial.print(F("\n{\"model\":\""));
+  Serial.print(EXPERIMENT_NAME);
+  Serial.print(F("\",\"version\":\""));
+  Serial.print(FIRMWARE_VERSION);
+  Serial.print(F("\",\"fw-developed-by\":\""));
+  Serial.print(DEVELOPER);
+  Serial.println(F("\"}"));
+}
+
+
+void sample_data() {
+  timestamp_array[samples_written] = millis();
+  sensors_event_t temp_event, pressure_event, humidity_event;
+  bme_temp->getEvent(&temp_event);
+  bme_pressure->getEvent(&pressure_event);
+  bme_humidity->getEvent(&humidity_event);
+  ambient_temp[samples_written] = temp_event.temperature;
+  ambient_press[samples_written] = pressure_event.pressure;
+  ambient_humid[samples_written] = humidity_event.relative_humidity;
+  //arbitaryData++;  // just a placeholder to generate moving data
+  samples_written++;
+  //Serial.println(humidity_event.relative_humidity);
+}
+
+
+void setup_pins() {
+  // set up LED pins
+  for (int i = 0; i < 4; i++) {
+    LEDS[i].begin(true);
+    delay(300);
+  }
+  // set up interrupt for frequency measurement
+  pinMode(COMPARATOR_INTERRUPT_PIN, INPUT);  // should attach interrupt later
+
+  attachInterrupt(digitalPinToInterrupt(COMPARATOR_INTERRUPT_PIN), isr, FALLING);  // interrupt 0 is pin 2  // falling because waveform is cleaner
+  // set up all other output pins
+  for (uint16_t i = 0; i < sizeof(OUTPUT_PINS) / sizeof(OUTPUT_PINS[0]); i++) {
+    pinMode(OUTPUT_PINS[i], OUTPUT);
+  }
+  digitalWrite(I2C_RESET_PIN, HIGH);
+}
