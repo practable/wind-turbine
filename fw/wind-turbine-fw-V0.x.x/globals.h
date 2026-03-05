@@ -63,6 +63,20 @@ const int YELLOW_LED_PIN = 10;  // Power generation level indicator
 const int RED_LED_PIN = A2;     // Power generation level indicator
 // LED pins will all be treated as ledObject::LEDS
 
+// analog input pins
+const int GENERATOR_VOLTAGE_SENSE_PIN = A0;
+
+
+// Unused hardware pins
+const int GPIO_1 = 3;
+//const int GPIO_2 = 13;
+const int GPIO_3 = A7;
+const int AI_1 = A1;
+const int AI_2 = A3;
+const int AI_3 = A6;
+
+
+
 
 // Hardware Consts
 //spi

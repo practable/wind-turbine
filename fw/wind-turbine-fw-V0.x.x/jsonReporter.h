@@ -88,7 +88,10 @@ void update_json(int16_t num_samples, stateDef_t currentState) {
 
   // Output Data
   // jsonTX[F("payload")][F("servo")].set(arbitaryData);
-
+  jsonTX[F("payload")][F("gen")][F("freq")].set(generator_frequency);
+  jsonTX[F("payload")][F("gen")][F("volts")].set(gen_sense_data.voltage);
+  jsonTX[F("payload")][F("wind")][F("current")].set(current_air_speed_one);
+  jsonTX[F("payload")][F("wind")][F("average")].set(avg_air_speed_one);
 
 
 
