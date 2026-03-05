@@ -2189,6 +2189,16 @@
 		)
 		(uuid "343fbe7b-613f-4154-ab77-1a43ec3953ef")
 	)
+	(text "This trace should be cut?\nand pin 24 joined to V_{MCU}?"
+		(exclude_from_sim no)
+		(at 87.63 58.674 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "3821e566-9ac2-4469-abd3-88d9c9a8bf34")
+	)
 	(text "01110111"
 		(exclude_from_sim no)
 		(at 259.588 33.528 0)
@@ -2915,6 +2925,17 @@
 		)
 		(uuid "422aa930-5856-4907-b480-97232f4d7984")
 	)
+	(polyline
+		(pts
+			(xy 83.82 80.01) (xy 86.36 77.47)
+		)
+		(stroke
+			(width 1)
+			(type solid)
+			(color 255 45 29 1)
+		)
+		(uuid "433e883d-6fe7-4020-9e52-d174b04bccce")
+	)
 	(wire
 		(pts
 			(xy 191.77 63.5) (xy 191.77 62.23)
@@ -3274,6 +3295,17 @@
 			(type default)
 		)
 		(uuid "839e1983-2db4-4f91-8e05-ff9f9f96913a")
+	)
+	(polyline
+		(pts
+			(xy 83.82 77.47) (xy 86.36 80.01)
+		)
+		(stroke
+			(width 1)
+			(type solid)
+			(color 255 45 29 1)
+		)
+		(uuid "87683ef4-687b-42d9-beaf-db3c0d7a5cf5")
 	)
 	(wire
 		(pts

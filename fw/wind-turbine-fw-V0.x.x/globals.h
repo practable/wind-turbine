@@ -13,9 +13,10 @@
 #include <autoDelay.h>
 #include <SPI.h>
 #include <Wire.h>
+#include <SparkFun_I2C_Mux_Arduino_Library.h>
 #include <Adafruit_BME280.h>
-
-
+#include <ms4525do.h>  // airspeed sensor
+#include <Servo.h>
 
 
 // Included Libraries
@@ -51,7 +52,7 @@ const int ESC_ENABLE_PIN = 8;
 const int ESC_SPEED_PPM_PIN = 9;
 const int I2C_RESET_PIN = 13;
 
-const int OUTPUT_PINS[] = { LOAD_ENABLE_PIN, YAW_PIN, PITCH_PIN, CAP_ENABLE_PIN, ESC_ENABLE_PIN, ESC_SPEED_PPM_PIN, I2C_RESET_PIN };  // array to allow looping through o/p pins
+const int OUTPUT_PINS[] = { LOAD_ENABLE_PIN, CAP_ENABLE_PIN, ESC_ENABLE_PIN, I2C_RESET_PIN, YAW_PIN, PITCH_PIN, ESC_SPEED_PPM_PIN };  // array to allow looping through o/p pins
 
 
 // LED / Indicators
@@ -111,9 +112,7 @@ Adafruit_Sensor *bme_temp = bme.getTemperatureSensor();
 Adafruit_Sensor *bme_pressure = bme.getPressureSensor();
 Adafruit_Sensor *bme_humidity = bme.getHumiditySensor();
 
-float ambient_temp = 0;
-float ambient_press = 0;
-float ambient_humid = 0;
+
 
 // Airspeed Sensor MS4525DO object
 bfs::Ms4525do pitot_A(&Wire, 0x28, 1.0f, -1.0f);
@@ -139,7 +138,7 @@ const int ESC_LOWER_LIMIT = 0;
 
 // Example of state enum, can be more useful than bools as easily expanded to additional states
 typedef enum {
-  ESC_INIT,        // Initial State
+  ESC_INIT,  // Initial State
   ESC_DISABLED,
   ESC_ENABLED,
   ESC_RUNNING,
@@ -147,7 +146,7 @@ typedef enum {
   ESC_STOPPED
 } escStatus_t;
 
-tankStatus_t escStatus = ESC_INIT;
+escStatus_t escStatus = ESC_INIT;
 
 
 // Servos
@@ -167,15 +166,16 @@ struct analogData_t {
 };
 
 analogData_t gen_sense_data;
-float voltage_correction = 0.02;
+
+const float voltage_correction = 0.02;
 
 // Generator Frequency Detection
 volatile bool have_detected = false;
-volatile uint32_t rising_edge_us = 0;
+//volatile uint32_t rising_edge_us = 0;
 volatile uint32_t previous_rising_edge_us = 0;
 volatile uint32_t duration = 0;
 volatile uint16_t pulsecount = 0;
-uint32_t _duration; // buffered value to avoid mid interrupt calculations
+uint32_t _duration;  // buffered value to avoid mid interrupt calculations
 float generator_frequency = 0;
 
 
@@ -190,7 +190,7 @@ float generator_frequency = 0;
 
 
 // Sampling Vars
-bool streaming_active = false;
+bool streaming_active = true;
 bool snapshop_active = false;
 uint16_t snapshot_timer_mS = 25000;
 uint32_t snapshot_starttime_mS;

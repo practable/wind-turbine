@@ -4,6 +4,21 @@
 */
 
 
+/*
+V0.0.0
+Sketch uses 32448 bytes (105%) of program storage space. Maximum is 30720 bytes.
+Global variables use 1682 bytes (82%) of dynamic memory, leaving 366 bytes for local variables. Maximum is 2048 bytes.
+ruh roh!
+
+// Changing Microcontroller to IoT33 for additional memory, but need to make sure MOSFET switching all still functions
+// Also need to check interrupts
+Sketch uses 54336 bytes (20%) of program storage space. Maximum is 262144 bytes.
+Global variables use 5424 bytes (16%) of dynamic memory, leaving 27344 bytes for local variables. Maximum is 32768 bytes.
+// Memory size is fine
+
+*/
+
+
 #include "globals.h"
 
 
@@ -13,37 +28,63 @@
 void setup() {
   Serial.begin(115200);
   delay(2000);
+  print_info();  // print the program info -> enables identification of current loaded firmware
 
   //   while (!Serial) {
   //    delay(1);  // give time for Serial object to start
   //  }
 
   // Setup IO PIns
+  setup_pins();
 
 
   // Disable output devices
   // Configure circuit
-
+  disable_esc();
+  enable_smoothing();
+  enable_load();
 
 
   // Set Up i2c Bus
+  setupMux();
 
 
 
-  print_info();  // print the program info -> enables identification of current loaded firmware
 
   // Attach servos & ESC
+  yawServo.attach(YAW_PIN, MIN_SERVO_PULSE_WIDTH, MAX_SERVO_PULSE_WIDTH);
+  pitchServo.attach(PITCH_PIN, MIN_SERVO_PULSE_WIDTH, MAX_SERVO_PULSE_WIDTH);
+  setup_ESC();
 
   // Write position / Throttle to zero
+  esc.write(0);
+  yawServo.write(0);
+  pitchServo.write(0);
 
 
-
+  uint8_t sensors_present = 0;
 
   // Attach I2c Sensors
-
-  if (bme.begin()) {
-    //Serial.println("{\"info\":\"Environment sensor found\"}");
+  for (int i = 0; i < 7; i++) {
+    i2cMux.setPort(i);
+    delay(200);
+    if (bme.begin()) {
+      Serial.print("Found BME280 on Port: ");
+      Serial.println(i);
+      sensors_present = sensors_present | 0x01;
+    }
+    if (pitot_A.Begin()) {
+      Serial.print(F("Found Pitot_A on Port: "));
+      Serial.println(i);
+      sensors_present = sensors_present | 0x02;
+    }
   }
+
+  if (sensors_present == 0x03) {
+    Serial.println("both sensors found");
+  }
+
+
 
 
 
@@ -52,11 +93,8 @@ void setup() {
 
 
   delay(1000);  // delay to allow system to settle
-  digitalWrite(LED_2, false);
-  set_brightness(1);  // trying this line everywhere but no luck. Works as soon as its called from a state though???
-  led.begin(true);    // blink beacon to show ready for use
-  led.setDefault(true);
-  led.callBlink();
+  LEDS[0].setDefault(true);
+  LEDS[0].callBlink(8, 40, 120);
 }
 
 
@@ -65,12 +103,8 @@ void setup() {
 
 void loop() {
 
-
-
-
   // Json Messenger & State Machine
   jsonStateData_t nextState_data = jsonRX.jsonReadSerialLoop();
-
 
   if (nextState_data.cmd_received) {  // If command is receive
     LEDS[0].callBlink(4, 20, 60);
@@ -84,96 +118,29 @@ void loop() {
 
 
   // Timed/timeout functions
-
-  if (waveState == WAVE_ACTIVE) {
-    run_wavetable();
-    if (millis() - wave_start_time_mS >= (WAVE_MAX_TIME_S * 1000)) {
-      waveState = WAVE_STOPPING;
-      Serial.println("wavetable- timed out");
-    }
-  } else if (waveState == WAVE_STOPPING) {
-    analogWrite(wave_pin, 0);  // reset to position less likely to contain noise or cause pops (pops preferable to noise)
-    waveState = WAVE_STOPPED;
-  } else if (waveState == WAVE_START) {
-    table_index = 0;  // restart wavetable from the begginning
-    waveState = WAVE_ACTIVE;
-  } else if (waveState == WAVE_PULSE) {
-    pulse_wavetable();
-    waveState == WAVE_STOPPED;
-  } else {
-    // do nothing
-  }
-  // WAVE_PULSE is handled internal to state but could move here
-
-
-
-
   // Do sampling Data at the specified rate
-  // Moved this to info state, as timing is critical in this situation
-  // if (sampleDelay.millisDelay(sampleDelay_mS)) {
-  //  if (samples_written < num_samples_req && samples_written < DATA_ARRAY_SIZE) {  // check to make sure collecting the correct number of samples for the samplerate, and smaller than the
 
-  //  }
-  // }
-
-
-
-
+  if (sampleDelay.millisDelay(sampleDelay_mS)) {
+    if (samples_written < num_samples_req && samples_written < DATA_ARRAY_SIZE) {  // check to make sure collecting the correct number of samples for the samplerate, and smaller than the
+      i2cMux.setPort(1);
+      sample_airspeed_one();
+      gen_sense_data = oversample_AI(GENERATOR_VOLTAGE_SENSE_PIN, 3.3, 4);
+      calculate_frequency();
+      i2cMux.setPort(0);
+      sample_data();  // samples environment sensor and handles samples_written
+    }
+  }
 
 
 // Periodic Measurements & limits go here -> they might use data sampled above to make decisions
 #if LIMITS_ENABLED == true
-  if (led_power > 0) {  // timeout for LED light
-    if (millis() - led_on_time_mS >= (LED_MAX_TIME_S * 1000)) {
-      led_power = 0;
-      // pwm.analogWrite(led_ctrl_pin, led_power);
-      set_brightness(0);
-    }
-  }
+
 
 #endif
-
-  if (pumpState == PUMP_EMPTYING) {
-    // code here to run pump
-    // send_pulse();   // this is now an interrupt
-    if (millis() - pump_start_time_mS >= empty_time_S * 1000) {
-      pumpState = PUMP_STOPPED;
-      Serial.println("pump empty timeout");
-      stop_pump();
-      delayMicroseconds(4);
-      // make sure stepper driver shut down properly
-      disable_pump();
-    }
-  }
-
-  if (pumpState == PUMP_REFILLING) {
-    // code here to run pump
-    // send_pulse();  // this is now an interrupt
-    if (millis() - pump_start_time_mS >= refill_time_S * 1000) {
-      pumpState = PUMP_STOPPED;
-      Serial.println("pump refill timeout");
-      stop_pump();
-      delayMicroseconds(4);
-      // make sure stepper driver shut down properly
-      disable_pump();
-    }
-  }
-
-  if (pumpState != PUMP_STOPPED || streaming_active) {
-    sample_tank();
-    sample_data();
-  }
-
-
-
-
 
 
 
   // do streaming data at the specified rate
-
-
-
   if (samples_written >= num_samples_req) {  // REMOVED PRINT TIMER because the number of samples taken is already calculated to meet the printing time   // if (printDelay.millisDelay(print_delay_mS)) {
     sampleDelay.resetDelayTime_mS();         // makes sure that the sample loop is synced to the printing loop //moved to try and improve timings (doing this first so next sample is sooner)
     if (streaming_active || snapshop_active) {

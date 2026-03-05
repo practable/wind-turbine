@@ -35,13 +35,14 @@ void setup_pins() {
     LEDS[i].begin(true);
     delay(300);
   }
-  // set up interrupt for frequency measurement
-  pinMode(COMPARATOR_INTERRUPT_PIN, INPUT);  // should attach interrupt later
-
-  attachInterrupt(digitalPinToInterrupt(COMPARATOR_INTERRUPT_PIN), isr, FALLING);  // interrupt 0 is pin 2  // falling because waveform is cleaner
   // set up all other output pins
   for (uint16_t i = 0; i < sizeof(OUTPUT_PINS) / sizeof(OUTPUT_PINS[0]); i++) {
     pinMode(OUTPUT_PINS[i], OUTPUT);
+    digitalWrite(OUTPUT_PINS[i], LOW);
   }
+  // set up interrupt for frequency measurement
+  pinMode(COMPARATOR_INTERRUPT_PIN, INPUT);                                        // should attach interrupt later
+  attachInterrupt(digitalPinToInterrupt(COMPARATOR_INTERRUPT_PIN), isr, FALLING);  // interrupt 0 is pin 2  // falling because waveform is cleaner
+  // Set init states for pins in setup
   digitalWrite(I2C_RESET_PIN, HIGH);
 }

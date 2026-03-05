@@ -34,38 +34,37 @@ const char desc_6[] PROGMEM = "Empty Water from Tank to Reservoir";
 const char desc_7[] PROGMEM = "Fill Tank from Reservoir";
 const char desc_8[] PROGMEM = "Stop Pump";
 // Common Commands
-const char desc_9[] PROGMEM = "Set Samplerate in Hz (dflt: 1)";
-const char desc_10[] PROGMEM = "Set Print Rate in Hz (dflt: 1) ";
-const char desc_11[] PROGMEM = "Start Data Streaming T";
-const char desc_12[] PROGMEM = "End Data Streaming";
-const char desc_13[] PROGMEM = "set the secret word";
-const char desc_14[] PROGMEM = "Reset to Default Condition";
-const char desc_15[] PROGMEM = "print sensor data & status";
-const char desc_16[] PROGMEM = "print commands list";
-const char desc_17[] PROGMEM = "n/a";
-const char desc_18[] PROGMEM = "n/a";
+const char desc_A[] PROGMEM = "Set Samplerate in Hz (dflt: 1)";
+const char desc_B[] PROGMEM = "Set Print Rate in Hz (dflt: 1) ";
+const char desc_C[] PROGMEM = "Start Data Streaming T";
+const char desc_D[] PROGMEM = "End Data Streaming";
+const char desc_E[] PROGMEM = "set the secret word";
+const char desc_F[] PROGMEM = "Reset to Default Condition";
+const char desc_G[] PROGMEM = "print sensor data & status";
+const char desc_H[] PROGMEM = "print commands list";
+
 
 
 const char *const cmdDesc[] PROGMEM = {
   null_desc,
   desc_0, desc_1, desc_2, desc_3, desc_4, desc_5, desc_6, desc_7,
-  desc_8, desc_9, desc_10, desc_11, desc_12, desc_13, desc_14, desc_15,
-  desc_16, desc_17
+  desc_8, desc_A, desc_B, desc_C, desc_D, desc_E, desc_F, desc_G,
+  desc_H
 };
 
 
 void print_cmds() {
-  Serial.println(F("{\"na     \" : \"n/a\", \"desc\" : \"n/a\"}"));
+ // Serial.println(F("{\"na     \" : \"n/a\", \"desc\" : \"n/a\"}"));
   // Unique Commands Here
 
   // ---
-  Serial.println(F("{\"sample \" : \"1 to 200 \", \"desc\" : \"Set Samplerate in Hz (dflt: 1)\"}"));
-  Serial.println(F("{\"print  \" : \"1 to 200 \", \"desc\" : \"Set Print Rate in Hz (dflt: 1) \"}"));
-  Serial.println(F("{\"stream \" : \"null\", \"desc\" : \"Start Data Streaming  \"}"));
-  Serial.println(F("{\"endst  \" : \"null \", \"desc\" : \"End Data Streaming  \"}"));
-  Serial.println(F("{\"secret \" : \"char[8]\", \"desc\" : \"set the secret word  \"}"));
-  Serial.println(F("{\"info\"    : \"null\", \"desc\" : \"print sensor data & status \"}"));
-  Serial.println(F("{\"help\"    : \"null\", \"desc\" : \"print commands list\"}"));
+  // Serial.println(F("{\"sample \" : \"1 to 200 \", \"desc\" : \"Set Samplerate in Hz (dflt: 1)\"}"));
+  // Serial.println(F("{\"print  \" : \"1 to 200 \", \"desc\" : \"Set Print Rate in Hz (dflt: 1) \"}"));
+  // Serial.println(F("{\"stream \" : \"null\", \"desc\" : \"Start Data Streaming  \"}"));
+  // Serial.println(F("{\"endst  \" : \"null \", \"desc\" : \"End Data Streaming  \"}"));
+  // Serial.println(F("{\"secret \" : \"char[8]\", \"desc\" : \"set the secret word  \"}"));
+  // Serial.println(F("{\"info\"    : \"null\", \"desc\" : \"print sensor data & status \"}"));
+  // Serial.println(F("{\"help\"    : \"null\", \"desc\" : \"print commands list\"}"));
 }
 
 // prints a single command from lists

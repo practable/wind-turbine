@@ -30,6 +30,7 @@ void formatFloat(float value, char *buffer, size_t length, int decimalPlaces = 2
 #if !defined(ARDUINO_ARCH_SAMD)
   dtostrf(value, length - 1, decimalPlaces, temp);
 #else
+  decimalPlaces++;                            // just to stop compiler warning
   snprintf(temp, length - 1, "%.2f", value);  //sizeof(temp
                                               // sprintf(temp, "%.3f", value);
 #endif

@@ -1,5 +1,3 @@
-#include "api/Common.h"
-
 /* States.h
 
 Here use the templates to fully define the contents of each state. 
@@ -15,7 +13,7 @@ e.g. In these states, the pulse state is blocking while it sends one wave out. T
 
 
 void sm_state_null(jsonStateData_t &stateData) {
-  Serial.println(F("ERROR: ->NULL STATE ENTERED!"));
+  Serial.println(F("ERROR: NULL STATE!"));
   stateData.uInt++;
   smState = STATE_WAIT;
 }
@@ -59,6 +57,7 @@ void sm_state_set_fan(jsonStateData_t &stateData) {
 #if DEBUG_STATES == true
     Serial.println(F("state: SETFAN"));
 #endif
+    stateData.uInt++;
     lastState = smState;
   }
   smState = STATE_WAIT;
@@ -69,6 +68,7 @@ void sm_state_set_yaw(jsonStateData_t &stateData) {
 #if DEBUG_STATES == true
     Serial.println(F("state: SETYAW"));
 #endif
+    stateData.uInt++;
     lastState = smState;
   }
   smState = STATE_WAIT;
@@ -79,6 +79,7 @@ void sm_state_set_pitch(jsonStateData_t &stateData) {
 #if DEBUG_STATES == true
     Serial.println(F("state: SETPITCH"));
 #endif
+    stateData.uInt++;
     lastState = smState;
   }
   smState = STATE_WAIT;
@@ -89,6 +90,7 @@ void sm_state_stop(jsonStateData_t &stateData) {
 #if DEBUG_STATES == true
     Serial.println(F("state: STOP"));
 #endif
+    stateData.uInt++;
     lastState = smState;
   }
   smState = STATE_WAIT;
@@ -99,6 +101,7 @@ void sm_state_bump(jsonStateData_t &stateData) {
 #if DEBUG_STATES == true
     Serial.println(F("state: BUMP"));
 #endif
+    stateData.uInt++;
     lastState = smState;
   }
   smState = STATE_WAIT;
@@ -109,6 +112,7 @@ void sm_state_set_load(jsonStateData_t &stateData) {
 #if DEBUG_STATES == true
     Serial.println(F("state: SETLOAD"));
 #endif
+    stateData.uInt++;
     lastState = smState;
   }
   smState = STATE_WAIT;
@@ -119,6 +123,7 @@ void sm_state_set_smooth(jsonStateData_t &stateData) {
 #if DEBUG_STATES == true
     Serial.println(F("state: SETSMOOTH"));
 #endif
+    stateData.uInt++;
     lastState = smState;
   }
   smState = STATE_WAIT;
@@ -241,16 +246,8 @@ void sm_state_reset(jsonStateData_t &stateData) {
 #if DEBUG_STATES == true
     Serial.println(F("state: RESET"));
 #endif
+    stateData.uInt++;
     lastState = smState;
-    led_power = 0;
-    pwm.analogWrite(led_ctrl_pin, led_power);
-    frequency = frequencyDefault;
-    amplitude = amplitudeDefault;
-    pumpState = PUMP_STOPPED;
-    waveState = WAVE_STOPPING;
-    select_wavetable(frequency);
-    calc_wave_baseDelay(tableSize);  // calculate the default delay for 1Hz
-    set_frequency(frequency);
   }
   smState = STATE_WAIT;
 }
@@ -265,8 +262,7 @@ void sm_state_info(jsonStateData_t &stateData) {
 #endif
     stateData.uInt++;
     lastState = smState;
-    sample_tank();
-    sample_data();
+    //  sample_data();
     update_json(1, smState);
   }
 

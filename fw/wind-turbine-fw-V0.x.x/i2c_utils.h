@@ -19,6 +19,7 @@ void reset_mux(){
 
 void setupMux() {  
   reset_mux();
+  delay(500);
   Wire.begin();
   Wire.setClock(100000);  // 100kHz  / 100000  // 400000
  // Wire.setWireTimeout(25, true);
