@@ -124,19 +124,19 @@ void loop() {
     if (samples_written < num_samples_req && samples_written < DATA_ARRAY_SIZE) {  // check to make sure collecting the correct number of samples for the samplerate, and smaller than the
       i2cMux.setPort(1);
       sample_airspeed_one();
-      gen_sense_data = oversample_AI(GENERATOR_VOLTAGE_SENSE_PIN, 3.3, 4);
-      calculate_frequency();
+      //  gen_sense_data = oversample_AI(GENERATOR_VOLTAGE_SENSE_PIN, 3.3, 4);
+      // calculate_frequency();
       i2cMux.setPort(0);
       sample_data();  // samples environment sensor and handles samples_written
     }
   }
 
+  if (v_sampleDelay.millisDelay(1000)) {                                      // slowing down the sample function to allow other things to run
+    gen_sense_data = oversample_AI(GENERATOR_VOLTAGE_SENSE_PIN, 3.3, 4, 4);  // these should be sampled constantly I think
+    calculate_frequency();
+  }
 
-// Periodic Measurements & limits go here -> they might use data sampled above to make decisions
-#if LIMITS_ENABLED == true
-
-
-#endif
+  // Periodic Measurements & limits go here -> they might use data sampled above to make decisions
 
 
 
@@ -152,6 +152,10 @@ void loop() {
 
 
   // Time Out Tools and utility loop functions
+  ESC_loop();
+  
+
+  led_indication_handler(gen_sense_data.voltage);
   LEDS[0].performBlink();
 }
 

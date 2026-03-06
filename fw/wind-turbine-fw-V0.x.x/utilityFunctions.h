@@ -13,6 +13,11 @@ void print_info() {
   Serial.println(F("\"}"));
 }
 
+inline float absDiff(float a, float b) {
+  float d = a - b;
+  return (d < 0) ? -d : d;
+}
+
 
 void sample_data() {
   timestamp_array[samples_written] = millis();

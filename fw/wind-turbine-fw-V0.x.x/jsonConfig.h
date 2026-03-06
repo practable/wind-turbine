@@ -96,9 +96,9 @@ typedef struct {
 const jsonStateMapData_t jsonStateMap[] = {
   { "na", dataTypes_t::EMPTY, STATE_NULL },
   // Unique States
-  { "fan", dataTypes_t::UINT, STATE_SET_FAN },
-  { "yaw", dataTypes_t::UINT, STATE_SET_YAW },
-  { "pitch", dataTypes_t::UINT, STATE_SET_PITCH },
+  { "fan", dataTypes_t::FLOAT, STATE_SET_FAN },
+  { "yaw", dataTypes_t::FLOAT, STATE_SET_YAW },
+  { "pitch", dataTypes_t::FLOAT, STATE_SET_PITCH },
   { "stop", dataTypes_t::EMPTY, STATE_STOP },
   { "bump", dataTypes_t::EMPTY, STATE_BUMP },
   { "load", dataTypes_t::BOOL, STATE_SET_LOAD },

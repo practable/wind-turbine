@@ -57,7 +57,23 @@ void sm_state_set_fan(jsonStateData_t &stateData) {
 #if DEBUG_STATES == true
     Serial.println(F("state: SETFAN"));
 #endif
-    stateData.uInt++;
+   // Serial.print("abs_diff: ");
+   // Serial.println(absDiff(0.0, stateData.floatData));
+    if (stateData.floatData > fan_speed_min) {
+      if (escStatus == ESC_DISABLED) {
+        enable_esc();
+      }
+      if (stateData.floatData <= fan_speed_max && stateData.floatData > fan_speed_min) {
+        fan_speed_target = stateData.floatData;
+        esc_active_time_mS = millis();
+        fan_speed_current = fan_speed_bump;  // function in main loop to slowly move esc towards target speed
+        esc.write(fan_speed_current);
+        escStatus = ESC_BUMP;
+      }
+    } else if (absDiff(0.0, stateData.floatData) < 0.9 || stateData.floatData <= 0.0) {  // is value is close to 0 then just set to zero and assume fan is stopping
+      fan_speed_target = 0;
+      escStatus = ESC_STOPPING;
+    }
     lastState = smState;
   }
   smState = STATE_WAIT;
@@ -91,6 +107,10 @@ void sm_state_stop(jsonStateData_t &stateData) {
     Serial.println(F("state: STOP"));
 #endif
     stateData.uInt++;
+    fan_speed_target = 0;
+    fan_speed_current = 0;  // function in main loop to slowly move esc towards target speed
+    esc.write(0);
+    escStatus = ESC_STOPPED;
     lastState = smState;
   }
   smState = STATE_WAIT;

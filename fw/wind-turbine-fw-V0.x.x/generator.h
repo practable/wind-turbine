@@ -20,6 +20,38 @@ void disable_load() {
   digitalWrite(LOAD_ENABLE_PIN, HIGH);  // enable load
 }
 
+
+
+void led_handler(int ledNum, bool ledState) {
+  if (ledState) {
+    LEDS[ledNum].turnOn();
+  } else {
+    LEDS[ledNum].turnOff();
+  }
+}
+
+void led_indication_handler(float voltage) {
+  uint8_t ledState = 0b0;
+  if (voltage < LOW_LEVEL_INDICATOR) {
+    ledState = 0b00000000;
+  } else {
+    if (voltage >= LOW_LEVEL_INDICATOR) {
+      ledState = ledState | 0b00000001;
+    }
+    if (voltage >= MID_LEVEL_INDICATOR) {
+      ledState = ledState | 0b00000010;
+    }
+    if (voltage >= HIGH_LEVEL_INDICATOR) {
+      ledState = ledState | 0b00000100;
+    }
+  }
+  led_handler(1, ledState & 0b00000001);
+  led_handler(2, ledState & 0b00000010);
+  led_handler(3, ledState & 0b00000100);
+}
+
+
+
 void calculate_frequency() {
   noInterrupts();
   uint32_t _duration = duration;  // need to buffer to avoid glitches
@@ -43,20 +75,20 @@ void calculate_frequency() {
 
 
 // oversamples selected analog input averages and decimates, returns structure with ADC value and voltage. (adc_pin, Vref, additional_bits)
-analogData_t oversample_AI(const int adc_pin, const float Vref = 5.0, const int n = 4) {
+analogData_t oversample_AI(const int adc_pin, const float Vref = 5.0, const int n = 4, const int averaging_samples = 5) {
   float samples_f = pow(4, static_cast<float>(n));
   int samples = static_cast<int>(samples_f + 0.5);
 
   adc_max = pow(2, n + 10);
   long dv = 0;
-  for (byte avg = 0; avg < 10; avg++) {  // averaging loop
+  for (byte avg = 0; avg < averaging_samples; avg++) {  // averaging loop
     for (int i = 0; i < samples; i++) {  // oversampling loop
       int newVal = analogRead(adc_pin);
       dv += newVal;
     }
   }
 
-  dv = (dv / 10);
+  dv = (dv / averaging_samples);
   dv = dv >> n;
   analogData_t returnVals = { dv, ((Vref / adc_max) * dv) + voltage_correction };
   return returnVals;

@@ -93,7 +93,7 @@ const int AI_3 = A6;
 // JSON Reporting
 #define PRINT_JSON true
 #define PRETTY_PRINT_JSON false
-#define JSON_TX_BUFFER_SIZE 500
+#define JSON_TX_BUFFER_SIZE 1500
 
 
 // Sample & Printing Rates
@@ -117,6 +117,7 @@ ledObject LEDS[4] = { ledObject(BLUE_LED_PIN), ledObject{ GREEN_LED_PIN }, ledOb
 jsonMessenger jsonRX;  // create a jsonMessenger object to handle commands received over Serial connection
 // Delay Objects
 autoDelay sampleDelay;
+autoDelay v_sampleDelay;   // we want to sample the voltage input at a different rate to everything else
 autoDelay printDelay;
 // i2C Mux
 QWIICMUX i2cMux;
@@ -149,19 +150,40 @@ const int ESC_MAX_PULSE_WIDTH = 2000;
 const int ESC_MIN_PULSE_WIDTH = 1000;
 const int ESC_UPPER_LIMIT = 180;
 const int ESC_LOWER_LIMIT = 0;
+const uint32_t FAN_TIMEOUT_S = 300;  // 5 mins
+
+const float fan_speed_max = 80;
+const float fan_speed_min = 0;
+const float fan_speed_bump = 80;
+const uint32_t bump_time_mS = 500;
 
 // Example of state enum, can be more useful than bools as easily expanded to additional states
 typedef enum {
-  ESC_INIT,  // Initial State
+  ESC_INIT,  // Initial State  (not used atm)
   ESC_DISABLED,
   ESC_ENABLED,
   ESC_RUNNING,
   ESC_BUMP,
+  ESC_STOPPING,
   ESC_STOPPED
 } escStatus_t;
 
-escStatus_t escStatus = ESC_INIT;
+static char esc_stateNames[][14] = {
+  "ESC_INIT",
+  "ESC_DISABLED",
+  "ESC_ENABLED",
+  "ESC_RUNNING",
+  "ESC_BUMP",
+  "ESC_STOPPING",
+  "ESC_STOPPED"
+};
 
+escStatus_t escStatus = ESC_DISABLED;
+
+float fan_speed_target = 0;
+float fan_speed_current = 0;
+uint32_t bump_start_time = 0;
+uint32_t esc_active_time_mS = 0;
 
 // Servos
 Servo yawServo;
@@ -173,6 +195,10 @@ const int MIN_SERVO_PULSE_WIDTH = 700;   //milliseconds
 // Generator & Voltage Sensing
 float adc_max = 0;
 uint16_t busA_I_adc = 0;
+
+const float LOW_LEVEL_INDICATOR = 0.3;
+const float MID_LEVEL_INDICATOR = 0.7;
+const float HIGH_LEVEL_INDICATOR = 0.9;
 
 struct analogData_t {
   int32_t adcVal;
@@ -246,10 +272,10 @@ int16_t samples_written = 0;
 
 // Include headers that need to pull from globals right at the end
 // Include headers that stateMachine needs before stateMachine
+#include "generator.h"
+#include "utilityFunctions.h"
 #include "esc.h"
 #include "pitot.h"
-#include "generator.h"
 #include "i2c_utils.h"
 #include "jsonReporter.h"
-#include "utilityFunctions.h"
 #include "stateMachine.h"  // State machine pulls from globals and headers describing hardware functions
