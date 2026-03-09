@@ -117,7 +117,7 @@ ledObject LEDS[4] = { ledObject(BLUE_LED_PIN), ledObject{ GREEN_LED_PIN }, ledOb
 jsonMessenger jsonRX;  // create a jsonMessenger object to handle commands received over Serial connection
 // Delay Objects
 autoDelay sampleDelay;
-autoDelay v_sampleDelay;   // we want to sample the voltage input at a different rate to everything else
+autoDelay v_sampleDelay;  // we want to sample the voltage input at a different rate to everything else
 autoDelay printDelay;
 // i2C Mux
 QWIICMUX i2cMux;
@@ -168,14 +168,14 @@ typedef enum {
   ESC_STOPPED
 } escStatus_t;
 
-static char esc_stateNames[][14] = {
-  "ESC_INIT",
-  "ESC_DISABLED",
-  "ESC_ENABLED",
-  "ESC_RUNNING",
-  "ESC_BUMP",
-  "ESC_STOPPING",
-  "ESC_STOPPED"
+static char esc_stateNames[][12] = {
+  "INIT",
+  "DISABLED",
+  "ENABLED",
+  "RUNNING",
+  "BUMP",
+  "STOPPING",
+  "STOPPED"
 };
 
 escStatus_t escStatus = ESC_DISABLED;
@@ -190,6 +190,18 @@ Servo yawServo;
 Servo pitchServo;
 const int MAX_SERVO_PULSE_WIDTH = 2300;  //milliseconds
 const int MIN_SERVO_PULSE_WIDTH = 700;   //milliseconds
+
+const float yaw_servo_min = 20;
+const float yaw_servo_max = 180;
+const float pitch_servo_min = 20;
+const float pitch_servo_max = 180;
+
+float yaw_servo_pos = yaw_servo_min;
+float pitch_servo_pos = pitch_servo_min;
+
+float yaw_servo_target = yaw_servo_pos;
+float pitch_servo_target = pitch_servo_pos;
+
 
 
 // Generator & Voltage Sensing
@@ -276,6 +288,6 @@ int16_t samples_written = 0;
 #include "utilityFunctions.h"
 #include "esc.h"
 #include "pitot.h"
-#include "i2c_utils.h"
 #include "jsonReporter.h"
+#include "i2c_utils.h"
 #include "stateMachine.h"  // State machine pulls from globals and headers describing hardware functions

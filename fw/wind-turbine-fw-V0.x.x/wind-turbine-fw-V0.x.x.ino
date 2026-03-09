@@ -58,8 +58,8 @@ void setup() {
 
   // Write position / Throttle to zero
   esc.write(0);
-  yawServo.write(0);
-  pitchServo.write(0);
+  yawServo.write(yaw_servo_min);
+  pitchServo.write(pitch_servo_min);
 
 
   uint8_t sensors_present = 0;
@@ -69,19 +69,21 @@ void setup() {
     i2cMux.setPort(i);
     delay(200);
     if (bme.begin()) {
-      Serial.print("Found BME280 on Port: ");
-      Serial.println(i);
+      Serial.print("{\"info\":\"Found BME280 on Port ");
+      Serial.print(i);
+      Serial.println("\"}");
       sensors_present = sensors_present | 0x01;
     }
     if (pitot_A.Begin()) {
-      Serial.print(F("Found Pitot_A on Port: "));
-      Serial.println(i);
+      Serial.print(F("{\"info\":\"Found Pitot A on Port "));
+      Serial.print(i);
+      Serial.println("\"}");
       sensors_present = sensors_present | 0x02;
     }
   }
 
   if (sensors_present == 0x03) {
-    Serial.println("both sensors found");
+    json_error("info", "All Sensors Found");
   }
 
 
@@ -131,7 +133,7 @@ void loop() {
     }
   }
 
-  if (v_sampleDelay.millisDelay(1000)) {                                      // slowing down the sample function to allow other things to run
+  if (v_sampleDelay.millisDelay(1000)) {                                     // slowing down the sample function to allow other things to run
     gen_sense_data = oversample_AI(GENERATOR_VOLTAGE_SENSE_PIN, 3.3, 4, 4);  // these should be sampled constantly I think
     calculate_frequency();
   }
@@ -153,7 +155,11 @@ void loop() {
 
   // Time Out Tools and utility loop functions
   ESC_loop();
-  
+
+  // Servo Loop // in utility functions
+  servo_loop();
+
+
 
   led_indication_handler(gen_sense_data.voltage);
   LEDS[0].performBlink();

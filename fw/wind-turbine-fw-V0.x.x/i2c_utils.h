@@ -24,9 +24,9 @@ void setupMux() {
   Wire.setClock(100000);  // 100kHz  / 100000  // 400000
  // Wire.setWireTimeout(25, true);
  while(i2cMux.begin(0x70, Wire) == false) {
-    Serial.println(F("Mux not detected"));
+    json_error("ERROR","Mux not detected");
   }
-  Serial.println("Mux detected");
+  json_error("info","Mux detected ");
   delay(50);
 }
 

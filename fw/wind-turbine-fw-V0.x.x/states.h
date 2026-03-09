@@ -57,8 +57,8 @@ void sm_state_set_fan(jsonStateData_t &stateData) {
 #if DEBUG_STATES == true
     Serial.println(F("state: SETFAN"));
 #endif
-   // Serial.print("abs_diff: ");
-   // Serial.println(absDiff(0.0, stateData.floatData));
+    // Serial.print("abs_diff: ");
+    // Serial.println(absDiff(0.0, stateData.floatData));
     if (stateData.floatData > fan_speed_min) {
       if (escStatus == ESC_DISABLED) {
         enable_esc();
@@ -69,10 +69,14 @@ void sm_state_set_fan(jsonStateData_t &stateData) {
         fan_speed_current = fan_speed_bump;  // function in main loop to slowly move esc towards target speed
         esc.write(fan_speed_current);
         escStatus = ESC_BUMP;
+      } else {
+        json_error("WARNING", "Fan speed commanded out of range");
       }
     } else if (absDiff(0.0, stateData.floatData) < 0.9 || stateData.floatData <= 0.0) {  // is value is close to 0 then just set to zero and assume fan is stopping
       fan_speed_target = 0;
       escStatus = ESC_STOPPING;
+    } else {
+      json_error("WARNING", "Fan speed commanded out of range");
     }
     lastState = smState;
   }
@@ -84,7 +88,11 @@ void sm_state_set_yaw(jsonStateData_t &stateData) {
 #if DEBUG_STATES == true
     Serial.println(F("state: SETYAW"));
 #endif
-    stateData.uInt++;
+    if (stateData.floatData >= yaw_servo_min && stateData.floatData <= yaw_servo_max) {
+      yaw_servo_target = stateData.floatData;
+    } else {
+      json_error("WARNING", "yaw target out of range");
+    }
     lastState = smState;
   }
   smState = STATE_WAIT;
@@ -95,7 +103,11 @@ void sm_state_set_pitch(jsonStateData_t &stateData) {
 #if DEBUG_STATES == true
     Serial.println(F("state: SETPITCH"));
 #endif
-    stateData.uInt++;
+    if (stateData.floatData >= pitch_servo_min && stateData.floatData <= pitch_servo_max) {
+      pitch_servo_target = stateData.floatData;
+    } else {
+      json_error("WARNING", "pitch target out of range");
+    }
     lastState = smState;
   }
   smState = STATE_WAIT;

@@ -11,6 +11,15 @@
 
 
 
+void json_error(char *level, char *message) {
+  StaticJsonDocument<100> jsonError;
+  jsonError[level].set(message);
+  serializeJson(jsonError, Serial);
+  Serial.println();
+}
+
+
+
 // rounds a number to 2 decimal places
 // example: round(3.14159) -> 3.14
 float round2(double value) {
@@ -104,8 +113,12 @@ void update_json(int16_t num_samples, stateDef_t currentState) {
   JsonArray jsonArrayTwo = jsonTX[F("payload")][F("sensors")].createNestedArray("press");
   JsonArray jsonArrayThree = jsonTX[F("payload")][F("sensors")].createNestedArray("humid");
 
+  jsonTX[F("payload")][F("servo")][F("yaw")].set(yaw_servo_pos);
+  jsonTX[F("payload")][F("servo")][F("yaw_trgt")].set(yaw_servo_target);
+  jsonTX[F("payload")][F("servo")][F("pitch")].set(pitch_servo_pos);
+  jsonTX[F("payload")][F("servo")][F("pitch_trgt")].set(pitch_servo_target);
 
-  jsonTX[F("payload")][("meta")][F("samples")].set(num_samples);
+  // jsonTX[F("payload")][("meta")][F("samples")].set(num_samples);
   JsonArray timeArray = jsonTX[F("payload")][F("meta")].createNestedArray("time");
 
   // for loop to place data into arrays (is it possible to just pass whole string without looping up to 200 times!?)

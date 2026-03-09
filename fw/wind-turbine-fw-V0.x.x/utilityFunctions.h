@@ -51,3 +51,26 @@ void setup_pins() {
   // Set init states for pins in setup
   digitalWrite(I2C_RESET_PIN, HIGH);
 }
+
+
+void servo_loop() {
+  if (yaw_servo_pos != yaw_servo_target) {
+    if (yaw_servo_pos < yaw_servo_target) {
+      yaw_servo_pos++;
+    } else {
+      yaw_servo_pos--;
+    }
+    yawServo.write(yaw_servo_pos);
+  }
+
+  if (pitch_servo_pos != pitch_servo_target) {
+    if (pitch_servo_pos < pitch_servo_target) {
+      pitch_servo_pos++;
+    } else {
+      pitch_servo_pos--;
+    }
+    pitchServo.write(pitch_servo_pos);
+  }
+}
+
+
