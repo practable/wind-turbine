@@ -12,28 +12,53 @@ Further Development: Imogen Wren
 #include "secretObject.h"
 //#include <EEPROM.h>
 
+
+#if defined(ARDUINO_ARCH_SAMD) || defined(ARDUINO_ARCH_SAM)
+FlashStorage(cal_flash_store, secretObject::cal);
+#endif
+
+
 secretObject::secretObject() {
+}
+
+
+
+// these functions get used a lot and need different topologies for different platforms
+void secretObject::get_cal_helper() {
+#ifdef __AVR__
+  EEPROM.get(EEPROM_START_ADDRESS, cal);
+#elif defined(ARDUINO_ARCH_SAMD) || defined(ARDUINO_ARCH_SAM)
+  cal = cal_flash_store.read();
+#endif
+}
+
+void secretObject::put_cal_helper() {
+#ifdef __AVR__
+  EEPROM.put(EEPROM_START_ADDRESS, cal);
+#elif defined(ARDUINO_ARCH_SAMD) || defined(ARDUINO_ARCH_SAM)
+  cal_flash_store.write(cal);
+#endif
 }
 
 
 bool secretObject::cal_is_secure() {
   // cal = cal_store.read();
   //Calibration cal_read;
-  EEPROM.get(EEPROM_START_ADDRESS, cal);
+  get_cal_helper();
   bool signature_matched = (cal.signature == WRITTEN_SIGNATURE);
   return (cal.secure && signature_matched);
 }
 
 bool secretObject::cal_is_valid() {
   // cal = cal_store.read();
-  EEPROM.get(EEPROM_START_ADDRESS, cal);
+  get_cal_helper();
   bool signature_matched = (cal.signature == WRITTEN_SIGNATURE);
   return (cal.secure && cal.calValid && signature_matched);
 }
 
 bool secretObject::settings_valid() {
   // cal = cal_store.read();
-  EEPROM.get(EEPROM_START_ADDRESS, cal);
+  get_cal_helper();
   bool signature_matched = (cal.signature == WRITTEN_SIGNATURE);
   return (cal.secure && secretObject::is_valid(&cal.settingsValid, 0b1111) && signature_matched);
 }
@@ -43,7 +68,7 @@ bool secretObject::settings_valid() {
 secretObject::calStruc_t secretObject::get_cal() {
   calStruc_t memContents = { false, 0 };
   // cal = cal_store.read();
-  EEPROM.get(EEPROM_START_ADDRESS, cal);
+  get_cal_helper();
 
   //  secretObject::report_cal();
 
@@ -76,7 +101,7 @@ secretObject::settingsStruc_t secretObject::get_settings() {
   // create empty structure for passing settings out of lib
   settingsStruc_t newSettings = { 0b0000, "", "", 0, 0 };
   // get the EEPROM contents
-  EEPROM.get(EEPROM_START_ADDRESS, cal);
+  get_cal_helper();
 
   // Report mem contents to user?
   secretObject::report_cal();       // cal yes as this is used just for validation at this stage
@@ -115,7 +140,8 @@ void secretObject::set_secret(const char *secret) {
     return;  //empty string
   }
   //cal = cal_store.read();
-  EEPROM.get(EEPROM_START_ADDRESS, cal);
+  get_cal_helper();
+
   if (cal.secure && cal.signature == WRITTEN_SIGNATURE) {  // only set secret once
     Serial.println(F("{\"ERROR\":\"secret already set\"}"));
   } else {
@@ -126,8 +152,10 @@ void secretObject::set_secret(const char *secret) {
     cal.signature = WRITTEN_SIGNATURE;
     cal.calValid = false;  // cal cannot be valid if just writing signature
     cal.settingsValid = 0b0000;
-    EEPROM.put(EEPROM_START_ADDRESS, cal);
+
+    put_cal_helper();
     // cal_store.write(cal);
+
     Serial.println(F("{\"INFO\":\"secret set\"}"));
   }
 }
@@ -175,7 +203,7 @@ bool secretObject::cal_pre_check(secretObject::Calibration calStruc_t, const cha
 void secretObject::set_cal_value(float calValue, const char *secret) {
   //cal = cal_store.read();
   // get the Calibration structure from persistant memory
-  EEPROM.get(EEPROM_START_ADDRESS, cal);
+  get_cal_helper();
   secretObject::report_cal();
 
   // do the precondition check
@@ -210,7 +238,8 @@ void secretObject::set_cal_value(float calValue, const char *secret) {
 
   // store the data back into persistant memory
   //cal_store.write(cal);
-  EEPROM.put(EEPROM_START_ADDRESS, cal);
+  //EEPROM.put(EEPROM_START_ADDRESS, cal);
+  put_cal_helper();
 }
 
 
@@ -219,7 +248,7 @@ void secretObject::set_cal_value(float calValue, const char *secret) {
 
 void secretObject::set_settings_data(const char *material, const char *diameter, int16_t angleMax, int16_t loadMax, const char *secret) {
   // get the Calibration structure from persistant memory
-  EEPROM.get(EEPROM_START_ADDRESS, cal);
+  get_cal_helper();
 
   // do the precondition check
   if (!secretObject::cal_pre_check(cal, secret)) {
@@ -244,7 +273,8 @@ void secretObject::set_settings_data(const char *material, const char *diameter,
 
 
   // store the data back into persistant memory
-  EEPROM.put(EEPROM_START_ADDRESS, cal);
+  // EEPROM.put(EEPROM_START_ADDRESS, cal);
+  put_cal_helper();
 }
 
 
@@ -253,7 +283,7 @@ void secretObject::set_settings_data(const char *material, const char *diameter,
 
 void secretObject::set_material(const char *material, const char *secret) {  // These individal functions are going to be the only way to implement this if using JSONmessenger for now
                                                                              // get the Calibration structure from persistant memory
-  EEPROM.get(EEPROM_START_ADDRESS, cal);
+  get_cal_helper();
 
   // do the precondition check
   if (!secretObject::cal_pre_check(cal, secret)) {
@@ -279,14 +309,15 @@ void secretObject::set_material(const char *material, const char *secret) {  // 
 
 
   // store the data back into persistant memory
-  EEPROM.put(EEPROM_START_ADDRESS, cal);
+  //EEPROM.put(EEPROM_START_ADDRESS, cal);
+  put_cal_helper();
 }
 
 
 
 void secretObject::set_diameter(const char *diameter, const char *secret) {
   // get the Calibration structure from persistant memory
-  EEPROM.get(EEPROM_START_ADDRESS, cal);
+  get_cal_helper();
 
   // do the precondition check
   if (!secretObject::cal_pre_check(cal, secret)) {
@@ -310,14 +341,15 @@ void secretObject::set_diameter(const char *diameter, const char *secret) {
   secretObject::report_settings();
 
   // store the data back into persistant memory
-  EEPROM.put(EEPROM_START_ADDRESS, cal);
+  // EEPROM.put(EEPROM_START_ADDRESS, cal);
+  put_cal_helper();
 }
 
 
 
 void secretObject::set_angle_max(int16_t angleMax, const char *secret) {
   // get the Calibration structure from persistant memory
-  EEPROM.get(EEPROM_START_ADDRESS, cal);
+  get_cal_helper();
 
   // do the precondition check
   if (!secretObject::cal_pre_check(cal, secret)) {
@@ -341,14 +373,15 @@ void secretObject::set_angle_max(int16_t angleMax, const char *secret) {
   secretObject::report_settings();
 
   // store the data back into persistant memory
-  EEPROM.put(EEPROM_START_ADDRESS, cal);
+  //EEPROM.put(EEPROM_START_ADDRESS, cal);
+  put_cal_helper();
 }
 
 
 
 void secretObject::set_load_max(int16_t loadMax, const char *secret) {
   // get the Calibration structure from persistant memory
-  EEPROM.get(EEPROM_START_ADDRESS, cal);
+  get_cal_helper();
 
   // do the precondition check
   if (!secretObject::cal_pre_check(cal, secret)) {
@@ -373,23 +406,23 @@ void secretObject::set_load_max(int16_t loadMax, const char *secret) {
 
 
   // store the data back into persistant memory
-  EEPROM.put(EEPROM_START_ADDRESS, cal);
+  // EEPROM.put(EEPROM_START_ADDRESS, cal);
+  put_cal_helper();
 }
 
 void secretObject::set_lifetime_data_safe(const lifetimeStruct_t *new_data, const char *secret) {
   // get the Calibration structure from persistant memory
-  EEPROM.get(EEPROM_START_ADDRESS, cal);
+  get_cal_helper();
 
   //  do the precondition check
   if (!secretObject::cal_pre_check(cal, secret)) {
     return;  // if precheck fails, exit
   }
- // Update all the values in the structure that need updating
-  // First the utility datas 
+  // Update all the values in the structure that need updating
+  // First the utility datas
   // as this is likely a manual write, change number of writes remaining
   cal.writes -= 1;
   secretObject::set_bit(&cal.settingsValid, 3);  // set bit 3 as loadmax has been updated
-
 }
 
 

@@ -127,7 +127,7 @@ Adafruit_Sensor *bme_temp = bme.getTemperatureSensor();
 Adafruit_Sensor *bme_pressure = bme.getPressureSensor();
 Adafruit_Sensor *bme_humidity = bme.getHumiditySensor();
 
-const uin32_t memory_update_period_mins = 10;    // if any changes to lifeCounters, saved and updated at this time
+const uint32_t memory_update_period_mins = 10;    // if any changes to lifeCounters, saved and updated at this time
 
 // Structure to save the lifetime useage stats for the system
 struct lifeCounters_t {

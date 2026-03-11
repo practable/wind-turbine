@@ -34,7 +34,7 @@ Modification: 11/03/2026
 //#include <FlashStorage_STM32.h>
 //#include <EEPROM.h>  -> moved to .cpp file to stop warnings
 #include <FlashStorage.h>  // for SAMD21
-
+//#include <FlashAsEEPROM.h>
 
 #define SECRETOBJECT_VERSION "V2.0.0"  // Not guarenteed to be backwards compatable with V1.x.x
 #define EEPROM_START_ADDRESS 0xFF      // define start point for any persistant memory use
@@ -66,6 +66,8 @@ Modification: 11/03/2026
 //#define TOTAL_RECORDS (ROWS * RECORDS_PER_ROW)
 
 #define FLASH_BASE 0x0003E000  // for periodic logging
+
+
 
 
 class secretObject {
@@ -124,6 +126,8 @@ public:
   bool cal_is_secure();
   bool cal_is_valid();
   bool settings_valid();
+  void get_cal_helper();
+  void put_cal_helper();
   secretObject::calStruc_t get_cal();
   secretObject::settingsStruc_t get_settings();
   void init_lifetime_storage();
@@ -142,6 +146,9 @@ public:
   void report_cal();
   void report_settings();
   void safe_copy_string(char *target, const char *newString, uint8_t targetLength);
+
+// dont like this declared here but broken otherwise?
+
 
 
 private:
@@ -175,6 +182,10 @@ private:
 
   // Create a global "Calibration" variable and call it cal
   Calibration cal;
+
+
+
+
 
   // Reserve a portion of flash memory to store a "Calibration" and
   // call it "cal_store".
