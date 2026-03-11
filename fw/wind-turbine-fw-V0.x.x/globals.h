@@ -127,6 +127,21 @@ Adafruit_Sensor *bme_temp = bme.getTemperatureSensor();
 Adafruit_Sensor *bme_pressure = bme.getPressureSensor();
 Adafruit_Sensor *bme_humidity = bme.getHumiditySensor();
 
+const uin32_t memory_update_period_mins = 10;    // if any changes to lifeCounters, saved and updated at this time
+
+// Structure to save the lifetime useage stats for the system
+struct lifeCounters_t {
+  float motorHours;
+  uint32_t generatorRotations;
+  uint16_t yawsCommanded;
+  uint16_t pitchCommanded;
+};
+
+lifeCounters_t lifeCounters;
+lifeCounters_t recalledLifeCounters;   // the last version saved in memory
+uint32_t motorMillis = 0;  // counts up while motor is active and periodically gets added to motorHours 
+uint32_t lastMotorCountTime_mS = 0;
+volatile uint32_t gen_rotations = 0;   // volatile can be updated within ISR then periodically updated and added to generator rotations. User interface needs the recalled value + this value
 
 
 // Airspeed Sensor MS4525DO object

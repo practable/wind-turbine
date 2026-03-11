@@ -22,8 +22,9 @@ Global variables use 5424 bytes (16%) of dynamic memory, leaving 27344 bytes for
 #include "globals.h"
 
 
-
-
+//TODO Cumulative Hour Logger Do it when you get back!!
+// TODO Cumulative Blade Spin Logging
+// Flag if equipment has been run, then log all data every hour if equipment has been run in that time.
 
 void setup() {
   Serial.begin(115200);

@@ -38,14 +38,25 @@ void setup_ESC() {
 
 
 void ESC_loop() {
+
   if (escStatus != ESC_DISABLED) {
+    if (fan_speed_current > 20){
+      uint32_t currentTime = millis();
+      motorMillis = motorMillis + (currentTime - lastMotorCountTime_mS);    // motor millis runs up and is tallyed into hours periodically User display can take the existing recalled values and add them together for user
+      lastMotorCountTime_mS = currentTime; 
+    }
+    if (escStatus == ESC_BUMP) {
+      delay(1);  // bug fix for more consistant operation when bumping
+    }
     if (escStatus != ESC_STOPPED) {
+      //  Serial.println("!= ESC_STOPPED");
       if (millis() - esc_active_time_mS >= (FAN_TIMEOUT_S)*1000) {  // start slowing down fan when timer runs out
         fan_speed_target = 0;
         escStatus = ESC_STOPPING;
       }
     }
     if (escStatus == ESC_STOPPING) {
+      //  Serial.println("== ESC_STOPPING");
       if (fan_speed_current <= 1) {
         fan_speed_current = 0;
         fan_speed_target = 0;
@@ -54,12 +65,20 @@ void ESC_loop() {
       }
     }
     if (millis() - esc_active_time_mS >= (FAN_TIMEOUT_S + 100) * 1000) {  // after an additional 100 seconds, power off esc
+      //Serial.println("TIMEOUT");
       fan_speed_target = 0;
       esc.write(0);
       disable_esc();
       escStatus = ESC_DISABLED;
     }
+    if (escStatus == ESC_RUNNING && fan_speed_target == 0 && fan_speed_current == 0) {
+      //Serial.println("== ESC_RUNNING and everything 0");
+      esc.write(0);
+      escStatus = ESC_STOPPED;
+    }
     if (fan_speed_current != fan_speed_target) {
+      //  Serial.println("fan_speed != fan_target");
+      //  Serial.print(fan_speed_current);
       if (fan_speed_current > fan_speed_target) {
         fan_speed_current -= 1;
       } else {

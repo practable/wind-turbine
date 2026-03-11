@@ -11,7 +11,7 @@
 
 
 
-void json_error(char *level, char *message) {
+void json_error(const char *level, const char *message) {
   StaticJsonDocument<100> jsonError;
   jsonError[level].set(message);
   serializeJson(jsonError, Serial);
