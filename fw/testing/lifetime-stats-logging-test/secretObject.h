@@ -57,16 +57,8 @@ Modification: 11/03/2026
 | endurance        | **10,000 erase cycles per row** |
 */
 
-#define ROW_SIZE 256
-//#define RECORD_SIZE sizeof(Record)
 
-#define ROWS 8
-//#define RECORDS_PER_ROW (ROW_SIZE / RECORD_SIZE)
-
-//#define TOTAL_RECORDS (ROWS * RECORDS_PER_ROW)
-
-#define FLASH_BASE 0x0003E000  // for periodic logging
-
+#define NUM_STORAGE_SLOTS 10    // for lifetime stats logging
 
 
 
@@ -91,14 +83,30 @@ public:
     uint16_t yawsCommanded;
     uint16_t pitchCommanded;
     uint32_t signature;  // Signature is written last to ID valid data
+                         // Overloaded operators to allow quick comparasons using boolean operators
+                         // This also allows us to only compare the data we actually care about
+    bool operator==(const lifetimeStruct_t &other) const {
+      return motorHours == other.motorHours && generatorRotations == other.generatorRotations && yawsCommanded == other.yawsCommanded && pitchCommanded == other.pitchCommanded;
+    }
+
+    bool operator!=(const lifetimeStruct_t &other) const {
+      return !(*this == other);
+    }
   };
 
+
+
+  // current stats (updated on boot, then kept up to date with every write to avoid having to query memory to return current values)
+  lifetimeStruct_t currentStats;
+  uint32_t currentID = 0;  // other variables to track memory locations
+  uint32_t writeIndex = 0;
+
   // Also keep an indexing structure, this will be used to save the location of the current record to avoid having to search though all records to find highest value
-  struct index_t {
-    uint32_t writeIndex;
-    uint32_t recordID;
-    uint32_t signature;
-  };
+ // struct index_t {
+  //  uint32_t writeIndex;
+ //   uint32_t recordID;
+  //  uint32_t signature;
+ //  };
 
 
   // Public Calibration struct -> modify for specific use case (needed to pass cal data + flag out of library)
@@ -121,50 +129,42 @@ public:
   // due to current limitiations in jsonMessenger, each settings value will need its own state and function call
   // jsonMessenger has to change to accomidate materials char string with auth code
 
+  // lifetime storage
+  void lifetime_storage_init();
+  secretObject::lifetimeStruct_t read_latest_record();                       // helper function
+  secretObject::lifetimeStruct_t get_lifetime();                                             // just returns local variable
+  void set_lifetime_data_unsafe(lifetimeStruct_t new_data);                                  // use this function for internal FW writes to memory DO NOT EXPOSE TO USERS
+  void set_lifetime_data_safe(secretObject::lifetimeStruct_t new_data, const char *secret);  // use this function for external/user commanded writes to lifetime logs
+  void print_stats(const lifetimeStruct_t &new_data);
 
-
+  // Calibration
   bool cal_is_secure();
   bool cal_is_valid();
-  bool settings_valid();
   void get_cal_helper();
   void put_cal_helper();
   secretObject::calStruc_t get_cal();
-  secretObject::settingsStruc_t get_settings();
-  void init_lifetime_storage();
-  secretObject::lifetimeStruct_t read_lifetime();  // helper function
-  secretObject::lifetimeStruct_t get_lifetime();   // not sure yet what the difference will be
-  void erase_lifetime_row(uint32_t row);
-  void set_secret(const char *secret);
   void set_cal_value(float calValue, const char *secret);
+  void report_cal();
+
+  // settings
+  bool settings_valid();
+  secretObject::settingsStruc_t get_settings();
   void set_settings_data(const char *material, const char *diameter, int16_t angleMax, int16_t loadMax, const char *secret);  // this would be a fantastic way of building this functionality, however due to limitations in jsonMessenger, its not going to work
   void set_material(const char *material, const char *secret);                                                                // These individal functions are going to be the only way to implement this for now
   void set_diameter(const char *diameter, const char *secret);
   void set_angle_max(int16_t angleMax, const char *secret);
   void set_load_max(int16_t loadMax, const char *secret);
-  void set_lifetime_data_unsafe(const lifetimeStruct_t *new_data);                    // use this function for internal FW writes to memory DO NOT EXPOSE TO USERS
-  void set_lifetime_data_safe(const lifetimeStruct_t *new_data, const char *secret);  // use this function for external/user commanded writes to lifetime logs
-  void report_cal();
   void report_settings();
+
+  // Secret
+  void set_secret(const char *secret);
+
+  // Generic
   void safe_copy_string(char *target, const char *newString, uint8_t targetLength);
-
-// dont like this declared here but broken otherwise?
-
-
-
-private:
-
-  const uint16_t record_size = sizeof(lifetimeStruct_t);
-  const uint16_t records_per_row = ROW_SIZE / record_size;
-  const uint16_t total_records = ROWS * records_per_row;
-
-
-
-
-  //EEprom Variables
-  const int WRITTEN_SIGNATURE = PROGRAM_SIGNATURE;  //0x98C7AB1E;  // Arbitary signature to check for existing encoder offset value in persistant memory (practable)
 
 
   // Private cal struc -> stores the cal data in persistant memory, keep private to prevent library users accidently passing this structure out of the library and exposing the secret
+  // Note, declaraton is PUBLIC, the specific data structure is private. This lets us use the structure outside of the library to define memory portions
   struct Calibration {
     int signature;  // hard coded signature to avoid arbitary data being returned as true, written with secret
     bool secure;    // Set this true when secret is first written
@@ -173,17 +173,32 @@ private:
     char secret[SECRET_LEN_MAX + 1];  // Secret string for authorising calibration updates // now -> 8 char password (too long ->)(typically a uuid of 36 chars in form 8-4-4-4-12)
     int writes;                       // Count number of remaining writes we'll permit
                                       // You can change the values below here to suit your experiment
-    char material[16];
-    char diameter[8];
-    int16_t angleMax;
-    int16_t loadMax;
-    float calData;  // Scale factors / calibration / offset data
+                                      //   char material[16];
+                                      //  char diameter[8];
+                                      //  int16_t angleMax;
+                                      //   int16_t loadMax;
+    float calData;                    // Scale factors / calibration / offset data
   };
 
-  // Create a global "Calibration" variable and call it cal
+
+
+private:
+
+//  const uint16_t record_size = sizeof(lifetimeStruct_t);
+//  const uint16_t records_per_row = ROW_SIZE / record_size;
+ // const uint16_t total_records = ROWS * records_per_row;
+
+
+
+
+  //EEprom Variables
+  const int WRITTEN_SIGNATURE = PROGRAM_SIGNATURE;  //0x98C7AB1E;  // Arbitary signature to check for existing encoder offset value in persistant memory (practable)
+
+
+
+
+  // Create a global  "Calibration" variable and call it cal // keep this private
   Calibration cal;
-
-
 
 
 
@@ -199,6 +214,9 @@ private:
   bool is_valid(uint8_t *valid, const uint8_t key);  // compares the flag variable against a key value
   void print_bin(uint8_t binVal);                    // prints a 4 bit int as binary
   void settings_update_msg();                        // updates user that settings have been updated
+  void erase_lifetime_row(uint32_t row);
+
+  //  void write_lifetime_stats(const lifetimeStruct_t *new_data); // helper function to do the stats logging (unsafe method)
 };
 
 

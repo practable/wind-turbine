@@ -1,3 +1,4 @@
+#include <string.h>
 
 /* Class for managing storing and retreving calibration data from persistant memory
 
@@ -14,7 +15,8 @@ Further Development: Imogen Wren
 
 
 #if defined(ARDUINO_ARCH_SAMD) || defined(ARDUINO_ARCH_SAM)
-FlashStorage(cal_flash_store, secretObject::cal);
+FlashStorage(cal_flash_store, secretObject::Calibration);
+FlashStorage(lifetime_flash_store, secretObject::lifetimeStruct_t[NUM_STORAGE_SLOTS]);
 #endif
 
 
@@ -38,6 +40,142 @@ void secretObject::put_cal_helper() {
 #elif defined(ARDUINO_ARCH_SAMD) || defined(ARDUINO_ARCH_SAM)
   cal_flash_store.write(cal);
 #endif
+}
+
+
+secretObject::lifetimeStruct_t secretObject::read_latest_record() {
+  auto data = lifetime_flash_store.read();  // This gets all the records
+
+  lifetimeStruct_t stats;
+  uin32_t maxID = 0;
+
+  for (int i = 0; i < NUM_STORAGE_SLOTS; i++) {
+    if (data[i].signature == PROGRAM_SIGNATURE) {
+      Serial.println("Program Signature Match");
+      if (data[i].recordID >= maxID) {
+        Serial.print("Record ");
+        Serial.print(i);
+        Serial.println(" >= maxID, extracting data");
+        maxID = data[i].recordID
+                  stats = data[i];
+        secretObject.print_stats(stats);
+      }
+    }
+  }
+  return stats;
+}
+
+
+void secretObject::lifetime_storage_init() {
+  currentID = 0;
+  writeIndex = 0;
+  Serial.print("Record Size: ");
+  Serial.println(record_size);
+  Serial.print("Row Size: ");
+  Serial.println(ROW_SIZE);
+  Serial.print("Records Per Row: ");
+  Serial.println(records_per_row);
+  Serial.print("No. Rows: ");
+  Serial.println(ROWS);
+  Serial.print("Total Records: ");
+  Serial.println(total_records);
+  Serial.println("Scanning for Existing Records");
+  for (uint32_t i = 0; i < total_records; i++) {
+    lifetimeStruct_t stats = secretObject::read_lifetime_helper(i);
+    if (stats.signature == PROGRAM_SIGNATURE) {
+      Serial.print("Record ");
+      Serial.print(i);
+      Serial.println(" is Signed");
+      if (stats.recordID >= currentID) {
+        Serial.println("recordID >= previous \nExtracting Data");
+        currentID = stats.signature;
+        // currentValue = r.value;
+        currentStats = stats;
+        writeIndex = i + 1;
+        Serial.print("Write Index");
+        Serial.println(writeIndex);
+      }
+    }
+  }
+}
+
+
+void secretObject::set_lifetime_data_safe(secretObject::lifetimeStruct_t new_data, const char *secret) {
+  // get the Calibration structure from persistant memory
+  get_cal_helper();
+
+  //  do the precondition check
+  if (!secretObject::cal_pre_check(cal, secret)) {
+    Serial.println("cal pre check failed");
+    return;  // if precheck fails, exit
+  }
+  // Update all the values in the structure that need updating
+  // First the utility datas
+  // as this is likely a manual write, change number of writes remaining
+  cal.writes -= 1;
+  cal_flash_store.write(cal);
+
+  // Helper funcion to write the lifetime stats needed here
+  secretObject::set_lifetime_data_unsafe(new_data);
+}
+
+
+
+void secretObject::set_lifetime_data_unsafe(secretObject::lifetimeStruct_t new_data) {
+  auto data = lifetime_flash_store.read();  // recall all saved data
+
+  // if (new_data == currentStats) {
+  //   Serial.println("data matched,  BUT NOT exiting, will later when proven");
+  //  return;
+  // }
+
+  int lastedIndex = -1;
+  uint32_t maxID = 0;
+
+  // Find highest ID slot
+  for (int i = 0; i < NUM_STORAGE_SLOTS; i++) {
+    if (data[i].signature == PROGRAM_SIGNATURE) {
+      Serial.println("program signature match");
+      if (data[i].recordID >= maxID) {
+        Serial.print("Record ");
+        Serial.print(i);
+        Serial.println(" >= maxID, extracting data");
+        maxID = data[i].recordID;
+        stats = data[i];
+        latestIndex = i;
+        secretObject.print_stats(stats);
+      }
+    }
+  }
+
+  // next slot/ wraparound
+  int nextIndex = (latestIndex + 1) % NUM_STORAGE_SLOTS;
+
+  // Prepare new record
+  newData.recordID = maxID + 1;
+  newData.signature = PROGRAM_SIGNATURE;
+
+  data[nextIndex] = newData;
+
+  lifetime_flash_store.write(data);
+  Serial.println("lifetime stats updated");
+}
+
+
+void secretObject::print_stats(const lifetimeStruct_t &new_data) {
+  Serial.print("{\"recordID\":");
+  Serial.print(new_data.recordID);
+  Serial.print(",\"motorHours\":");
+  Serial.print(new_data.motorHours);
+  Serial.print(",\"genRotations\":");
+  Serial.print(new_data.generatorRotations);
+  Serial.print(",\"yaw\":");
+  Serial.print(new_data.yawsCommanded);
+  Serial.print(",\"pitch\":");
+  Serial.print(new_data.pitchCommanded);
+  Serial.print(",\"sig\":");
+  Serial.print(new_data.signature, HEX);
+  Serial.println("}");
 }
 
 
@@ -115,10 +253,10 @@ secretObject::settingsStruc_t secretObject::get_settings() {
   }
   if (cal.secure && secretObject::is_valid(&cal.settingsValid, 0b1111)) {  // check that cal is secure i.e. a secret has been entered and that all 4 bits have been set for the settings
     newSettings.settingsValid = cal.settingsValid;
-    secretObject::safe_copy_string(newSettings.material, cal.material, sizeof newSettings.material);  // get all the data from EEprom into newSettings
-    secretObject::safe_copy_string(newSettings.diameter, cal.diameter, sizeof newSettings.diameter);
-    newSettings.angleMax = cal.angleMax;
-    newSettings.loadMax = cal.loadMax;
+    //  secretObject::safe_copy_string(newSettings.material, cal.material, sizeof newSettings.material);  // get all the data from EEprom into newSettings
+    //  secretObject::safe_copy_string(newSettings.diameter, cal.diameter, sizeof newSettings.diameter);
+    //  newSettings.angleMax = cal.angleMax;
+    //  newSettings.loadMax = cal.loadMax;
 
     Serial.print(F("{\"INFO\":\"loaded\""));
     Serial.println(F("\"}"));
@@ -245,7 +383,7 @@ void secretObject::set_cal_value(float calValue, const char *secret) {
 
 
 
-
+/*
 void secretObject::set_settings_data(const char *material, const char *diameter, int16_t angleMax, int16_t loadMax, const char *secret) {
   // get the Calibration structure from persistant memory
   get_cal_helper();
@@ -276,11 +414,11 @@ void secretObject::set_settings_data(const char *material, const char *diameter,
   // EEPROM.put(EEPROM_START_ADDRESS, cal);
   put_cal_helper();
 }
+*/
 
 
 
-
-
+/*
 void secretObject::set_material(const char *material, const char *secret) {  // These individal functions are going to be the only way to implement this if using JSONmessenger for now
                                                                              // get the Calibration structure from persistant memory
   get_cal_helper();
@@ -409,21 +547,11 @@ void secretObject::set_load_max(int16_t loadMax, const char *secret) {
   // EEPROM.put(EEPROM_START_ADDRESS, cal);
   put_cal_helper();
 }
+*/
 
-void secretObject::set_lifetime_data_safe(const lifetimeStruct_t *new_data, const char *secret) {
-  // get the Calibration structure from persistant memory
-  get_cal_helper();
 
-  //  do the precondition check
-  if (!secretObject::cal_pre_check(cal, secret)) {
-    return;  // if precheck fails, exit
-  }
-  // Update all the values in the structure that need updating
-  // First the utility datas
-  // as this is likely a manual write, change number of writes remaining
-  cal.writes -= 1;
-  secretObject::set_bit(&cal.settingsValid, 3);  // set bit 3 as loadmax has been updated
-}
+
+
 
 
 
@@ -455,19 +583,19 @@ void secretObject::report_settings() {
   secretObject::print_bin(cal.settingsValid);
   if (is_valid(&cal.settingsValid, 0b0001)) {
     Serial.print(F("\",\"mat\":\""));
-    Serial.print(cal.material);
+    //   Serial.print(cal.material);
   }
   if (is_valid(&cal.settingsValid, 0b0010)) {
     Serial.print(F("\",\"dia\":\""));
-    Serial.print(cal.diameter);
+    //   Serial.print(cal.diameter);
   }
   if (is_valid(&cal.settingsValid, 0b0100)) {
     Serial.print(F("\",\"angl_max\":\""));
-    Serial.print(cal.angleMax);
+    //    Serial.print(cal.angleMax);
   }
   if (is_valid(&cal.settingsValid, 0b1000)) {
     Serial.print(F("\",\"load_max\":\""));
-    Serial.print(cal.loadMax);
+    //   Serial.print(cal.loadMax);
   }
   Serial.println(F("\"}"));
 }
