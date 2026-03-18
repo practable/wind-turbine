@@ -20,14 +20,24 @@ Imogen Wren 18/03/26
 // Also include a signature that will help validate the saved data
 // Total structure should not exceed 256 Bytes
 
-struct lifetimeStruct_t {
+struct logData_t {
   uint32_t recordID;
   uint32_t motorSeconds;
   uint32_t generatorRotations;
   uint16_t yawsCommanded;
   uint16_t pitchCommanded;
   uint32_t signature;
+  // Overloaded operators to allow quick comparasons using boolean operators
+  // This also allows us to only compare the data we actually care about
+  bool operator==(const logData_t &other) const {
+    return motorSeconds == other.motorSeconds && generatorRotations == other.generatorRotations && yawsCommanded == other.yawsCommanded && pitchCommanded == other.pitchCommanded;
+  }
+
+  bool operator!=(const logData_t &other) const {
+    return !(*this == other);
+  }
 };
+
 
 
 // create a number of flash storage objects
@@ -36,7 +46,7 @@ struct lifetimeStruct_t {
 // SAMD21 has 1024 contiguous memory zones for flash, however, it shares this space with program code, constants etc. so useable slots is:
 // useable flash - 256 kB
 // Used Flash ~ U
-// MaxBlocks = (256 kB - U) / 256 B 
+// MaxBlocks = (256 kB - U) / 256 B
 
 // 10 blocks is probably fine, plus at least 1 or 2 blocks for secretObject, and 1 additional block for preindexing information to speed up searches.
 
@@ -52,46 +62,90 @@ struct lifetimeStruct_t {
   X(log_6) \
   X(log_7) \
   X(log_8) \
-  X(log_9) 
+  X(log_9)
 
 // Expand into objects
-#define X(name) FlashStorage(name, secretObject::lifetimeStruct_t);
+#define X(name) FlashStorage(name, logData_t);
 FLASH_LOG_LIST
 #undef X
 
 // Build pointer array to allow enumeration through storage objects
 #define X(name) &name,
-FlashStorageClass<secretObject::lifetimeStruct_t>* logs[] = {
+FlashStorageClass<logData_t> *logs[] = {
   FLASH_LOG_LIST
 };
 #undef X
 
-// Add enum for clarity, this will mean each log can be accessed using logs[log_0_ID]->write(...); and logs[log_1_ID]->read(...);
+// Add enum for clarity, this will mean each log can be accessed using logs[log_0_IDX]->write(...); and logs[log_1_IDX]->read(...);
 enum LogIndex {
-#define X(name) name##_ID,
+#define X(name) name##_IDX,
   FLASH_LOG_LIST
 #undef X
-  NUM_LOGS
+    NUM_LOGS
 };
 
-// And can be enumerated through with patterns
+#define LOGGING_PERIOD_MIN 30
+#define LOGGING_PERIOD_S LOGGING_PERIOD_MIN * 60
+#define LOGGING_PERIOD_mS LOGGING_PERIOD_S * 1000
 
+// And can be enumerated through with patterns like
 /*
 for (int i = 0; i < NUM_LOGS; i++){
   logs[i]->read(...);
 }
-
-
 */
 
+logData_t current_log = {};    // global current_log should be updated on startup from memory, then kept updated locally untill any changes are written to memory once every logging period
 
-void struct_size_check() {
-  Serial.print("sizeof{struct}: ");
-  Serial.println(sizeof(lifetimeStruct_t));
-  Serial.println("Must be less than 64, if so good!");
+logData_t get_log(uint8_t log_number) {
+  logData_t recalled_log = logs[log_number]->read();
+  return recalled_log;
 }
 
-void print_stats(const lifetimeStruct_t &new_data) {
+uint32_t log_ID = 0;  // these should be globals probably
+uint8_t log_IDX = 0;
+
+logData_t get_latest_log() {
+  bool data_valid = false;
+  for (uint8_t i = 0; i < NUM_LOGS; i++) {  // enumerate through all logs looking for highest ID
+   logData_t recalled_log = get_log(i);
+    if (recalled_log.signature == DATA_LOG_SIGNATURE) {  // data has been written
+      Serial.print("Valid Data Found Log_IDX: ");
+      Serial.println(i);
+      if (recalled_log.recordID >= log_ID) {  // the found record is later than the previous on
+        Serial.print("Record ID Greater than last found record, New: ");
+        Serial.print(recalled_log.recordID);
+        Serial.print(", old: ");
+        Serial.println(log_ID);
+        log_ID = recalled_log.recordID;
+        log_IDX = i;
+      }
+    }
+  }
+  if (data_valid) {
+    recalled_log = get_log(log_IDX);
+    return recalled_log;
+  } else {
+    logData_t blank_log = {};
+    return blank_log;
+  }
+}
+
+// returns 1 on success,
+// returns 0 on data not changed,
+// returns -1 on error
+int16_t write_log(logData_t new_data){
+
+}
+
+  void
+  struct_size_check() {
+  Serial.print("sizeof{struct}: ");
+  Serial.println(sizeof(logData_t));
+  Serial.println("Must be less than 256, if so good!");
+}
+
+void print_stats(const logData_t &new_data) {
   Serial.print("{\"recordID\":");
   Serial.print(new_data.recordID);
   Serial.print(",\"motorHours\":");
@@ -102,7 +156,7 @@ void print_stats(const lifetimeStruct_t &new_data) {
   Serial.print(new_data.yawsCommanded);
   Serial.print(",\"pitch\":");
   Serial.print(new_data.pitchCommanded);
-  Serial.print(",\"sig\":");
+  Serial.print(",\"sig\":0x");
   Serial.print(new_data.signature, HEX);
   Serial.println("}");
 }
