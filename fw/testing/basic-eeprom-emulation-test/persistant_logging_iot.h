@@ -95,55 +95,13 @@ for (int i = 0; i < NUM_LOGS; i++){
 }
 */
 
-logData_t current_log = {};    // global current_log should be updated on startup from memory, then kept updated locally untill any changes are written to memory once every logging period
+logData_t g_recalled_log = {};  // global recalled log updated from memory and then remains constant to act as a comparason untill new data is written to memory
+logData_t current_log = {};     // global current_log should be updated on startup from memory, then kept updated locally untill any changes are written to memory once every logging period
+bool updatePersistant = false;
+//uint32_t log_ID = 0;  // Stores the ID of the last log written (do we actually need this? we can just use the recalled_log.recordID
+uint8_t log_IDX = 0;  // stores the INDEX of the last log written
 
-logData_t get_log(uint8_t log_number) {
-  logData_t recalled_log = logs[log_number]->read();
-  return recalled_log;
-}
 
-uint32_t log_ID = 0;  // these should be globals probably
-uint8_t log_IDX = 0;
-
-logData_t get_latest_log() {
-  bool data_valid = false;
-  for (uint8_t i = 0; i < NUM_LOGS; i++) {  // enumerate through all logs looking for highest ID
-   logData_t recalled_log = get_log(i);
-    if (recalled_log.signature == DATA_LOG_SIGNATURE) {  // data has been written
-      Serial.print("Valid Data Found Log_IDX: ");
-      Serial.println(i);
-      if (recalled_log.recordID >= log_ID) {  // the found record is later than the previous on
-        Serial.print("Record ID Greater than last found record, New: ");
-        Serial.print(recalled_log.recordID);
-        Serial.print(", old: ");
-        Serial.println(log_ID);
-        log_ID = recalled_log.recordID;
-        log_IDX = i;
-      }
-    }
-  }
-  if (data_valid) {
-    recalled_log = get_log(log_IDX);
-    return recalled_log;
-  } else {
-    logData_t blank_log = {};
-    return blank_log;
-  }
-}
-
-// returns 1 on success,
-// returns 0 on data not changed,
-// returns -1 on error
-int16_t write_log(logData_t new_data){
-
-}
-
-  void
-  struct_size_check() {
-  Serial.print("sizeof{struct}: ");
-  Serial.println(sizeof(logData_t));
-  Serial.println("Must be less than 256, if so good!");
-}
 
 void print_stats(const logData_t &new_data) {
   Serial.print("{\"recordID\":");
@@ -160,3 +118,79 @@ void print_stats(const logData_t &new_data) {
   Serial.print(new_data.signature, HEX);
   Serial.println("}");
 }
+
+
+
+
+logData_t get_log(uint8_t log_number) {
+  logData_t recalled_log = logs[log_number]->read();
+  return recalled_log;
+}
+
+
+
+logData_t get_latest_log() {
+  bool data_valid = false;
+  uint32_t log_ID = 0;
+  logData_t recalled_log;
+  for (uint8_t i = 0; i < NUM_LOGS; i++) {  // enumerate through all logs looking for highest ID
+    recalled_log = get_log(i);
+    Serial.print("printing log: ");
+    Serial.println(i);
+    print_stats(recalled_log);
+    Serial.println();
+    if (recalled_log.signature == DATA_LOG_SIGNATURE) {  // data has been written
+      Serial.print("Valid Data Found Log_IDX: ");
+      Serial.println(i);
+      if (recalled_log.recordID >= log_ID) {  // the found record is later than the previous on
+        Serial.print("Record ID Greater than last found record, New: ");
+        Serial.print(recalled_log.recordID);
+        Serial.print(", old: ");
+        Serial.println(log_ID);
+        log_ID = recalled_log.recordID;
+        log_IDX = i;
+        data_valid = true;
+      }
+    }
+  }
+  if (data_valid) {
+    g_recalled_log = get_log(log_IDX);
+    Serial.println();
+    Serial.print("getting gobal recalled log, IDX: ");
+    Serial.println(log_IDX);
+    print_stats(g_recalled_log);
+    Serial.println();
+    return g_recalled_log;
+  } else {
+    return g_recalled_log;
+  }
+}
+
+// returns 1 on success,
+// returns 0 on data not changed,
+// returns -1 on error#]// Maybe?
+int16_t write_log(logData_t new_data) {
+  if (new_data == g_recalled_log) {
+    Serial.println("Data has not changed, returning (not for now)");
+  //  return 0;
+  }
+
+  new_data.recordID = g_recalled_log.recordID + 1;
+  new_data.signature = DATA_LOG_SIGNATURE;
+  log_IDX++;  // increment the log index
+  if (log_IDX > NUM_LOGS) {
+    log_IDX = 0;
+  }
+  Serial.print("Adding New Record in IDX: ");
+  Serial.println(log_IDX);
+  print_stats(new_data);
+  logs[log_IDX]->write(new_data);
+  return 1;
+}
+
+void struct_size_check() {
+  Serial.print("sizeof{struct}: ");
+  Serial.println(sizeof(logData_t));
+  Serial.println("Must be less than 256, if so good!");
+}
+

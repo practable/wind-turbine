@@ -20,19 +20,25 @@ You can only change bits from 1 → 0 without erase
 void setup() {
   Serial.begin(115200);
   delay(2500);
-  Serial.println("Testing Basic EEPROM Like Wear Testing Test");
-  struct_size_check();
+  Serial.println("\n\nTesting Basic EEPROM Like Wear Testing Test\n");
+  // struct_size_check();
   delay(2000);
-  lifetimeStruct_t recalled_data = readLatest();
+  logData_t recalled_data = get_latest_log();
+  Serial.println("Printing Recalled Stats: ");
   print_stats(recalled_data);
   delay(2000);
-  recalled_data.generatorRotations += 2;
+  recalled_data.generatorRotations++;
   delay(2000);
+  Serial.println("Printing new stats (to be saved)");
   print_stats(recalled_data);
   delay(2000);
-  writeRecord(recalled_data);
+  Serial.println("writing Log");
+  write_log(recalled_data);
   delay(2000);
   Serial.println("Program Finished Writing Changes");
+  recalled_data = get_latest_log();
+  Serial.println("Printing recalled log");
+  print_stats(recalled_data);
 }
 
 

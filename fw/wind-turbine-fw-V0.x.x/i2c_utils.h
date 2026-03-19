@@ -3,7 +3,8 @@
 
 
 uint8_t request_bytes() {
-  uint8_t bytes_rx = (Wire.requestFrom(0x28, sizeof(bytes_rx)));
+  uint8_t bytes_rx;
+  bytes_rx = (Wire.requestFrom(uint8_t(0x28), sizeof(bytes_rx)));
   Serial.println(bytes_rx);
   return bytes_rx;
 }
