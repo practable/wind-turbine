@@ -30,7 +30,9 @@ Global variables use 1417 bytes (23%) of dynamic memory, leaving 4727 bytes for 
 Sketch uses 39570 bytes (80%) of program storage space. Maximum is 49152 bytes.
 Global variables use 1375 bytes (22%) of dynamic memory, leaving 4769 bytes for local variables. Maximum is 6144 bytes.
 
--- still no?
+Sketch uses 39526 bytes (80%) of program storage space. Maximum is 49152 bytes.
+Global variables use 1375 bytes (22%) of dynamic memory, leaving 4769 bytes for local variables. Maximum is 6144 bytes.
+-working for now, no i2c yet but think that is hardware issue
 */
 
 
