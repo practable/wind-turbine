@@ -27,6 +27,10 @@ typedef enum {
   STATE_BUMP,
   STATE_SET_LOAD,
   STATE_SET_SMOOTHING,
+  STATE_MOTOR_RUNTIME,
+  STATE_GEN_ROTATIONS,
+  STATE_YAW_CMNDED,
+  STATE_PITCH_CMNDED,
   STATE_SAMPLERATE,
   STATE_PRINTRATE,
   STATE_STARTSTREAM,
@@ -62,7 +66,11 @@ const char state_4[] PROGMEM = "PITCH";
 const char state_5[] PROGMEM = "STOP";
 const char state_6[] PROGMEM = "BUMP";
 const char state_7[] PROGMEM = "LOAD";
-const char state_8[] PROGMEM = "SMOOTH";    
+const char state_8[] PROGMEM = "SMOOTH";
+const char state_9[] PROGMEM = "MTR_RNTM";
+const char state_10[] PROGMEM = "GN_RTS";
+const char state_11[] PROGMEM = "YAW_CMDS";
+const char state_12[] PROGMEM = "PTCH_CMNDS";
 const char state_A[] PROGMEM = "SMPLRT";
 const char state_B[] PROGMEM = "PRINTRT";
 const char state_C[] PROGMEM = "STREAM";
@@ -78,7 +86,7 @@ const char state_H[] PROGMEM = "HELP";
 const char *const stateNames[] PROGMEM = {
   state_null,
   state_0, state_1, state_2, state_3, state_4, state_5, state_6, state_7,
-  state_8,
+  state_8, state_9, state_10, state_11, state_12,
   state_A, state_B, state_C, state_D, state_E,
   state_F, state_G, state_H
 };

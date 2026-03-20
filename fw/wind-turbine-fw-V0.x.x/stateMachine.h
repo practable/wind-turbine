@@ -81,6 +81,12 @@ StateMachine_t StateMachine[] = {
   { STATE_BUMP, sm_state_bump },
   { STATE_SET_LOAD, sm_state_set_load },
   { STATE_SET_SMOOTHING, sm_state_set_smooth },
+
+  { STATE_MOTOR_RUNTIME, sm_state_set_smooth },
+  { STATE_GEN_ROTATIONS, sm_state_set_smooth },
+  { STATE_YAW_CMNDED, sm_state_set_smooth },
+  { STATE_PITCH_CMNDED, sm_state_set_smooth },
+
   { STATE_SAMPLERATE, sm_state_samplerate },
   { STATE_PRINTRATE, sm_state_printrate },
   { STATE_STARTSTREAM, sm_state_start_stream },
@@ -104,7 +110,7 @@ void sm_Run(jsonStateData_t &stateData) {
 #if DEBUG_STATE_MACHINE == true
     if (lastState != smState) {
       char buffer[14];
-      Serial.print(F("{\"sm\":\""));
+      Serial.print("{\"sm\":\"");
       strcpy_P(buffer, (char *)pgm_read_ptr(&(stateNames[smState])));  // Necessary casts and dereferencing, just copy.
       Serial.print(buffer);
       //  Serial.print(stateNames[smState]);   // old RAM heavy version
@@ -115,7 +121,7 @@ void sm_Run(jsonStateData_t &stateData) {
 
   } else {
     sm_state_wait(stateData);
-    Serial.println(F("sm: Exception -> NUM_STATES exceeded"));
+    Serial.println("sm: Exception -> NUM_STATES exceeded");
   }
 }
 

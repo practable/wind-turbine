@@ -62,10 +62,12 @@ void sm_state_set_fan(jsonStateData_t &stateData) {
     if (stateData.floatData > fan_speed_min) {
       if (escStatus == ESC_DISABLED) {
         enable_esc();
+        escStatus = ESC_ENABLED;
       }
       if (stateData.floatData <= fan_speed_max && stateData.floatData > fan_speed_min) {
         fan_speed_target = stateData.floatData;
         esc_active_time_mS = millis();
+        lastMotorCountTime_mS = millis();
         fan_speed_current = fan_speed_bump;  // function in main loop to slowly move esc towards target speed
         esc.write(fan_speed_current);
         escStatus = ESC_BUMP;
@@ -90,6 +92,7 @@ void sm_state_set_yaw(jsonStateData_t &stateData) {
 #endif
     if (stateData.floatData >= yaw_servo_min && stateData.floatData <= yaw_servo_max) {
       yaw_servo_target = stateData.floatData;
+      lifeCounters.yawsCommanded++;    // shouldnt interact with this directly but otherwise will need a function for each data
     } else {
       json_error("WARNING", "yaw target out of range");
     }
@@ -105,6 +108,7 @@ void sm_state_set_pitch(jsonStateData_t &stateData) {
 #endif
     if (stateData.floatData >= pitch_servo_min && stateData.floatData <= pitch_servo_max) {
       pitch_servo_target = stateData.floatData;
+      lifeCounters.pitchCommanded++;    // shouldnt interact with this directly but otherwise will need a function for each data
     } else {
       json_error("WARNING", "pitch target out of range");
     }
@@ -128,12 +132,21 @@ void sm_state_stop(jsonStateData_t &stateData) {
   smState = STATE_WAIT;
 }
 
+// this can be inconsistant when initial velocity is at 0 but otherwise seems reliable
 void sm_state_bump(jsonStateData_t &stateData) {
   if (lastState != smState) {
 #if DEBUG_STATES == true
     Serial.println(F("state: BUMP"));
 #endif
     stateData.uInt++;
+    if (escStatus == ESC_DISABLED) {
+      enable_esc();
+      escStatus = ESC_ENABLED;
+    }
+    esc_active_time_mS = millis();
+    fan_speed_current = fan_speed_bump;  // function in main loop to slowly move esc towards target speed
+    esc.write(fan_speed_current);
+    escStatus = ESC_BUMP;
     lastState = smState;
   }
   smState = STATE_WAIT;
@@ -144,7 +157,11 @@ void sm_state_set_load(jsonStateData_t &stateData) {
 #if DEBUG_STATES == true
     Serial.println(F("state: SETLOAD"));
 #endif
-    stateData.uInt++;
+    if (stateData.boolData){
+      enable_load();
+    } else {
+      disable_load();
+    }
     lastState = smState;
   }
   smState = STATE_WAIT;
@@ -155,7 +172,11 @@ void sm_state_set_smooth(jsonStateData_t &stateData) {
 #if DEBUG_STATES == true
     Serial.println(F("state: SETSMOOTH"));
 #endif
-    stateData.uInt++;
+    if (stateData.boolData){
+      enable_smoothing();
+    } else {
+      disable_smoothing();
+    }
     lastState = smState;
   }
   smState = STATE_WAIT;

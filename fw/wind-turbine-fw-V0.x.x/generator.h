@@ -100,5 +100,6 @@ void isr() {
   duration += currentMicros - previous_rising_edge_us;
   previous_rising_edge_us = currentMicros;
   pulsecount++;
+  gen_rotations++;
   // have_detected = true;
 }

@@ -16,9 +16,9 @@ jsonMessenger::jsonMessenger() {
 
 void jsonMessenger::jsonBegin() {
   Serial.begin(115200);
-  Serial.print(F("{\"json\":\"messenger\",\"version\":\""));
+  Serial.print("{\"json\":\"messenger\",\"version\":\"");
   Serial.print(JSON_MESSENGER_VERSION);
-  Serial.println(F("\"}"));
+  Serial.println("\"}");
 }
 
 
