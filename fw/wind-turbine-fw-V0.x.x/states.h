@@ -92,7 +92,7 @@ void sm_state_set_yaw(jsonStateData_t &stateData) {
 #endif
     if (stateData.floatData >= yaw_servo_min && stateData.floatData <= yaw_servo_max) {
       yaw_servo_target = stateData.floatData;
-      lifeCounters.yawsCommanded++;
+      lifeCounters.yawsCommanded++;    // shouldnt interact with this directly but otherwise will need a function for each data
     } else {
       json_error("WARNING", "yaw target out of range");
     }
@@ -108,7 +108,7 @@ void sm_state_set_pitch(jsonStateData_t &stateData) {
 #endif
     if (stateData.floatData >= pitch_servo_min && stateData.floatData <= pitch_servo_max) {
       pitch_servo_target = stateData.floatData;
-      lifeCounters.pitchCommanded++;
+      lifeCounters.pitchCommanded++;    // shouldnt interact with this directly but otherwise will need a function for each data
     } else {
       json_error("WARNING", "pitch target out of range");
     }

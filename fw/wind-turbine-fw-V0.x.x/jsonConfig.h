@@ -103,6 +103,10 @@ const jsonStateMapData_t jsonStateMap[] = {
   { "bump", dataTypes_t::EMPTY, STATE_BUMP },
   { "load", dataTypes_t::BOOL, STATE_SET_LOAD },
   { "smooth", dataTypes_t::BOOL, STATE_SET_SMOOTHING },
+  { "mt_rntm", dataTypes_t::UINT, STATE_MOTOR_RUNTIME },
+  { "gen_rot", dataTypes_t::UINT, STATE_GEN_ROTATIONS },
+  { "yaw_cmd", dataTypes_t::UINT, STATE_YAW_CMNDED },
+  { "ptch_cmd", dataTypes_t::UINT, STATE_PITCH_CMNDED },
   // Common States
   { "sample", dataTypes_t::UINT, STATE_SAMPLERATE },
   { "print", dataTypes_t::UINT, STATE_PRINTRATE },
@@ -114,7 +118,7 @@ const jsonStateMapData_t jsonStateMap[] = {
   { "help", dataTypes_t::EMPTY, STATE_HELP }
 };
 
-const uint8_t NUM_CMDS = 16;
+const uint8_t NUM_CMDS = 20;
 
 
 

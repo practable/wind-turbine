@@ -18,6 +18,21 @@ Global variables use 5424 bytes (16%) of dynamic memory, leaving 27344 bytes for
 
 */
 
+// Ruh Rho
+//  Sketch uses 42582 bytes (86%) of program storage space. Maximum is 49152 bytes.
+// Global variables use 1417 bytes (23%) of dynamic memory, leaving 4727 bytes for local variables. Maximum is 6144 bytes.
+// State machine was totally broken but should be fixed now
+
+/*
+Sketch uses 40750 bytes (82%) of program storage space. Maximum is 49152 bytes.
+Global variables use 1417 bytes (23%) of dynamic memory, leaving 4727 bytes for local variables. Maximum is 6144 bytes.
+
+Sketch uses 39570 bytes (80%) of program storage space. Maximum is 49152 bytes.
+Global variables use 1375 bytes (22%) of dynamic memory, leaving 4769 bytes for local variables. Maximum is 6144 bytes.
+
+-- still no?
+*/
+
 
 #include "globals.h"
 
@@ -63,32 +78,37 @@ void setup() {
   pitchServo.write(pitch_servo_min);
 
 
-  uint8_t sensors_present = 0;
 
+  // uint8_t sensors_present = 0;
+  json_error("wot", "no Sensors Found yet");
   // Attach I2c Sensors
   for (int i = 0; i < 7; i++) {
-    i2cMux.setPort(i);
+    // i2cMux.setPort(i);
     delay(200);
-    if (bme.begin()) {
-      Serial.print("{\"info\":\"Found BME280 on Port ");
-      Serial.print(i);
-      Serial.println("\"}");
-      sensors_present = sensors_present | 0x01;
-    }
-    if (pitot_A.Begin()) {
-      Serial.print(F("{\"info\":\"Found Pitot A on Port "));
-      Serial.print(i);
-      Serial.println("\"}");
-      sensors_present = sensors_present | 0x02;
-    }
+    //  if (bme.begin()) {
+    //    Serial.print("{\"info\":\"Found BME280 on Port ");
+    //    Serial.print(i);
+    //    Serial.println("\"}");
+    //    sensors_present = sensors_present | 0x01;
+    // }
+    //  if (pitot_A.Begin()) {
+    //   Serial.print("{\"info\":\"Found Pitot A on Port ");
+    //   Serial.print(i);
+    //   Serial.println("\"}");
+    //   sensors_present = sensors_present | 0x02;
+    // }
   }
 
   if (sensors_present == 0x03) {
     json_error("info", "All Sensors Found");
   }
 
+  Serial.println("is it me u wot bruv");
 
+  // Set up memory and logging
+  //memory.get_settings(); no settings for this experiment (yet)
 
+  //  lifeLog.init_log();
 
 
 
@@ -98,6 +118,7 @@ void setup() {
   delay(1000);  // delay to allow system to settle
   LEDS[0].setDefault(true);
   LEDS[0].callBlink(8, 40, 120);
+  Serial.println("end of setup");
 }
 
 
@@ -105,6 +126,7 @@ void setup() {
 
 
 void loop() {
+//  Serial.println("Start of Loop");
 
   // Json Messenger & State Machine
   jsonStateData_t nextState_data = jsonRX.jsonReadSerialLoop();
@@ -125,12 +147,23 @@ void loop() {
 
   if (sampleDelay.millisDelay(sampleDelay_mS)) {
     if (samples_written < num_samples_req && samples_written < DATA_ARRAY_SIZE) {  // check to make sure collecting the correct number of samples for the samplerate, and smaller than the
-      i2cMux.setPort(1);
-      sample_airspeed_one();
-      //  gen_sense_data = oversample_AI(GENERATOR_VOLTAGE_SENSE_PIN, 3.3, 4);
+
+      timestamp_array[samples_written] = millis();
+      if (sensors_present & 0x02) {
+
+        Serial.println("sampling airspeed");
+        i2cMux.setPort(1);
+        sample_airspeed_one();
+      }
+      //  gen_sense_data = oversample_AI(GENERATOR_VOLTAGE_SENSE_PIN, 3.3, 4); // this done at a different rate below
       // calculate_frequency();
-      i2cMux.setPort(0);
-      sample_data();  // samples environment sensor and handles samples_written
+
+      if (sensors_present & 0x01) {
+        Serial.println("sampling BME");
+        i2cMux.setPort(0);
+        sample_data();  // samples environment sensor
+      }
+      samples_written++;
     }
   }
 
@@ -154,11 +187,36 @@ void loop() {
   }
 
 
+
   // Time Out Tools and utility loop functions
   ESC_loop();
 
+  if (escStatus == ESC_DISABLED || escStatus == ESC_STOPPED) {
+    // do nothing
+  } else {
+    if (millis() - lastMotorCountTime_mS >= 1000) {
+      lifeCounters.motorSeconds++;
+    }
+  }
+
   // Servo Loop // in utility functions
   servo_loop();
+
+
+  // Internal logging functions
+  if (logDelay.secondsDelay(memory_update_period_mins * 60)) {
+    logData_t stats = lifeLog.get_current();
+    stats.motorSeconds += lifeCounters.motorSeconds;
+    stats.generatorRotations += gen_rotations;
+    stats.yawsCommanded += lifeCounters.yawsCommanded;
+    stats.pitchCommanded += lifeCounters.pitchCommanded;
+    lifeLog.write_log(stats);
+    lifeCounters = {};  // reset global counters
+    gen_rotations = 0;
+  }
+
+  // Additional data streaming i2c?
+
 
 
 

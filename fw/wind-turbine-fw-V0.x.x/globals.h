@@ -20,6 +20,8 @@
 
 
 // Included Libraries
+#include "secretObject.h"
+#include "persistantLog.h"
 
 // Included Headers (Called from within any JSON-state-machine header or class)
 
@@ -45,8 +47,8 @@
 const int COMPARATOR_INTERRUPT_PIN = 2;
 // output pins
 const int LOAD_ENABLE_PIN = 4;
-const int YAW_PIN = 5;
-const int PITCH_PIN = 6;
+const int YAW_PIN = 6;
+const int PITCH_PIN = 5;
 const int CAP_ENABLE_PIN = 7;
 const int ESC_ENABLE_PIN = 8;
 const int ESC_SPEED_PPM_PIN = 9;
@@ -119,6 +121,7 @@ jsonMessenger jsonRX;  // create a jsonMessenger object to handle commands recei
 autoDelay sampleDelay;
 autoDelay v_sampleDelay;  // we want to sample the voltage input at a different rate to everything else
 autoDelay printDelay;
+autoDelay logDelay;
 // i2C Mux
 QWIICMUX i2cMux;
 // Environment Sensing
@@ -127,21 +130,29 @@ Adafruit_Sensor *bme_temp = bme.getTemperatureSensor();
 Adafruit_Sensor *bme_pressure = bme.getPressureSensor();
 Adafruit_Sensor *bme_humidity = bme.getHumiditySensor();
 
-const uint32_t memory_update_period_mins = 10;    // if any changes to lifeCounters, saved and updated at this time
+// SecretObject
+secretObject memory;
+
+// Lifetime Logging
+persistantLog lifeLog;
+
+const uint32_t memory_update_period_mins = 10;  // if any changes to lifeCounters, saved and updated at this time
 
 // Structure to save the lifetime useage stats for the system
-struct lifeCounters_t {
-  float motorHours;
-  uint32_t generatorRotations;
-  uint16_t yawsCommanded;
-  uint16_t pitchCommanded;
-};
+// why not just do this inside the library itself?
+// because that is more complex I think
+//struct lifeCounters_t {
+//  uint32_t motorSeconds;
+//  uint32_t generatorRotations;
+//  uint16_t yawsCommanded;
+//  uint16_t pitchCommanded;
+//};
 
-lifeCounters_t lifeCounters;
-lifeCounters_t recalledLifeCounters;   // the last version saved in memory
-uint32_t motorMillis = 0;  // counts up while motor is active and periodically gets added to motorHours 
+logData_t lifeCounters;      // global (local, outside library accumilators that are written to memory once every period)
+//lifeCounters_t recalledLifeCounters;  // the last version saved in memory - probably dont need this as library will retain a copy anyway
+uint32_t motorMillis = 0;             // used for timing when motor was started for various timeout purposes
 uint32_t lastMotorCountTime_mS = 0;
-volatile uint32_t gen_rotations = 0;   // volatile can be updated within ISR then periodically updated and added to generator rotations. User interface needs the recalled value + this value
+volatile uint32_t gen_rotations = 0;  // volatile can be updated within ISR then periodically updated and added to generator rotations. User interface needs the recalled value + this value
 
 
 // Airspeed Sensor MS4525DO object
@@ -296,6 +307,8 @@ void init_arrays() {
 
 int16_t samples_written = 0;
 
+
+ uint8_t sensors_present = 0; // used as guard to lock out sensor calls if sensors do not work
 
 // Include headers that need to pull from globals right at the end
 // Include headers that stateMachine needs before stateMachine
