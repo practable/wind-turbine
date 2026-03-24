@@ -29,10 +29,10 @@ const char desc_1[] PROGMEM = "Set Yaw Angle: 0 - 180 deg";
 const char desc_2[] PROGMEM = "Set Blade Pitch Angle: 0 - 180 deg";
 const char desc_3[] PROGMEM = "Stop Fan (estop)";
 const char desc_4[] PROGMEM = "Bump Fan Speed to Bump Speed";
-const char desc_5[] PROGMEM = "Set load: True / False NIY";
-const char desc_6[] PROGMEM = "Set Smoothing Caps: True / False NIY";
+const char desc_5[] PROGMEM = "Set load: True / False";
+const char desc_6[] PROGMEM = "Set Smoothing Caps: True / False";
 // new cmnds
-const char desc_7[] PROGMEM = "Set/Reset Motor Runtime (H): UINT & AUTH";
+const char desc_7[] PROGMEM = "Set/Reset Motor Runtime (H): FLOAT & AUTH";
 const char desc_8[] PROGMEM = "Set/Reset Generator Rotations: UINT & AUTH";
 const char desc_9[] PROGMEM = "Set/Reset Yaws Commanded: UINT & AUTH";
 const char desc_10[] PROGMEM = "Set/Reset Pitch Commanded: UINT & AUTH";
