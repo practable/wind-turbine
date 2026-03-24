@@ -16,7 +16,7 @@ Short Form:<br>
 `{"[CMD]":"[value]", "auth":"[PASSWORD}}`<br>
 
 ## Serial Commands
-_This list is returned by entering the "help" command
+_This list is returned by entering the "help" command_
 - NIY = Not Implemented Yet (state may still exist in state machine)
 - DNU = Do Not Use (State has not been configured or tested for current FW version)
 ```
