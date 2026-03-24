@@ -1,0 +1,115 @@
+#include "HardwareSerial.h"
+#pragma once
+
+#include "globals.h"
+
+
+
+void enable_smoothing() {
+  smooth_state = true;
+  digitalWrite(CAP_ENABLE_PIN, LOW);  // enable smoothing capacitor
+}
+
+void disable_smoothing() {
+  smooth_state = false;
+  digitalWrite(CAP_ENABLE_PIN, HIGH);  // enable smoothing capacitor
+}
+
+void enable_load() {
+  load_state = true;
+  digitalWrite(LOAD_ENABLE_PIN, LOW);  // enable load
+}
+
+void disable_load() {
+  load_state = false;
+  digitalWrite(LOAD_ENABLE_PIN, HIGH);  // enable load
+}
+
+
+
+void led_handler(int ledNum, bool ledState) {
+  if (ledState) {
+    LEDS[ledNum].turnOn();
+  } else {
+    LEDS[ledNum].turnOff();
+  }
+}
+
+void led_indication_handler(float voltage) {
+  uint8_t ledState = 0b0;
+  if (voltage < LOW_LEVEL_INDICATOR) {
+    ledState = 0b00000000;
+  } else {
+    if (voltage >= LOW_LEVEL_INDICATOR) {
+      ledState = ledState | 0b00000001;
+    }
+    if (voltage >= MID_LEVEL_INDICATOR) {
+      ledState = ledState | 0b00000010;
+    }
+    if (voltage >= HIGH_LEVEL_INDICATOR) {
+      ledState = ledState | 0b00000100;
+    }
+  }
+  led_handler(1, ledState & 0b00000001);
+  led_handler(2, ledState & 0b00000010);
+  led_handler(3, ledState & 0b00000100);
+}
+
+
+
+void calculate_frequency() {
+  noInterrupts();
+  uint32_t _duration = duration;  // need to buffer to avoid glitches
+  uint16_t _pulsecount = pulsecount;
+  duration = 0;
+  pulsecount = 0;
+  // have_detected = false;
+  interrupts();
+  float single_duration = float(_duration) / (float(_pulsecount)/GEN_PULSES_PER_REVOLUTION);
+  generator_frequency = float(1e6) / float(single_duration);  //float(_duration);
+                                                              //generator_frequency *= _pulsecount;
+                                                              // Serial.print("freq: ");
+  // Serial.print(generator_frequency);
+  // Serial.print(" duration: ");
+  // Serial.print(_duration);
+  // Serial.print(" single duration: ");
+  // Serial.print(single_duration);
+  // Serial.print(" pulse: ");
+  // Serial.println(_pulsecount);
+}
+
+
+// oversamples selected analog input averages and decimates, returns structure with ADC value and voltage. (adc_pin, Vref, additional_bits)
+analogData_t oversample_AI(const int adc_pin, const float Vref = 5.0, const int n = 4, const int averaging_samples = 5) {
+  float samples_f = pow(4, static_cast<float>(n));
+  int samples = static_cast<int>(samples_f + 0.5);
+
+  adc_max = pow(2, n + 10);
+  long dv = 0;
+  for (byte avg = 0; avg < averaging_samples; avg++) {  // averaging loop
+    for (int i = 0; i < samples; i++) {                 // oversampling loop
+      int newVal = analogRead(adc_pin);
+      dv += newVal;
+    }
+  }
+
+  dv = (dv / averaging_samples);
+  dv = dv >> n;
+  analogData_t returnVals = { dv, ((Vref / adc_max) * dv) + voltage_correction };
+  return returnVals;
+}
+
+
+void isr() {
+  uint32_t currentMicros = micros();
+  duration += currentMicros - previous_rising_edge_us;
+  previous_rising_edge_us = currentMicros;
+  pulsecount++;   // for rotation speed
+  pulse_for_rot_count++;
+  if (pulse_for_rot_count >= GEN_PULSES_PER_REVOLUTION) {
+    gen_rotations++;
+    pulse_for_rot_count = 0;
+  }
+
+  // have_detected = true;
+}

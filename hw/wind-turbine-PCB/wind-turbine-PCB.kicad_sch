@@ -8299,6 +8299,16 @@
 		)
 		(uuid "d23d6ede-89bf-415e-81f5-69c4a30381c9")
 	)
+	(text "Put an LED here\nto show when ESC\nshould have power"
+		(exclude_from_sim no)
+		(at 136.144 267.97 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "e95bdfbc-ff6f-4a13-b4f2-f79463fcabf7")
+	)
 	(text "Wind Turbine Experiment PCB"
 		(exclude_from_sim no)
 		(at 219.964 20.574 0)
@@ -8554,6 +8564,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "aaab42e3-af98-4f05-944a-feba51713db3")
+	)
+	(junction
+		(at 123.19 242.57)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "ab566a05-4a89-4eda-98c7-d88a8754e5a3")
 	)
 	(junction
 		(at 95.25 242.57)
@@ -8897,6 +8913,16 @@
 	)
 	(wire
 		(pts
+			(xy 123.19 242.57) (xy 123.19 247.65)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1001161d-f0da-4440-a686-426f86a25f62")
+	)
+	(wire
+		(pts
 			(xy 74.93 144.78) (xy 83.82 144.78)
 		)
 		(stroke
@@ -9024,6 +9050,16 @@
 			(type default)
 		)
 		(uuid "1796ad80-3bde-49dd-8233-64d6a2752447")
+	)
+	(wire
+		(pts
+			(xy 123.19 242.57) (xy 156.21 242.57)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "19ac1e51-70db-4480-8a3f-ec466381ca25")
 	)
 	(wire
 		(pts
@@ -9414,6 +9450,16 @@
 			(type default)
 		)
 		(uuid "4555a3d0-6dbb-43cf-a3da-9fcde7e2077a")
+	)
+	(wire
+		(pts
+			(xy 123.19 257.81) (xy 123.19 255.27)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "4598d229-ab6b-4bf7-93af-a404c2fd19ff")
 	)
 	(wire
 		(pts
@@ -10797,6 +10843,16 @@
 	)
 	(wire
 		(pts
+			(xy 123.19 265.43) (xy 123.19 270.51)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "ba68561a-e919-4bac-bcab-406845c737b0")
+	)
+	(wire
+		(pts
 			(xy 384.81 245.11) (xy 384.81 247.65)
 		)
 		(stroke
@@ -10937,7 +10993,7 @@
 	)
 	(wire
 		(pts
-			(xy 113.03 242.57) (xy 156.21 242.57)
+			(xy 113.03 242.57) (xy 123.19 242.57)
 		)
 		(stroke
 			(width 0)
@@ -14556,6 +14612,91 @@
 		)
 	)
 	(symbol
+		(lib_id "000_Resistors_Immo:1k")
+		(at 123.19 261.62 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "38ee99d2-e288-48af-a272-bd666887d962")
+		(property "Reference" "R47"
+			(at 121.158 260.604 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "10k"
+			(at 125.476 261.366 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+			(at 124.968 261.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 123.19 261.62 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Resistor"
+			(at 123.19 261.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "JLCpart" "C218388"
+			(at 125.73 260.35 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Cost" "0.0082"
+			(at 125.73 261.62 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "2889aff0-e9d7-4817-988b-c4dd81624d0e")
+		)
+		(pin "2"
+			(uuid "6405bbe2-5c3d-4df9-b280-6e22c9988a37")
+		)
+		(instances
+			(project "wind-turbine-PCB"
+				(path "/270e8b21-1c0c-4b8e-8f63-2eef9a58de7c"
+					(reference "R47")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Regulator_Switching:LM2596S-ADJ")
 		(at 149.86 55.88 0)
 		(unit 1)
@@ -15778,6 +15919,70 @@
 			(project "wind-turbine-PCB"
 				(path "/270e8b21-1c0c-4b8e-8f63-2eef9a58de7c"
 					(reference "R14")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GNDPWR")
+		(at 123.19 270.51 0)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "5c6b70c1-a4eb-4308-a303-8003f8a19377")
+		(property "Reference" "#PWR017"
+			(at 123.19 275.59 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "GNDPWR"
+			(at 122.936 274.066 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 123.19 271.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" ""
+			(at 123.19 271.78 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" ""
+			(at 123.19 270.51 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "396ec6c9-10dd-4910-844a-4e5894d3b7c5")
+		)
+		(instances
+			(project "wind-turbine-PCB"
+				(path "/270e8b21-1c0c-4b8e-8f63-2eef9a58de7c"
+					(reference "#PWR017")
 					(unit 1)
 				)
 			)
@@ -17110,6 +17315,93 @@
 			(project "wind-turbine-PCB"
 				(path "/270e8b21-1c0c-4b8e-8f63-2eef9a58de7c"
 					(reference "EC4")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "000_Diodes_Immo:LED_0805_Yellow")
+		(at 123.19 251.46 90)
+		(unit 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(uuid "83ebb828-8c1b-4de4-b39f-5a1376bd2ce0")
+		(property "Reference" "D20"
+			(at 118.11 250.952 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Value" "ESC_pwr"
+			(at 118.11 253.238 90)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+		(property "Footprint" "Diode_SMD:D_0805_2012Metric_Pad1.15x1.40mm_HandSolder"
+			(at 130.81 250.19 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 132.08 254 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Light emitting diode"
+			(at 123.19 251.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "JLCpart" "C84261"
+			(at 123.19 251.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Cost" "0.0158"
+			(at 123.19 251.46 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(pin "1"
+			(uuid "f29738f5-639b-4ce2-bf5d-e9b86c0bb860")
+		)
+		(pin "2"
+			(uuid "1f3acc99-ed3e-436e-9115-3ed29102c326")
+		)
+		(instances
+			(project "wind-turbine-PCB"
+				(path "/270e8b21-1c0c-4b8e-8f63-2eef9a58de7c"
+					(reference "D20")
 					(unit 1)
 				)
 			)
