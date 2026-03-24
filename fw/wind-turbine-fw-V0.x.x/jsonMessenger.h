@@ -35,8 +35,10 @@ Version v3
 
 #include "jsonConfig.h"
 
-#define JSON_MESSENGER_VERSION "3.0.0"
+#define JSON_MESSENGER_VERSION "3.1.0"
 
+
+#define PRINT_DESERIAL_ERROR true
 
 
 

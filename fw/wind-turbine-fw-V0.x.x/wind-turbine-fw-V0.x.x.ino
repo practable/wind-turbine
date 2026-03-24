@@ -1,47 +1,21 @@
 /* Wind Turbine Firmware V0.x.x
-
-
-*/
-
-
-/*
-V0.0.0
-Sketch uses 32448 bytes (105%) of program storage space. Maximum is 30720 bytes.
-Global variables use 1682 bytes (82%) of dynamic memory, leaving 366 bytes for local variables. Maximum is 2048 bytes.
-ruh roh!
-
-// Changing Microcontroller to IoT33 for additional memory, but need to make sure MOSFET switching all still functions
-// Also need to check interrupts
-Sketch uses 54336 bytes (20%) of program storage space. Maximum is 262144 bytes.
-Global variables use 5424 bytes (16%) of dynamic memory, leaving 27344 bytes for local variables. Maximum is 32768 bytes.
-// Memory size is fine
+ - Written for Arduino Nano Every
+ - Author: Imogen Heard
+ - Data:   24/03/2026
 
 */
 
-// Ruh Rho
-//  Sketch uses 42582 bytes (86%) of program storage space. Maximum is 49152 bytes.
-// Global variables use 1417 bytes (23%) of dynamic memory, leaving 4727 bytes for local variables. Maximum is 6144 bytes.
-// State machine was totally broken but should be fixed now
 
-/*
-Sketch uses 40750 bytes (82%) of program storage space. Maximum is 49152 bytes.
-Global variables use 1417 bytes (23%) of dynamic memory, leaving 4727 bytes for local variables. Maximum is 6144 bytes.
+/*  Changelog
 
-Sketch uses 39570 bytes (80%) of program storage space. Maximum is 49152 bytes.
-Global variables use 1375 bytes (22%) of dynamic memory, leaving 4769 bytes for local variables. Maximum is 6144 bytes.
 
-Sketch uses 39526 bytes (80%) of program storage space. Maximum is 49152 bytes.
-Global variables use 1375 bytes (22%) of dynamic memory, leaving 4769 bytes for local variables. Maximum is 6144 bytes.
--working for now, no i2c yet but think that is hardware issue
 */
 
 
 #include "globals.h"
 
 
-//TODO Cumulative Hour Logger Do it when you get back!!
-// TODO Cumulative Blade Spin Logging
-// Flag if equipment has been run, then log all data every hour if equipment has been run in that time.
+
 
 void setup() {
   Serial.begin(115200);
@@ -108,9 +82,10 @@ void setup() {
   Serial.println("is it me u wot bruv");
 
   // Set up memory and logging
-  //memory.get_settings(); no settings for this experiment (yet)
+  memory.get_cal();     // no cal or settings for this experiment (yet) but treat get_cal as init function
 
-  //  lifeLog.init_log();
+
+  lifeLog.init_log();
 
 
 
@@ -128,7 +103,7 @@ void setup() {
 
 
 void loop() {
-//  Serial.println("Start of Loop");
+  //  Serial.println("Start of Loop");
 
   // Json Messenger & State Machine
   jsonStateData_t nextState_data = jsonRX.jsonReadSerialLoop();
@@ -207,6 +182,7 @@ void loop() {
 
   // Internal logging functions
   if (logDelay.secondsDelay(memory_update_period_mins * 60)) {
+
     logData_t stats = lifeLog.get_current();
     stats.motorSeconds += lifeCounters.motorSeconds;
     stats.generatorRotations += gen_rotations;
@@ -215,6 +191,9 @@ void loop() {
     lifeLog.write_log(stats);
     lifeCounters = {};  // reset global counters
     gen_rotations = 0;
+    json_error("info", "lifetime stats saved to persistant memory");
+    delay(5000);
+    Serial.println("\n\n\n\n\n\n\n\n");
   }
 
   // Additional data streaming i2c?

@@ -93,7 +93,7 @@ const int AI_3 = A6;
 
 // User Options & Program Config
 // JSON Reporting
-#define PRINT_JSON true
+#define PRINT_JSON false
 #define PRETTY_PRINT_JSON false
 #define JSON_TX_BUFFER_SIZE 1500
 
@@ -231,6 +231,7 @@ float pitch_servo_target = pitch_servo_pos;
 
 
 // Generator & Voltage Sensing
+const int GEN_PULSES_PER_REVOLUTION = 3;
 float adc_max = 0;
 uint16_t busA_I_adc = 0;
 
@@ -253,6 +254,7 @@ volatile bool have_detected = false;
 volatile uint32_t previous_rising_edge_us = 0;
 volatile uint32_t duration = 0;
 volatile uint16_t pulsecount = 0;
+volatile uint16_t pulse_for_rot_count = 0;
 uint32_t _duration;  // buffered value to avoid mid interrupt calculations
 float generator_frequency = 0;
 

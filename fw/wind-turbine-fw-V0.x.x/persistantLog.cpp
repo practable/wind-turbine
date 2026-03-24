@@ -94,7 +94,7 @@ void persistantLog::check_eeprom_length() {
 void persistantLog::print_stats(const logData_t &new_data) {
   Serial.print("{\"recordID\":");
   Serial.print(new_data.recordID);
-  Serial.print(",\"motorHours\":");
+  Serial.print(",\"motorSeconds\":");
   Serial.print(new_data.motorSeconds);
   Serial.print(",\"genRotations\":");
   Serial.print(new_data.generatorRotations);

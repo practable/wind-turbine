@@ -28,25 +28,38 @@ const char desc_0[] PROGMEM = "Set Fan Speed: 0 - 180";
 const char desc_1[] PROGMEM = "Set Yaw Angle: 0 - 180 deg";
 const char desc_2[] PROGMEM = "Set Blade Pitch Angle: 0 - 180 deg";
 const char desc_3[] PROGMEM = "Stop Fan (estop)";
-const char desc_4[] PROGMEM = "Bump Fan Speed to Bump Speed NOT IMPLEMENTED YET";
+const char desc_4[] PROGMEM = "Bump Fan Speed to Bump Speed";
 const char desc_5[] PROGMEM = "Set load: True / False NIY";
 const char desc_6[] PROGMEM = "Set Smoothing Caps: True / False NIY";
+// new cmnds
+const char desc_7[] PROGMEM = "Set/Reset Motor Runtime (H): UINT & AUTH";
+const char desc_8[] PROGMEM = "Set/Reset Generator Rotations: UINT & AUTH";
+const char desc_9[] PROGMEM = "Set/Reset Yaws Commanded: UINT & AUTH";
+const char desc_10[] PROGMEM = "Set/Reset Pitch Commanded: UINT & AUTH";
 
 // Common Commands
 const char desc_A[] PROGMEM = "Set Samplerate in Hz (dflt: 1) DNU";
 const char desc_B[] PROGMEM = "Set Print Rate in Hz (dflt: 1) DNU";
 const char desc_C[] PROGMEM = "Start Data Streaming";
 const char desc_D[] PROGMEM = "End Data Streaming";
-const char desc_E[] PROGMEM = "set the secret word N/A";
+const char desc_E[] PROGMEM = "set the secret word";
 const char desc_F[] PROGMEM = "Reset to Default Condition NIY";
 const char desc_G[] PROGMEM = "print sensor data & status NIY";
 const char desc_H[] PROGMEM = "print commands list";
 
 
 
+
+
+
+
+
+
+
 const char *const cmdDesc[] PROGMEM = {
   null_desc,
-  desc_0, desc_1, desc_2, desc_3, desc_4, desc_5, desc_6, desc_A, desc_B, desc_C, desc_D, desc_E, desc_F, desc_G,
+  desc_0, desc_1, desc_2, desc_3, desc_4, desc_5, desc_6, desc_7, desc_8, desc_9, desc_10,
+  desc_A, desc_B, desc_C, desc_D, desc_E, desc_F, desc_G,
   desc_H
 };
 

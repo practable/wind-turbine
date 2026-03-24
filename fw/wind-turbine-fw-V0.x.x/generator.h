@@ -60,7 +60,7 @@ void calculate_frequency() {
   pulsecount = 0;
   // have_detected = false;
   interrupts();
-  float single_duration = float(_duration) / float(_pulsecount);
+  float single_duration = float(_duration) / (float(_pulsecount)/GEN_PULSES_PER_REVOLUTION);
   generator_frequency = float(1e6) / float(single_duration);  //float(_duration);
                                                               //generator_frequency *= _pulsecount;
                                                               // Serial.print("freq: ");
@@ -82,7 +82,7 @@ analogData_t oversample_AI(const int adc_pin, const float Vref = 5.0, const int 
   adc_max = pow(2, n + 10);
   long dv = 0;
   for (byte avg = 0; avg < averaging_samples; avg++) {  // averaging loop
-    for (int i = 0; i < samples; i++) {  // oversampling loop
+    for (int i = 0; i < samples; i++) {                 // oversampling loop
       int newVal = analogRead(adc_pin);
       dv += newVal;
     }
@@ -99,7 +99,12 @@ void isr() {
   uint32_t currentMicros = micros();
   duration += currentMicros - previous_rising_edge_us;
   previous_rising_edge_us = currentMicros;
-  pulsecount++;
-  gen_rotations++;
+  pulsecount++;   // for rotation speed
+  pulse_for_rot_count++;
+  if (pulse_for_rot_count >= GEN_PULSES_PER_REVOLUTION) {
+    gen_rotations++;
+    pulse_for_rot_count = 0;
+  }
+
   // have_detected = true;
 }

@@ -9,6 +9,7 @@ VERSION V0.2.0 REFACTORED TO USE ARRAYs instead of std::map
 
 */
 
+//#define DEBUG_JSON_MESSENGER true
 
 jsonMessenger::jsonMessenger() {
 }
@@ -107,7 +108,7 @@ jsonStateData_t jsonMessenger::jsonReadSerialLoop() {
         Serial.print(F("\",\"dataType\":\""));
         Serial.print(jsonStateMap[i].data_type);
         Serial.print("\",\"typeName\":\"");
-        //  Serial.print(typeNames[jsonStateMap[i].dataType]);
+        Serial.print(typeNames[jsonStateMap[i].data_type]);
         Serial.print("\",");
         // Set the flags to trigger the state change
         Serial.print("\"state\":\"");
@@ -127,8 +128,11 @@ jsonStateData_t jsonMessenger::jsonReadSerialLoop() {
         // Copy data into  correct place in data structure, and convert to string for debugging printing
         // then deal with data depending on state
 
-        if (jsonRX_data.data_type == EMPTY) {            // ____________############# NO DATA TO EXTRACT ####################____________________
-          // Do nothing
+        if (jsonRX_data.data_type == EMPTY) {  // ____________############# NO DATA TO EXTRACT ####################____________________
+                                               // Do nothing
+#if DEBUG_JSON_MESSENGER == true
+          Serial.print("empty");
+#endif
         } else if (jsonRX_data.data_type == INTEGER) {  // ____________############# PARSING INTEGERS ####################____________________
           if (set_keyword_used) {
             jsonRX_data.signedInt = jsonRXdoc["to"].as<int16_t>();
@@ -159,9 +163,9 @@ jsonStateData_t jsonMessenger::jsonReadSerialLoop() {
 #endif
         } else if (jsonRX_data.data_type == BOOL) {  // ____________############# PARSING BOOLS ####################____________________
           if (set_keyword_used) {
-            jsonRX_data.boolData = root["to"].as<bool>();   // # NOTE FOR LATER, AT THE MOMENT THIS IS EXTRACTING FROM ROOT DOC, could also try jsonRXdoc
-          } else {           
-            jsonRX_data.boolData = root[jsonStateMap[i].cmd].as<bool>();  
+            jsonRX_data.boolData = root["to"].as<bool>();  // # NOTE FOR LATER, AT THE MOMENT THIS IS EXTRACTING FROM ROOT DOC, could also try jsonRXdoc
+          } else {
+            jsonRX_data.boolData = root[jsonStateMap[i].cmd].as<bool>();
           }
 #if DEBUG_JSON_MESSENGER == true
           if (jsonRX_data.boolData) {
@@ -202,16 +206,16 @@ jsonStateData_t jsonMessenger::jsonReadSerialLoop() {
         } else if (jsonRX_data.data_type == AUTH_FLOAT) {  // ____________############# PARSING FLOAT WITH AUTH ####################____________________//
           const char *extract_secret;
           if (set_keyword_used) {
-            jsonRX_data.floatData = jsonRXdoc["to"].as<float>();
+            jsonRX_data.floatData = root["to"].as<float>();
           } else {
-            jsonRX_data.floatData = jsonRXdoc[jsonStateMap[i].cmd].as<float>();
+            jsonRX_data.floatData = root[jsonStateMap[i].cmd].as<float>();
           }
           extract_secret = jsonRXdoc["auth"].as<const char *>();                                       // this will always use auth keyword
           jsonMessenger::safe_copy_string(jsonRX_data.auth, extract_secret, sizeof jsonRX_data.auth);  //// new version using strcpy and wrapped in function
-                                                                                                       //  memcpy(jsonRX_data.auth, extract_secret, AUTH_MSG_LENGTH-1);  // old version using memcpy
-                                                                                                       //   jsonRX_data.auth[AUTH_MSG_LENGTH-1] = '\0';
+//  memcpy(jsonRX_data.auth, extract_secret, AUTH_MSG_LENGTH-1);  // old version using memcpy
+//   jsonRX_data.auth[AUTH_MSG_LENGTH-1] = '\0';
 #if DEBUG_JSON_MESSENGER == true
-          Serial.print("data: ");
+          Serial.print("\ndata: ");
           Serial.print(jsonRX_data.floatData);
           Serial.print(" auth: ");
           Serial.print(jsonRX_data.auth);

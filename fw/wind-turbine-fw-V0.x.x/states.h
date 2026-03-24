@@ -90,9 +90,10 @@ void sm_state_set_yaw(jsonStateData_t &stateData) {
 #if DEBUG_STATES == true
     Serial.println(F("state: SETYAW"));
 #endif
+
     if (stateData.floatData >= yaw_servo_min && stateData.floatData <= yaw_servo_max) {
       yaw_servo_target = stateData.floatData;
-      lifeCounters.yawsCommanded++;    // shouldnt interact with this directly but otherwise will need a function for each data
+      lifeCounters.yawsCommanded++;  // shouldnt interact with this directly but otherwise will need a function for each data
     } else {
       json_error("WARNING", "yaw target out of range");
     }
@@ -108,7 +109,7 @@ void sm_state_set_pitch(jsonStateData_t &stateData) {
 #endif
     if (stateData.floatData >= pitch_servo_min && stateData.floatData <= pitch_servo_max) {
       pitch_servo_target = stateData.floatData;
-      lifeCounters.pitchCommanded++;    // shouldnt interact with this directly but otherwise will need a function for each data
+      lifeCounters.pitchCommanded++;  // shouldnt interact with this directly but otherwise will need a function for each data
     } else {
       json_error("WARNING", "pitch target out of range");
     }
@@ -157,7 +158,7 @@ void sm_state_set_load(jsonStateData_t &stateData) {
 #if DEBUG_STATES == true
     Serial.println(F("state: SETLOAD"));
 #endif
-    if (stateData.boolData){
+    if (stateData.boolData) {
       enable_load();
     } else {
       disable_load();
@@ -172,7 +173,7 @@ void sm_state_set_smooth(jsonStateData_t &stateData) {
 #if DEBUG_STATES == true
     Serial.println(F("state: SETSMOOTH"));
 #endif
-    if (stateData.boolData){
+    if (stateData.boolData) {
       enable_smoothing();
     } else {
       disable_smoothing();
@@ -184,7 +185,93 @@ void sm_state_set_smooth(jsonStateData_t &stateData) {
 
 
 
+void sm_state_set_m_rntm(jsonStateData_t &stateData) {
+  if (lastState != smState) {
+#if DEBUG_STATES == true
+    Serial.println(F("state: SET_MOTOR_RUNTIME"));
+#endif
+    if (stateData.floatData >= 0) {
+      Serial.println(stateData.floatData);
+      if (memory.check_secret(stateData.auth)) {
+        logData_t stats = lifeLog.get_current();          // get the current stats
+        stats.motorSeconds = stateData.floatData * 3600;  // update the value that needs to be updated
+        lifeLog.write_log(stats);                         // write the updated value to memory
+      } else {
+        json_error("WARNING", "Incorrect Secret");
+      }
+    } else {
+      json_error("warning", "motor runtime data not in range");
+    }
+    lastState = smState;
+  }
+  smState = STATE_WAIT;
+}
 
+void sm_state_set_gen_rots(jsonStateData_t &stateData) {
+  if (lastState != smState) {
+#if DEBUG_STATES == true
+    Serial.println(F("state: SET_GEN_ROTS"));
+#endif
+    if (stateData.signedInt >= 0) {
+      if (memory.check_secret(stateData.auth)) {
+        logData_t stats = lifeLog.get_current();         // get the current stats
+        stats.generatorRotations = stateData.signedInt;  // update the value that needs to be updated
+        gen_rotations = 0;
+        lifeLog.write_log(stats);  // write the updated value to memory
+      } else {
+        json_error("WARNING", "Incorrect Secret");
+      }
+    } else {
+      json_error("warning", "Generator Rotations data not in range");
+    }
+    lastState = smState;
+  }
+  smState = STATE_WAIT;
+}
+
+void sm_state_set_yaws_cmd(jsonStateData_t &stateData) {
+  if (lastState != smState) {
+#if DEBUG_STATES == true
+    Serial.println(F("state: SET_YAWS_CMD"));
+#endif
+    if (stateData.signedInt >= 0) {
+      if (memory.check_secret(stateData.auth)) {
+        logData_t stats = lifeLog.get_current();    // get the current stats
+        stats.yawsCommanded = stateData.signedInt;  // update the value that needs to be updated
+        lifeCounters.yawsCommanded = 0;
+        lifeLog.write_log(stats);  // write the updated value to memory
+      } else {
+        json_error("WARNING", "Incorrect Secret");
+      }
+    } else {
+      json_error("warning", "Yaws Commanded data not in range");
+    }
+    lastState = smState;
+  }
+  smState = STATE_WAIT;
+}
+
+void sm_state_set_pitch_cmd(jsonStateData_t &stateData) {
+  if (lastState != smState) {
+#if DEBUG_STATES == true
+    Serial.println(F("state: SET_PITCH_CMD"));
+#endif
+    if (stateData.signedInt >= 0) {
+      if (memory.check_secret(stateData.auth)) {
+        logData_t stats = lifeLog.get_current();     // get the current stats
+        stats.pitchCommanded = stateData.signedInt;  // update the value that needs to be updated
+        lifeCounters.pitchCommanded = 0;
+        lifeLog.write_log(stats);  // write the updated value to memory
+      } else {
+        json_error("WARNING", "Incorrect Secret");
+      }
+    } else {
+      json_error("warning", "Pitch Commanded data not in range");
+    }
+    lastState = smState;
+  }
+  smState = STATE_WAIT;
+}
 
 
 
@@ -289,6 +376,7 @@ void sm_state_set_secret(jsonStateData_t &stateData) {
       smState = STATE_WAIT;
       return;
     } else {
+      memory.set_secret(stateData.msg);
     }
   }
   smState = STATE_WAIT;

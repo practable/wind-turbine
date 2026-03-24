@@ -44,6 +44,12 @@ void sm_state_stop(jsonStateData_t &stateData);
 void sm_state_bump(jsonStateData_t &stateData);
 void sm_state_set_load(jsonStateData_t &stateData);
 void sm_state_set_smooth(jsonStateData_t &stateData);
+// new states here now
+void sm_state_set_m_rntm(jsonStateData_t &stateData);
+void sm_state_set_gen_rots(jsonStateData_t &stateData);
+void sm_state_set_yaws_cmd(jsonStateData_t &stateData);
+void sm_state_set_pitch_cmd(jsonStateData_t &stateData);
+
 // Common & Utility States
 void sm_state_samplerate(jsonStateData_t &stateData);
 void sm_state_printrate(jsonStateData_t &stateData);
@@ -82,10 +88,10 @@ StateMachine_t StateMachine[] = {
   { STATE_SET_LOAD, sm_state_set_load },
   { STATE_SET_SMOOTHING, sm_state_set_smooth },
 
-  { STATE_MOTOR_RUNTIME, sm_state_set_smooth },
-  { STATE_GEN_ROTATIONS, sm_state_set_smooth },
-  { STATE_YAW_CMNDED, sm_state_set_smooth },
-  { STATE_PITCH_CMNDED, sm_state_set_smooth },
+  { STATE_MOTOR_RUNTIME,  sm_state_set_m_rntm },
+  { STATE_GEN_ROTATIONS, sm_state_set_gen_rots },
+  { STATE_YAW_CMNDED, sm_state_set_yaws_cmd },
+  { STATE_PITCH_CMNDED, sm_state_set_pitch_cmd },
 
   { STATE_SAMPLERATE, sm_state_samplerate },
   { STATE_PRINTRATE, sm_state_printrate },

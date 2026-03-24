@@ -49,7 +49,7 @@ typedef enum {  // enum to pass variable types between functions
 } dataTypes_t;
 
 // 1b. Place these enums into an array to enable lookup by index (This shouldnt be nessissary but it fixed a bug at one point)
-const dataTypes_t dataTypes_array[8] = { EMPTY, INTEGER, UINT, FLOAT, CSTRING, BOOL, AUTH_INT, AUTH_MSG };
+const dataTypes_t dataTypes_array[9] = { EMPTY, INTEGER, UINT, FLOAT, CSTRING, BOOL, AUTH_INT, AUTH_FLOAT, AUTH_MSG };
 
 // these are just to silence compiler warnings, maybe there is a better way of doing this but I havnt figured it out yet
 #pragma GCC diagnostic push
@@ -79,7 +79,7 @@ static char typeNames[][8] = {
 // 2. Define a structure that will hold our command word to enter a state, the datatype to be passed to that state, and the ENUM for the state it triggers
 
 typedef struct {
-  const char cmd[8];      //< Defines the command
+  const char cmd[10];      //< Defines the command
   dataTypes_t data_type;  //< Defines the ENUM for the data type
   stateDef_t state;
 } jsonStateMapData_t;
@@ -103,10 +103,10 @@ const jsonStateMapData_t jsonStateMap[] = {
   { "bump", dataTypes_t::EMPTY, STATE_BUMP },
   { "load", dataTypes_t::BOOL, STATE_SET_LOAD },
   { "smooth", dataTypes_t::BOOL, STATE_SET_SMOOTHING },
-  { "mt_rntm", dataTypes_t::UINT, STATE_MOTOR_RUNTIME },
-  { "gen_rot", dataTypes_t::UINT, STATE_GEN_ROTATIONS },
-  { "yaw_cmd", dataTypes_t::UINT, STATE_YAW_CMNDED },
-  { "ptch_cmd", dataTypes_t::UINT, STATE_PITCH_CMNDED },
+  { "mt_rntm", dataTypes_t::AUTH_FLOAT, STATE_MOTOR_RUNTIME },
+  { "gen_rot", dataTypes_t::AUTH_INT, STATE_GEN_ROTATIONS },
+  { "yaw_cmd", dataTypes_t::AUTH_INT, STATE_YAW_CMNDED },
+  { "ptch_cmd", dataTypes_t::AUTH_INT, STATE_PITCH_CMNDED },
   // Common States
   { "sample", dataTypes_t::UINT, STATE_SAMPLERATE },
   { "print", dataTypes_t::UINT, STATE_PRINTRATE },

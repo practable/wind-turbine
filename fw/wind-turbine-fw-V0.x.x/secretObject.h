@@ -34,7 +34,7 @@ and recalled via an additional structure
 #define FLASH_WRITES_MAX 25            // define number of writes untill firmware must be re-programmed
 #define SECRET_LEN_MAX 9
 
-#define PROGRAM_SIGNATURE 0x00AAF  // // change this when re-writing firmware to enable overwrite of memStruc_t data
+#define PROGRAM_SIGNATURE 0x00AFF  // // change this when re-writing firmware to enable overwrite of memStruc_t data
 
 //#define MEMORY_OBJECT FlashStorage_STM32  // might actually just be EEPROM  // replace with suitable persistant memory object for platform
 // Arduino SAMD21: FlashStorage    // untested
