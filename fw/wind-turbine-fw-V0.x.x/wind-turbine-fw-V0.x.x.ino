@@ -55,31 +55,31 @@ void setup() {
 
 
 
-  // uint8_t sensors_present = 0;
-  json_error("wot", "no Sensors Found yet");
+  //uint8_t sensors_present = 0; -> this is a global variable now
+ // json_error("wot", "no Sensors Found yet");
   // Attach I2c Sensors
   for (int i = 0; i < 7; i++) {
-    // i2cMux.setPort(i);
+     i2cMux.setPort(i);
     delay(200);
-    //  if (bme.begin()) {
-    //    Serial.print("{\"info\":\"Found BME280 on Port ");
-    //    Serial.print(i);
-    //    Serial.println("\"}");
-    //    sensors_present = sensors_present | 0x01;
-    // }
-    //  if (pitot_A.Begin()) {
-    //   Serial.print("{\"info\":\"Found Pitot A on Port ");
-    //   Serial.print(i);
-    //   Serial.println("\"}");
-    //   sensors_present = sensors_present | 0x02;
-    // }
+      if (bme.begin()) {
+        Serial.print("{\"info\":\"Found BME280 on Port ");
+        Serial.print(i);
+       Serial.println("\"}");
+      sensors_present = sensors_present | 0x01;
+     }
+      if (pitot_A.Begin()) {
+       Serial.print("{\"info\":\"Found Pitot A on Port ");
+       Serial.print(i);
+       Serial.println("\"}");
+       sensors_present = sensors_present | 0x02;
+    }
   }
 
   if (sensors_present == 0x03) {
     json_error("info", "All Sensors Found");
   }
 
-  Serial.println("is it me u wot bruv");
+
 
   // Set up memory and logging
   memory.get_cal();     // no cal or settings for this experiment (yet) but treat get_cal as init function
@@ -95,7 +95,6 @@ void setup() {
   delay(1000);  // delay to allow system to settle
   LEDS[0].setDefault(true);
   LEDS[0].callBlink(8, 40, 120);
-  Serial.println("end of setup");
 }
 
 
@@ -128,7 +127,7 @@ void loop() {
       timestamp_array[samples_written] = millis();
       if (sensors_present & 0x02) {
 
-        Serial.println("sampling airspeed");
+       // Serial.println("sampling airspeed");
         i2cMux.setPort(1);
         sample_airspeed_one();
       }
@@ -136,7 +135,7 @@ void loop() {
       // calculate_frequency();
 
       if (sensors_present & 0x01) {
-        Serial.println("sampling BME");
+       // Serial.println("sampling BME");
         i2cMux.setPort(0);
         sample_data();  // samples environment sensor
       }
@@ -182,7 +181,6 @@ void loop() {
 
   // Internal logging functions
   if (logDelay.secondsDelay(memory_update_period_mins * 60)) {
-
     logData_t stats = lifeLog.get_current();
     stats.motorSeconds += lifeCounters.motorSeconds;
     stats.generatorRotations += gen_rotations;
@@ -192,8 +190,6 @@ void loop() {
     lifeCounters = {};  // reset global counters
     gen_rotations = 0;
     json_error("info", "lifetime stats saved to persistant memory");
-    delay(5000);
-    Serial.println("\n\n\n\n\n\n\n\n");
   }
 
   // Additional data streaming i2c?

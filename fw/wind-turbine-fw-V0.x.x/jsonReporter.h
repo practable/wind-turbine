@@ -71,7 +71,7 @@ void update_json(int16_t num_samples, stateDef_t currentState) {
   const char *payload_n = { "payload" };
   const char *servo_n = { "servo" };
   const char *life_n = { "lifetime" };
-  const char *sense_n = { "sensors"};
+  const char *sense_n = { "sensors" };
 
   // char float_buffer[8];  // buffer to hold fixed length floats
   //freeRAM = ram.getPrintStats("update_json");
@@ -119,6 +119,9 @@ void update_json(int16_t num_samples, stateDef_t currentState) {
   jsonTX[payload_n][servo_n][F("yaw_trgt")].set(yaw_servo_target);
   jsonTX[payload_n][servo_n][F("pitch")].set(pitch_servo_pos);
   jsonTX[payload_n][servo_n][F("pitch_trgt")].set(pitch_servo_target);
+
+  jsonTX["state"][F("dmmy_ld")].set(load_state);
+  jsonTX["state"][F("smooth")].set(smooth_state);
 
   logData_t current_log = lifeLog.get_current();
   jsonTX[life_n][F("motor_h")].set(float(current_log.motorSeconds + lifeCounters.motorSeconds) / 3600.0);

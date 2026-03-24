@@ -215,7 +215,7 @@ jsonStateData_t jsonMessenger::jsonReadSerialLoop() {
 //  memcpy(jsonRX_data.auth, extract_secret, AUTH_MSG_LENGTH-1);  // old version using memcpy
 //   jsonRX_data.auth[AUTH_MSG_LENGTH-1] = '\0';
 #if DEBUG_JSON_MESSENGER == true
-          Serial.print("\ndata: ");
+          Serial.print("data: ");
           Serial.print(jsonRX_data.floatData);
           Serial.print(" auth: ");
           Serial.print(jsonRX_data.auth);

@@ -4,19 +4,24 @@
 #include "globals.h"
 
 
+
 void enable_smoothing() {
+  smooth_state = true;
   digitalWrite(CAP_ENABLE_PIN, LOW);  // enable smoothing capacitor
 }
 
 void disable_smoothing() {
+  smooth_state = false;
   digitalWrite(CAP_ENABLE_PIN, HIGH);  // enable smoothing capacitor
 }
 
 void enable_load() {
+  load_state = true;
   digitalWrite(LOAD_ENABLE_PIN, LOW);  // enable load
 }
 
 void disable_load() {
+  load_state = false;
   digitalWrite(LOAD_ENABLE_PIN, HIGH);  // enable load
 }
 

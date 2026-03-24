@@ -93,7 +93,7 @@ const int AI_3 = A6;
 
 // User Options & Program Config
 // JSON Reporting
-#define PRINT_JSON false
+#define PRINT_JSON true
 #define PRETTY_PRINT_JSON false
 #define JSON_TX_BUFFER_SIZE 1500
 
@@ -148,9 +148,9 @@ const uint32_t memory_update_period_mins = 10;  // if any changes to lifeCounter
 //  uint16_t pitchCommanded;
 //};
 
-logData_t lifeCounters;      // global (local, outside library accumilators that are written to memory once every period)
+logData_t lifeCounters;  // global (local, outside library accumilators that are written to memory once every period)
 //lifeCounters_t recalledLifeCounters;  // the last version saved in memory - probably dont need this as library will retain a copy anyway
-uint32_t motorMillis = 0;             // used for timing when motor was started for various timeout purposes
+uint32_t motorMillis = 0;  // used for timing when motor was started for various timeout purposes
 uint32_t lastMotorCountTime_mS = 0;
 volatile uint32_t gen_rotations = 0;  // volatile can be updated within ISR then periodically updated and added to generator rotations. User interface needs the recalled value + this value
 
@@ -258,7 +258,8 @@ volatile uint16_t pulse_for_rot_count = 0;
 uint32_t _duration;  // buffered value to avoid mid interrupt calculations
 float generator_frequency = 0;
 
-
+bool smooth_state = false;
+bool load_state = false;
 
 
 
@@ -310,7 +311,7 @@ void init_arrays() {
 int16_t samples_written = 0;
 
 
- uint8_t sensors_present = 0; // used as guard to lock out sensor calls if sensors do not work
+uint8_t sensors_present = 0;  // used as guard to lock out sensor calls if sensors do not work
 
 // Include headers that need to pull from globals right at the end
 // Include headers that stateMachine needs before stateMachine

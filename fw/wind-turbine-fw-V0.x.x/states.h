@@ -191,7 +191,6 @@ void sm_state_set_m_rntm(jsonStateData_t &stateData) {
     Serial.println(F("state: SET_MOTOR_RUNTIME"));
 #endif
     if (stateData.floatData >= 0) {
-      Serial.println(stateData.floatData);
       if (memory.check_secret(stateData.auth)) {
         logData_t stats = lifeLog.get_current();          // get the current stats
         stats.motorSeconds = stateData.floatData * 3600;  // update the value that needs to be updated
