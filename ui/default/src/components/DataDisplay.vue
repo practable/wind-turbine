@@ -62,7 +62,7 @@
             <div class="image-wrapper">
                 <div>
                     <img id='pitch-background-axes' src='/images/background_axes.png' alt='background axes for pitch rotation'>
-                    <img :style="'rotate: z ' + getPitchInDeg + 'deg;'" class='overlay' id='wind-turbine-pitch-display' src='/images/blade_profile_transparent_small.png' alt='image of wind turbine to display pitch'>
+                    <img :style="'rotate: z ' + getPitchInDeg + 'deg;'" class='overlay' id='wind-turbine-pitch-display' src='/images/blade-profile-transparent.svg' alt='image of wind turbine to display pitch'>
                     <p class='pitch-label' id='pitch-label'>{{ getPitchInDeg }} deg</p>
                 </div>
             </div>
@@ -74,7 +74,7 @@
             <div class="image-wrapper">
                 <div>
                     <img id='yaw-background-axes' src='/images/background_axes.png' alt='background axes for yaw rotation'>
-                    <img :style="'rotate: z ' + getYawInDeg + 'deg;'" class='overlay' id='wind-turbine-yaw-display' src='/images/yaw_profile_transparent_small.png' alt='image of wind turbine to display yaw'>
+                    <img :style="'rotate: z ' + getYawInDeg + 'deg;'" class='overlay' id='wind-turbine-yaw-display' src='/images/turbine-top-view-colour-transparent.svg' alt='image of wind turbine to display yaw'>
                     <p class='yaw-label' id='yaw-label'>{{ getYawInDeg.toFixed(0) }} deg</p>
                 </div>
             </div>
