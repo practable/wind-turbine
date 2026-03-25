@@ -102,10 +102,10 @@ secretObject::calStruc_t secretObject::get_cal() {
     Serial.println(F("\"}"));
   } else {
     if (!cal.secure) {
-      Serial.println(F("{\"WARNING\":\"get_cal -> not secure\"}"));
+      Serial.println(F("{\"info\":\"get_cal -> not secure\"}"));
     }
     if (!cal.calValid) {
-      Serial.println(F("{\"WARNING\":\"get_cal -> not valid\"}"));
+      Serial.println(F("{\"info\":\"get_cal -> not valid\"}"));
     }
   }
   return memContents;

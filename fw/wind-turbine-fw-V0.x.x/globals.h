@@ -53,8 +53,9 @@ const int CAP_ENABLE_PIN = 7;
 const int ESC_ENABLE_PIN = 8;
 const int ESC_SPEED_PPM_PIN = 9;
 const int I2C_RESET_PIN = 13;
+const int I2C_MUX_PWR_PIN = A7;
 
-const int OUTPUT_PINS[] = { LOAD_ENABLE_PIN, CAP_ENABLE_PIN, ESC_ENABLE_PIN, I2C_RESET_PIN, YAW_PIN, PITCH_PIN, ESC_SPEED_PPM_PIN };  // array to allow looping through o/p pins
+const int OUTPUT_PINS[] = { LOAD_ENABLE_PIN, CAP_ENABLE_PIN, ESC_ENABLE_PIN, I2C_RESET_PIN, YAW_PIN, PITCH_PIN, ESC_SPEED_PPM_PIN, I2C_MUX_PWR_PIN };  // array to allow looping through o/p pins
 
 
 // LED / Indicators
@@ -72,7 +73,7 @@ const int GENERATOR_VOLTAGE_SENSE_PIN = A0;
 // Unused hardware pins
 const int GPIO_1 = 3;
 //const int GPIO_2 = 13;
-const int GPIO_3 = A7;
+
 const int AI_1 = A1;
 const int AI_2 = A3;
 const int AI_3 = A6;
@@ -86,6 +87,10 @@ const int AI_3 = A6;
 #define MOSI 11
 #define MISO 12
 #define SCK 13
+
+// i2C
+#define SDA A4
+#define SCL A5
 
 
 // Limits & Timeouts
