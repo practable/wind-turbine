@@ -2199,7 +2199,7 @@
 		)
 		(uuid "3821e566-9ac2-4469-abd3-88d9c9a8bf34")
 	)
-	(text "CHANGE CH 1 and 2 Resistors to\n10k\nR22, R24, R26, R28"
+	(text "CHANGE Main, CH 1 and 2 Resistors to\n10k\nR19, R20, R21, R22, R24, R26, R28"
 		(exclude_from_sim no)
 		(at 131.064 59.944 0)
 		(effects

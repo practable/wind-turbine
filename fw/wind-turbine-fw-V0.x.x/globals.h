@@ -232,10 +232,10 @@ Servo pitchServo;
 const int MAX_SERVO_PULSE_WIDTH = 2300;  //milliseconds
 const int MIN_SERVO_PULSE_WIDTH = 700;   //milliseconds
 
-const float yaw_servo_min = 20;
-const float yaw_servo_max = 180;
-const float pitch_servo_min = 20;
-const float pitch_servo_max = 180;
+const float yaw_servo_min = 0;
+const float yaw_servo_max = 150;
+const float pitch_servo_min = 0;
+const float pitch_servo_max = 33;
 
 float yaw_servo_pos = yaw_servo_min;
 float pitch_servo_pos = pitch_servo_min;
@@ -250,9 +250,9 @@ const int GEN_PULSES_PER_REVOLUTION = 3;
 float adc_max = 0;
 uint16_t busA_I_adc = 0;
 
-const float LOW_LEVEL_INDICATOR = 0.3;
-const float MID_LEVEL_INDICATOR = 0.7;
-const float HIGH_LEVEL_INDICATOR = 0.9;
+const float LOW_LEVEL_INDICATOR = 0.8;
+const float MID_LEVEL_INDICATOR = 1.5;
+const float HIGH_LEVEL_INDICATOR = 2.0;
 
 struct analogData_t {
   int32_t adcVal;

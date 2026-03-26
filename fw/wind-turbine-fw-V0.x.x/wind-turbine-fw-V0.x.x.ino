@@ -20,6 +20,9 @@ Global variables use 1494 bytes (24%) of dynamic memory, leaving 4650 bytes for 
 Sketch uses 45585 bytes (92%) of program storage space. Maximum is 49152 bytes.
 Global variables use 1494 bytes (24%) of dynamic memory, leaving 4650 bytes for local variables. Maximum is 6144 bytes.
 
+Sketch uses 45649 bytes (92%) of program storage space. Maximum is 49152 bytes.
+Global variables use 1494 bytes (24%) of dynamic memory, leaving 4650 bytes for local variables. Maximum is 6144 bytes.                                                                                                                                                                                                                           
+
 */
 
 
@@ -83,7 +86,7 @@ void setup() {
   // Attach I2c Sensors
   uint8_t attempts = 0;
   // Turn on
-  while (sensors_present != 0x03 && attempts <= 10) {
+  while (sensors_present != 0x03 && attempts <= 4) {
     Serial.print("{\"info\":\"Looking for i2c sensors\", \"attempt\": \"");
     Serial.print(attempts);
     Serial.println("\"}");
@@ -106,7 +109,7 @@ void setup() {
       //  Serial.println(i);
       i2cMux.setPort(i);
       delay(100);
-      if (bme.begin()) {
+      if (false){                             //bme.begin()) {  
         Serial.print("{\"info\":\"Found BME280 on Port ");
         Serial.print(i);
         Serial.println("\"}");

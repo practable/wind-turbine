@@ -1,0 +1,6 @@
+Wind Turbine
+Run Time Crashes
+
+
+{"timestamp":969694,"payload":{"state":"WAIT","fan":{"speed":0,"target":0,"state":"DISABLED"},"gen":{"freq":null},"wind":{"speed":-2.14585,"avg":-2.152987},"sensors":{"temp":["  25.82"],"press":["1013.04"],"humid":["  22.66"]},"servo":{"yaw":20,"yaw_trgt":20,"pitch":20,"pitch_trgt":20},"meta":{"time":[969688]}},"state":{"dmmy_ld":true,"smooth":true},"lifetime":{"motor_h":0,"gen_rot":506,"yaws":2,"pitches":2}}
+
