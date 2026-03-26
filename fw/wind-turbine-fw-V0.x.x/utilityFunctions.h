@@ -52,6 +52,12 @@ void setup_pins() {
   digitalWrite(I2C_RESET_PIN, HIGH);
 }
 
+void leds_off(){
+    for (int i = 0; i < 4; i++) {
+    LEDS[i].turnOff();
+  }
+}
+
 
 void servo_loop() {
   if (yaw_servo_pos != yaw_servo_target) {

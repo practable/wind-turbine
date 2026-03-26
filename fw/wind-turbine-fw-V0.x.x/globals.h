@@ -120,6 +120,16 @@ const int AI_3 = A6;
 // Object Declaration (+ associated global vars)
 // Indicator LEDs
 ledObject LEDS[4] = { ledObject(BLUE_LED_PIN), ledObject{ GREEN_LED_PIN }, ledObject(YELLOW_LED_PIN), ledObject(RED_LED_PIN) };
+
+// Typedef for accessing LEDS[x] in a more user friendly way LEDS[LED_BLUE].turnOn(); etc
+typedef enum {
+  LED_BLUE,
+  LED_GREEN,
+  LED_YELLOW,
+  LED_RED 
+} ledDef_t;
+
+
 // jsonMessenger Object to handle incoming Serial JSON commands
 jsonMessenger jsonRX;  // create a jsonMessenger object to handle commands received over Serial connection
 // Delay Objects

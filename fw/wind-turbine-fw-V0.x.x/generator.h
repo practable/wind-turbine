@@ -50,9 +50,9 @@ void led_indication_handler(float voltage) {
       ledState = ledState | 0b00000100;
     }
   }
-  led_handler(1, ledState & 0b00000001);
-  led_handler(2, ledState & 0b00000010);
-  led_handler(3, ledState & 0b00000100);
+  led_handler(LED_GREEN, ledState & 0b00000001);
+  led_handler(LED_YELLOW, ledState & 0b00000010);
+  led_handler(LED_RED, ledState & 0b00000100);
 }
 
 

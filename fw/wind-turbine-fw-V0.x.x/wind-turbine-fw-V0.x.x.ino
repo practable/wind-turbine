@@ -71,13 +71,18 @@ void setup() {
   esc.write(0);
   yawServo.write(yaw_servo_min);
   pitchServo.write(pitch_servo_min);
-
+  // turn off all LEDS, then turn on Yellow and Red, this will be the indicator that the program has stalled looking for I2C sensors
+  leds_off();
+  delay(300);
+  LEDS[LED_RED].turnOn();
+  LEDS[LED_YELLOW].turnOn();
 
 
   //uint8_t sensors_present = 0; -> this is a global variable now
   // json_error("wot", "no Sensors Found yet");
   // Attach I2c Sensors
   uint8_t attempts = 0;
+  // Turn on
   while (sensors_present != 0x03 && attempts <= 10) {
     Serial.print("{\"info\":\"Looking for i2c sensors\", \"attempt\": \"");
     Serial.print(attempts);
@@ -134,8 +139,8 @@ void setup() {
 
 
   delay(1000);  // delay to allow system to settle
-  LEDS[0].setDefault(true);
-  LEDS[0].callBlink(8, 40, 120);
+  LEDS[LED_BLUE].setDefault(true);
+  LEDS[LED_BLUE].callBlink(8, 40, 120);
 }
 
 
