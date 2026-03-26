@@ -7,7 +7,18 @@
 
 
 /*  Changelog
+-> adding i2c hardware pinMode lines
+Sketch uses 45429 bytes (92%) of program storage space. Maximum is 49152 bytes.
+Global variables use 1494 bytes (24%) of dynamic memory, leaving 4650 bytes for local variables. Maximum is 6144 bytes.
+- Program stalls after printing first line
 
+-> removing the i2c pullup lines
+Sketch uses 45409 bytes (92%) of program storage space. Maximum is 49152 bytes.
+Global variables use 1494 bytes (24%) of dynamic memory, leaving 4650 bytes for local variables. Maximum is 6144 bytes.
+- program stalls after 2nd line
+
+Sketch uses 45585 bytes (92%) of program storage space. Maximum is 49152 bytes.
+Global variables use 1494 bytes (24%) of dynamic memory, leaving 4650 bytes for local variables. Maximum is 6144 bytes.
 
 */
 
@@ -28,17 +39,25 @@ void setup() {
 
   // Setup IO PIns
   setup_pins();
+  power_mux();
+  delay(100);
+  reset_mux();  // THIS NEEDS TO GO RIGHT HERE DO NOT MOVE IT!
 
 
   // Disable output devices
   // Configure circuit
   disable_esc();
+
   enable_smoothing();
   enable_load();
 
 
   // Set Up i2c Bus
-  setupMux();
+  // reset_mux();
+  //power_cycle_mux();
+  setupMux();  // setup also does a reset
+  delay(100);
+
 
 
 
@@ -52,26 +71,53 @@ void setup() {
   esc.write(0);
   yawServo.write(yaw_servo_min);
   pitchServo.write(pitch_servo_min);
-
+  // turn off all LEDS, then turn on Yellow and Red, this will be the indicator that the program has stalled looking for I2C sensors
+  leds_off();
+  delay(300);
+  LEDS[LED_RED].turnOn();
+  LEDS[LED_YELLOW].turnOn();
 
 
   //uint8_t sensors_present = 0; -> this is a global variable now
- // json_error("wot", "no Sensors Found yet");
+  // json_error("wot", "no Sensors Found yet");
   // Attach I2c Sensors
-  for (int i = 0; i < 7; i++) {
-     i2cMux.setPort(i);
-    delay(200);
+  uint8_t attempts = 0;
+  // Turn on
+  while (sensors_present != 0x03 && attempts <= 10) {
+    Serial.print("{\"info\":\"Looking for i2c sensors\", \"attempt\": \"");
+    Serial.print(attempts);
+    Serial.println("\"}");
+    //  if (attempts > 1) {
+    //  power_cycle_mux();
+    //  delay(500);
+    //
+    // recover_i2c_bus();
+    // reset_mux();  // THIS NEEDS TO GO RIGHT HERE DO NOT MOVE IT!
+    // delay(500);
+    //   }
+    attempts++;
+    // recover_i2c_bus();
+    delay(500);
+    // reset_mux();
+    //   delay(1000);
+    //
+    // delay(500);
+    for (int i = 0; i < 7; i++) {
+      //  Serial.println(i);
+      i2cMux.setPort(i);
+      delay(100);
       if (bme.begin()) {
         Serial.print("{\"info\":\"Found BME280 on Port ");
         Serial.print(i);
-       Serial.println("\"}");
-      sensors_present = sensors_present | 0x01;
-     }
+        Serial.println("\"}");
+        sensors_present = sensors_present | 0x01;
+      }
       if (pitot_A.Begin()) {
-       Serial.print("{\"info\":\"Found Pitot A on Port ");
-       Serial.print(i);
-       Serial.println("\"}");
-       sensors_present = sensors_present | 0x02;
+        Serial.print("{\"info\":\"Found Pitot A on Port ");
+        Serial.print(i);
+        Serial.println("\"}");
+        sensors_present = sensors_present | 0x02;
+      }
     }
   }
 
@@ -82,7 +128,7 @@ void setup() {
 
 
   // Set up memory and logging
-  memory.get_cal();     // no cal or settings for this experiment (yet) but treat get_cal as init function
+  memory.get_cal();  // no cal or settings for this experiment (yet) but treat get_cal as init function
 
 
   lifeLog.init_log();
@@ -93,8 +139,8 @@ void setup() {
 
 
   delay(1000);  // delay to allow system to settle
-  LEDS[0].setDefault(true);
-  LEDS[0].callBlink(8, 40, 120);
+  LEDS[LED_BLUE].setDefault(true);
+  LEDS[LED_BLUE].callBlink(8, 40, 120);
 }
 
 
@@ -127,7 +173,7 @@ void loop() {
       timestamp_array[samples_written] = millis();
       if (sensors_present & 0x02) {
 
-       // Serial.println("sampling airspeed");
+        // Serial.println("sampling airspeed");
         i2cMux.setPort(1);
         sample_airspeed_one();
       }
@@ -135,7 +181,7 @@ void loop() {
       // calculate_frequency();
 
       if (sensors_present & 0x01) {
-       // Serial.println("sampling BME");
+        // Serial.println("sampling BME");
         i2cMux.setPort(0);
         sample_data();  // samples environment sensor
       }

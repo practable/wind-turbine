@@ -10,24 +10,56 @@ uint8_t request_bytes() {
 }
 
 
-void reset_mux(){
+void recover_i2c_bus() {
+  pinMode(SDA, INPUT_PULLUP);
+  pinMode(SCL, OUTPUT);
+  for (int i = 0; i < 9; i++) {
+    digitalWrite(SCL, HIGH);
+    delayMicroseconds(5);
+    digitalWrite(SCL, LOW);
+    delayMicroseconds(5);
+  }
+  // send stop condition
+  pinMode(SDA, OUTPUT);
+  digitalWrite(SDA, LOW);
+  delayMicroseconds(5);
+  digitalWrite(SCL, HIGH);
+  delayMicroseconds(5);
+  digitalWrite(SDA, HIGH);
+}
+
+void reset_mux() {
   digitalWrite(I2C_RESET_PIN, LOW);  // reset mux IC
-  delay(300);
+  delay(10);
   digitalWrite(I2C_RESET_PIN, HIGH);
-  delay(300);
+  delay(10);
 }
 
 
-void setupMux() {  
-  reset_mux();
+void power_mux() {
+  digitalWrite(I2C_MUX_PWR_PIN, HIGH);
+}
+
+void power_cycle_mux() {
+  digitalWrite(I2C_MUX_PWR_PIN, LOW);  // reset mux IC
+  delay(1000);
+  digitalWrite(I2C_MUX_PWR_PIN, HIGH);
+  delay(100);
+}
+
+
+void setupMux() {
+  //
+  // delay(100);
+  // reset_mux();
   delay(500);
   Wire.begin();
   Wire.setClock(100000);  // 100kHz  / 100000  // 400000
- // Wire.setWireTimeout(25, true);
- while(i2cMux.begin(0x70, Wire) == false) {
-    json_error("ERROR","Mux not detected");
+                          //Wire.setTimeout(25, true);
+  while (i2cMux.begin(0x70, Wire) == false) {
+    json_error("ERROR", "Mux not detected");
   }
-  json_error("info","Mux detected ");
+  json_error("info", "Mux detected");
   delay(50);
 }
 
