@@ -54,7 +54,7 @@ void setupMux() {
   // reset_mux();
   delay(500);
   Wire.begin();
-  Wire.setClock(100000);  // 100kHz  / 100000  // 400000
+ Wire.setClock(100000);  // 100kHz  / 100000  // 400000
                           //Wire.setTimeout(25, true);
   while (i2cMux.begin(0x70, Wire) == false) {
     json_error("ERROR", "Mux not detected");

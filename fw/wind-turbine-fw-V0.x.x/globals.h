@@ -139,6 +139,8 @@ autoDelay printDelay;
 autoDelay logDelay;
 // i2C Mux
 QWIICMUX i2cMux;
+uint8_t BME_port = 0;
+uint8_t pitot_port = 1;
 // Environment Sensing
 Adafruit_BME280 bme;  // use I2C interface
 Adafruit_Sensor *bme_temp = bme.getTemperatureSensor();

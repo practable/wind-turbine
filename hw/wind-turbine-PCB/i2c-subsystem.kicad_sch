@@ -2191,7 +2191,7 @@
 	)
 	(text "This trace should be cut?\nand pin 24 joined to V_{MCU}?"
 		(exclude_from_sim no)
-		(at 87.63 58.674 0)
+		(at 88.392 63.5 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2201,7 +2201,7 @@
 	)
 	(text "CHANGE Main, CH 1 and 2 Resistors to\n10k\nR19, R20, R21, R22, R24, R26, R28"
 		(exclude_from_sim no)
-		(at 131.064 59.944 0)
+		(at 127 49.022 0)
 		(effects
 			(font
 				(size 1.27 1.27)

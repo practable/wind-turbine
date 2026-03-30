@@ -33,6 +33,7 @@ Global variables use 1494 bytes (24%) of dynamic memory, leaving 4650 bytes for 
 
 void setup() {
   Serial.begin(115200);
+  setup_pins();
   delay(2000);
   print_info();  // print the program info -> enables identification of current loaded firmware
 
@@ -41,10 +42,14 @@ void setup() {
   //  }
 
   // Setup IO PIns
-  setup_pins();
+
+
   power_mux();
-  delay(100);
+ recover_i2c_bus();
+  delay(1000);
+  power_cycle_mux();
   reset_mux();  // THIS NEEDS TO GO RIGHT HERE DO NOT MOVE IT!
+ 
 
 
   // Disable output devices
@@ -57,7 +62,7 @@ void setup() {
 
   // Set Up i2c Bus
   // reset_mux();
-  //power_cycle_mux();
+  //
   setupMux();  // setup also does a reset
   delay(100);
 
@@ -82,7 +87,6 @@ void setup() {
 
 
   //uint8_t sensors_present = 0; -> this is a global variable now
-  // json_error("wot", "no Sensors Found yet");
   // Attach I2c Sensors
   uint8_t attempts = 0;
   // Turn on
@@ -109,16 +113,18 @@ void setup() {
       //  Serial.println(i);
       i2cMux.setPort(i);
       delay(100);
-      if (false){                             //bme.begin()) {  
+      if (bme.begin()) {  //bme.begin()) {
         Serial.print("{\"info\":\"Found BME280 on Port ");
         Serial.print(i);
         Serial.println("\"}");
+        BME_port = i;
         sensors_present = sensors_present | 0x01;
       }
       if (pitot_A.Begin()) {
         Serial.print("{\"info\":\"Found Pitot A on Port ");
         Serial.print(i);
         Serial.println("\"}");
+        pitot_port = i;
         sensors_present = sensors_present | 0x02;
       }
     }
@@ -175,9 +181,9 @@ void loop() {
 
       timestamp_array[samples_written] = millis();
       if (sensors_present & 0x02) {
-
+-
         // Serial.println("sampling airspeed");
-        i2cMux.setPort(1);
+        i2cMux.setPort(pitot_port);
         sample_airspeed_one();
       }
       //  gen_sense_data = oversample_AI(GENERATOR_VOLTAGE_SENSE_PIN, 3.3, 4); // this done at a different rate below
@@ -185,7 +191,7 @@ void loop() {
 
       if (sensors_present & 0x01) {
         // Serial.println("sampling BME");
-        i2cMux.setPort(0);
+        i2cMux.setPort(BME_port);
         sample_data();  // samples environment sensor
       }
       samples_written++;
