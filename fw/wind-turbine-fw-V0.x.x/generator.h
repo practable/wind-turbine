@@ -7,12 +7,12 @@
 
 void enable_smoothing() {
   smooth_state = true;
-  digitalWrite(CAP_ENABLE_PIN, LOW);  // enable smoothing capacitor
+  digitalWrite(CAP_ENABLE_PIN, HIGH);  // enable smoothing capacitor
 }
 
 void disable_smoothing() {
   smooth_state = false;
-  digitalWrite(CAP_ENABLE_PIN, HIGH);  // enable smoothing capacitor
+  digitalWrite(CAP_ENABLE_PIN, LOW);  // enable smoothing capacitor
 }
 
 void enable_load() {

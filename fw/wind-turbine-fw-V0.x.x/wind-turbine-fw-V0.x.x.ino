@@ -23,6 +23,9 @@ Global variables use 1494 bytes (24%) of dynamic memory, leaving 4650 bytes for 
 Sketch uses 45649 bytes (92%) of program storage space. Maximum is 49152 bytes.
 Global variables use 1494 bytes (24%) of dynamic memory, leaving 4650 bytes for local variables. Maximum is 6144 bytes.                                                                                                                                                                                                                           
 
+Sketch uses 45881 bytes (93%) of program storage space. Maximum is 49152 bytes.
+Global variables use 1495 bytes (24%) of dynamic memory, leaving 4649 bytes for local variables. Maximum is 6144 bytes.
+
 */
 
 
@@ -34,6 +37,7 @@ Global variables use 1494 bytes (24%) of dynamic memory, leaving 4650 bytes for 
 void setup() {
   Serial.begin(115200);
   setup_pins();
+  power_off_mux();
   delay(2000);
   print_info();  // print the program info -> enables identification of current loaded firmware
 
@@ -45,7 +49,7 @@ void setup() {
 
 
   power_mux();
- //recover_i2c_bus();
+  recover_i2c_bus();
   delay(1000);
  // power_cycle_mux();
   reset_mux();  // (latest update havnt even wired in this pin as able to do hard reset) THIS NEEDS TO GO RIGHT HERE DO NOT MOVE IT!
@@ -113,13 +117,13 @@ void setup() {
       //  Serial.println(i);
       i2cMux.setPort(i);
       delay(100);
-      if (bme.begin()) {  //bme.begin()) {
-        Serial.print("{\"info\":\"Found BME280 on Port ");
-        Serial.print(i);
-        Serial.println("\"}");
-        BME_port = i;
-        sensors_present = sensors_present | 0x01;
-      }
+    //  if (bme.begin()) {  //bme.begin()) {
+     //   Serial.print("{\"info\":\"Found BME280 on Port ");
+     //   Serial.print(i);
+     //   Serial.println("\"}");
+     //   BME_port = i;
+     //   sensors_present = sensors_present | 0x01;
+     // }
       if (pitot_A.Begin()) {
         Serial.print("{\"info\":\"Found Pitot A on Port ");
         Serial.print(i);

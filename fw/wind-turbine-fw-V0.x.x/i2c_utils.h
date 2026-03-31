@@ -42,6 +42,10 @@ void power_mux() {
   digitalWrite(I2C_MUX_PWR_PIN, HIGH);
 }
 
+void power_off_mux() {
+  digitalWrite(I2C_MUX_PWR_PIN, LOW);
+}
+
 void power_cycle_mux() {
   digitalWrite(I2C_MUX_PWR_PIN, LOW);  // reset mux IC
   delay(1000);
