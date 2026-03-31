@@ -2199,9 +2199,9 @@
 		)
 		(uuid "3821e566-9ac2-4469-abd3-88d9c9a8bf34")
 	)
-	(text "CHANGE Main, CH 1 and 2 Resistors to\n10k\nR19, R20, R21, R22, R24, R26, R28"
+	(text "CHANGE Main, CH 1 and 2 Resistors to\n10k\nR19, R20, R21, R22, R24, R26, R28\n\nNO do the opposite\n\nChange\n\nR33 and R35 to 2k2"
 		(exclude_from_sim no)
-		(at 127 49.022 0)
+		(at 130.556 53.086 0)
 		(effects
 			(font
 				(size 1.27 1.27)

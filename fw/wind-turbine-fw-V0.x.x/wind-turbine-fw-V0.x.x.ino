@@ -45,10 +45,10 @@ void setup() {
 
 
   power_mux();
- recover_i2c_bus();
+ //recover_i2c_bus();
   delay(1000);
-  power_cycle_mux();
-  reset_mux();  // THIS NEEDS TO GO RIGHT HERE DO NOT MOVE IT!
+ // power_cycle_mux();
+  reset_mux();  // (latest update havnt even wired in this pin as able to do hard reset) THIS NEEDS TO GO RIGHT HERE DO NOT MOVE IT!
  
 
 
