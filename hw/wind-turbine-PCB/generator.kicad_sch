@@ -2680,6 +2680,17 @@
 		)
 		(uuid "1c82cf32-cb21-4c54-b6ea-35b3650dacdf")
 	)
+	(text "REVISION V2 -> Hall Sensor\nRemove:\nR38 to disconnect comparator input from generator\ninstall hall sensor circuit in place\ntune comparator as required"
+		(exclude_from_sim no)
+		(at 44.45 112.014 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "22e4abde-2f68-49b4-b945-bb8e29d71c59")
+	)
 	(text "For single diode rectifier\nM3 to GND\nSingle Diode Mode Short\nShort M1 3P rect"
 		(exclude_from_sim no)
 		(at 108.204 191.516 0)

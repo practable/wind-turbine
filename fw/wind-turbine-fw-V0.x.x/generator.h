@@ -65,7 +65,7 @@ void calculate_frequency() {
   pulsecount = 0;
   // have_detected = false;
   interrupts();
-  float single_duration = float(_duration) / (float(_pulsecount)/GEN_PULSES_PER_REVOLUTION);
+  float single_duration = float(_duration) / (float(_pulsecount));
   generator_frequency = float(1e6) / float(single_duration);  //float(_duration);
                                                               //generator_frequency *= _pulsecount;
                                                               // Serial.print("freq: ");
@@ -104,7 +104,7 @@ void isr() {
   uint32_t currentMicros = micros();
   duration += currentMicros - previous_rising_edge_us;
   previous_rising_edge_us = currentMicros;
-  pulsecount++;   // for rotation speed
+  pulsecount++;  // for rotation speed
   pulse_for_rot_count++;
   if (pulse_for_rot_count >= GEN_PULSES_PER_REVOLUTION) {
     gen_rotations++;

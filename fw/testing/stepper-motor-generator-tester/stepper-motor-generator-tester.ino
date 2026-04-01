@@ -1,4 +1,4 @@
-/*  Stepper Motor Tester
+ /*  Stepper Motor Tester
 
 // Derived from Dynamics Lab Firmware for uStepperS32. Simplified to act as a user interface for testing stepper motors and using stepper motors as driving elements for other test equipment
 

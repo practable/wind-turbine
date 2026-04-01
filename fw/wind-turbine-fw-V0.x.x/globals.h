@@ -248,7 +248,7 @@ float pitch_servo_target = pitch_servo_pos;
 
 
 // Generator & Voltage Sensing
-const int GEN_PULSES_PER_REVOLUTION = 3;
+const int GEN_PULSES_PER_REVOLUTION = 1;
 float adc_max = 0;
 uint16_t busA_I_adc = 0;
 
