@@ -47,7 +47,7 @@ void setup_pins() {
   }
   // set up interrupt for frequency measurement
   pinMode(COMPARATOR_INTERRUPT_PIN, INPUT);                                        // should attach interrupt later
-  attachInterrupt(digitalPinToInterrupt(COMPARATOR_INTERRUPT_PIN), isr, FALLING);  // interrupt 0 is pin 2  // falling because waveform is cleaner
+  attachInterrupt(digitalPinToInterrupt(COMPARATOR_INTERRUPT_PIN), isr, RISING);  // interrupt 0 is pin 2  // falling because waveform is cleaner
   // Set init states for pins in setup
   digitalWrite(I2C_RESET_PIN, HIGH);
 }
