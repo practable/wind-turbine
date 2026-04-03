@@ -68,6 +68,7 @@ const int RED_LED_PIN = A2;     // Power generation level indicator
 
 // analog input pins
 const int GENERATOR_VOLTAGE_SENSE_PIN = A0;
+const int dP_VOLTAGE_SENSE_PIN = A1;
 
 
 // Unused hardware pins
@@ -119,7 +120,7 @@ const int AI_3 = A6;
 
 // Object Declaration (+ associated global vars)
 // Indicator LEDs
-ledObject LEDS[4] = { ledObject(BLUE_LED_PIN), ledObject{ GREEN_LED_PIN }, ledObject(YELLOW_LED_PIN), ledObject(RED_LED_PIN) };
+ledObject LEDS[4] = { ledObject(BLUE_LED_PIN), ledObject(GREEN_LED_PIN ), ledObject(YELLOW_LED_PIN), ledObject(RED_LED_PIN) };
 
 // Typedef for accessing LEDS[x] in a more user friendly way LEDS[LED_BLUE].turnOn(); etc
 typedef enum {
@@ -246,6 +247,17 @@ float yaw_servo_target = yaw_servo_pos;
 float pitch_servo_target = pitch_servo_pos;
 
 
+struct analogData_t {
+  int32_t adcVal;
+  float voltage;
+};
+
+// dP sensor (voltage) sensing
+analogData_t dP_sense_data;
+
+float diff_pressure;
+float airspeed;
+
 
 // Generator & Voltage Sensing
 const int GEN_PULSES_PER_REVOLUTION = 1;
@@ -256,10 +268,7 @@ const float LOW_LEVEL_INDICATOR = 0.8;
 const float MID_LEVEL_INDICATOR = 1.5;
 const float HIGH_LEVEL_INDICATOR = 2.0;
 
-struct analogData_t {
-  int32_t adcVal;
-  float voltage;
-};
+
 
 analogData_t gen_sense_data;
 
@@ -336,6 +345,7 @@ uint8_t sensors_present = 0;  // used as guard to lock out sensor calls if senso
 #include "utilityFunctions.h"
 #include "esc.h"
 #include "pitot.h"
+#include "dP_sensor.h"
 #include "jsonReporter.h"
 #include "i2c_utils.h"
 #include "stateMachine.h"  // State machine pulls from globals and headers describing hardware functions

@@ -38,7 +38,7 @@
 #define STEPPER_STEPS 200
 #define LED_BEACON 4
 
-// User Options & program config` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` ` `````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````````                                                                                                                                                                                                                           
+// User Options & program config                                                                                                                                                                                                                           
 #define INIT_SAMPLE_RATE_Hz 75
 #define INIT_PRINT_RATE_Hz 15
 const int RUNNING_MODE_TIMEOUT_S = 300;     // Times out running mode/movement after time delay from recieving last command

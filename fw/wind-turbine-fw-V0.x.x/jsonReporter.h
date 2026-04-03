@@ -105,9 +105,11 @@ void update_json(int16_t num_samples, stateDef_t currentState) {
   jsonTX[payload_n][F("fan")][F("state")].set(esc_stateNames[escStatus]);
   jsonTX[payload_n][F("gen")][F("freq")].set(generator_frequency);
    jsonTX[payload_n][F("gen")][F("volts")].set(gen_sense_data.voltage);
-  jsonTX[payload_n][F("wind")][F("speed")].set(current_air_speed_one);
-  jsonTX[payload_n][F("wind")][F("avg")].set(avg_air_speed_one);
+  //jsonTX[payload_n][F("wind")][F("speed")].set(current_air_speed_one);
+  //jsonTX[payload_n][F("wind")][F("avg")].set(avg_air_speed_one); diff_pressure
+  jsonTX[payload_n][F("air")][F("dP")].set(diff_pressure);
 
+//jsonTX[payload_n][F("air")][F("speed")].set(current_air_speed_one);
 
 
   // For Arrays

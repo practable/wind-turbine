@@ -117,12 +117,12 @@ void setup() {
     //
     // delay(500);
 
-   // if (bme.begin()) {  //bme.begin()) {
-     // Serial.print("{\"info\":\"Found BME280");
-     // Serial.println("\"}");
-      //  BME_port = i;
+    // if (bme.begin()) {  //bme.begin()) {
+    // Serial.print("{\"info\":\"Found BME280");
+    // Serial.println("\"}");
+    //  BME_port = i;
     //  sensors_present = sensors_present | 0x01;
-  //  }
+    //  }
     if (pitot_A.Begin()) {
       Serial.print("{\"info\":\"Found Pitot A");
       Serial.println("\"}");
@@ -182,7 +182,7 @@ void loop() {
 
       timestamp_array[samples_written] = millis();
       if (sensors_present & 0x02) {
- 
+
         // Serial.println("sampling airspeed");
         //  i2cMux.setPort(pitot_port);
         sample_airspeed_one();
@@ -199,9 +199,11 @@ void loop() {
     }
   }
 
-  if (v_sampleDelay.millisDelay(1000)) {                                     // slowing down the sample function to allow other things to run
-    gen_sense_data = oversample_AI(GENERATOR_VOLTAGE_SENSE_PIN, 3.3, 4, 4);  // these should be sampled constantly I think
+  if (v_sampleDelay.millisDelay(1000)) {                                   // slowing down the sample function to allow other things to run
+    gen_sense_data = oversample_AI(GENERATOR_VOLTAGE_SENSE_PIN, 5, 4, 4);  // these should be sampled constantly I think
+    dP_sense_data = oversample_AI(dP_VOLTAGE_SENSE_PIN, 5, 4, 4);
     calculate_frequency();
+    diff_pressure = calc_diff_pressure_SQRT(dP_sense_data.voltage);
   }
 
   // Periodic Measurements & limits go here -> they might use data sampled above to make decisions
