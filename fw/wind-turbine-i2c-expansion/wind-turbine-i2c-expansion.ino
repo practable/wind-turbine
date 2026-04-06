@@ -10,24 +10,48 @@ Imogen Heard
 
 */
 
+/* External Debugging Indicators
+
+| red   | Yellow  | Green | Status                                |
+|---    |---      |---    |---                                    |
+|   0   |   0     |   0   | No Power                              |
+|   1   |   1     |   1   | Bootup                                |
+|   0   |   1     |   0   | i2C sensor not found at boot (reboot) |
+|   1   |   x     |   x   | No Requests                           |
+|   0   |   flash |   1   | Running correctly                     |
+|   x   |   x     |   0   | I2c sensor returning NAN (check connection & reboot)| 
+
+
+*/
+
 #include <ledObject.h>
 #include <autoDelay.h>
 //#include <arduinoJson.h>
 
-#include <SoftwareWire.h>
-#include <SPI.h>
-//#include <Wire.h>
 
+#include <Wire.h>
 #include <Adafruit_BME280.h>
 
 
-#define RED_LED_PIN 12
-#define YELLOW_LED_PIN 7
-#define GREEN_LED_PIN 8
+#define RED_LED_PIN 4
+#define YELLOW_LED_PIN 2
+#define GREEN_LED_PIN 15
 
-#define I2C_SERVICE_ADDR 0x08
+
+// 3v3 sensor bus
+#define SDA_1 27
+#define SCL_1 26
+
+// 5v MCU <--> MCU bus
+//#define SDA_0 33
+//#define SCL_0 32
+#define I2C_SERVICE_ADDR 0x55
+
 
 #define SEALEVELPRESSURE_HPA (1013.25)
+
+const uint32_t warning_timeout_mS = 5000;
+uint32_t last_request_mS = 0;
 
 
 
@@ -35,7 +59,10 @@ autoDelay sampleDelay;
 
 ledObject leds[3] = { ledObject(GREEN_LED_PIN), ledObject(YELLOW_LED_PIN), ledObject(RED_LED_PIN) };
 
-SoftwareWire sWire(A4, A5);  // for BME
+//TwoWire i2c_mcu = TwoWire(0);
+TwoWire i2c_sense = TwoWire(1);
+
+
 
 
 // Environment Sensing
@@ -51,16 +78,45 @@ typedef enum {
   LED_RED
 } ledDef_t;
 
+// struct to pass over i2c -> expand for more datapoints
+
+#define PACKET_HEADER 0xAA
+
+struct __attribute__((packed)) sensorData_t {
+  uint32_t timestamp;
+  float temperature;
+  float pressure;
+  float humidity;
+  float altitude;
+};
+
+struct __attribute__((packed)) packet_t {
+  uint8_t header;
+  sensorData_t data;
+};
+
+sensorData_t sensorData;
+
+packet_t packet;
+
+bool requestHandled = false;
+
+
+uint32_t i = 0;
 
 // Emulated i2c (5v bus)
 void setup_i2c_service() {
+  // i2c_mcu.begin(SDA_1, SCL_1, (uint8_t)I2C_SERVICE_ADDR);
+  // i2c_mcu.onRequest(requestEvent);
+  Wire.begin(I2C_SERVICE_ADDR);
+  Wire.onRequest(requestEvent);
 }
 
-// Hardware i2c 5v -> 3v3 bus
+
 void setup_i2c_controller() {
+  i2c_sense.begin(SDA_1, SCL_1, 100000);
   uint16_t status;
-  // status = bme.begin(&sWire);
-  status = bme.begin(0x76, sWire);
+  status = bme.begin(0x76, &i2c_sense);
   if (!status) {
     Serial.println("Could not find a valid BME280 sensor, check wiring, address, sensor ID!");
     Serial.print("SensorID was: 0x");
@@ -73,25 +129,72 @@ void setup_i2c_controller() {
   }
 }
 
-void printValues() {
+
+void requestEvent() {
+  packet.header = PACKET_HEADER;
+  packet.data = sensorData;
+  Wire.write((uint8_t *)&packet, sizeof(packet));
+  requestHandled = true;
+}
+
+void requestIndicator() {
+  if (requestHandled) {
+    leds[LED_YELLOW].blinkEvent(1);
+    leds[LED_RED].turnOff();
+    Serial.println("Received Request");
+    printValues(sensorData);
+    last_request_mS = millis();
+    requestHandled = false;
+  }
+}
+
+
+
+void sample_data(sensorData_t &data) {
+  data.timestamp = millis();
+  data.temperature = bme.readTemperature();
+ // Serial.println(bme.readTemperature());
+  data.pressure = bme.readPressure() / 100.0F;  //  /100.0F ?
+  data.humidity = bme.readHumidity();
+  data.altitude = bme.readAltitude(SEALEVELPRESSURE_HPA);
+
+  if (isnan(data.temperature) || isnan(data.pressure) || isnan(data.humidity)) {
+    leds[LED_GREEN].turnOff();
+    // could change board to repower BME from output pin but leaving for now
+  } else {
+    leds[LED_GREEN].turnOn();
+  }
+}
+
+void printValues(const sensorData_t &data) {
+  Serial.print("Timestamp = ");
+  Serial.println(data.timestamp);
+
   Serial.print("Temperature = ");
-  Serial.print(bme.readTemperature());
+  Serial.print(data.temperature);
   Serial.println(" °C");
 
   Serial.print("Pressure = ");
 
-  Serial.print(bme.readPressure() / 100.0F);
+  Serial.print(data.pressure);  // / 100.0F);
   Serial.println(" hPa");
 
   Serial.print("Approx. Altitude = ");
-  Serial.print(bme.readAltitude(SEALEVELPRESSURE_HPA));
+  Serial.print(data.altitude);
   Serial.println(" m");
 
   Serial.print("Humidity = ");
-  Serial.print(bme.readHumidity());
+  Serial.print(data.humidity);
   Serial.println(" %");
 
   Serial.println();
+}
+
+
+void leds_loop() {
+  for (int i = 0; i < 3; i++) {
+    leds[i].performBlink();
+  }
 }
 
 
@@ -109,6 +212,7 @@ void setup() {
   leds[LED_YELLOW].turnOn();
   Serial.println("Setting up i2c!");
   setup_i2c_controller();
+  setup_i2c_service();
   leds[LED_YELLOW].turnOff();
   leds[LED_GREEN].turnOn();
 }
@@ -116,6 +220,12 @@ void setup() {
 
 
 void loop() {
-  printValues();
-  delay(1000);
+  if (sampleDelay.millisDelay(1000)) {
+    sample_data(sensorData);
+  }
+  if (millis() - last_request_mS >= warning_timeout_mS) {
+    leds[LED_RED].turnOn();
+  }
+  requestIndicator();
+  leds_loop();
 }
