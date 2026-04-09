@@ -45,11 +45,11 @@ float MovingAverage_two(float airspeed) {
 */
 
 void sample_airspeed_one() {  // bfs::Ms4525do &pitot
-  if (pitot_A.Read()) {
-    float airspeed = ConvertToAirSpeed(pitot_A.pres_pa() + PRESSURE_PA_OFFSET) + pitot_offset;
-    current_air_speed_one = airspeed;
-    avg_air_speed_one = MovingAverage_one(airspeed);
-  }
+                              // if (pitot_A.Read()) {
+  //  float airspeed = ConvertToAirSpeed(pitot_A.pres_pa() + PRESSURE_PA_OFFSET) + pitot_offset;
+  //  current_air_speed_one = airspeed;
+  //  avg_air_speed_one = MovingAverage_one(airspeed);
+  //  }
 }
 
 /*

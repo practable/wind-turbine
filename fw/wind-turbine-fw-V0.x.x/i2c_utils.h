@@ -2,6 +2,55 @@
 #include "globals.h"
 
 
+// New code using external i2c controller
+
+void i2c_setup() {
+  Wire.begin();
+}
+
+bool ping_i2c(uint8_t addr) {
+  Wire.beginTransmission(addr);
+  byte error = Wire.endTransmission();
+  if (error == 0) {
+    json_error_data("info", "device found", "addr", addr);
+    return true;
+  } else if (error == 4){
+    json_error_data("error", "Unknown Error", "addr", addr);
+    return false;
+  } else {
+    json_error_data("error", "Device Not Found", "addr", addr);
+    return false;
+  }
+  return false;
+}
+
+
+sensorData_t get_i2c_data() {
+  sensorData_t data;
+  Wire.requestFrom((uint8_t)I2C_SERVICE_ADDR, sizeof(packet));
+
+  if (Wire.available() == sizeof(packet)) {
+    i2c_attempts = 0;
+    Wire.readBytes((char*)&packet, sizeof(packet));
+    if (packet.header == PACKET_HEADER) {
+      data = packet.data;
+      return data;
+    } else {
+      json_error("warning", "Bad i2c header");
+    }
+  }   else {
+      i2c_attempts++;
+      json_error_data("warning", "Wire Unavailable", "attempts", i2c_attempts);
+    }
+     //ram.getPrintStats("returnSenseData");
+    return sensorData;  // return the global with data unchanged
+  }
+
+
+
+
+/*  --Old Things related to Mux--
+
 uint8_t request_bytes() {
   uint8_t bytes_rx;
   bytes_rx = (Wire.requestFrom(uint8_t(0x28), sizeof(bytes_rx)));
@@ -68,6 +117,8 @@ void setupMux() {
   json_error("info", "Mux detected");
   delay(50);
 }
+
+*/
 
 
 // only used during testing!

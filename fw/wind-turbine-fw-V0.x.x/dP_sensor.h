@@ -14,9 +14,13 @@ For this purpose square root is likely better as greater resolution at lower dP 
 
 #pragma once
 
+#include <math.h>
+
 #define dP_SENSE_RANGE 500    //Pa    // should be 125 or 500 for these sensors
 #define dP_CURVE_SELECT SQRT  //SQRT or LIN
 
+
+// do not modify -> from datasheet for senserion SPD816 sensor
 #define LIN_OFFSET_500Pa 150.0
 #define LIN_OFFSET_125Pa 38.0
 
@@ -37,16 +41,18 @@ const int scale_factor = SCALE_FACTOR_500Pa;
 const float lin_offset = LIN_OFFSET_500Pa;
 #endif
 
-
+#define DIFF_PRESSURE_OFFSET 0.94366
 
 const float Vadc_max = 5.0;
 
 // function to calculate dP using square root method
 #if dP_CURVE_SELECT == SQRT
 float calc_diff_pressure_SQRT(float voltage) {
-  float dP;
-  dP = ((voltage / Vadc_max) - 0.5) * (sq((voltage / (Vadc_max * 0.4)) - 1.25)) * float(scale_factor);
-  return dP;
+  float dP_Pa;
+ // Serial.print("scale_factor: ");
+//  Serial.println(scale_factor);
+  dP_Pa = ((voltage / Vadc_max) - 0.5) * (sq((voltage / (Vadc_max * 0.4)) - 1.25)) * float(scale_factor);   // this seems correct but isnt working great
+  return dP_Pa + DIFF_PRESSURE_OFFSET;
 }
 #endif
 
@@ -67,17 +73,59 @@ float deg_to_kelvin(float temp_degC) {
   return kelvin;
 }
 
-#define SPECIFIC_GAS_CONST_AIR_J_PER_Kg_K 287.0
+#define SPEC_GAS_CONST_DRY_AIR_J_KgK  287.058
+#define SPEC_GAS_CONST_WATER_VAPOUR_J_KgK 461.495
 
-float calculate_air_density(float pressure_Pa, float temp_K, float gas_const = SPECIFIC_GAS_CONST_AIR_J_PER_Kg_K) {
+/*
+float calculate_air_density(float pressure_Pa, float temp_degC, float humidity) {
   float density;
-  density = pressure_Pa / (gas_const * temp_K);
+  float temp_K;
+  float Pd;  // partial pressure dry air
+  float Pv;   // partial pressure water vapour
+  temp_K = deg_to_kelvin(temp_degC);
+
+
+  density = (1.0/temp_K)*((pressure_Pa/SPEC_GAS_CONST_DRY_AIR_J_KgK)-(0.001608*(humidity/100)*))
+  //density = 1.2250;
   return density;
 }
+*/
+// --- Constants ---
+#define AIR_RD      287.05f     // J/(kg·K)
+#define AIR_KELVIN_OFFSET 273.15f
+#define AIR_VAPOR_COEFF   0.001608f   // (1/Rd - 1/Rv)
+
+// Fast saturation vapor pressure approximation constants
+#define AIR_PSAT_A 610.94f
+#define AIR_PSAT_B 17.625f
+#define AIR_PSAT_C 243.04f
+
+// --- Fast exp approximation (good enough for embedded) ---
+static inline float fastExp(float x){
+    // 1 + x + x^2/2 + x^3/6  (3rd-order Taylor)
+    float x2 = x * x;
+    return 1.0f + x + 0.5f * x2 + (x2 * x) * 0.1666667f;
+}
+
+// --- Function ---
+float calculate_air_density(float pressure_Pa, float temp_degC, float humidity_pc){
+    float T  = temp_degC + AIR_KELVIN_OFFSET;
+    float RH = humidity_pc * 0.01f;
+
+    // Compute exponent term
+    float x = (AIR_PSAT_B * temp_degC) / (temp_degC + AIR_PSAT_C);
+
+    // Approximate saturation vapor pressure
+    float Psat = AIR_PSAT_A * fastExp(x);
+
+    // Final density
+    return (pressure_Pa / AIR_RD - AIR_VAPOR_COEFF * RH * Psat) / T;
+}
+
 
 
 float calculate_airspeed(float dP, float density) {
   float velocity_m_s;
-  velocity_m_s = ((2.0 * dP) / density);
+  velocity_m_s = sqrtf((2.0f * dP) / density); // this needs a squareroot
   return velocity_m_s;
 }

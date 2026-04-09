@@ -68,14 +68,14 @@ void calculate_frequency() {
   float single_duration = float(_duration) / (float(_pulsecount));
   generator_frequency = float(1e6) / float(single_duration);  //float(_duration);
                                                               //generator_frequency *= _pulsecount;
- Serial.print("freq: ");
-  Serial.print(generator_frequency);
-  Serial.print(" duration: ");
-  Serial.print(_duration);
-  Serial.print(" single duration: ");
-  Serial.print(single_duration);
-  Serial.print(" pulse: ");
-  Serial.println(_pulsecount);
+// Serial.print("freq: ");
+//  Serial.print(generator_frequency);
+//  Serial.print(" duration: ");
+//  Serial.print(_duration);
+//  Serial.print(" single duration: ");
+//  Serial.print(single_duration);
+//  Serial.print(" pulse: ");
+//  Serial.println(_pulsecount);
 }
 
 

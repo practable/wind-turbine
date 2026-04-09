@@ -29,7 +29,7 @@ void setup() {
 uint16_t attempts = 0;
 
 void loop() {
-  Wire.requestFrom(I2C_SERVICE_ADDR, sizeof(packet));
+  Wire.requestFrom(uint8_t(I2C_SERVICE_ADDR), sizeof(packet));
 
   if (Wire.available() == sizeof(packet)) {
     attempts = 0;

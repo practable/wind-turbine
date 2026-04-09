@@ -4,6 +4,8 @@
 // Offload some of the heavy lifting i2c tasks to an additional microcontroller for future flexibility
 
 
+// modded to send dummy data if no BME280 -> remove later (make optional)
+
 Imogen Heard 
 03/04/2026
 
@@ -43,8 +45,8 @@ Imogen Heard
 #define SCL_1 26
 
 // 5v MCU <--> MCU bus
-//#define SDA_0 33
-//#define SCL_0 32
+//#define SDA_0 21   // these are the default pins, needed for slave mode
+//#define SCL_0 22
 #define I2C_SERVICE_ADDR 0x55
 
 
@@ -104,6 +106,8 @@ bool requestHandled = false;
 
 uint32_t i = 0;
 
+bool bme_found = false;
+
 // Emulated i2c (5v bus)
 void setup_i2c_service() {
   // i2c_mcu.begin(SDA_1, SCL_1, (uint8_t)I2C_SERVICE_ADDR);
@@ -125,7 +129,11 @@ void setup_i2c_controller() {
     Serial.print("   ID of 0x56-0x58 represents a BMP 280,\n");
     Serial.print("        ID of 0x60 represents a BME 280.\n");
     Serial.print("        ID of 0x61 represents a BME 680.\n");
-    while (1) delay(10);
+    // while (1) delay(10);
+  } else {
+    bme_found = true;
+    leds[LED_YELLOW].turnOff();
+    leds[LED_GREEN].turnOn();
   }
 }
 
@@ -153,7 +161,7 @@ void requestIndicator() {
 void sample_data(sensorData_t &data) {
   data.timestamp = millis();
   data.temperature = bme.readTemperature();
- // Serial.println(bme.readTemperature());
+  // Serial.println(bme.readTemperature());
   data.pressure = bme.readPressure() / 100.0F;  //  /100.0F ?
   data.humidity = bme.readHumidity();
   data.altitude = bme.readAltitude(SEALEVELPRESSURE_HPA);
@@ -213,15 +221,21 @@ void setup() {
   Serial.println("Setting up i2c!");
   setup_i2c_controller();
   setup_i2c_service();
-  leds[LED_YELLOW].turnOff();
-  leds[LED_GREEN].turnOn();
 }
 
 
 
 void loop() {
   if (sampleDelay.millisDelay(1000)) {
-    sample_data(sensorData);
+    if (bme_found) {
+      sample_data(sensorData);
+    } else {
+      sensorData.timestamp = millis();
+      sensorData.temperature = 24.0;
+      sensorData.pressure = 1015.00;
+      sensorData.humidity = 30.0;
+      sensorData.altitude = 987654321.0;
+    }
   }
   if (millis() - last_request_mS >= warning_timeout_mS) {
     leds[LED_RED].turnOn();

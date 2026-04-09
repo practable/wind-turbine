@@ -11,12 +11,19 @@
 #include <ArduinoJson.h>  // installed version 6.21.5 [Arduino Library Manager]
 #include <ledObject.h>
 #include <autoDelay.h>
-#include <SPI.h>
+//#include <SPI.h>
 #include <Wire.h>
-#include <SparkFun_I2C_Mux_Arduino_Library.h>
-#include <Adafruit_BME280.h>
-#include <ms4525do.h>  // airspeed sensor
+//#include <SparkFun_I2C_Mux_Arduino_Library.h>
+//#include <Adafruit_BME280.h>
+//#include <ms4525do.h>  // airspeed sensor
 #include <Servo.h>
+
+//#include <util/atomic.h>
+
+//#define BOARD_TYPE MEGA
+
+
+//#include <trackRAM.h>
 
 
 // Included Libraries
@@ -101,7 +108,7 @@ const int AI_3 = A6;
 // JSON Reporting
 #define PRINT_JSON true
 #define PRETTY_PRINT_JSON false
-#define JSON_TX_BUFFER_SIZE 1500
+#define JSON_TX_BUFFER_SIZE 2000
 
 
 // Sample & Printing Rates
@@ -120,16 +127,17 @@ const int AI_3 = A6;
 
 // Object Declaration (+ associated global vars)
 // Indicator LEDs
-ledObject LEDS[4] = { ledObject(BLUE_LED_PIN), ledObject(GREEN_LED_PIN ), ledObject(YELLOW_LED_PIN), ledObject(RED_LED_PIN) };
+ledObject LEDS[4] = { ledObject(BLUE_LED_PIN), ledObject(GREEN_LED_PIN), ledObject(YELLOW_LED_PIN), ledObject(RED_LED_PIN) };
 
 // Typedef for accessing LEDS[x] in a more user friendly way LEDS[LED_BLUE].turnOn(); etc
 typedef enum {
   LED_BLUE,
   LED_GREEN,
   LED_YELLOW,
-  LED_RED 
+  LED_RED
 } ledDef_t;
 
+//trackRAM ram;
 
 // jsonMessenger Object to handle incoming Serial JSON commands
 jsonMessenger jsonRX;  // create a jsonMessenger object to handle commands received over Serial connection
@@ -139,14 +147,40 @@ autoDelay v_sampleDelay;  // we want to sample the voltage input at a different 
 autoDelay printDelay;
 autoDelay logDelay;
 // i2C Mux
-QWIICMUX i2cMux;
-uint8_t BME_port = 0;
-uint8_t pitot_port = 1;
+//QWIICMUX i2cMux;
+//uint8_t BME_port = 0;
+//uint8_t pitot_port = 1;
 // Environment Sensing
-Adafruit_BME280 bme;  // use I2C interface
-Adafruit_Sensor *bme_temp = bme.getTemperatureSensor();
-Adafruit_Sensor *bme_pressure = bme.getPressureSensor();
-Adafruit_Sensor *bme_humidity = bme.getHumiditySensor();
+//Adafruit_BME280 bme;  // use I2C interface
+//Adafruit_Sensor *bme_temp = bme.getTemperatureSensor();
+//Adafruit_Sensor *bme_pressure = bme.getPressureSensor();
+//Adafruit_Sensor *bme_humidity = bme.getHumiditySensor();
+
+
+// i2c External Controller
+
+#define PACKET_HEADER 0xAA
+#define I2C_SERVICE_ADDR 0x55
+
+struct __attribute__((packed)) sensorData_t {
+  uint32_t timestamp;
+  float temp_degC;
+  float pressure_hPa;
+  float humidity_pc;
+  float altitude_m;
+};
+
+struct __attribute__((packed)) packet_t {
+  uint8_t header;
+  sensorData_t data;
+};
+
+sensorData_t sensorData;
+
+
+packet_t packet;
+
+uint16_t i2c_attempts = 0;
 
 // SecretObject
 secretObject memory;
@@ -174,12 +208,12 @@ volatile uint32_t gen_rotations = 0;  // volatile can be updated within ISR then
 
 
 // Airspeed Sensor MS4525DO object
-bfs::Ms4525do pitot_A(&Wire, 0x28, 1.0f, -1.0f);
+//bfs::Ms4525do pitot_A(&Wire, 0x28, 1.0f, -1.0f);
 //bfs::Ms4525do pitotTwo(&Wire, 0x28, 1.0f, -1.0f);
-const float PRESSURE_PA_OFFSET = 164.66;  //pascals, this is the reading from the sensor in still air
-const float DENSITY_AIR = 1.20;           //kg/m3
-const float K = 1.00;                     //calibration coefficient for the pitot tube
-const float pitot_offset = -15.5;
+//const float PRESSURE_PA_OFFSET = 164.66;  //pascals, this is the reading from the sensor in still air
+const float DENSITY_AIR = 1.20;  //kg/m3
+const float K = 1.00;            //calibration coefficient for the pitot tube
+//const float pitot_offset = -15.5;
 
 float avg_air_speed_one = 0;
 float current_air_speed_one = 0;
@@ -196,7 +230,7 @@ const int ESC_UPPER_LIMIT = 180;
 const int ESC_LOWER_LIMIT = 0;
 const uint32_t FAN_TIMEOUT_S = 300;  // 5 mins
 
-const float fan_speed_max = 80;
+const float fan_speed_max = 60;
 const float fan_speed_min = 0;
 const float fan_speed_bump = 80;
 const uint32_t bump_time_mS = 500;
@@ -238,7 +272,7 @@ const int MIN_SERVO_PULSE_WIDTH = 700;   //milliseconds
 const float yaw_servo_min = 0;
 const float yaw_servo_max = 150;
 const float pitch_servo_min = 0;
-const float pitch_servo_max = 33;
+const float pitch_servo_max = 30;
 
 float yaw_servo_pos = yaw_servo_min;
 float pitch_servo_pos = pitch_servo_min;
@@ -255,8 +289,10 @@ struct analogData_t {
 // dP sensor (voltage) sensing
 analogData_t dP_sense_data;
 
-float diff_pressure;
-float airspeed;
+// Calculated values from dP and BME sensors
+float diff_pressure_Pa;
+float air_density_kg_m3;
+float airspeed_m_s;
 
 
 // Generator & Voltage Sensing
@@ -342,10 +378,12 @@ uint8_t sensors_present = 0;  // used as guard to lock out sensor calls if senso
 // Include headers that need to pull from globals right at the end
 // Include headers that stateMachine needs before stateMachine
 #include "generator.h"
+#include "jsonReporter.h"
+#include "i2c_utils.h"
 #include "utilityFunctions.h"
 #include "esc.h"
 #include "pitot.h"
 #include "dP_sensor.h"
-#include "jsonReporter.h"
-#include "i2c_utils.h"
+
+
 #include "stateMachine.h"  // State machine pulls from globals and headers describing hardware functions

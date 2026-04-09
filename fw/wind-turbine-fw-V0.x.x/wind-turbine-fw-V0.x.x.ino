@@ -40,7 +40,7 @@ void setup() {
   //  power_off_mux();
   delay(2000);
   print_info();  // print the program info -> enables identification of current loaded firmware
-
+//ram.begin();
   //   while (!Serial) {
   //    delay(1);  // give time for Serial object to start
   //  }
@@ -68,12 +68,12 @@ void setup() {
   // reset_mux();
   //
   // setupMux();  // setup also does a reset
-  delay(500);
-  Wire.begin();
-  Wire.setClock(100000);  // 100kHz  / 100000  // 400000
-  delay(100);
+  // delay(500);
+  // Wire.begin();
+  // Wire.setClock(100000);  // 100kHz  / 100000  // 400000
+  //delay(100);
 
-
+  //i2c_setup();
 
 
 
@@ -97,42 +97,49 @@ void setup() {
   // Attach I2c Sensors
   uint8_t attempts = 0;
   // Turn on
-  while (sensors_present != 0x03 && attempts <= 4) {
-    Serial.print("{\"info\":\"Looking for i2c sensors\", \"attempt\": \"");
-    Serial.print(attempts);
-    Serial.println("\"}");
-    //  if (attempts > 1) {
-    //  power_cycle_mux();
-    //  delay(500);
-    //
-    // recover_i2c_bus();
-    // reset_mux();  // THIS NEEDS TO GO RIGHT HERE DO NOT MOVE IT!
-    // delay(500);
-    //   }
-    attempts++;
-    // recover_i2c_bus();
-    delay(500);
-    // reset_mux();
-    //   delay(1000);
-    //
-    // delay(500);
+//  while (sensors_present != 0x03 && attempts <= 4) {
+   // Serial.print("{\"info\":\"Looking for i2c sensors\", \"attempt\": \"");
+  //  Serial.print(attempts);
+ //   Serial.println("\"}");
 
-    // if (bme.begin()) {  //bme.begin()) {
-    // Serial.print("{\"info\":\"Found BME280");
-    // Serial.println("\"}");
-    //  BME_port = i;
-    //  sensors_present = sensors_present | 0x01;
-    //  }
-    if (pitot_A.Begin()) {
-      Serial.print("{\"info\":\"Found Pitot A");
-      Serial.println("\"}");
-      // pitot_port = i;
-      sensors_present = sensors_present | 0x02;
-    }
-  }
+  //  if (ping_i2c(I2C_SERVICE_ADDR)) {
+      sensors_present = 0x03;  ///sensors_present | 0x01;
+      // sensors_present = sensors_present | 0x02;
+   // }
+ // /  attempts++;
+ // }
+  //  if (attempts > 1) {
+  //  power_cycle_mux();
+  //  delay(500);
+  //
+  // recover_i2c_bus();
+  // reset_mux();  // THIS NEEDS TO GO RIGHT HERE DO NOT MOVE IT!
+  // delay(500);
+  //   }
+  // attempts++;
+  // recover_i2c_bus();
+  //  delay(500);
+  // reset_mux();
+  //   delay(1000);
+  //
+  // delay(500);
+
+  // if (bme.begin()) {  //bme.begin()) {
+  // Serial.print("{\"info\":\"Found BME280");
+  // Serial.println("\"}");
+  //  BME_port = i;
+  //  sensors_present = sensors_present | 0x01;
+  //  }
+  //  if (pitot_A.Begin()) {
+  //   Serial.print("{\"info\":\"Found Pitot A");
+  //  Serial.println("\"}");
+  // pitot_port = i;
+  //
+  //}
+  //  }
 
   if (sensors_present == 0x03) {
-    json_error("info", "All Sensors Found");
+  //  json_error("info", "All Sensors Found");
   }
 
 
@@ -185,7 +192,7 @@ void loop() {
 
         // Serial.println("sampling airspeed");
         //  i2cMux.setPort(pitot_port);
-        sample_airspeed_one();
+       // sample_airspeed_one();
       }
       //  gen_sense_data = oversample_AI(GENERATOR_VOLTAGE_SENSE_PIN, 3.3, 4); // this done at a different rate below
       // calculate_frequency();
@@ -203,7 +210,9 @@ void loop() {
     gen_sense_data = oversample_AI(GENERATOR_VOLTAGE_SENSE_PIN, 5, 4, 4);  // these should be sampled constantly I think
     dP_sense_data = oversample_AI(dP_VOLTAGE_SENSE_PIN, 5, 4, 4);
     calculate_frequency();
-    diff_pressure = calc_diff_pressure_SQRT(dP_sense_data.voltage);
+    diff_pressure_Pa = calc_diff_pressure_SQRT(dP_sense_data.voltage);
+    air_density_kg_m3 = calculate_air_density(sensorData.pressure_hPa*100.0f, sensorData.temp_degC, sensorData.humidity_pc);   // dP is in mBar or hPa, must be in Pa for calculator, temp is passed as degC and converted to K in the function
+    airspeed_m_s = calculate_airspeed(diff_pressure_Pa, air_density_kg_m3);
   }
 
   // Periodic Measurements & limits go here -> they might use data sampled above to make decisions

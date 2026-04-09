@@ -12,12 +12,19 @@
 
 
 void json_error(const char *level, const char *message) {
-  StaticJsonDocument<100> jsonError;
+  StaticJsonDocument<125> jsonError;
   jsonError[level].set(message);
   serializeJson(jsonError, Serial);
   Serial.println();
 }
 
+void json_error_data(const char *level, const char *message, const char *label, const int16_t data) {
+  StaticJsonDocument<1250> jsonError;
+  jsonError[level].set(message);
+  jsonError[label].set(data);
+  serializeJson(jsonError, Serial);
+  Serial.println();
+}
 
 
 // rounds a number to 2 decimal places
@@ -104,12 +111,17 @@ void update_json(int16_t num_samples, stateDef_t currentState) {
   jsonTX[payload_n][F("fan")][F("target")].set(fan_speed_target);
   jsonTX[payload_n][F("fan")][F("state")].set(esc_stateNames[escStatus]);
   jsonTX[payload_n][F("gen")][F("freq")].set(generator_frequency);
-   jsonTX[payload_n][F("gen")][F("volts")].set(gen_sense_data.voltage);
+  jsonTX[payload_n][F("gen")][F("volts")].set(gen_sense_data.voltage);
   //jsonTX[payload_n][F("wind")][F("speed")].set(current_air_speed_one);
-  //jsonTX[payload_n][F("wind")][F("avg")].set(avg_air_speed_one); diff_pressure
-  jsonTX[payload_n][F("air")][F("dP")].set(diff_pressure);
+  //jsonTX[payload_n][F("wind")][F("avg")].set(avg_air_speed_one); diff_pressure dP_sense_data
+  jsonTX[payload_n][F("air")][F("voltage")].set(dP_sense_data.voltage);
+  jsonTX[payload_n][F("air")][F("dP_Pa")].set(diff_pressure_Pa);
+  jsonTX[payload_n][F("air")][F("dense")].set(air_density_kg_m3);
+  jsonTX[payload_n][F("air")][F("speed")].set(airspeed_m_s);
 
-//jsonTX[payload_n][F("air")][F("speed")].set(current_air_speed_one);
+
+
+  //jsonTX[payload_n][F("air")][F("speed")].set(current_air_speed_one);
 
 
   // For Arrays

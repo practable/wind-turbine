@@ -1,0 +1,83 @@
+
+#include "globals.h"
+
+#pragma once
+
+void print_info() {
+  Serial.print("\n{\"model\":\"");
+  Serial.print(EXPERIMENT_NAME);
+  Serial.print("\",\"version\":\"");
+  Serial.print(FIRMWARE_VERSION);
+  Serial.print("\",\"fw-developed-by\":\"");
+  Serial.print(DEVELOPER);
+  Serial.println("\"}");
+}
+
+inline float absDiff(float a, float b) {
+  float d = a - b;
+  return (d < 0) ? -d : d;
+}
+
+
+void sample_data() {
+  sensorData = get_i2c_data();
+ 
+  //sensors_event_t temp_event, pressure_event, humidity_event;
+ // bme_temp->getEvent(&temp_event);
+ // bme_pressure->getEvent(&pressure_event);
+ // bme_humidity->getEvent(&humidity_event);
+  ambient_temp[samples_written] =  sensorData.temp_degC; //temp_event.temperature;
+  ambient_press[samples_written] = sensorData.pressure_hPa;// pressure_event.pressure;
+  ambient_humid[samples_written] = sensorData.humidity_pc;//humidity_event.relative_humidity;
+  //arbitaryData++;  // just a placeholder to generate moving data
+ 
+  //Serial.println(humidity_event.relative_humidity);
+}
+
+
+void setup_pins() {
+  // set up LED pins
+  for (int i = 0; i < 4; i++) {
+    LEDS[i].begin(true);
+    delay(300);
+  }
+  // set up all other output pins
+  for (uint16_t i = 0; i < sizeof(OUTPUT_PINS) / sizeof(OUTPUT_PINS[0]); i++) {
+    pinMode(OUTPUT_PINS[i], OUTPUT);
+    digitalWrite(OUTPUT_PINS[i], LOW);
+  }
+  // set up interrupt for frequency measurement
+  pinMode(COMPARATOR_INTERRUPT_PIN, INPUT);                                        // should attach interrupt later
+  attachInterrupt(digitalPinToInterrupt(COMPARATOR_INTERRUPT_PIN), isr, RISING);  // interrupt 0 is pin 2  // falling because waveform is cleaner
+  // Set init states for pins in setup
+  digitalWrite(I2C_RESET_PIN, HIGH);
+}
+
+void leds_off(){
+    for (int i = 0; i < 4; i++) {
+    LEDS[i].turnOff();
+  }
+}
+
+
+void servo_loop() {
+  if (yaw_servo_pos != yaw_servo_target) {
+    if (yaw_servo_pos < yaw_servo_target) {
+      yaw_servo_pos++;
+    } else {
+      yaw_servo_pos--;
+    }
+    analogServo(YAW_PIN,yaw_servo_pos);
+  }
+
+  if (pitch_servo_pos != pitch_servo_target) {
+    if (pitch_servo_pos < pitch_servo_target) {
+      pitch_servo_pos++;
+    } else {
+      pitch_servo_pos--;
+    }
+    analogServo(PITCH_PIN, pitch_servo_pos);
+  }
+}
+
+
