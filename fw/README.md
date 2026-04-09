@@ -27,7 +27,7 @@ _This list is returned by entering the "help" command_
 {"bump   ":"EMPTY   ","desc":"Bump Fan Speed to Bump Speed"}
 {"load   ":"BOOL    ","desc":"Set load: True / False"}
 {"smooth ":"BOOL    ","desc":"Set Smoothing Caps: True / False"}
-{"mt_rntm":"AUTHFLT ","desc":"Set/Reset Motor Runtime (H): UINT & AUTH"}
+{"mt_rntm":"AUTHFLT ","desc":"Set/Reset Motor Runtime (H): FLOAT & AUTH"}
 {"gen_rot":"AUTHINT ","desc":"Set/Reset Generator Rotations: UINT & AUTH"}
 {"yaw_cmd":"AUTHINT ","desc":"Set/Reset Yaws Commanded: UINT & AUTH"}
 {"ptch_cmd":"AUTHINT ","desc":"Set/Reset Pitch Commanded: UINT & AUTH"}
