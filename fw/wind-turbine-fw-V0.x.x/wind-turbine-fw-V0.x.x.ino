@@ -20,6 +20,12 @@ Global variables use 1494 bytes (24%) of dynamic memory, leaving 4650 bytes for 
 Sketch uses 45585 bytes (92%) of program storage space. Maximum is 49152 bytes.
 Global variables use 1494 bytes (24%) of dynamic memory, leaving 4650 bytes for local variables. Maximum is 6144 bytes.
 
+Sketch uses 45649 bytes (92%) of program storage space. Maximum is 49152 bytes.
+Global variables use 1494 bytes (24%) of dynamic memory, leaving 4650 bytes for local variables. Maximum is 6144 bytes.                                                                                                                                                                                                                           
+
+Sketch uses 45881 bytes (93%) of program storage space. Maximum is 49152 bytes.
+Global variables use 1495 bytes (24%) of dynamic memory, leaving 4649 bytes for local variables. Maximum is 6144 bytes.
+
 */
 
 
@@ -30,18 +36,24 @@ Global variables use 1494 bytes (24%) of dynamic memory, leaving 4650 bytes for 
 
 void setup() {
   Serial.begin(115200);
+  setup_pins();
+  //  power_off_mux();
   delay(2000);
   print_info();  // print the program info -> enables identification of current loaded firmware
-
+//ram.begin();
   //   while (!Serial) {
   //    delay(1);  // give time for Serial object to start
   //  }
 
   // Setup IO PIns
-  setup_pins();
-  power_mux();
-  delay(100);
-  reset_mux();  // THIS NEEDS TO GO RIGHT HERE DO NOT MOVE IT!
+
+
+  //  power_mux();
+  // recover_i2c_bus();
+  delay(1000);
+  // power_cycle_mux();
+  // reset_mux();  // (latest update havnt even wired in this pin as able to do hard reset) THIS NEEDS TO GO RIGHT HERE DO NOT MOVE IT!
+
 
 
   // Disable output devices
@@ -54,11 +66,14 @@ void setup() {
 
   // Set Up i2c Bus
   // reset_mux();
-  //power_cycle_mux();
-  setupMux();  // setup also does a reset
-  delay(100);
+  //
+  // setupMux();  // setup also does a reset
+  // delay(500);
+  // Wire.begin();
+  // Wire.setClock(100000);  // 100kHz  / 100000  // 400000
+  //delay(100);
 
-
+  //i2c_setup();
 
 
 
@@ -79,50 +94,52 @@ void setup() {
 
 
   //uint8_t sensors_present = 0; -> this is a global variable now
-  // json_error("wot", "no Sensors Found yet");
   // Attach I2c Sensors
   uint8_t attempts = 0;
   // Turn on
-  while (sensors_present != 0x03 && attempts <= 10) {
-    Serial.print("{\"info\":\"Looking for i2c sensors\", \"attempt\": \"");
-    Serial.print(attempts);
-    Serial.println("\"}");
-    //  if (attempts > 1) {
-    //  power_cycle_mux();
-    //  delay(500);
-    //
-    // recover_i2c_bus();
-    // reset_mux();  // THIS NEEDS TO GO RIGHT HERE DO NOT MOVE IT!
-    // delay(500);
-    //   }
-    attempts++;
-    // recover_i2c_bus();
-    delay(500);
-    // reset_mux();
-    //   delay(1000);
-    //
-    // delay(500);
-    for (int i = 0; i < 7; i++) {
-      //  Serial.println(i);
-      i2cMux.setPort(i);
-      delay(100);
-      if (bme.begin()) {
-        Serial.print("{\"info\":\"Found BME280 on Port ");
-        Serial.print(i);
-        Serial.println("\"}");
-        sensors_present = sensors_present | 0x01;
-      }
-      if (pitot_A.Begin()) {
-        Serial.print("{\"info\":\"Found Pitot A on Port ");
-        Serial.print(i);
-        Serial.println("\"}");
-        sensors_present = sensors_present | 0x02;
-      }
-    }
-  }
+//  while (sensors_present != 0x03 && attempts <= 4) {
+   // Serial.print("{\"info\":\"Looking for i2c sensors\", \"attempt\": \"");
+  //  Serial.print(attempts);
+ //   Serial.println("\"}");
+
+  //  if (ping_i2c(I2C_SERVICE_ADDR)) {
+      sensors_present = 0x03;  ///sensors_present | 0x01;
+      // sensors_present = sensors_present | 0x02;
+   // }
+ // /  attempts++;
+ // }
+  //  if (attempts > 1) {
+  //  power_cycle_mux();
+  //  delay(500);
+  //
+  // recover_i2c_bus();
+  // reset_mux();  // THIS NEEDS TO GO RIGHT HERE DO NOT MOVE IT!
+  // delay(500);
+  //   }
+  // attempts++;
+  // recover_i2c_bus();
+  //  delay(500);
+  // reset_mux();
+  //   delay(1000);
+  //
+  // delay(500);
+
+  // if (bme.begin()) {  //bme.begin()) {
+  // Serial.print("{\"info\":\"Found BME280");
+  // Serial.println("\"}");
+  //  BME_port = i;
+  //  sensors_present = sensors_present | 0x01;
+  //  }
+  //  if (pitot_A.Begin()) {
+  //   Serial.print("{\"info\":\"Found Pitot A");
+  //  Serial.println("\"}");
+  // pitot_port = i;
+  //
+  //}
+  //  }
 
   if (sensors_present == 0x03) {
-    json_error("info", "All Sensors Found");
+  //  json_error("info", "All Sensors Found");
   }
 
 
@@ -174,24 +191,28 @@ void loop() {
       if (sensors_present & 0x02) {
 
         // Serial.println("sampling airspeed");
-        i2cMux.setPort(1);
-        sample_airspeed_one();
+        //  i2cMux.setPort(pitot_port);
+       // sample_airspeed_one();
       }
       //  gen_sense_data = oversample_AI(GENERATOR_VOLTAGE_SENSE_PIN, 3.3, 4); // this done at a different rate below
       // calculate_frequency();
 
       if (sensors_present & 0x01) {
         // Serial.println("sampling BME");
-        i2cMux.setPort(0);
+        //  i2cMux.setPort(BME_port);
         sample_data();  // samples environment sensor
       }
       samples_written++;
     }
   }
 
-  if (v_sampleDelay.millisDelay(1000)) {                                     // slowing down the sample function to allow other things to run
-    gen_sense_data = oversample_AI(GENERATOR_VOLTAGE_SENSE_PIN, 3.3, 4, 4);  // these should be sampled constantly I think
+  if (v_sampleDelay.millisDelay(1000)) {                                   // slowing down the sample function to allow other things to run
+    gen_sense_data = oversample_AI(GENERATOR_VOLTAGE_SENSE_PIN, 5, 4, 4);  // these should be sampled constantly I think
+    dP_sense_data = oversample_AI(dP_VOLTAGE_SENSE_PIN, 5, 4, 4);
     calculate_frequency();
+    diff_pressure_Pa = calc_diff_pressure_SQRT(dP_sense_data.voltage);
+    air_density_kg_m3 = calculate_air_density(sensorData.pressure_hPa*100.0f, sensorData.temp_degC, sensorData.humidity_pc);   // dP is in mBar or hPa, must be in Pa for calculator, temp is passed as degC and converted to K in the function
+    airspeed_m_s = calculate_airspeed(diff_pressure_Pa, air_density_kg_m3);
   }
 
   // Periodic Measurements & limits go here -> they might use data sampled above to make decisions

@@ -28,7 +28,9 @@ void enable_esc() {
   delay(1000);
 }
 
-
+float estimate_rpm(float escVal){
+  
+}
 
 void setup_ESC() {
   // pinMode(ESC_SPEED_PPM_PIN, OUTPUT);

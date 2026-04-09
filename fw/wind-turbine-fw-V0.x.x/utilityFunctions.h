@@ -20,16 +20,20 @@ inline float absDiff(float a, float b) {
 
 
 void sample_data() {
- 
-  sensors_event_t temp_event, pressure_event, humidity_event;
-  bme_temp->getEvent(&temp_event);
-  bme_pressure->getEvent(&pressure_event);
-  bme_humidity->getEvent(&humidity_event);
-  ambient_temp[samples_written] = temp_event.temperature;
-  ambient_press[samples_written] = pressure_event.pressure;
-  ambient_humid[samples_written] = humidity_event.relative_humidity;
+  //sensorData = get_i2c_data();
+
+  //sensors_event_t temp_event, pressure_event, humidity_event;
+  // bme_temp->getEvent(&temp_event);
+  // bme_pressure->getEvent(&pressure_event);
+  // bme_humidity->getEvent(&humidity_event);
+  sensorData.temp_degC = 23.0;
+  sensorData.pressure_hPa = 1002.4;
+  sensorData.humidity_pc = 40.0;
+  ambient_temp[samples_written] = sensorData.temp_degC;      //sensorData.temp_degC; //temp_event.temperature;
+  ambient_press[samples_written] = sensorData.pressure_hPa;  //sensorData.pressure_hPa;// pressure_event.pressure;
+  ambient_humid[samples_written] = sensorData.humidity_pc;   //sensorData.humidity_pc;//humidity_event.relative_humidity;
   //arbitaryData++;  // just a placeholder to generate moving data
- 
+
   //Serial.println(humidity_event.relative_humidity);
 }
 
@@ -46,14 +50,14 @@ void setup_pins() {
     digitalWrite(OUTPUT_PINS[i], LOW);
   }
   // set up interrupt for frequency measurement
-  pinMode(COMPARATOR_INTERRUPT_PIN, INPUT);                                        // should attach interrupt later
-  attachInterrupt(digitalPinToInterrupt(COMPARATOR_INTERRUPT_PIN), isr, FALLING);  // interrupt 0 is pin 2  // falling because waveform is cleaner
+  pinMode(COMPARATOR_INTERRUPT_PIN, INPUT);                                       // should attach interrupt later
+  attachInterrupt(digitalPinToInterrupt(COMPARATOR_INTERRUPT_PIN), isr, RISING);  // interrupt 0 is pin 2  // falling because waveform is cleaner
   // Set init states for pins in setup
   digitalWrite(I2C_RESET_PIN, HIGH);
 }
 
-void leds_off(){
-    for (int i = 0; i < 4; i++) {
+void leds_off() {
+  for (int i = 0; i < 4; i++) {
     LEDS[i].turnOff();
   }
 }
@@ -78,5 +82,3 @@ void servo_loop() {
     pitchServo.write(pitch_servo_pos);
   }
 }
-
-

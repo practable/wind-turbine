@@ -7,12 +7,12 @@
 
 void enable_smoothing() {
   smooth_state = true;
-  digitalWrite(CAP_ENABLE_PIN, LOW);  // enable smoothing capacitor
+  digitalWrite(CAP_ENABLE_PIN, HIGH);  // enable smoothing capacitor
 }
 
 void disable_smoothing() {
   smooth_state = false;
-  digitalWrite(CAP_ENABLE_PIN, HIGH);  // enable smoothing capacitor
+  digitalWrite(CAP_ENABLE_PIN, LOW);  // enable smoothing capacitor
 }
 
 void enable_load() {
@@ -65,17 +65,17 @@ void calculate_frequency() {
   pulsecount = 0;
   // have_detected = false;
   interrupts();
-  float single_duration = float(_duration) / (float(_pulsecount)/GEN_PULSES_PER_REVOLUTION);
+  float single_duration = float(_duration) / (float(_pulsecount));
   generator_frequency = float(1e6) / float(single_duration);  //float(_duration);
                                                               //generator_frequency *= _pulsecount;
-                                                              // Serial.print("freq: ");
-  // Serial.print(generator_frequency);
-  // Serial.print(" duration: ");
-  // Serial.print(_duration);
-  // Serial.print(" single duration: ");
-  // Serial.print(single_duration);
-  // Serial.print(" pulse: ");
-  // Serial.println(_pulsecount);
+// Serial.print("freq: ");
+//  Serial.print(generator_frequency);
+//  Serial.print(" duration: ");
+//  Serial.print(_duration);
+//  Serial.print(" single duration: ");
+//  Serial.print(single_duration);
+//  Serial.print(" pulse: ");
+//  Serial.println(_pulsecount);
 }
 
 
@@ -102,14 +102,18 @@ analogData_t oversample_AI(const int adc_pin, const float Vref = 5.0, const int 
 
 void isr() {
   uint32_t currentMicros = micros();
+  if (currentMicros - previous_rising_edge_us <= 250){    // debouncing, if ISR is triggered within 250uS of the last, return (equates to 4000 Hz)
+    return;
+  }
+    noInterrupts();  
   duration += currentMicros - previous_rising_edge_us;
   previous_rising_edge_us = currentMicros;
-  pulsecount++;   // for rotation speed
+  pulsecount++;  // for rotation speed
   pulse_for_rot_count++;
   if (pulse_for_rot_count >= GEN_PULSES_PER_REVOLUTION) {
     gen_rotations++;
     pulse_for_rot_count = 0;
   }
-
+  interrupts();
   // have_detected = true;
 }

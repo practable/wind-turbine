@@ -68,7 +68,7 @@ void sm_state_set_fan(jsonStateData_t &stateData) {
         fan_speed_target = stateData.floatData;
         esc_active_time_mS = millis();
         lastMotorCountTime_mS = millis();
-        fan_speed_current = fan_speed_bump;  // function in main loop to slowly move esc towards target speed
+        //fan_speed_current = fan_speed_bump;  // function in main loop to slowly move esc towards target speed
         esc.write(fan_speed_current);
         escStatus = ESC_BUMP;
       } else {

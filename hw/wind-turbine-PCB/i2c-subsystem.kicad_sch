@@ -2191,7 +2191,7 @@
 	)
 	(text "This trace should be cut?\nand pin 24 joined to V_{MCU}?"
 		(exclude_from_sim no)
-		(at 87.63 58.674 0)
+		(at 88.392 63.5 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -2199,9 +2199,9 @@
 		)
 		(uuid "3821e566-9ac2-4469-abd3-88d9c9a8bf34")
 	)
-	(text "CHANGE CH 1 and 2 Resistors to\n10k\nR22, R24, R26, R28"
+	(text "CHANGE Main, CH 1 and 2 Resistors to\n10k\nR19, R20, R21, R22, R24, R26, R28\n\nNO do the opposite\n\nChange\n\nR33 and R35 to 2k2"
 		(exclude_from_sim no)
-		(at 131.064 59.944 0)
+		(at 130.556 53.086 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -5050,7 +5050,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "54ea71d5-1808-4cd3-a52b-a6f08dcf056f")
 		(property "Reference" "R30"
 			(at 117.602 82.804 90)
@@ -5411,7 +5411,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "6dffb7b8-06c1-4b2f-8a4c-b61f254c3276")
 		(property "Reference" "R22"
 			(at 89.662 82.804 90)
@@ -5545,7 +5545,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "8b53b093-6c42-45ce-96f7-cbe0d4470740")
 		(property "Reference" "R24"
 			(at 96.012 82.804 90)
@@ -5679,7 +5679,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "b57ed7c9-0afa-4bf8-8150-17459a811baf")
 		(property "Reference" "R33"
 			(at 132.842 82.804 90)
@@ -5746,7 +5746,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "c060fcad-bbcc-4921-8df1-5df88711f432")
 		(property "Reference" "R26"
 			(at 103.632 82.804 90)
@@ -5813,7 +5813,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "c4fc3b19-fa1b-4270-83ce-c5f9d0e2c9ac")
 		(property "Reference" "R35"
 			(at 139.192 82.804 90)
@@ -6109,7 +6109,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "ededd6a7-79f6-4540-aa08-d0e67bb8ff3a")
 		(property "Reference" "U6"
 			(at 72.898 81.788 0)
@@ -6312,7 +6312,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "f6f6e26c-f680-4435-bf52-83eaf7bafd3c")
 		(property "Reference" "R28"
 			(at 109.982 82.804 90)
@@ -6453,7 +6453,7 @@
 		(exclude_from_sim no)
 		(in_bom yes)
 		(on_board yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "f8de9787-ffd8-4764-b95e-4950321f29ba")
 		(property "Reference" "R31"
 			(at 123.952 82.804 90)
