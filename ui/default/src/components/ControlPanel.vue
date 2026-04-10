@@ -33,8 +33,8 @@
               </div>
 
               <seven-segment-display id="seven-segment-display-speed" 
-                  :value="100*getSpeed/getSpeedMax"
-                  :reportedValue="100*getReportedSpeed/getSpeedMax"
+                  :value="100*(getSpeed - getSpeedMin)/(getSpeedMax - getSpeedMin)"
+                  :reportedValue="100*(getReportedSpeed - getSpeedMin)/(getSpeedMax - getSpeedMin)"
                   unit="%"
                   fontSize="1em"
                   width="100"
@@ -306,33 +306,38 @@ export default {
               try {
                   
                 let response = JSON.parse(event.data);
-                let time = response.t;
-                let pitch = response.pitch;
-                let yaw = response.yaw;
-                let speed = response.speed;
-                let pitot_a = response['airspeed'];
-                let voltage = response['voltage_avg'];
-                let fan_rpm = response['motor_rpm'];
-                let turbine_rpm = response['generator_rpm'];
-                if(time != null){
-                  //should only run on the first message received to set the time associated with this first message.
-                  //This will reset when the page is refreshed and this component reloaded.
-                  if(!this.firstMessageReceived){
-                    this.setStartTime(time);
-                    this.updatePitch(pitch);
-                    this.updateYaw(yaw);
-                    this.updateSpeed(speed);
-                    this.firstMessageReceived = true;
+                // only attempt to do anything with messages that contain the payload object
+                // other received messages are for status and the app shouldn't attempt to use them for now at least
+                if(response.payload){
+                  let time = response.payload.meta.time[0];
+                  let pitch = response.payload.servo.pitch;
+                  let yaw = response.payload.servo.yaw;
+                  let speed = response.payload.fan.speed;
+                  let pitot_a = response.payload.air.speed;
+                  let voltage = response.payload.gen.volts;
+                  //let fan_rpm = 0;  //no measure of this for now
+                  let turbine_rpm = response.payload.gen.freq*60;   //frequency is in hertz so convert to RPM as used in the UI
+                  if(time != null){
+                    //should only run on the first message received to set the time associated with this first message.
+                    //This will reset when the page is refreshed and this component reloaded.
+                    if(!this.firstMessageReceived){
+                      this.setStartTime(time);
+                      this.updatePitch(pitch);
+                      this.updateYaw(yaw);
+                      this.updateSpeed(speed);
+                      this.firstMessageReceived = true;
+                    }
+                    this.setCurrentTime(time);
+                    this.setPitotLatest({"pitot": "a", "value": pitot_a});
+                    this.setVoltage(voltage);
+                    this.setReportedPitch(pitch);
+                    this.setReportedYaw(yaw);
+                    this.setReportedSpeed(speed);
+                    //this.setFanRPM(fan_rpm);            //removed for now at least
+                    this.setTurbineRPM(turbine_rpm);
                   }
-                  this.setCurrentTime(time);
-                  this.setPitotLatest({"pitot": "a", "value": pitot_a});
-                  this.setVoltage(voltage);
-                  this.setReportedPitch(pitch);
-                  this.setReportedYaw(yaw);
-                  this.setReportedSpeed(speed);
-                  this.setFanRPM(fan_rpm);
-                  this.setTurbineRPM(turbine_rpm);
                 }
+                
                   
       
               } catch (e) {

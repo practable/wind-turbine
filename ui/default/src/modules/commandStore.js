@@ -7,10 +7,10 @@ const commandStore = {
         //currentMode: 'stop',     //'start', 'pulse'
         //currentState: 'STATE_WAIT',      //reported state from hardware, do I need this in the UI?
         fan: {
-            'set': 0, 
-            'reported': 0, 
-            'max':20,               //at least a temporary limit during prototype testing
-            'min':0, 
+            'set': 24, 
+            'reported': 24, 
+            'max':50,               //at least a temporary limit during prototype testing
+            'min':24, 
             'step':1,       //smallest step that the hardware can receive
             'updating': false
         },
@@ -65,7 +65,7 @@ const commandStore = {
             console.log('sending command to update speed = ' + state.fan.set)
             if(state.dataSocket != null){
                 state.dataSocket.send(JSON.stringify({
-                    set: "speed",
+                    set: "fan",
                     to: state.fan.set
                 }));
             }

@@ -34,7 +34,7 @@
                 </svg>
 
                 <!-- Generated Voltage -->
-                <p class='generated-voltage-label' id='generated-voltage-label'>{{ getVoltage }} V</p>
+                <p class='generated-voltage-label' id='generated-voltage-label'>{{ getVoltage.toFixed(2) }} V</p>
                 <svg class='svg-data-pointer-generated-voltage' id='generated-voltage-label-datapointer' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
                     <path
                         fill="black"

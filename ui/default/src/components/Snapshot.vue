@@ -22,7 +22,7 @@
                     <td class='current'>{{getReportedPitch.toFixed(0)}}</td>
                     <td class='current'>{{getReportedYaw.toFixed(0)}}</td>
                     <td class='current'>{{getReportedSpeed.toFixed(0)}}</td>
-                    <td class='current'>{{getPitot.a.latest.toFixed(1)}}</td>
+                    <td class='current'>{{getPitot.a.latest != null ? getPitot.a.latest.toFixed(1) : ''}}</td>
                     <td class='current'>{{getVoltage.toFixed(2)}}</td>
                     <td class='current'>{{getFanRPM.toFixed(0)}}</td>
                     <td class='current'>{{getTurbineRPM.toFixed(0)}}</td>
