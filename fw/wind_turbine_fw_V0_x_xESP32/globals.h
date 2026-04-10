@@ -9,7 +9,7 @@
 
 // Imported Libraries
 #include <ArduinoJson.h>  // installed version 6.21.5 [Arduino Library Manager]
-#include <analogWrite.h>   // needed to fix servo on ESP32
+#include <ESP32Servo.h>
 #include <ledObject.h>
 #include <autoDelay.h>
 //#include <SPI.h>
@@ -48,44 +48,76 @@
 
 
 // Hardware Definitions
-// Pins & IOs
+// Interrupt Pins
+// On ESP32 all input pins can be used as interrupts
+// ESP32 Pins & IOs
+//      name   num  // [x] used?  Description
+#define GPIO36 36   // [x]        Input only (VP)
+#define GPIO39 39   // []         Input only (VN)
+#define GPIO34 34   // [x]         Input only
+#define GPIO35 35   // [x]         Input only
+#define GPIO32 32   // [x]         ADC, RTC
+#define GPIO33 33   // [x]         ADC, RTC
+#define GPIO25 25   // []-         DAC1, ADC
+#define GPIO26 26   // []-         DAC2, ADC
+#define GPIO27 27   // [x]         ADC
+#define GPIO14 14   // [x]         ADC, HSPI CLK
+#define GPIO12 12   // [x]         ADC, HSPI MISO (boot strapping pin)
+#define GPIO13 13   // [x]         ADC, HSPI MOSI
+#define GPIO15 15   // [x]         ADC, HSPI CS (boot strapping pin)
+#define GPIO2  2    // [x]         ADC, boot strapping pin, onboard LED
+#define GPIO4  4    // [x]         ADC
+#define GPIO16 16   // []         UART2 RX
+#define GPIO17 17   // []         UART2 TX
+#define GPIO5  5    // [x]         VSPI CS
+#define GPIO18 18   // []         VSPI CLK
+#define GPIO19 19   // [x]         VSPI MISO
+#define GPIO21 21   // [x]         I2C SDA
+#define GPIO22 22   // [x]         I2C SCL
+#define GPIO23 23   // [x]         VSPI MOSI
+
+#define GPIO1  1    // UART0 TX (programming / serial)
+#define GPIO3  3    // UART0 RX (programming / serial)
+
+#define GPIO0  0    // Boot button, strapping pin
+
 #define INTERRUPT_0_PIN 2
 #define INTERRUPT_1_PIN 3
 // input pin / interrupt
-const int COMPARATOR_INTERRUPT_PIN = 2;
+const int COMPARATOR_INTERRUPT_PIN = GPIO36;
 // output pins
-const int LOAD_ENABLE_PIN = 4;
-const int YAW_PIN = 2;
-const int PITCH_PIN = 15;
-const int CAP_ENABLE_PIN = 7;
-const int ESC_ENABLE_PIN = 8;
-const int ESC_SPEED_PPM_PIN = 9;
-const int I2C_RESET_PIN = 13;
-const int I2C_MUX_PWR_PIN = A7;
+const int LOAD_ENABLE_PIN = GPIO4;
+const int YAW_PIN = GPIO2;    // strapping pin but this use should be fine
+const int PITCH_PIN = GPIO15;   // strapping pin but should be fine
+const int CAP_ENABLE_PIN = GPIO14;
+const int ESC_ENABLE_PIN = GPIO13;
+const int ESC_SPEED_PPM_PIN = GPIO19;
+const int I2C_RESET_PIN = GPIO23;
+const int I2C_MUX_PWR_PIN = GPIO32;
 
 const int OUTPUT_PINS[] = { LOAD_ENABLE_PIN, CAP_ENABLE_PIN, ESC_ENABLE_PIN, I2C_RESET_PIN, YAW_PIN, PITCH_PIN, ESC_SPEED_PPM_PIN, I2C_MUX_PWR_PIN };  // array to allow looping through o/p pins
 
 
 // LED / Indicators
 //#define LED_BUILTIN 13
-const int BLUE_LED_PIN = 12;    // Used as visible UI element, flashes when CMD received
-const int GREEN_LED_PIN = 11;   // Power generation level indicator
-const int YELLOW_LED_PIN = 10;  // Power generation level indicator
-const int RED_LED_PIN = 4;     // Power generation level indicator
+const int BLUE_LED_PIN = GPIO33;    // Used as visible UI element, flashes when CMD received
+const int GREEN_LED_PIN = GPIO27;   // Power generation level indicator
+const int YELLOW_LED_PIN = GPIO12;  // Power generation level indicator
+const int RED_LED_PIN = GPIO5;     // Power generation level indicator
 // LED pins will all be treated as ledObject::LEDS
 
 // analog input pins
-const int GENERATOR_VOLTAGE_SENSE_PIN = 35;
-const int dP_VOLTAGE_SENSE_PIN = 34;
+const int GENERATOR_VOLTAGE_SENSE_PIN = GPIO34;
+const int dP_VOLTAGE_SENSE_PIN = GPIO35;
 
 
 // Unused hardware pins
-const int GPIO_1 = 3;
+//const int GPIO_1 = 3;
 //const int GPIO_2 = 13;
 
 //const int AI_1 = A1;
-const int AI_2 = 36;
-const int AI_3 = 39;
+//const int AI_2 = 36;
+//const int AI_3 = 39;
 
 
 

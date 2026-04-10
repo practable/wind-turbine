@@ -161,12 +161,15 @@ void requestIndicator() {
 void sample_data(sensorData_t &data) {
   data.timestamp = millis();
   data.temperature = bme.readTemperature();
-  // Serial.println(bme.readTemperature());
+ // Serial.println(bme.sensorConnected());
   data.pressure = bme.readPressure() / 100.0F;  //  /100.0F ?
   data.humidity = bme.readHumidity();
   data.altitude = bme.readAltitude(SEALEVELPRESSURE_HPA);
 
   if (isnan(data.temperature) || isnan(data.pressure) || isnan(data.humidity)) {
+    leds[LED_GREEN].turnOff();
+    // could change board to repower BME from output pin but leaving for now
+  } else if (!bme.sensorConnected()) {
     leds[LED_GREEN].turnOff();
     // could change board to repower BME from output pin but leaving for now
   } else {
@@ -208,6 +211,7 @@ void leds_loop() {
 
 void setup() {
   Serial.begin(115200);
+  delay(2000);
   Serial.println("Wind Tunnel i2C Expansion Board!");
   for (int i = 0; i < 3; i++) {
     leds[i].begin(true);
