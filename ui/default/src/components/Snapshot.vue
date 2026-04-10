@@ -119,7 +119,16 @@ export default {
     methods: {
         takeSnapshot(){
             
-            let new_snap = {time: (this.getSecondsSinceStart).toFixed(0), pitch: (this.getReportedPitch).toFixed(0), yaw: (this.getReportedYaw).toFixed(0), speed: (this.getReportedSpeed).toFixed(0), pitot: (this.getPitot.a.latest).toFixed(2), voltage: (this.getVoltage).toFixed(2), fanRPM: (this.getFanRPM).toFixed(0), turbineRPM: (this.getTurbineRPM).toFixed(0)};
+            let new_snap = {
+                time: (this.getSecondsSinceStart).toFixed(0), 
+                pitch: (this.getReportedPitch).toFixed(0), 
+                yaw: (this.getReportedYaw).toFixed(0), 
+                speed: (this.getReportedSpeed).toFixed(0), 
+                pitot: (this.getPitot.a.latest).toFixed(1), 
+                voltage: (this.getVoltage).toFixed(2), 
+                fanRPM: (this.getFanRPM).toFixed(0), 
+                turbineRPM: (this.getTurbineRPM).toFixed(0)};
+                
             this.snaps.push(new_snap);
             
         },

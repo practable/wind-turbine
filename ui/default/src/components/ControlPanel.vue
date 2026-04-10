@@ -313,7 +313,7 @@ export default {
                   let pitch = response.payload.servo.pitch;
                   let yaw = response.payload.servo.yaw;
                   let speed = response.payload.fan.speed;
-                  let pitot_a = response.payload.air.speed;
+                  let pitot_a = response.payload.air.speed == null ? 0 : response.payload.air.speed;
                   let voltage = response.payload.gen.volts;
                   //let fan_rpm = 0;  //no measure of this for now
                   let turbine_rpm = response.payload.gen.freq*60;   //frequency is in hertz so convert to RPM as used in the UI

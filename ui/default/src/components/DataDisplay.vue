@@ -10,7 +10,7 @@
                 <!-- Labels for measured values with an svg pointer to the position that value is measured if necessary-->
                  <!-- Wind speed -->
                  
-                <p class='wind-speed-label' id='wind-speed-label-A'>v<sub>A</sub>: {{ getPitot.a.latest }} m/s</p>
+                <p class='wind-speed-label' id='wind-speed-label-A'>v<sub>A</sub>: {{ getPitot.a.latest.toFixed(1) }} m/s</p>
                 <svg class='svg-data-pointer-wind-speed-A' id='wind-speed-A-label-datapointer' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
                     <path
                         fill="black"
@@ -23,7 +23,7 @@
                 
 
                 <!-- Turbine RPM -->
-                <p class='turbine-rpm-label' id='turbine-rpm-label'>{{ getTurbineRPM }} rpm</p>
+                <p class='turbine-rpm-label' id='turbine-rpm-label'>{{ getTurbineRPM.toFixed(0) }} rpm</p>
                 <svg class='svg-data-pointer-turbine-rpm' id='turbine-rpm-label-datapointer' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
                     <path
                         fill="black"
@@ -45,7 +45,7 @@
                 </svg>
 
                 <!-- Fan RPM -->
-                <p class='fan-rpm-label' id='fan-rpm-label'>{{ getFanRPM }} rpm</p>
+                <p class='fan-rpm-label' id='fan-rpm-label'>{{ getFanRPM.toFixed(0) }} rpm</p>
                 <svg class='svg-data-pointer-fan-rpm' id='fan-rpm-label-datapointer' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
                     <path
                         fill="black"
@@ -63,7 +63,7 @@
                 <div>
                     <img id='pitch-background-axes' src='/images/background_axes.png' alt='background axes for pitch rotation'>
                     <img :style="'rotate: z ' + getPitchInDeg + 'deg;'" class='overlay' id='wind-turbine-pitch-display' src='/images/blade-profile-transparent.svg' alt='image of wind turbine to display pitch'>
-                    <p class='pitch-label' id='pitch-label'>{{ getPitchInDeg }} deg</p>
+                    <p class='pitch-label' id='pitch-label'>{{ getPitchInDeg.toFixed(0) }} deg</p>
                 </div>
             </div>
 

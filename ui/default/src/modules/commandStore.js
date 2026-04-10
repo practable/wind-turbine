@@ -7,17 +7,17 @@ const commandStore = {
         //currentMode: 'stop',     //'start', 'pulse'
         //currentState: 'STATE_WAIT',      //reported state from hardware, do I need this in the UI?
         fan: {
-            'set': 24, 
-            'reported': 24, 
+            'set': 23, 
+            'reported': 23, 
             'max':50,               //at least a temporary limit during prototype testing
-            'min':24, 
+            'min':23, 
             'step':1,       //smallest step that the hardware can receive
             'updating': false
         },
         pitch: {
             'set': 0, 
             'reported': 0, 
-            'max':32, 
+            'max':26, 
             'min':0, 
             'step':1,       //smallest step that the hardware can receive
             'updating': false
@@ -25,7 +25,7 @@ const commandStore = {
         yaw:{
             'set': 0, 
             'reported': 0, 
-            'max':120, 
+            'max':140, 
             'min':0, 
             'step':1,       //smallest step that the hardware can receive
             'updating': false           
