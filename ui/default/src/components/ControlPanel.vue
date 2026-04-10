@@ -34,7 +34,7 @@
 
               <seven-segment-display id="seven-segment-display-speed" 
                   :value="100*(getSpeed - getSpeedMin)/(getSpeedMax - getSpeedMin)"
-                  :reportedValue="100*(getReportedSpeed - getSpeedMin)/(getSpeedMax - getSpeedMin)"
+                  :reportedValue="getReportedSpeedPercentage"
                   unit="%"
                   fontSize="1em"
                   width="100"
@@ -77,7 +77,7 @@
 
               <seven-segment-display id="seven-segment-display-pitch" 
                   :value="100*getPitch/getPitchMax"
-                  :reportedValue="100*getReportedPitch/getPitchMax"
+                  :reportedValue="getReportedPitchPercentage"
                   unit="%"
                   fontSize="1em"
                   width="100"
@@ -120,7 +120,7 @@
 
               <seven-segment-display id="seven-segment-display-yaw" 
                   :value="100*getYaw/getYawMax"
-                  :reportedValue="100*getReportedYaw/getYawMax"
+                  :reportedValue="getReportedYawPercentage"
                   unit="%"
                   fontSize="1em"
                   width="100"
@@ -166,8 +166,7 @@
 
                 <br>
 
-                <b>The maximum fan speed is currently limited to medium wind speeds for the production prototype.</b> This results in a value of 30% being required to get the fan 
-                running and ~50% required to start generator spinning (depending on pitch and yaw settings).
+                <b>The maximum fan speed is currently limited to medium wind speeds for the production prototype.</b>
             </template>
         </popup-help>
   </div>
@@ -204,16 +203,19 @@ export default {
       'getSpeedMax',
       'getSpeedStep',
       'getReportedSpeed',
+      'getReportedSpeedPercentage',
       'getPitch',
       'getPitchMin',
       'getPitchMax',
       'getPitchStep',
       'getReportedPitch',
+      'getReportedPitchPercentage',
       'getYaw',
       'getYawMin',
       'getYawMax',
       'getYawStep',
       'getReportedYaw',
+      'getReportedYawPercentage',
       'getPitot',
       'isMobile'
     ]),

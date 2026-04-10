@@ -199,6 +199,9 @@ const commandStore = {
         getReportedSpeed(state){
             return state.fan.reported;
         },
+        getReportedSpeedPercentage(state){
+            return 100*(state.fan.reported - state.fan.min)/(state.fan.max - state.fan.min);
+        },
         isSpeedUpdating(state){
             return state.fan.updating;
         },
@@ -216,6 +219,15 @@ const commandStore = {
         },
         getReportedPitch(state){
             return state.pitch.reported;
+        },
+        getReportedPitchPercentage(state){
+            return 100*(state.pitch.reported - state.pitch.min)/(state.pitch.max - state.pitch.min);
+        },
+        getPitchInDeg(state){
+            return (Number(state.pitch.set)*(30/26) + 60);
+        },
+        getReportedPitchInDeg(state){
+            return (Number(state.pitch.reported)*(30/26) + 60);
         },
         isPitchUpdating(state){
             return state.pitch.updating;
@@ -235,16 +247,18 @@ const commandStore = {
         getReportedYaw(state){
             return state.yaw.reported;
         },
+        getReportedYawPercentage(state){
+            return 100*(state.yaw.reported - state.yaw.min)/(state.yaw.max - state.yaw.min);
+        },
+        getYawInDeg(state){
+            return (state.yaw.set)*90/140;
+        },
+        getReportedYawInDeg(state){
+            return (state.yaw.reported)*90/140;
+        },
         isYawUpdating(state){
             return state.yaw.updating;
         },
-        getPitchInDeg(state){
-            return (Number(state.pitch.set) + 60);
-        },
-        getYawInDeg(state){
-            return (state.yaw.set - 16)*0.625;
-        }
-          
        },  
   
   }

@@ -74,7 +74,7 @@
             <div class="image-wrapper">
                 <div>
                     <img id='yaw-background-axes' src='/images/background_axes.png' alt='background axes for yaw rotation'>
-                    <img :style="'rotate: z ' + getYawInDeg + 'deg;'" class='overlay' id='wind-turbine-yaw-display' src='/images/turbine-top-view-colour-transparent.svg' alt='image of wind turbine to display yaw'>
+                    <img :style="'rotate: z ' + -1*getYawInDeg + 'deg;'" class='overlay' id='wind-turbine-yaw-display' src='/images/turbine-top-view-colour-transparent.svg' alt='image of wind turbine to display yaw'>
                     <p class='yaw-label' id='yaw-label'>{{ getYawInDeg.toFixed(0) }} deg</p>
                 </div>
             </div>

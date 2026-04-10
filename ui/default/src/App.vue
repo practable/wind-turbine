@@ -18,7 +18,7 @@
 
           <div class='d-flex' id='second-row'>
             <div class='drop-area drop-area-half' id='drop_1_0' :draggable='getDraggable' @dragstart="dragComponent" @drop='dropComponent' @dragover.prevent @dragenter='dragEnter' @dragleave="dragLeave"><control-panel id="control-panel" /></div>
-            <div class='drop-area drop-area-half' id='drop_1_1' :draggable='getDraggable' @dragstart="dragComponent" @drop='dropComponent' @dragover.prevent @dragenter='dragEnter' @dragleave="dragLeave"><snapshot id="snapshot" :headings="['Timestamp\n[s]', 'Pitch\n[raw]', 'Yaw\n[raw]', 'Fan\n[raw]', 'AirSpeed\n[m/s]', 'ε\n[V]', 'Fan\n[RPM]', 'Turbine\n[RPM]']" /></div>
+            <div class='drop-area drop-area-half' id='drop_1_1' :draggable='getDraggable' @dragstart="dragComponent" @drop='dropComponent' @dragover.prevent @dragenter='dragEnter' @dragleave="dragLeave"><snapshot id="snapshot" :headings="['Time\n[s]', 'Pitch\n[%]', 'Pitch\n[deg]', 'Yaw\n[%]', 'Yaw\n[deg]', 'Fan\n[%]', 'Fan\n[RPM]', 'Turbine\n[RPM]', 'EMF\n[V]', 'AirSpeed\n[m/s]']" /></div>
           </div>
 
           <div class='d-flex' id='third-row'>
@@ -37,7 +37,7 @@
         <div v-else class='d-flex flex-column' id='component-grid'>
             <div class='drop-area drop-area-mobile' id='drop_0_0' :draggable='getDraggable' @dragstart="dragComponent" @drop='dropComponent' @dragover.prevent @dragenter='dragEnter' @dragleave="dragLeave"><webcam-stream id='webcam-stream' /></div>
             <div class='drop-area drop-area-mobile' id='drop_1_0' :draggable='getDraggable' @dragstart="dragComponent" @drop='dropComponent' @dragover.prevent @dragenter='dragEnter' @dragleave="dragLeave"><control-panel id="control-panel" /></div>
-            <div class='drop-area drop-area-mobile' id='drop_2_0' :draggable='getDraggable' @dragstart="dragComponent" @drop='dropComponent' @dragover.prevent @dragenter='dragEnter' @dragleave="dragLeave"><snapshot id="snapshot" :headings="['Timestamp\n[s]', 'Pitch\n[raw]', 'Yaw\n[raw]', 'Fan\n[raw]', 'AirSpeed\n[m/s]', 'ε\n[V]', 'Fan\n[RPM]', 'Turbine\n[RPM]']" /></div>
+            <div class='drop-area drop-area-mobile' id='drop_2_0' :draggable='getDraggable' @dragstart="dragComponent" @drop='dropComponent' @dragover.prevent @dragenter='dragEnter' @dragleave="dragLeave"><snapshot id="snapshot" :headings="['Time\n[s]', 'Pitch\n[%]', 'Pitch\n[deg]', 'Yaw\n[%]', 'Yaw\n[deg]', 'Fan\n[%]', 'Fan\n[RPM]', 'Turbine\n[RPM]', 'EMF\n[V]', 'AirSpeed\n[m/s]']" /></div>
             <div class='drop-area drop-area-mobile' id='drop_3_0' :draggable='getDraggable' @dragstart="dragComponent" @drop='dropComponent' @dragover.prevent @dragenter='dragEnter' @dragleave="dragLeave"></div>
             <div class='drop-area drop-area-mobile' id='drop_4_0' :draggable='getDraggable' @dragstart="dragComponent" @drop='dropComponent' @dragover.prevent @dragenter='dragEnter' @dragleave="dragLeave"></div>
             <div class='drop-area drop-area-mobile' id='drop_5_0' :draggable='getDraggable' @dragstart="dragComponent" @drop='dropComponent' @dragover.prevent @dragenter='dragEnter' @dragleave="dragLeave"></div>

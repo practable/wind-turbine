@@ -19,13 +19,15 @@
 
                 <tr>
                     <td class='current'>{{getSecondsSinceStart.toFixed(0)}}</td>
-                    <td class='current'>{{getReportedPitch.toFixed(0)}}</td>
-                    <td class='current'>{{getReportedYaw.toFixed(0)}}</td>
-                    <td class='current'>{{getReportedSpeed.toFixed(0)}}</td>
-                    <td class='current'>{{getPitot.a.latest != null ? getPitot.a.latest.toFixed(1) : ''}}</td>
-                    <td class='current'>{{getVoltage.toFixed(2)}}</td>
+                    <td class='current'>{{getReportedPitchPercentage.toFixed(0)}}</td>
+                    <td class='current'>{{getReportedPitchInDeg.toFixed(0)}}</td>
+                    <td class='current'>{{getReportedYawPercentage.toFixed(0)}}</td>
+                    <td class='current'>{{getReportedYawInDeg.toFixed(0)}}</td>
+                    <td class='current'>{{getReportedSpeedPercentage.toFixed(0)}}</td>
                     <td class='current'>{{getFanRPM.toFixed(0)}}</td>
                     <td class='current'>{{getTurbineRPM.toFixed(0)}}</td>
+                    <td class='current'>{{getVoltage.toFixed(2)}}</td>
+                    <td class='current'>{{getPitot.a.latest != null ? getPitot.a.latest.toFixed(1) : ''}}</td>
                 </tr>
             </tbody>
                             
@@ -107,8 +109,13 @@ export default {
             'getIsRecording',
             'getDarkTheme',
             'getReportedPitch',
+            'getReportedPitchPercentage',
+            'getReportedPitchInDeg',
             'getReportedYaw',
+            'getReportedYawPercentage',
+            'getReportedYawInDeg',
             'getReportedSpeed',
+            'getReportedSpeedPercentage',
             'getPitot',
             'getVoltage',
             'getFanRPM',
@@ -121,13 +128,15 @@ export default {
             
             let new_snap = {
                 time: (this.getSecondsSinceStart).toFixed(0), 
-                pitch: (this.getReportedPitch).toFixed(0), 
-                yaw: (this.getReportedYaw).toFixed(0), 
-                speed: (this.getReportedSpeed).toFixed(0), 
-                pitot: (this.getPitot.a.latest).toFixed(1), 
-                voltage: (this.getVoltage).toFixed(2), 
-                fanRPM: (this.getFanRPM).toFixed(0), 
-                turbineRPM: (this.getTurbineRPM).toFixed(0)};
+                pitch: (this.getReportedPitchPercentage).toFixed(0), 
+                pitchDeg: (this.getReportedPitchInDeg).toFixed(0),
+                yaw: (this.getReportedYawPercentage).toFixed(0), 
+                yawDeg: (this.getReportedYawInDeg).toFixed(0),
+                speed: (this.getReportedSpeedPercentage).toFixed(0), 
+                fanRPM: (this.getFanRPM).toFixed(0),
+                turbineRPM: (this.getTurbineRPM).toFixed(0),
+                voltage: (this.getVoltage).toFixed(2),
+                pitot: (this.getPitot.a.latest).toFixed(1)};
                 
             this.snaps.push(new_snap);
             
@@ -145,24 +154,28 @@ export default {
             filename = 'WindTurbine_' + date.getDate().toString() + (date.getMonth() + 1).toString() + date.getFullYear().toString();
           
               //csv = 'Time/s,pitch/deg,yaw/deg,speed[rpm],pitot[m/s],voltage[V]\n';
-              csv = 'Timestamp[s],Pitch[raw],Yaw[raw],Fan[raw],AirSpeed[m/s],ε[V],Fan[RPM],Turbine[RPM]\n';
+              csv = 'Time[s],Pitch[%],Pitch[deg],Yaw[%],Yaw[deg],Fan[%],Fan[RPM],Turbine[RPM],EMF[V],AirSpeed[m/s]\n';
             
             this.snaps.forEach(function(d){
                 csv += d.time.toString();
                 csv += ",";
                 csv += d.pitch.toString();
                 csv += ',';
+                csv += d.pitchDeg.toString();
+                csv += ',';
                 csv += d.yaw.toString();
                 csv += ',';
+                csv += d.yawDeg.toString();
+                csv += ',';
                 csv += d.speed.toString();
-                csv += ',';
-                csv += d.pitot.toString();
-                csv += ',';
-                csv += d.voltage.toString();
                 csv += ',';
                 csv += d.fanRPM.toString();
                 csv += ',';
                 csv += d.turbineRPM.toString();
+                csv += ',';
+                csv += d.voltage.toString();
+                csv += ',';
+                csv += d.pitot.toString();
                 
                 csv += "\n";
             });
