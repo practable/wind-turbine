@@ -200,7 +200,12 @@ const commandStore = {
             return state.fan.reported;
         },
         getReportedSpeedPercentage(state){
-            return 100*(state.fan.reported - state.fan.min)/(state.fan.max - state.fan.min);
+            if(state.fan.reported > state.fan.min){
+                return 100*(state.fan.reported - state.fan.min)/(state.fan.max - state.fan.min);
+            } else{
+                return 0;
+            }
+            
         },
         isSpeedUpdating(state){
             return state.fan.updating;
