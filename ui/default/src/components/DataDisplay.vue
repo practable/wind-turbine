@@ -5,12 +5,12 @@
         <div class='col-lg-9'>
             <div class="d-flex parent-container">
         
-                <img id='data-display-image' src='/images/wind_tunnel_profile.png' alt='wind tunnel in profile'>
+                <img id='data-display-image' src='/images/passthrough-profile-v2.png' alt='wind tunnel in profile'>
 
                 <!-- Labels for measured values with an svg pointer to the position that value is measured if necessary-->
                  <!-- Wind speed -->
                  
-                <p class='wind-speed-label' id='wind-speed-label-A'>v<sub>A</sub>: {{ getPitot.a.latest.toFixed(1) }} m/s</p>
+                <p class='wind-speed-label' id='wind-speed-label-A'>{{ getPitot.a.latest.toFixed(1) }} m/s</p>
                 <svg class='svg-data-pointer-wind-speed-A' id='wind-speed-A-label-datapointer' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
                     <path
                         fill="black"
@@ -40,7 +40,7 @@
                         fill="black"
                         stroke="black"
                         stroke-width="1"
-                        d="M50,80 V10 L47.5,10 L47.5,5 L52.5,5 L52.5,10 H50 Z"
+                        d="M50,20 V90 L47.5,90 L47.5,95 L52.5,95 L52.5,90 H50 Z"
                     />
                 </svg>
 
@@ -51,7 +51,7 @@
                         fill="black"
                         stroke="black"
                         stroke-width="1"
-                        d="M60,50 H90 L90,52.5 L95,52.5 L95,47.5 L90,47.5 V50 Z"
+                        d="M50,80 V10 L47.5,10 L47.5,5 L52.5,5 L52.5,10 H50 Z"
                     />
                 </svg>
 
@@ -146,6 +146,8 @@ export default {
     position: relative;
     top: 0;
     left: 0;
+    padding-top: 3%;
+    padding-bottom: 3%;
 }
 
 .wind-speed-label{
@@ -153,7 +155,7 @@ export default {
     font-size: 1em;
     width: 20%;
     top: 0%;
-    left: 43%;
+    left: 23%;
     border-style: solid;
     border-color: var(--background-color-inverted);
     border-radius: 4px;
@@ -163,9 +165,9 @@ export default {
 .svg-data-pointer-wind-speed-A{
     position: absolute;
     width: 40%;
-    height: 50%;
-    top: 0%;
-    left: 33%;
+    height: 60%;
+    top: -5%;
+    left: 20%;
 }
 
 .turbine-rpm-label{
@@ -173,7 +175,7 @@ export default {
     font-size: 1em;
     width: 20%;
     top: 90%;
-    left: 40%;
+    left: 35%;
     border-style: solid;
     border-color: var(--background-color-inverted);
     border-radius: 4px;
@@ -183,17 +185,17 @@ export default {
 .svg-data-pointer-turbine-rpm{
     position: absolute;
     width: 40%;
-    height: 50%;
-    top: 50%;
-    left: 23%;
+    height: 55%;
+    top: 47%;
+    left: 31%;
 }
 
 .generated-voltage-label{
     position: absolute;
     font-size: 1em;
     width: 20%;
-    top: 90%;
-    left: 15%;
+    top: 0%;
+    left: 53%;
     border-style: solid;
     border-color: var(--background-color-inverted);
     border-radius: 4px;
@@ -203,17 +205,17 @@ export default {
 .svg-data-pointer-generated-voltage{
     position: absolute;
     width: 40%;
-    height: 50%;
-    top: 50%;
-    left: 14%;
+    height: 60%;
+    top: -5%;
+    left: 38%;
 }
 
 .fan-rpm-label{
     position: absolute;
     font-size: 1em;
-    width: 10%;
-    top: 46%;
-    left: 2%;
+    width: 20%;
+    top: 90%;
+    left: 70%;
     border-style: solid;
     border-color: var(--background-color-inverted);
     border-radius: 4px;
@@ -222,10 +224,10 @@ export default {
 
 .svg-data-pointer-fan-rpm{
     position: absolute;
-    width: 20%;
-    height: 50%;
-    top: 25%;
-    left: 0%;
+    width: 40%;
+    height: 55%;
+    top: 47%;
+    left: 65%;
 }
 
 .pitch-label{
