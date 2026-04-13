@@ -143,9 +143,12 @@
 
       <!-- MODE BUTTONS-->
       <div class="d-flex flex-column col-lg-4 align-items-center justify-content-start">
-          <button type="button" class="button-hardware-command button-hardware-warning" id="stop-command-button" @click="sendCommandStop">Stop</button>
+        <!-- STOP WAS ORIGINALLY A STATE THAT COULD BE SENT, BUT THIS HAS BEEN REMOVED FROM FIRMWARE, SO NOW STOP BUTTON SHOULD JUST SEND FAN SPEED COMMAND 0-->
+         <!-- SIMILARLY, THERE IS NO LONGER A START STATE THAT CAN RESTART WITH THE SPEED THAT WAS PREVIOUSLY SET, SO REMOVE START BUTTON COMPLETELY-->
+          <!-- <button type="button" class="button-hardware-command button-hardware-warning" id="stop-command-button" @click="sendCommandStop">Stop</button> -->
+          <button type="button" class="button-hardware-command button-hardware-warning" id="stop-command-button" @click="() => {speed = 0; sendCommandUpdateSpeed()}">Stop</button>
           <!-- <button type="button" class="button-hardware-command" id="bump-command-button" @click="sendCommandBump">Gust</button> -->
-           <button type="button" class="button-hardware-command button-hardware-primary" id="start-command-button" @click="sendCommandUpdateSpeed">Start</button>
+           <!-- <button type="button" class="button-hardware-command button-hardware-primary" id="start-command-button" @click="sendCommandUpdateSpeed">Start</button> -->
       </div>
 
 
