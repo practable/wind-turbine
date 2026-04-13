@@ -24,12 +24,12 @@
           </div>
              
               <div v-if="isMobile" class="d-flex flex-column mt-2">
-                <button id="speed-step-negative-10" class="button-control-panel-small" aria-label="decrease speed by 10 percent" @click="() => {speed -= Math.floor(2*getSpeedStep); sendCommandUpdateSpeed()}">-10</button>
-                <button id="speed-step-negative-1" class="button-control-panel-small" aria-label="decrease speed by 5 percent" @click="() => {speed -= Math.floor(getSpeedStep); sendCommandUpdateSpeed()}">-5</button>
+                <button id="speed-step-negative-10" class="button-control-panel-small" aria-label="decrease speed by 10 percent" @click="() => {speed -= 2; sendCommandUpdateSpeed()}">--</button>
+                <button id="speed-step-negative-1" class="button-control-panel-small" aria-label="decrease speed by 5 percent" @click="() => {speed -= 1; sendCommandUpdateSpeed()}">-</button>
               </div>
               <div v-else class="d-flex flex-column mt-2">
-                <button id="speed-step-positive-1" class="button-control-panel-small" aria-label="increase speed by 1 step" @click="() => {speed += Math.floor(getSpeedStep); sendCommandUpdateSpeed()}">+</button>
-                <button id="speed-step-negative-1" class="button-control-panel-small" aria-label="decrease speed by 1 step" @click="() => {speed -= Math.floor(getSpeedStep); sendCommandUpdateSpeed()}">-</button>
+                <button id="speed-step-positive-1" class="button-control-panel-small" aria-label="increase speed by 1 step" @click="() => {speed += 1; sendCommandUpdateSpeed()}">+</button>
+                <button id="speed-step-negative-1" class="button-control-panel-small" aria-label="decrease speed by 1 step" @click="() => {speed -= 1; sendCommandUpdateSpeed()}">-</button>
               </div>
 
               <seven-segment-display id="seven-segment-display-speed" 
@@ -45,8 +45,8 @@
                 />
 
                 <div v-if="isMobile" class="d-flex flex-column mt-2">
-                  <button id="speed-step-positive-10" class="button-control-panel-small" aria-label="increase speed by 10 percent" @click="() => {speed += Math.floor(2*getSpeedStep); sendCommandUpdateSpeed()}">+10</button>
-                  <button id="speed-step-positive-1" class="button-control-panel-small" aria-label="increase speed by 5 percent" @click="() => {speed += Math.floor(getSpeedStep); sendCommandUpdateSpeed()}">+5</button>
+                  <button id="speed-step-positive-10" class="button-control-panel-small" aria-label="increase speed by 10 percent" @click="() => {speed += 2; sendCommandUpdateSpeed()}">++</button>
+                  <button id="speed-step-positive-1" class="button-control-panel-small" aria-label="increase speed by 5 percent" @click="() => {speed += 1; sendCommandUpdateSpeed()}">+</button>
                 </div>
         </div>
           
@@ -67,12 +67,12 @@
           </div>
               
               <div v-if='isMobile' class="d-flex flex-column mt-2">
-                <button id="pitch-step-negative-10" class="button-control-panel-small" aria-label="decrease pitch by 10 percent" @click="() => {pitch -= Math.floor(3*getPitchStep); sendCommandUpdatePitch()}">-9</button>
-                <button id="pitch-step-negative-1" class="button-control-panel-small" aria-label="decrease pitch by 3 percent" @click="() => {pitch -= Math.floor(getPitchStep); sendCommandUpdatePitch()}">-3</button>
+                <button id="pitch-step-negative-10" class="button-control-panel-small" aria-label="decrease pitch by 10 percent" @click="() => {pitch -= 3; sendCommandUpdatePitch()}">--</button>
+                <button id="pitch-step-negative-1" class="button-control-panel-small" aria-label="decrease pitch by 3 percent" @click="() => {pitch -= 1; sendCommandUpdatePitch()}">-</button>
               </div>
               <div v-else class="d-flex flex-column mt-2">
-                <button id="pitch-step-positive-1" class="button-control-panel-small" aria-label="increase pitch by 3 percent" @click="() => {pitch += Math.floor(getPitchStep); sendCommandUpdatePitch()}">+</button>
-                <button id="pitch-step-negative-1" class="button-control-panel-small" aria-label="decrease pitch by 3 percent" @click="() => {pitch -= Math.floor(getPitchStep); sendCommandUpdatePitch()}">-</button>
+                <button id="pitch-step-positive-1" class="button-control-panel-small" aria-label="increase pitch by 3 percent" @click="() => {pitch += 1; sendCommandUpdatePitch()}">+</button>
+                <button id="pitch-step-negative-1" class="button-control-panel-small" aria-label="decrease pitch by 3 percent" @click="() => {pitch -= 1; sendCommandUpdatePitch()}">-</button>
               </div>
 
               <seven-segment-display id="seven-segment-display-pitch" 
@@ -88,8 +88,8 @@
                 />
 
                 <div v-if='isMobile' class="d-flex flex-column mt-2">
-                <button id="pitch-step-positive-10" class="button-control-panel-small" aria-label="increase pitch by 10 percent" @click="() => {pitch += Math.floor(3*getPitchStep); sendCommandUpdatePitch()}">+9</button>
-                <button id="pitch-step-positive-1" class="button-control-panel-small" aria-label="increase pitch by 3 percent" @click="() => {pitch += Math.floor(getPitchStep); sendCommandUpdatePitch()}">+3</button>
+                <button id="pitch-step-positive-10" class="button-control-panel-small" aria-label="increase pitch by 10 percent" @click="() => {pitch += 3; sendCommandUpdatePitch()}">++</button>
+                <button id="pitch-step-positive-1" class="button-control-panel-small" aria-label="increase pitch by 3 percent" @click="() => {pitch += 1; sendCommandUpdatePitch()}">+</button>
               </div>
         </div>
 
@@ -110,12 +110,12 @@
           </div>
               
               <div v-if='isMobile' class="d-flex flex-column mt-2">
-                <button id="yaw-step-negative-10" class="button-control-panel-small" aria-label="decrease yaw by 10 percent" @click="() => {yaw -= Math.floor(10*getYawStep); sendCommandUpdateYaw()}">-8</button>
-                <button id="yaw-step-negative-1" class="button-control-panel-small" aria-label="decrease yaw by 1 percent" @click="() => {yaw -= Math.floor(getYawStep); sendCommandUpdateYaw()}">-1</button>
+                <button id="yaw-step-negative-10" class="button-control-panel-small" aria-label="decrease yaw by 10 percent" @click="() => {yaw -= 10; sendCommandUpdateYaw()}">--</button>
+                <button id="yaw-step-negative-1" class="button-control-panel-small" aria-label="decrease yaw by 1 percent" @click="() => {yaw -= 1; sendCommandUpdateYaw()}">-</button>
               </div>
               <div v-else class="d-flex flex-column mt-2">
-                <button id="yaw-step-positive-1" class="button-control-panel-small" aria-label="increase yaw by 1 percent" @click="() => {yaw += Math.floor(getYawStep); sendCommandUpdateYaw()}">+</button>
-                <button id="yaw-step-negative-1" class="button-control-panel-small" aria-label="decrease yaw by 1 percent" @click="() => {yaw -= Math.floor(getYawStep); sendCommandUpdateYaw()}">-</button>
+                <button id="yaw-step-positive-1" class="button-control-panel-small" aria-label="increase yaw by 1 percent" @click="() => {yaw += 1; sendCommandUpdateYaw()}">+</button>
+                <button id="yaw-step-negative-1" class="button-control-panel-small" aria-label="decrease yaw by 1 percent" @click="() => {yaw -= 1; sendCommandUpdateYaw()}">-</button>
               </div>
 
               <seven-segment-display id="seven-segment-display-yaw" 
@@ -131,8 +131,8 @@
                 />
 
                 <div v-if='isMobile' class="d-flex flex-column mt-2">
-                <button id="yaw-step-positive-10" class="button-control-panel-small" aria-label="increase yaw by 10 percent" @click="() => {yaw += Math.floor(10*getYawStep); sendCommandUpdateYaw()}">+8</button>
-                <button id="yaw-step-positive-1" class="button-control-panel-small" aria-label="increase yaw by 1 percent" @click="() => {yaw += Math.floor(getYawStep); sendCommandUpdateYaw()}">+1</button>
+                <button id="yaw-step-positive-10" class="button-control-panel-small" aria-label="increase yaw by 10 percent" @click="() => {yaw += 10; sendCommandUpdateYaw()}">++</button>
+                <button id="yaw-step-positive-1" class="button-control-panel-small" aria-label="increase yaw by 1 percent" @click="() => {yaw += 1; sendCommandUpdateYaw()}">+</button>
               </div>
         </div>
 
