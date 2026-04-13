@@ -67,7 +67,7 @@ void servo_loop() {
     } else {
       yaw_servo_pos--;
     }
-    analogServo(YAW_PIN,yaw_servo_pos);
+    yawServo.write(yaw_servo_pos);
   }
 
   if (pitch_servo_pos != pitch_servo_target) {
@@ -76,7 +76,7 @@ void servo_loop() {
     } else {
       pitch_servo_pos--;
     }
-    analogServo(PITCH_PIN, pitch_servo_pos);
+    pitchServo.write( pitch_servo_pos);
   }
 }
 

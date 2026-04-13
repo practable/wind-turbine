@@ -161,7 +161,7 @@ void requestIndicator() {
 void sample_data(sensorData_t &data) {
   data.timestamp = millis();
   data.temperature = bme.readTemperature();
- // Serial.println(bme.sensorConnected());
+  // Serial.println(bme.sensorConnected());
   data.pressure = bme.readPressure() / 100.0F;  //  /100.0F ?
   data.humidity = bme.readHumidity();
   data.altitude = bme.readAltitude(SEALEVELPRESSURE_HPA);
@@ -225,6 +225,7 @@ void setup() {
   Serial.println("Setting up i2c!");
   setup_i2c_controller();
   setup_i2c_service();
+  Serial.println("Waiting for request...");
 }
 
 

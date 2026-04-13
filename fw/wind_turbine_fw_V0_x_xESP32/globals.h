@@ -256,8 +256,8 @@ float air_speeds_one[NUM_AVERAGES];
 
 
 // ESC consts
-//Servo esc;
-//#define esc.write analogServo(ESC_SPEED_PPM_PIN, 
+Servo esc;
+
 const int ESC_MAX_PULSE_WIDTH = 2000;
 const int ESC_MIN_PULSE_WIDTH = 1000;
 const int ESC_UPPER_LIMIT = 180;
@@ -298,11 +298,9 @@ uint32_t bump_start_time = 0;
 uint32_t esc_active_time_mS = 0;
 
 // Servos
-//Servo yawServo;
-//Servo pitchServo;
-// macro to hack function for ESP32 without replacing everything manually :/
-//#define yawServo.write analogServo(YAW_PIN, 
-//#define pitchServo.write analogServo(PITCH_PIN, 
+Servo yawServo;
+Servo pitchServo;
+
 const int MAX_SERVO_PULSE_WIDTH = 2300;  //milliseconds
 const int MIN_SERVO_PULSE_WIDTH = 700;   //milliseconds
 

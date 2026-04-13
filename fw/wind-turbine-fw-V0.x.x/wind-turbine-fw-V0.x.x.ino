@@ -73,7 +73,7 @@ void setup() {
   // Wire.setClock(100000);  // 100kHz  / 100000  // 400000
   //delay(100);
 
-  //i2c_setup();
+  i2c_setup();
 
 
 

@@ -5,14 +5,14 @@
 
 void throttle_reset() {
   for (int i = 0; i < 40; i++) {
-    analogServo(ESC_SPEED_PPM_PIN,i);
+    esc.write(i);
     delay(20);
   }
   for (int i = 40; i >= 0; i--) {
-    analogServo(ESC_SPEED_PPM_PIN,i);
+    esc.write(i);
     delay(20);
   }
-  analogServo(ESC_SPEED_PPM_PIN,0);  // just to make sure it does go to 0
+  esc.write(0);  // just to make sure it does go to 0
 }
 
 
@@ -31,19 +31,18 @@ void enable_esc() {
 
 
 void setup_ESC() {
-  // pinMode(ESC_SPEED_PPM_PIN, OUTPUT);
- // esc.attach(ESC_SPEED_PPM_PIN, ESC_MIN_PULSE_WIDTH, ESC_MAX_PULSE_WIDTH);
-  analogServo(ESC_SPEED_PPM_PIN,0);
+  pinMode(ESC_SPEED_PPM_PIN, OUTPUT);
+  esc.attach(ESC_SPEED_PPM_PIN, ESC_MIN_PULSE_WIDTH, ESC_MAX_PULSE_WIDTH);
 }
 
 
 void ESC_loop() {
 
   if (escStatus != ESC_DISABLED) {
-    if (fan_speed_current > 20){
+    if (fan_speed_current > 20) {
       uint32_t currentTime = millis();
-      motorMillis = motorMillis + (currentTime - lastMotorCountTime_mS);    // motor millis runs up and is tallyed into hours periodically User display can take the existing recalled values and add them together for user
-      lastMotorCountTime_mS = currentTime; 
+      motorMillis = motorMillis + (currentTime - lastMotorCountTime_mS);  // motor millis runs up and is tallyed into hours periodically User display can take the existing recalled values and add them together for user
+      lastMotorCountTime_mS = currentTime;
     }
     if (escStatus == ESC_BUMP) {
       delay(1);  // bug fix for more consistant operation when bumping
@@ -60,20 +59,20 @@ void ESC_loop() {
       if (fan_speed_current <= 1) {
         fan_speed_current = 0;
         fan_speed_target = 0;
-        analogServo(ESC_SPEED_PPM_PIN,0);  // make sure fan is actually at 0
+        esc.write(0);  // make sure fan is actually at 0
         escStatus = ESC_STOPPED;
       }
     }
     if (millis() - esc_active_time_mS >= (FAN_TIMEOUT_S + 100) * 1000) {  // after an additional 100 seconds, power off esc
       //Serial.println("TIMEOUT");
       fan_speed_target = 0;
-      analogServo(ESC_SPEED_PPM_PIN,0);
+      esc.write(0);
       disable_esc();
       escStatus = ESC_DISABLED;
     }
     if (escStatus == ESC_RUNNING && fan_speed_target == 0 && fan_speed_current == 0) {
       //Serial.println("== ESC_RUNNING and everything 0");
-      analogServo(ESC_SPEED_PPM_PIN,0);
+      esc.write(0);
       escStatus = ESC_STOPPED;
     }
     if (fan_speed_current != fan_speed_target) {
@@ -98,7 +97,7 @@ void ESC_loop() {
           escStatus = ESC_RUNNING;
         }
       }
-      analogServo(ESC_SPEED_PPM_PIN,fan_speed_current);
+      esc.write(fan_speed_current);
     }
   }
 }

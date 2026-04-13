@@ -20,15 +20,15 @@ inline float absDiff(float a, float b) {
 
 
 void sample_data() {
-  //sensorData = get_i2c_data();
+  sensorData = get_i2c_data();
 
   //sensors_event_t temp_event, pressure_event, humidity_event;
   // bme_temp->getEvent(&temp_event);
   // bme_pressure->getEvent(&pressure_event);
   // bme_humidity->getEvent(&humidity_event);
-  sensorData.temp_degC = 23.0;
-  sensorData.pressure_hPa = 1002.4;
-  sensorData.humidity_pc = 40.0;
+  //sensorData.temp_degC = 23.0;
+  //sensorData.pressure_hPa = 1002.4;
+ // sensorData.humidity_pc = 40.0;
   ambient_temp[samples_written] = sensorData.temp_degC;      //sensorData.temp_degC; //temp_event.temperature;
   ambient_press[samples_written] = sensorData.pressure_hPa;  //sensorData.pressure_hPa;// pressure_event.pressure;
   ambient_humid[samples_written] = sensorData.humidity_pc;   //sensorData.humidity_pc;//humidity_event.relative_humidity;

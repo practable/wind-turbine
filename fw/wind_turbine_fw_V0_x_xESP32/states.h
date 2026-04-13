@@ -69,7 +69,7 @@ void sm_state_set_fan(jsonStateData_t &stateData) {
         esc_active_time_mS = millis();
         lastMotorCountTime_mS = millis();
         fan_speed_current = fan_speed_bump;  // function in main loop to slowly move esc towards target speed
-        analogServo(ESC_SPEED_PPM_PIN,fan_speed_current);
+        esc.write(fan_speed_current);
         escStatus = ESC_BUMP;
       } else {
         json_error("WARNING", "Fan speed commanded out of range");
@@ -126,7 +126,7 @@ void sm_state_stop(jsonStateData_t &stateData) {
     stateData.uInt++;
     fan_speed_target = 0;
     fan_speed_current = 0;  // function in main loop to slowly move esc towards target speed
-    analogServo(ESC_SPEED_PPM_PIN,0);
+    esc.write(0);
     escStatus = ESC_STOPPED;
     lastState = smState;
   }
@@ -146,7 +146,7 @@ void sm_state_bump(jsonStateData_t &stateData) {
     }
     esc_active_time_mS = millis();
     fan_speed_current = fan_speed_bump;  // function in main loop to slowly move esc towards target speed
-    analogServo(ESC_SPEED_PPM_PIN,fan_speed_current);
+    esc.write(fan_speed_current);
     escStatus = ESC_BUMP;
     lastState = smState;
   }
