@@ -288,9 +288,19 @@ export default {
         'setReportedYaw',
         'setReportedSpeed',
         'setFanRPM',
-        'setTurbineRPM'
+        'setTurbineRPM',
+        'getMappingOfFanRPM'
         
     ]),
+    getApproximateFanRPM(speed){
+      //RETURNS A FAN RPM FROM THE LINEAR RELATIONSHIP IDENTIFIED THROUGH PRE-RECORDED MEASUREMENTS OF FAN RPM TO ESC SIGNAL
+      if(speed > 23){
+        return Math.round(speed*71.551 - 891.08);
+      } else{
+        return 0;
+      }
+      
+    },
       sendMessage(){
         //this.getDataSocket.send(JSON.stringify(this.message));
         this.getDataSocket.send(this.message);
@@ -320,7 +330,7 @@ export default {
                   let speed = response.payload.fan.speed;
                   let pitot_a = response.payload.air.speed == null ? 0 : response.payload.air.speed;
                   let voltage = response.payload.gen.volts;
-                  //let fan_rpm = 0;  //no measure of this for now
+                  let fan_rpm = this.getApproximateFanRPM(speed);  //NO DIRECT MEASURE OF THIS IN FIRMWARE, SO AM USING A MEASURED RELATIONSHIP
                   let turbine_rpm = response.payload.gen.freq*60;   //frequency is in hertz so convert to RPM as used in the UI
                   if(time != null){
                     //should only run on the first message received to set the time associated with this first message.
@@ -338,7 +348,7 @@ export default {
                     this.setReportedPitch(pitch);
                     this.setReportedYaw(yaw);
                     this.setReportedSpeed(speed);
-                    //this.setFanRPM(fan_rpm);            //removed for now at least
+                    this.setFanRPM(fan_rpm);            //THIS EFFECTIVELY USES A MAPPING OF PRE-RECORDED FAN SPEEDS FOR KNOWN ESC SIGNALS
                     this.setTurbineRPM(turbine_rpm);
                   }
                 }
