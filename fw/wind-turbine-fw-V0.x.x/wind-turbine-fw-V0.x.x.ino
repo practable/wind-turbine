@@ -40,7 +40,7 @@ void setup() {
   //  power_off_mux();
   delay(2000);
   print_info();  // print the program info -> enables identification of current loaded firmware
-//ram.begin();
+                 //ram.begin();
   //   while (!Serial) {
   //    delay(1);  // give time for Serial object to start
   //  }
@@ -73,7 +73,7 @@ void setup() {
   // Wire.setClock(100000);  // 100kHz  / 100000  // 400000
   //delay(100);
 
-  //i2c_setup();
+  i2c_setup();
 
 
 
@@ -95,19 +95,19 @@ void setup() {
 
   //uint8_t sensors_present = 0; -> this is a global variable now
   // Attach I2c Sensors
-  uint8_t attempts = 0;
+ // uint8_t attempts = 0;
   // Turn on
-//  while (sensors_present != 0x03 && attempts <= 4) {
-   // Serial.print("{\"info\":\"Looking for i2c sensors\", \"attempt\": \"");
+  //  while (sensors_present != 0x03 && attempts <= 4) {
+  // Serial.print("{\"info\":\"Looking for i2c sensors\", \"attempt\": \"");
   //  Serial.print(attempts);
- //   Serial.println("\"}");
+  //   Serial.println("\"}");
 
   //  if (ping_i2c(I2C_SERVICE_ADDR)) {
-      sensors_present = 0x03;  ///sensors_present | 0x01;
-      // sensors_present = sensors_present | 0x02;
-   // }
- // /  attempts++;
- // }
+  sensors_present = 0x03;  ///sensors_present | 0x01;
+                           // sensors_present = sensors_present | 0x02;
+                           // }
+                           // /  attempts++;
+                           // }
   //  if (attempts > 1) {
   //  power_cycle_mux();
   //  delay(500);
@@ -139,7 +139,7 @@ void setup() {
   //  }
 
   if (sensors_present == 0x03) {
-  //  json_error("info", "All Sensors Found");
+    //  json_error("info", "All Sensors Found");
   }
 
 
@@ -172,6 +172,7 @@ void loop() {
 
   if (nextState_data.cmd_received) {  // If command is receive
     LEDS[0].callBlink(4, 20, 60);
+    esc_active_time_mS = millis();  // reset watchdog on ESC
     // This is the bit that parses the command recieved by user, and sets the state machine to go to the correct state
     if (nextState_data.stateEnum != STATE_NULL) {
       smState = nextState_data.stateEnum;
@@ -192,7 +193,7 @@ void loop() {
 
         // Serial.println("sampling airspeed");
         //  i2cMux.setPort(pitot_port);
-       // sample_airspeed_one();
+        // sample_airspeed_one();
       }
       //  gen_sense_data = oversample_AI(GENERATOR_VOLTAGE_SENSE_PIN, 3.3, 4); // this done at a different rate below
       // calculate_frequency();
@@ -211,7 +212,11 @@ void loop() {
     dP_sense_data = oversample_AI(dP_VOLTAGE_SENSE_PIN, 5, 4, 4);
     calculate_frequency();
     diff_pressure_Pa = calc_diff_pressure_SQRT(dP_sense_data.voltage);
-    air_density_kg_m3 = calculate_air_density(sensorData.pressure_hPa*100.0f, sensorData.temp_degC, sensorData.humidity_pc);   // dP is in mBar or hPa, must be in Pa for calculator, temp is passed as degC and converted to K in the function
+    if (i2c_attempts < 10){
+    air_density_kg_m3 = calculate_air_density(sensorData.pressure_hPa * 100.0f, sensorData.temp_degC, sensorData.humidity_pc);  // dP is in mBar or hPa, must be in Pa for calculator, temp is passed as degC and converted to K in the function
+   } else {
+    air_density_kg_m3 = FALLOVER_AIR_DENSITY;   // If sensor stops working again, just use this value
+   }
     airspeed_m_s = calculate_airspeed(diff_pressure_Pa, air_density_kg_m3);
   }
 

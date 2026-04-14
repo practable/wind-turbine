@@ -26,7 +26,12 @@ Global variables use 1494 bytes (24%) of dynamic memory, leaving 4650 bytes for 
 Sketch uses 45881 bytes (93%) of program storage space. Maximum is 49152 bytes.
 Global variables use 1495 bytes (24%) of dynamic memory, leaving 4649 bytes for local variables. Maximum is 6144 bytes.
 
+
+
 */
+
+#todo add "pause" state for ESC - i.e. stop running but keep values
+# power on / power off state & indication?                                                                                                                                                                                                                              
 
 
 #include "globals.h"
@@ -40,7 +45,7 @@ void setup() {
   //  power_off_mux();
   delay(2000);
   print_info();  // print the program info -> enables identification of current loaded firmware
-//ram.begin();
+                 //ram.begin();
   //   while (!Serial) {
   //    delay(1);  // give time for Serial object to start
   //  }
@@ -78,14 +83,14 @@ void setup() {
 
 
   // Attach servos & ESC
- // yawServo.attach(YAW_PIN, MIN_SERVO_PULSE_WIDTH, MAX_SERVO_PULSE_WIDTH);
- // pitchServo.attach(PITCH_PIN, MIN_SERVO_PULSE_WIDTH, MAX_SERVO_PULSE_WIDTH);
+  yawServo.attach(YAW_PIN, MIN_SERVO_PULSE_WIDTH, MAX_SERVO_PULSE_WIDTH);
+  pitchServo.attach(PITCH_PIN, MIN_SERVO_PULSE_WIDTH, MAX_SERVO_PULSE_WIDTH);
   setup_ESC();
 
   // Write position / Throttle to zero
-  analogServo(ESC_SPEED_PPM_PIN,0);
-  analogServo(YAW_PIN,yaw_servo_min);
-  analogServo(PITCH_PIN, pitch_servo_min);
+  esc.write( 0);
+  yawServo.write( yaw_servo_min);
+  pitchServo.write( pitch_servo_min);
   // turn off all LEDS, then turn on Yellow and Red, this will be the indicator that the program has stalled looking for I2C sensors
   leds_off();
   delay(300);
@@ -97,17 +102,17 @@ void setup() {
   // Attach I2c Sensors
   uint8_t attempts = 0;
   // Turn on
-//  while (sensors_present != 0x03 && attempts <= 4) {
-   // Serial.print("{\"info\":\"Looking for i2c sensors\", \"attempt\": \"");
+  //  while (sensors_present != 0x03 && attempts <= 4) {
+  // Serial.print("{\"info\":\"Looking for i2c sensors\", \"attempt\": \"");
   //  Serial.print(attempts);
- //   Serial.println("\"}");
+  //   Serial.println("\"}");
 
   //  if (ping_i2c(I2C_SERVICE_ADDR)) {
-      sensors_present = 0x03;  ///sensors_present | 0x01;
-      // sensors_present = sensors_present | 0x02;
-   // }
- // /  attempts++;
- // }
+  sensors_present = 0x03;  ///sensors_present | 0x01;
+                           // sensors_present = sensors_present | 0x02;
+                           // }
+                           // /  attempts++;
+                           // }
   //  if (attempts > 1) {
   //  power_cycle_mux();
   //  delay(500);
@@ -139,7 +144,7 @@ void setup() {
   //  }
 
   if (sensors_present == 0x03) {
-  //  json_error("info", "All Sensors Found");
+    //  json_error("info", "All Sensors Found");
   }
 
 
@@ -192,7 +197,7 @@ void loop() {
 
         // Serial.println("sampling airspeed");
         //  i2cMux.setPort(pitot_port);
-       // sample_airspeed_one();
+        // sample_airspeed_one();
       }
       //  gen_sense_data = oversample_AI(GENERATOR_VOLTAGE_SENSE_PIN, 3.3, 4); // this done at a different rate below
       // calculate_frequency();
@@ -211,7 +216,7 @@ void loop() {
     dP_sense_data = oversample_AI(dP_VOLTAGE_SENSE_PIN, 5, 4, 4);
     calculate_frequency();
     diff_pressure_Pa = calc_diff_pressure_SQRT(dP_sense_data.voltage);
-    air_density_kg_m3 = calculate_air_density(sensorData.pressure_hPa*100.0f, sensorData.temp_degC, sensorData.humidity_pc);   // dP is in mBar or hPa, must be in Pa for calculator, temp is passed as degC and converted to K in the function
+    air_density_kg_m3 = calculate_air_density(sensorData.pressure_hPa * 100.0f, sensorData.temp_degC, sensorData.humidity_pc);  // dP is in mBar or hPa, must be in Pa for calculator, temp is passed as degC and converted to K in the function
     airspeed_m_s = calculate_airspeed(diff_pressure_Pa, air_density_kg_m3);
   }
 
