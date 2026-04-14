@@ -294,7 +294,7 @@ export default {
     ]),
     getApproximateFanRPM(speed){
       //RETURNS A FAN RPM FROM THE LINEAR RELATIONSHIP IDENTIFIED THROUGH PRE-RECORDED MEASUREMENTS OF FAN RPM TO ESC SIGNAL
-      if(speed > 23){
+      if(speed > this.getSpeedMin){
         return Math.round(speed*71.551 - 891.08);
       } else{
         return 0;
