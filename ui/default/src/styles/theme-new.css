@@ -158,10 +158,12 @@ body.dark-theme {
 
 .drop-area-one-fifth{
     width: 20dvw;
+    min-width: 10dvw;
 }
 
 .drop-area-two-fifths{
     width: 40dvw;
+    min-width: 20dvw;
 }
 
 .drop-area-three-fifths{

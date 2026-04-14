@@ -78,10 +78,27 @@
                     <p class='yaw-label' id='yaw-label'>{{ getYawInDeg.toFixed(0) }} deg</p>
                 </div>
             </div>
-        </div>
-       
 
+            <div class="d-flex flex-row align-items-start justify-content-end mt-4">
+                <popup-help class="" id="popup-help-data-display">
+                    <template v-slot:header>
+                        <h5> Data Display </h5>
+                    </template>
+                    <template v-slot:body>
+                        This component presents a live feed of the data received from the hardware as well as the desired set position of the blade pitch and turbine yaw.
+                        The following data is available:<br>
+                        - Wind speed in the test section in m/s<br>
+                        - Generated voltage in V<br>
+                        - Turbine rotational speed in revolutions per minute (RPM)<br>
+                        - Fan speed (wind driver) as an approximate RPM based on pre-recorded values for the set speed.
+
+                    </template>
+                </popup-help>
+            </div>
+        </div>
     </div>
+
+    
 
     
 </template>
@@ -89,11 +106,12 @@
 <script>
 
 import { mapActions, mapGetters } from 'vuex';
+import PopupHelp from './elements/PopupHelp.vue';
 
 export default {
   name: 'DataDisplay',
   components: {
-    
+    PopupHelp
   },
   props: {
     
