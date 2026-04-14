@@ -49,9 +49,9 @@ const float Vadc_max = 5.0;
 #if dP_CURVE_SELECT == SQRT
 float calc_diff_pressure_SQRT(float voltage) {
   float dP_Pa;
- // Serial.print("scale_factor: ");
-//  Serial.println(scale_factor);
-  dP_Pa = ((voltage / Vadc_max) - 0.5) * (sq((voltage / (Vadc_max * 0.4)) - 1.25)) * float(scale_factor);   // this seems correct but isnt working great
+  // Serial.print("scale_factor: ");
+  //  Serial.println(scale_factor);
+  dP_Pa = ((voltage / Vadc_max) - 0.5) * (sq((voltage / (Vadc_max * 0.4)) - 1.25)) * float(scale_factor);  // this seems correct but isnt working great
   return dP_Pa + DIFF_PRESSURE_OFFSET;
 }
 #endif
@@ -73,7 +73,7 @@ float deg_to_kelvin(float temp_degC) {
   return kelvin;
 }
 
-#define SPEC_GAS_CONST_DRY_AIR_J_KgK  287.058
+#define SPEC_GAS_CONST_DRY_AIR_J_KgK 287.058
 #define SPEC_GAS_CONST_WATER_VAPOUR_J_KgK 461.495
 
 /*
@@ -91,9 +91,9 @@ float calculate_air_density(float pressure_Pa, float temp_degC, float humidity) 
 }
 */
 // --- Constants ---
-#define AIR_RD      287.05f     // J/(kg·K)
+#define AIR_RD 287.05f  // J/(kg·K)
 #define AIR_KELVIN_OFFSET 273.15f
-#define AIR_VAPOR_COEFF   0.001608f   // (1/Rd - 1/Rv)
+#define AIR_VAPOR_COEFF 0.001608f  // (1/Rd - 1/Rv)
 
 // Fast saturation vapor pressure approximation constants
 #define AIR_PSAT_A 610.94f
@@ -101,31 +101,33 @@ float calculate_air_density(float pressure_Pa, float temp_degC, float humidity) 
 #define AIR_PSAT_C 243.04f
 
 // --- Fast exp approximation (good enough for embedded) ---
-static inline float fastExp(float x){
-    // 1 + x + x^2/2 + x^3/6  (3rd-order Taylor)
-    float x2 = x * x;
-    return 1.0f + x + 0.5f * x2 + (x2 * x) * 0.1666667f;
+static inline float fastExp(float x) {
+  // 1 + x + x^2/2 + x^3/6  (3rd-order Taylor)
+  float x2 = x * x;
+  return 1.0f + x + 0.5f * x2 + (x2 * x) * 0.1666667f;
 }
 
+const float FALLOVER_AIR_DENSITY = 1.176;  // fallover value if sensor is not available
+
 // --- Function ---
-float calculate_air_density(float pressure_Pa, float temp_degC, float humidity_pc){
-    float T  = temp_degC + AIR_KELVIN_OFFSET;
-    float RH = humidity_pc * 0.01f;
+float calculate_air_density(float pressure_Pa, float temp_degC, float humidity_pc) {
+  float T = temp_degC + AIR_KELVIN_OFFSET;
+  float RH = humidity_pc * 0.01f;
 
-    // Compute exponent term
-    float x = (AIR_PSAT_B * temp_degC) / (temp_degC + AIR_PSAT_C);
+  // Compute exponent term
+  float x = (AIR_PSAT_B * temp_degC) / (temp_degC + AIR_PSAT_C);
 
-    // Approximate saturation vapor pressure
-    float Psat = AIR_PSAT_A * fastExp(x);
+  // Approximate saturation vapor pressure
+  float Psat = AIR_PSAT_A * fastExp(x);
 
-    // Final density
-    return (pressure_Pa / AIR_RD - AIR_VAPOR_COEFF * RH * Psat) / T;
+  // Final density
+  return (pressure_Pa / AIR_RD - AIR_VAPOR_COEFF * RH * Psat) / T;
 }
 
 
 
 float calculate_airspeed(float dP, float density) {
   float velocity_m_s;
-  velocity_m_s = sqrtf((2.0f * dP) / density); // this needs a squareroot
+  velocity_m_s = sqrtf((2.0f * dP) / density);  // this needs a squareroot
   return velocity_m_s;
 }

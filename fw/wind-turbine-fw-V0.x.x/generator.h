@@ -3,7 +3,7 @@
 
 #include "globals.h"
 
-
+//#define VOLTAGE_OFFSET -0.02
 
 void enable_smoothing() {
   smooth_state = true;
