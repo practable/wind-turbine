@@ -14,7 +14,7 @@
       <div class="collapse navbar-collapse" id="navbarSupportedContent">
           <ul class="navbar-nav me-auto">
 
-            <li class="nav-item dropdown">
+            <!-- <li class="nav-item dropdown">
                   <a class="nav-link dropdown-toggle" href="#" id="toolsdropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
                    Tools
                   </a>
@@ -22,11 +22,11 @@
                     <li><a class="dropdown-item" id='rulermenu' href="#" @click='addTool("ruler")'>Ruler</a></li>
                     <li><a class="dropdown-item" id='protractormenu' href="#" @click='addTool("protractor")'>Protractor</a></li>
                   </ul>
-              </li>
+              </li> -->
 
-              <li class="nav-item" id="clearworkspace">
+              <!-- <li class="nav-item" id="clearworkspace">
                   <a class="nav-link" href="#" tabindex="-1" @click='clearWorkspace'>Clear Workspace</a>
-              </li>
+              </li> -->
              
                 <li class="nav-item">
                     <clock class='nav-link' />

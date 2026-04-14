@@ -5,9 +5,9 @@
         <streams id='streams' />
         <data-stream id="data-stream" />
 
-        <div v-if="isWorkspaceOn">
+        <!-- <div v-if="isWorkspaceOn">
           <workspace :protractorAdded="protractorAdded" :rulerAdded="rulerAdded"/>
-        </div>
+        </div> -->
 
         <div v-if='!isMobile' class='row' id='component-grid'>
 
@@ -99,7 +99,7 @@ import Streams from "./components/Streams.vue";
 import ControlPanel from "./components/ControlPanel.vue"
 import StreamInformation from "./components/StreamInformation.vue";
 import ShowConfigFile from "./components/ShowConfigFile.vue";
-import Workspace from "./components/Workspace.vue";
+//import Workspace from "./components/Workspace.vue";
 import DataDisplay from "./components/DataDisplay.vue";
 import Snapshot from "./components/Snapshot.vue";
 // import PicoscopeStream from "./components/PicoscopeStream.vue";
@@ -114,7 +114,7 @@ export default {
     ControlPanel,
     StreamInformation,
     ShowConfigFile,
-    Workspace,
+    //Workspace,
     DataDisplay,
     Snapshot
     // PicoscopeStream
