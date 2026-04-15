@@ -28,8 +28,9 @@ void enable_esc() {
   delay(1000);
 }
 
-float estimate_rpm(float escVal){
-  
+float estimate_rpm(float escVal = 0){
+  // to be filled in later if required
+  return escVal;
 }
 
 void setup_ESC() {
@@ -66,7 +67,7 @@ void ESC_loop() {
         escStatus = ESC_STOPPED;
       }
     }
-    if (millis() - esc_active_time_mS >= (FAN_TIMEOUT_S + 100) * 1000) {  // after an additional 100 seconds, power off esc
+    if (millis() - esc_active_time_mS >= (ESC_TIMEOUT_S * 1000)) {  // after an additional 100 seconds, power off esc
       //Serial.println("TIMEOUT");
       fan_speed_target = 0;
       esc.write(0);

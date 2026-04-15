@@ -229,6 +229,7 @@ const int ESC_MIN_PULSE_WIDTH = 1000;
 const int ESC_UPPER_LIMIT = 180;
 const int ESC_LOWER_LIMIT = 0;
 const uint32_t FAN_TIMEOUT_S = 300;  // 5 mins
+const uint32_t ESC_TIMEOUT_S = 7200;  //2 hours
 
 const float fan_speed_max = 60;
 const float fan_speed_min = 0;
@@ -308,7 +309,7 @@ const float HIGH_LEVEL_INDICATOR = 2.0;
 
 analogData_t gen_sense_data;
 
-const float voltage_correction = 0.02;
+const float voltage_correction = 0.00;
 
 // Generator Frequency Detection
 volatile bool have_detected = false;
