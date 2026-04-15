@@ -114,8 +114,8 @@ export default {
         }
     },
     getUnitsDigit(){
-        // this is rounded rather than floored to remain consistent with the rounded values expressed in the snapshot component.
-        return Math.round(this.value % 10)
+        //the value 
+        return Math.floor(this.value % 10)
     }
   },
   watch:{

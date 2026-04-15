@@ -33,8 +33,8 @@
               </div>
 
               <seven-segment-display id="seven-segment-display-speed" 
-                  :value="100*(getSpeed - getSpeedMin)/(getSpeedMax - getSpeedMin)"
-                  :reportedValue="getReportedSpeedPercentage"
+                  :value="Math.round(100*(getSpeed - getSpeedMin)/(getSpeedMax - getSpeedMin))"
+                  :reportedValue="Math.round(getReportedSpeedPercentage)"
                   unit="%"
                   fontSize="1em"
                   width="100"
@@ -76,8 +76,8 @@
               </div>
 
               <seven-segment-display id="seven-segment-display-pitch" 
-                  :value="100*getPitch/getPitchMax"
-                  :reportedValue="getReportedPitchPercentage"
+                  :value="Math.round(100*getPitch/getPitchMax)"
+                  :reportedValue="Math.round(getReportedPitchPercentage)"
                   unit="%"
                   fontSize="1em"
                   width="100"
@@ -119,8 +119,8 @@
               </div>
 
               <seven-segment-display id="seven-segment-display-yaw" 
-                  :value="100*getYaw/getYawMax"
-                  :reportedValue="getReportedYawPercentage"
+                  :value="Math.round(100*getYaw/getYawMax)"
+                  :reportedValue="Math.round(getReportedYawPercentage)"
                   unit="%"
                   fontSize="1em"
                   width="100"
