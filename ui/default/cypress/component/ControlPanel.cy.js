@@ -6,6 +6,7 @@ import dataStore from '@/modules/dataStore.js';
 import uiStore from '@/modules/uiStore.js';
 import streamStore from '@/modules/streamStore.js';
 
+import { Server } from 'mock-socket';
 
 const createVuexStore = () => 
 
@@ -155,6 +156,111 @@ describe('<ControlPanel />', () => {
           cy.wrap(component).its('getSpeed').should('eq', initialValue)
         })
   })
+
+  it('updating pitch does not activate speed function but a websocket send is still called', () => {
+        const store = createVuexStore();
+        
+        cy.mount(ControlPanel, { 
+          global: {
+            plugins: [store]
+          } }).then(({ component }) => {
+            //create a mock websocket that will not actually need to respond to anything or form a connection
+            component.$store.dispatch('setDataSocket', new WebSocket('ws://localhost:3000'));
+            //setup spys for the correct function and for datasocket
+            cy.spy(component, 'sendCommandUpdateSpeed').as('speedSpy');
+            cy.spy(component.$store.getters.getDataSocket, 'send').as('dataSocketSpy');
+            //click PITCH BUTTON
+            cy.get('#pitch-step-positive-10').click();
+            //check that the speed function is not called and datasocket is called
+            cy.get('@speedSpy').should('not.have.been.called');
+            cy.get('@dataSocketSpy').should('have.been.called');
+  
+            component.$store.getters.getDataSocket.close()
+            //component.$store.dispatch('setDataSocket', '');
+          })
+    })
+    
+    it('updating speed activates correct function and a websocket send is called', () => {
+        const store = createVuexStore();
+        //
+        cy.mount(ControlPanel, { 
+          global: {
+            plugins: [store]
+          } }).then(({ component }) => {
+            //create a mock websocket that will not actually need to respond to anything or form a connection
+            component.$store.dispatch('setDataSocket', new WebSocket('ws://localhost:3000'));
+            //setup spys for the correct function and for datasocket
+            cy.spy(component, 'sendCommandUpdateSpeed').as('speedSpy');
+            cy.spy(component.$store.getters.getDataSocket, 'send').as('dataSocketSpy');
+            //click on appropriate button
+            cy.get('#speed-step-positive-10').click();
+            //check that both the function and datasocket are called
+            cy.get('@speedSpy').should('have.been.called');
+            cy.get('@dataSocketSpy').should('have.been.called');
+  
+            cy.get('@dataSocketSpy').should( a => { 
+              const spy = a["getCalls"](); 
+              expect(spy[0].args[0]).to.eq('{"set":"fan","to":25}')
+            })
+  
+            component.$store.getters.getDataSocket.close()
+          })
+    })
+  
+    it('updating pitch sends correct command', () => {
+        const store = createVuexStore();
+        //
+        cy.mount(ControlPanel, { 
+          global: {
+            plugins: [store]
+          } }).then(({ component }) => {
+            //create a mock websocket that will not actually need to respond to anything or form a connection
+            component.$store.dispatch('setDataSocket', new WebSocket('ws://localhost:3000'));
+            //setup spys for the correct function and for datasocket
+            cy.spy(component, 'sendCommandUpdatePitch').as('pitchSpy');
+            cy.spy(component.$store.getters.getDataSocket, 'send').as('dataSocketSpy');
+            //click on appropriate button
+            cy.get('#pitch-step-positive-10').click();
+            //check that both the function and datasocket are called
+            cy.get('@pitchSpy').should('have.been.called');
+            cy.get('@dataSocketSpy').should('have.been.called');
+  
+            cy.get('@dataSocketSpy').should( a => { 
+              const spy = a["getCalls"](); 
+              expect(spy[0].args[0]).to.eq('{"set":"pitch","to":3}')
+            })
+  
+            component.$store.getters.getDataSocket.close()
+          })
+    })
+  
+    it('updating yaw sends correct command', () => {
+        const store = createVuexStore();
+        //
+        cy.mount(ControlPanel, { 
+          global: {
+            plugins: [store]
+          } }).then(({ component }) => {
+            //create a mock websocket that will not actually need to respond to anything or form a connection
+            component.$store.dispatch('setDataSocket', new WebSocket('ws://localhost:3000'));
+            //setup spys for the correct function and for datasocket
+            cy.spy(component, 'sendCommandUpdateYaw').as('yawSpy');
+            cy.spy(component.$store.getters.getDataSocket, 'send').as('dataSocketSpy');
+            //click on appropriate button
+            cy.get('#yaw-step-positive-10').click();
+            //check that both the function and datasocket are called
+            cy.get('@yawSpy').should('have.been.called');
+        
+            cy.get('@dataSocketSpy').should( a => { 
+              const spy = a["getCalls"](); 
+              expect(spy[0].args[0]).to.eq('{"set":"yaw","to":10}')
+            })
+  
+            component.$store.getters.getDataSocket.close()
+          })
+    })
+
+  
 
 
 })
