@@ -161,8 +161,8 @@
             </template>
             <template v-slot:body>
                 Update the fan speed, pitch or yaw using the buttons or slider. If values are displayed in orange that means the set value and reported value are not 
-                yet equal as the update is in progress or you have stopped the hardware. After stopping the fan, to start again with the same settings click 'Start' or 
-                simply make a change to the fan speed using the buttons or slider.
+                yet equal as the update is in progress. The 'Stop' button will switch off the fan, but will leave pitch and yaw in their current positions. 
+                After stopping the fan, to get it started again simply make a change to the fan speed using the buttons or slider.
                 <br>
                 Values are displayed here as a percentage of the maximum values that can be set. For pitch and yaw, the set position in degrees can be seen in the 
                 data display panel. For fan speed, the corresponding angular speed of the fan (in rpm) is displayed in the snapshot recorder.

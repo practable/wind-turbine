@@ -21,6 +21,7 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import 'es6-promise/auto'
 
 import { mount } from 'cypress/vue'
+import '@/styles/theme-new.css'
 
 // Augment the Cypress namespace to include type definitions for
 // your custom command.
