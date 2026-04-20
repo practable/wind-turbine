@@ -92,10 +92,10 @@ const int PITCH_PIN = GPIO15;   // strapping pin but should be fine
 const int CAP_ENABLE_PIN = GPIO14;
 const int ESC_ENABLE_PIN = GPIO13;
 const int ESC_SPEED_PPM_PIN = GPIO19;
-const int I2C_RESET_PIN = GPIO23;
-const int I2C_MUX_PWR_PIN = GPIO32;
+//const int I2C_RESET_PIN = GPIO23; depreciated
+//const int I2C_MUX_PWR_PIN = GPIO32;
 
-const int OUTPUT_PINS[] = { LOAD_ENABLE_PIN, CAP_ENABLE_PIN, ESC_ENABLE_PIN, I2C_RESET_PIN, YAW_PIN, PITCH_PIN, ESC_SPEED_PPM_PIN, I2C_MUX_PWR_PIN };  // array to allow looping through o/p pins
+const int OUTPUT_PINS[] = { LOAD_ENABLE_PIN, CAP_ENABLE_PIN, ESC_ENABLE_PIN, I2C_RESET_PIN, YAW_PIN, PITCH_PIN}; // ESC_SPEED_PPM_PIN, I2C_MUX_PWR_PIN };  // array to allow looping through o/p pins
 
 
 // LED / Indicators

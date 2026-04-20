@@ -848,7 +848,7 @@
         "uuid": "270e8b21-1c0c-4b8e-8f63-2eef9a58de7c"
       }
     ],
-    "used_designators": "U6-7,U11",
+    "used_designators": "U6-7,U11,J13,J21-22,#PWR27,#PWR32-33,JP5,JP16-17",
     "variants": []
   },
   "sheets": [

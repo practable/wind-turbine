@@ -34,7 +34,7 @@
 					)
 				)
 			)
-			(property "Footprint" "000_Pin_Headers_Immo:i2c-pin-header-A"
+			(property "Footprint" "000-screw-terminals-immo:4-pin-TerminalBlock-1x04_P2.54mm_small"
 				(at 2.54 -10.795 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -906,7 +906,7 @@
 				)
 			)
 		)
-		(property "Footprint" "000_Pin_Headers_Immo:i2c-pin-header-A"
+		(property "Footprint" "000-screw-terminals-immo:4-pin-TerminalBlock-1x04_P2.54mm_small"
 			(at 115.57 56.515 0)
 			(hide yes)
 			(show_name no)
@@ -991,7 +991,7 @@
 				)
 			)
 		)
-		(property "Footprint" "000_Pin_Headers_Immo:i2c-pin-header-A"
+		(property "Footprint" "000-screw-terminals-immo:4-pin-TerminalBlock-1x04_P2.54mm_small"
 			(at 115.57 74.295 0)
 			(hide yes)
 			(show_name no)
