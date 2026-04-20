@@ -42,7 +42,7 @@
 
 // Program Attributes
 #define EXPERIMENT_NAME "wind-turbine"
-#define FIRMWARE_VERSION "0.1.0"
+#define FIRMWARE_VERSION "0.2.0"
 #define DEVELOPER "Imogen-Wren"
 
 
@@ -309,7 +309,7 @@ const float HIGH_LEVEL_INDICATOR = 2.0;
 
 analogData_t gen_sense_data;
 
-const float voltage_correction = 0.00;
+const float voltage_correction = -0.02;
 
 // Generator Frequency Detection
 volatile bool have_detected = false;

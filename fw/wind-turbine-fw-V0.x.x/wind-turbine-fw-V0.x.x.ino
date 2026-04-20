@@ -7,24 +7,11 @@
 
 
 /*  Changelog
--> adding i2c hardware pinMode lines
-Sketch uses 45429 bytes (92%) of program storage space. Maximum is 49152 bytes.
-Global variables use 1494 bytes (24%) of dynamic memory, leaving 4650 bytes for local variables. Maximum is 6144 bytes.
-- Program stalls after printing first line
+V0.1.0  -> currently on github as "V0.0.1"
 
--> removing the i2c pullup lines
-Sketch uses 45409 bytes (92%) of program storage space. Maximum is 49152 bytes.
-Global variables use 1494 bytes (24%) of dynamic memory, leaving 4650 bytes for local variables. Maximum is 6144 bytes.
-- program stalls after 2nd line
+V0.2.0  -> Nano Every Updated with new sensor values
 
-Sketch uses 45585 bytes (92%) of program storage space. Maximum is 49152 bytes.
-Global variables use 1494 bytes (24%) of dynamic memory, leaving 4650 bytes for local variables. Maximum is 6144 bytes.
-
-Sketch uses 45649 bytes (92%) of program storage space. Maximum is 49152 bytes.
-Global variables use 1494 bytes (24%) of dynamic memory, leaving 4650 bytes for local variables. Maximum is 6144 bytes.                                                                                                                                                                                                                           
-
-Sketch uses 45881 bytes (93%) of program storage space. Maximum is 49152 bytes.
-Global variables use 1495 bytes (24%) of dynamic memory, leaving 4649 bytes for local variables. Maximum is 6144 bytes.
+V1.0.0 -> (FUTURE USE -> compiled for ESP32)
 
 */
 
