@@ -309,7 +309,7 @@ const float HIGH_LEVEL_INDICATOR = 2.0;
 
 analogData_t gen_sense_data;
 
-const float voltage_correction = -0.02;
+const float voltage_correction = 0.00;
 
 // Generator Frequency Detection
 volatile bool have_detected = false;
