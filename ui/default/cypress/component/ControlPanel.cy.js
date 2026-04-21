@@ -6,7 +6,6 @@ import dataStore from '@/modules/dataStore.js';
 import uiStore from '@/modules/uiStore.js';
 import streamStore from '@/modules/streamStore.js';
 
-import { Server } from 'mock-socket';
 
 const createVuexStore = () => 
 
@@ -28,7 +27,7 @@ describe('<ControlPanel />', () => {
   //     } })
   // })
   it('renders', () => {
-    // just runs the mount command within beforeEach
+    
     const store = createVuexStore();
     cy.mount(ControlPanel, { 
       global: {

@@ -13,8 +13,8 @@
             </thead>
 
             <tbody>
-                <tr v-for="row in snaps" :id="row.time" :key="row.time">
-                    <td v-for='key in Object.keys(row)' :key="key">{{row[key]}}</td>
+                <tr v-for="row in snaps" :id="`data-row-${row.time}`" :key="row.time">
+                    <td v-for='key in Object.keys(row)' :class="`data-display-${key}`" :id="`data-row-${row.time}-${key}`" :key="key">{{row[key]}}</td>
                 </tr>
 
                 <tr>
@@ -119,7 +119,8 @@ export default {
             'getPitot',
             'getVoltage',
             'getFanRPM',
-            'getTurbineRPM'
+            'getTurbineRPM',
+            'getDatasetIndex'
             
         ]),
     },
@@ -127,6 +128,7 @@ export default {
         takeSnapshot(){
             
             let new_snap = {
+                set: this.getDatasetIndex,
                 time: (this.getSecondsSinceStart).toFixed(0), 
                 pitch: (this.getReportedPitchPercentage).toFixed(0), 
                 pitchDeg: (this.getReportedPitchInDeg).toFixed(0),
@@ -219,5 +221,9 @@ export default {
 
 .modal-show{
     display: block;
+}
+
+.data-display-set{
+    display: none;
 }
 </style>
