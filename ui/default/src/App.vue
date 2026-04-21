@@ -22,7 +22,7 @@
           </div>
 
           <div class='d-flex' id='third-row'>
-            <div class='drop-area drop-area-half' id='drop_2_0' :draggable='getDraggable' @dragstart="dragComponent" @drop='dropComponent' @dragover.prevent @dragenter='dragEnter' @dragleave="dragLeave"></div>
+            <div class='drop-area drop-area-half' id='drop_2_0' :draggable='getDraggable' @dragstart="dragComponent" @drop='dropComponent' @dragover.prevent @dragenter='dragEnter' @dragleave="dragLeave"><graph id='graph' /></div>
             <div class='drop-area drop-area-half' id='drop_2_1' :draggable='getDraggable' @dragstart="dragComponent" @drop='dropComponent' @dragover.prevent @dragenter='dragEnter' @dragleave="dragLeave"></div>
           </div>
 
@@ -38,7 +38,7 @@
             <div class='drop-area drop-area-mobile' id='drop_0_0' :draggable='getDraggable' @dragstart="dragComponent" @drop='dropComponent' @dragover.prevent @dragenter='dragEnter' @dragleave="dragLeave"><webcam-stream id='webcam-stream' /></div>
             <div class='drop-area drop-area-mobile' id='drop_1_0' :draggable='getDraggable' @dragstart="dragComponent" @drop='dropComponent' @dragover.prevent @dragenter='dragEnter' @dragleave="dragLeave"><control-panel id="control-panel" /></div>
             <div class='drop-area drop-area-mobile' id='drop_2_0' :draggable='getDraggable' @dragstart="dragComponent" @drop='dropComponent' @dragover.prevent @dragenter='dragEnter' @dragleave="dragLeave"><snapshot id="snapshot" :headings="['Time\n[s]', 'Pitch\n[%]', 'Pitch\n[deg]', 'Yaw\n[%]', 'Yaw\n[deg]', 'Fan\n[%]', 'Fan\n[RPM]', 'Turbine\n[RPM]', 'EMF\n[V]', 'AirSpeed\n[m/s]']" /></div>
-            <div class='drop-area drop-area-mobile' id='drop_3_0' :draggable='getDraggable' @dragstart="dragComponent" @drop='dropComponent' @dragover.prevent @dragenter='dragEnter' @dragleave="dragLeave"></div>
+            <div class='drop-area drop-area-mobile' id='drop_3_0' :draggable='getDraggable' @dragstart="dragComponent" @drop='dropComponent' @dragover.prevent @dragenter='dragEnter' @dragleave="dragLeave"><graph id='graph' /></div>
             <div class='drop-area drop-area-mobile' id='drop_4_0' :draggable='getDraggable' @dragstart="dragComponent" @drop='dropComponent' @dragover.prevent @dragenter='dragEnter' @dragleave="dragLeave"></div>
             <div class='drop-area drop-area-mobile' id='drop_5_0' :draggable='getDraggable' @dragstart="dragComponent" @drop='dropComponent' @dragover.prevent @dragenter='dragEnter' @dragleave="dragLeave"></div>
             <div class='drop-area drop-area-mobile' id='drop_6_0' :draggable='getDraggable' @dragstart="dragComponent" @drop='dropComponent' @dragover.prevent @dragenter='dragEnter' @dragleave="dragLeave"></div>
@@ -102,6 +102,7 @@ import ShowConfigFile from "./components/ShowConfigFile.vue";
 //import Workspace from "./components/Workspace.vue";
 import DataDisplay from "./components/DataDisplay.vue";
 import Snapshot from "./components/Snapshot.vue";
+import Graph from './components/Graph.vue';
 // import PicoscopeStream from "./components/PicoscopeStream.vue";
 
 export default {
@@ -116,7 +117,8 @@ export default {
     ShowConfigFile,
     //Workspace,
     DataDisplay,
-    Snapshot
+    Snapshot,
+    Graph
     // PicoscopeStream
 
   },

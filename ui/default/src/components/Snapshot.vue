@@ -13,7 +13,7 @@
             </thead>
 
             <tbody>
-                <tr v-for="row in snaps" :id="`data-row-${row.time}`" :key="row.time">
+                <tr v-for="row in getData" :id="`data-row-${row.time}`" :key="row.time">
                     <td v-for='key in Object.keys(row)' :class="`data-display-${key}`" :id="`data-row-${row.time}-${key}`" :key="key">{{row[key]}}</td>
                 </tr>
 
@@ -85,7 +85,7 @@
 </template>
 
 <script>
-import { mapGetters } from 'vuex';
+import { mapGetters, mapActions } from 'vuex';
 import PopupHelp from './elements/PopupHelp.vue';
 
 export default {
@@ -98,7 +98,7 @@ export default {
     },
     data(){
         return{
-            snaps: [],
+            //snaps: [],
             showResetConfirmModal: false,
         }
     },
@@ -120,11 +120,16 @@ export default {
             'getVoltage',
             'getFanRPM',
             'getTurbineRPM',
-            'getDatasetIndex'
+            'getDatasetIndex',
+            'getData'
             
         ]),
     },
     methods: {
+        ...mapActions([
+            'addData',
+            'clearAllData'
+        ]),
         takeSnapshot(){
             
             let new_snap = {
@@ -139,12 +144,14 @@ export default {
                 turbineRPM: (this.getTurbineRPM).toFixed(0),
                 voltage: (this.getVoltage).toFixed(2),
                 pitot: (this.getPitot.a.latest).toFixed(1)};
-                
-            this.snaps.push(new_snap);
+            
+            this.addData(new_snap);
+            //this.snaps.push(new_snap);
             
         },
         resetSnaps(){
-            this.snaps = [];
+            this.clearAllData();
+            //this.snaps = [];
         },
         toggleResetModal(){
             this.showResetConfirmModal = !this.showResetConfirmModal;
@@ -158,7 +165,7 @@ export default {
               //csv = 'Time/s,pitch/deg,yaw/deg,speed[rpm],pitot[m/s],voltage[V]\n';
               csv = 'Time[s],Pitch[%],Pitch[deg],Yaw[%],Yaw[deg],Fan[%],Fan[RPM],Turbine[RPM],EMF[V],AirSpeed[m/s]\n';
             
-            this.snaps.forEach(function(d){
+            this.getData.forEach(function(d){
                 csv += d.time.toString();
                 csv += ",";
                 csv += d.pitch.toString();

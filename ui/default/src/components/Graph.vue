@@ -609,13 +609,14 @@ export default {
             this.selected_x_parameter = variable;
             this.clearData();
             //this.chart.options.scales.xAxes[0].scaleLabel.labelString = variable;
-            this.getAllData();
+            //this.getAllData();
         },
         changeYParameter(variable){
             this.selected_y_parameter = variable;
             this.clearData();
+            //no need to get all data as update function will plot everything again because clearData resets the latest index
             //this.chart.options.scales.yAxes[0].scaleLabel.labelString = variable;
-            this.getAllData();
+            //this.getAllData();
         },
       },
       
