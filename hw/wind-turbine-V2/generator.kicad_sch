@@ -886,7 +886,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "000_Capacitor_Film_Immo:cap_film_0805"
+		(symbol "000_Capacitor_Film_Immo:cap_film_0603"
 			(pin_numbers
 				(hide yes)
 			)
@@ -920,7 +920,7 @@
 					(justify left)
 				)
 			)
-			(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
+			(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
 				(at 1.27 -10.16 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -975,7 +975,7 @@
 					)
 				)
 			)
-			(symbol "cap_film_0805_0_1"
+			(symbol "cap_film_0603_0_1"
 				(polyline
 					(pts
 						(xy -2.032 0.762) (xy 2.032 0.762)
@@ -1001,7 +1001,7 @@
 					)
 				)
 			)
-			(symbol "cap_film_0805_1_1"
+			(symbol "cap_film_0603_1_1"
 				(pin passive line
 					(at 0 3.81 270)
 					(length 2.794)
@@ -1629,7 +1629,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "000_Resistors_Immo:Resistor_0805"
+		(symbol "000_Resistors_Immo:Resistor_0603"
 			(pin_numbers
 				(hide yes)
 			)
@@ -1652,7 +1652,7 @@
 					(justify left)
 				)
 			)
-			(property "Value" "Resistor_0805"
+			(property "Value" "Resistor_0603"
 				(at -5.08 2.54 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1663,7 +1663,7 @@
 					(justify left)
 				)
 			)
-			(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+			(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 				(at 0 -1.778 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -1718,7 +1718,7 @@
 					)
 				)
 			)
-			(symbol "Resistor_0805_0_1"
+			(symbol "Resistor_0603_0_1"
 				(rectangle
 					(start 2.54 -1.016)
 					(end -2.54 1.016)
@@ -1731,7 +1731,7 @@
 					)
 				)
 			)
-			(symbol "Resistor_0805_1_1"
+			(symbol "Resistor_0603_1_1"
 				(pin passive line
 					(at -3.81 0 0)
 					(length 1.27)
@@ -6140,7 +6140,7 @@
 		)
 	)
 	(symbol
-		(lib_id "000_Resistors_Immo:Resistor_0805")
+		(lib_id "000_Resistors_Immo:Resistor_0603")
 		(at 55.88 62.23 90)
 		(unit 1)
 		(body_style 1)
@@ -6170,7 +6170,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 57.658 62.23 0)
 			(hide yes)
 			(show_name no)
@@ -6407,7 +6407,7 @@
 		)
 	)
 	(symbol
-		(lib_id "000_Capacitor_Film_Immo:cap_film_0805")
+		(lib_id "000_Capacitor_Film_Immo:cap_film_0603")
 		(at 265.43 146.05 0)
 		(unit 1)
 		(body_style 1)
@@ -6439,7 +6439,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
 			(at 266.7 156.21 0)
 			(hide yes)
 			(show_name no)
@@ -7104,7 +7104,7 @@
 		)
 	)
 	(symbol
-		(lib_id "000_Capacitor_Film_Immo:cap_film_0805")
+		(lib_id "000_Capacitor_Film_Immo:cap_film_0603")
 		(at 270.51 146.05 0)
 		(unit 1)
 		(body_style 1)
@@ -7136,7 +7136,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
 			(at 271.78 156.21 0)
 			(hide yes)
 			(show_name no)
@@ -7391,7 +7391,7 @@
 		)
 	)
 	(symbol
-		(lib_id "000_Resistors_Immo:Resistor_0805")
+		(lib_id "000_Resistors_Immo:Resistor_0603")
 		(at 100.33 33.02 180)
 		(unit 1)
 		(body_style 1)
@@ -7421,7 +7421,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 100.33 31.242 0)
 			(hide yes)
 			(show_name no)
@@ -8553,7 +8553,7 @@
 		)
 	)
 	(symbol
-		(lib_id "000_Resistors_Immo:Resistor_0805")
+		(lib_id "000_Resistors_Immo:Resistor_0603")
 		(at 215.9 73.66 90)
 		(unit 1)
 		(body_style 1)
@@ -8583,7 +8583,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 217.678 73.66 0)
 			(hide yes)
 			(show_name no)
@@ -8990,7 +8990,7 @@
 		)
 	)
 	(symbol
-		(lib_id "000_Resistors_Immo:Resistor_0805")
+		(lib_id "000_Resistors_Immo:Resistor_0603")
 		(at 193.04 88.9 90)
 		(unit 1)
 		(body_style 1)
@@ -9020,7 +9020,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 194.818 88.9 0)
 			(hide yes)
 			(show_name no)
@@ -9461,7 +9461,7 @@
 		)
 	)
 	(symbol
-		(lib_id "000_Resistors_Immo:Resistor_0805")
+		(lib_id "000_Resistors_Immo:Resistor_0603")
 		(at 86.36 101.6 90)
 		(unit 1)
 		(body_style 1)
@@ -9491,7 +9491,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 88.138 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -9540,7 +9540,7 @@
 		)
 	)
 	(symbol
-		(lib_id "000_Resistors_Immo:Resistor_0805")
+		(lib_id "000_Resistors_Immo:Resistor_0603")
 		(at 82.55 53.34 180)
 		(unit 1)
 		(body_style 1)
@@ -9570,7 +9570,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 82.55 51.562 0)
 			(hide yes)
 			(show_name no)
@@ -9898,7 +9898,7 @@
 		)
 	)
 	(symbol
-		(lib_id "000_Capacitor_Film_Immo:cap_film_0805")
+		(lib_id "000_Capacitor_Film_Immo:cap_film_0603")
 		(at 233.68 146.05 0)
 		(unit 1)
 		(body_style 1)
@@ -9930,7 +9930,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
 			(at 234.95 156.21 0)
 			(hide yes)
 			(show_name no)
@@ -10058,7 +10058,7 @@
 		)
 	)
 	(symbol
-		(lib_id "000_Resistors_Immo:Resistor_0805")
+		(lib_id "000_Resistors_Immo:Resistor_0603")
 		(at 71.12 109.22 0)
 		(unit 1)
 		(body_style 1)
@@ -10088,7 +10088,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 71.12 110.998 0)
 			(hide yes)
 			(show_name no)
@@ -10558,7 +10558,7 @@
 		)
 	)
 	(symbol
-		(lib_id "000_Resistors_Immo:Resistor_0805")
+		(lib_id "000_Resistors_Immo:Resistor_0603")
 		(at 50.8 101.6 90)
 		(unit 1)
 		(body_style 1)
@@ -10588,7 +10588,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 52.578 101.6 0)
 			(hide yes)
 			(show_name no)
@@ -10797,7 +10797,7 @@
 		)
 	)
 	(symbol
-		(lib_id "000_Resistors_Immo:Resistor_0805")
+		(lib_id "000_Resistors_Immo:Resistor_0603")
 		(at 153.67 58.42 180)
 		(unit 1)
 		(body_style 1)
@@ -10827,7 +10827,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0805_2012Metric_Pad1.20x1.40mm_HandSolder"
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 153.67 56.642 0)
 			(hide yes)
 			(show_name no)
@@ -10876,7 +10876,7 @@
 		)
 	)
 	(symbol
-		(lib_id "000_Capacitor_Film_Immo:cap_film_0805")
+		(lib_id "000_Capacitor_Film_Immo:cap_film_0603")
 		(at 86.36 124.46 0)
 		(unit 1)
 		(body_style 1)
@@ -10908,7 +10908,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
 			(at 87.63 134.62 0)
 			(hide yes)
 			(show_name no)
@@ -11320,7 +11320,7 @@
 		)
 	)
 	(symbol
-		(lib_id "000_Capacitor_Film_Immo:cap_film_0805")
+		(lib_id "000_Capacitor_Film_Immo:cap_film_0603")
 		(at 179.07 66.04 0)
 		(unit 1)
 		(body_style 1)
@@ -11352,7 +11352,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Capacitor_SMD:C_0805_2012Metric_Pad1.18x1.45mm_HandSolder"
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
 			(at 180.34 76.2 0)
 			(hide yes)
 			(show_name no)
