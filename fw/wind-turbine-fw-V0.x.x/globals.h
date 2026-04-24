@@ -271,9 +271,9 @@ const int MAX_SERVO_PULSE_WIDTH = 2300;  //milliseconds
 const int MIN_SERVO_PULSE_WIDTH = 700;   //milliseconds
 
 const float yaw_servo_min = 0;
-const float yaw_servo_max = 150;
+const float yaw_servo_max = 125;
 const float pitch_servo_min = 0;
-const float pitch_servo_max = 30;
+const float pitch_servo_max = 70;
 
 float yaw_servo_pos = yaw_servo_min;
 float pitch_servo_pos = pitch_servo_min;
