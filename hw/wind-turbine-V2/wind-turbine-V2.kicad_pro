@@ -62,59 +62,39 @@
       ],
       "drc_exclusions": [
         [
-          "footprint_symbol_mismatch|88250000|125170000|2292c898-4fcd-4a79-af1c-d0cc18979534|00000000-0000-0000-0000-000000000000",
+          "courtyards_overlap|104927000|109607000|2b05bd34-1ec9-487b-a0e8-ed818291b86f|4322bd34-3788-4d69-9dc2-b7a2ef331df2",
           ""
         ],
         [
-          "footprint_symbol_mismatch|92000000|128750000|01c11682-0138-426a-81cf-60cb47cc2f7c|00000000-0000-0000-0000-000000000000",
+          "courtyards_overlap|104927000|109607000|2b05bd34-1ec9-487b-a0e8-ed818291b86f|6fb78cd9-e3d5-4c08-9ae5-66a0147c3c1d",
           ""
         ],
         [
-          "lib_footprint_mismatch|108245705|78494531|b1625bc3-6c08-440f-a329-a82eb61a6e24|00000000-0000-0000-0000-000000000000",
+          "courtyards_overlap|114291229|98275000|4322bd34-3788-4d69-9dc2-b7a2ef331df2|6fb78cd9-e3d5-4c08-9ae5-66a0147c3c1d",
           ""
         ],
         [
-          "lib_footprint_mismatch|172898157|71700367|8ef5c1e5-460b-4fd7-a81c-0e8044d5b77e|00000000-0000-0000-0000-000000000000",
+          "courtyards_overlap|79527000|109465000|4322bd34-3788-4d69-9dc2-b7a2ef331df2|79c74b8f-a884-4af9-9571-dbae08819af1",
           ""
         ],
         [
-          "lib_footprint_mismatch|184101843|71200367|ad2f8f63-93de-4fa6-a3f8-9b2821ca7065|00000000-0000-0000-0000-000000000000",
+          "courtyards_overlap|79527000|109465000|6fb78cd9-e3d5-4c08-9ae5-66a0147c3c1d|79c74b8f-a884-4af9-9571-dbae08819af1",
           ""
         ],
         [
-          "silk_over_copper|128886944|56666048|0e8d62b8-4c90-4fb3-83a2-ff0b9d457e09|00000000-0000-0000-0000-000000000000",
+          "courtyards_overlap|91469500|102399000|4322bd34-3788-4d69-9dc2-b7a2ef331df2|48bddfb1-cb74-4899-bc54-968762a75073",
           ""
         ],
         [
-          "silk_over_copper|130244999|56377037|83f17e1c-7542-446c-b92f-843517cb7c38|00000000-0000-0000-0000-000000000000",
+          "courtyards_overlap|91469500|102399000|48bddfb1-cb74-4899-bc54-968762a75073|6fb78cd9-e3d5-4c08-9ae5-66a0147c3c1d",
           ""
         ],
         [
-          "silk_over_copper|155847341|87958410|da80ed4e-0ee3-43c6-95c6-eab262f64a9d|00000000-0000-0000-0000-000000000000",
+          "courtyards_overlap|94978500|102399000|4322bd34-3788-4d69-9dc2-b7a2ef331df2|abda85f1-d555-452d-9941-5cb6286becfe",
           ""
         ],
         [
-          "silk_over_copper|159669922|129191995|89ce8819-7451-43da-aaa9-709af91493ad|00000000-0000-0000-0000-000000000000",
-          ""
-        ],
-        [
-          "silk_over_copper|210900000|119295000|41e4d512-eabe-4e50-8f35-3c0e8ff9d657|00000000-0000-0000-0000-000000000000",
-          ""
-        ],
-        [
-          "silk_over_copper|217400000|119295000|780ce1cb-ed43-413e-b824-d06ef91c6f37|00000000-0000-0000-0000-000000000000",
-          ""
-        ],
-        [
-          "silk_over_copper|83815625|51012500|b6ee149f-3632-4801-87d5-062e0e63203e|00000000-0000-0000-0000-000000000000",
-          ""
-        ],
-        [
-          "silk_over_copper|90400000|51012500|c3939442-7888-49bf-bea1-ee227578f81c|00000000-0000-0000-0000-000000000000",
-          ""
-        ],
-        [
-          "silk_over_copper|94768750|51012500|73b1742b-4872-4512-a00d-4c460c437404|00000000-0000-0000-0000-000000000000",
+          "courtyards_overlap|94978500|102399000|6fb78cd9-e3d5-4c08-9ae5-66a0147c3c1d|abda85f1-d555-452d-9941-5cb6286becfe",
           ""
         ]
       ],
@@ -148,7 +128,7 @@
         "items_not_allowed": "error",
         "length_out_of_range": "error",
         "lib_footprint_issues": "warning",
-        "lib_footprint_mismatch": "warning",
+        "lib_footprint_mismatch": "ignore",
         "malformed_courtyard": "error",
         "microvia_drill_out_of_range": "error",
         "mirrored_text_on_front_layer": "warning",
@@ -162,12 +142,12 @@
         "pth_inside_courtyard": "ignore",
         "shorting_items": "error",
         "silk_edge_clearance": "ignore",
-        "silk_over_copper": "warning",
+        "silk_over_copper": "ignore",
         "silk_overlap": "ignore",
         "skew_out_of_range": "error",
         "solder_mask_bridge": "ignore",
         "starved_thermal": "error",
-        "text_height": "warning",
+        "text_height": "ignore",
         "text_on_edge_cuts": "error",
         "text_thickness": "warning",
         "through_hole_pad_without_hole": "error",

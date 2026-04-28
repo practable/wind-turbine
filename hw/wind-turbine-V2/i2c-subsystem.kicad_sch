@@ -839,7 +839,7 @@
 					(justify left)
 				)
 			)
-			(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+			(property "Footprint" "000_Resistors_Immo:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 				(at 0 -1.778 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -3520,7 +3520,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "000_Resistors_Immo:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 257.81 113.538 0)
 			(hide yes)
 			(show_name no)
@@ -3601,7 +3601,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "000_Resistors_Immo:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 71.628 176.53 0)
 			(hide yes)
 			(show_name no)
@@ -3765,7 +3765,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "000_Resistors_Immo:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 75.438 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -3925,7 +3925,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "000_Resistors_Immo:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 71.628 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -4006,7 +4006,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "000_Resistors_Immo:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 72.898 156.21 0)
 			(hide yes)
 			(show_name no)
@@ -4166,7 +4166,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "000_Resistors_Immo:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 203.708 85.09 0)
 			(hide yes)
 			(show_name no)
@@ -4330,7 +4330,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "000_Resistors_Immo:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 234.95 105.918 0)
 			(hide yes)
 			(show_name no)
@@ -4596,7 +4596,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "000_Resistors_Immo:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 250.19 110.998 0)
 			(hide yes)
 			(show_name no)
@@ -4861,7 +4861,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "000_Resistors_Immo:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 65.278 44.45 0)
 			(hide yes)
 			(show_name no)
@@ -5023,7 +5023,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "000_Resistors_Immo:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 197.358 85.09 0)
 			(hide yes)
 			(show_name no)
@@ -5185,7 +5185,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "000_Resistors_Immo:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 69.088 93.98 0)
 			(hide yes)
 			(show_name no)
@@ -5264,7 +5264,7 @@
 				)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "000_Resistors_Immo:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 242.57 108.458 0)
 			(hide yes)
 			(show_name no)
@@ -5430,7 +5430,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "000_Resistors_Immo:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 56.388 176.53 0)
 			(hide yes)
 			(show_name no)
@@ -5511,7 +5511,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+		(property "Footprint" "000_Resistors_Immo:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
 			(at 57.658 156.21 0)
 			(hide yes)
 			(show_name no)
