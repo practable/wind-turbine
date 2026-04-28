@@ -17541,7 +17541,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "5v MCU"
+		(property "Value" "5v_{mcu}"
 			(at 78.74 122.2374 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -19494,7 +19494,7 @@
 				(justify right)
 			)
 		)
-		(property "Value" "5v Servo"
+		(property "Value" "5v_{servo}"
 			(at 78.74 153.9874 90)
 			(show_name no)
 			(do_not_autoplace no)
