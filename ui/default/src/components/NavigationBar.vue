@@ -35,6 +35,28 @@
           </ul>
 
             <ul class="navbar-nav dropstart">
+
+              <li class="nav-item">
+                <popup-help class="me-2" id="popup-help-nav-bar">
+                  <template v-slot:header>
+                      <h5> Interface help </h5>
+                  </template>
+                  <template v-slot:body>
+                      <b>Layout</b><br>
+                      You can update the horizontal size of components by clicking and dragging the small icon (diagonal lines in Chrome) in the bottom right corner of a
+                      component. You can change the height of components in a row by clicking the same icon at the bottom of a row at the far right of the screen.
+                      <br>
+                      <b>Zoom</b><br>
+                      If the components feel too cramped you can resize them as described above, or you can zoom in/out your browser window by holding Ctrl and pressing
+                       + or - (or changing zoom from the settings in your browser).
+                       <br>
+                       <b>Fan control</b><br>
+                       Note that on first starting the fan you may notice a slight delay as, in order to reduce power consumption, the fan motor is powered down 
+                       if it receives no commands within a 2 hour period.
+
+                  </template>
+              </popup-help>
+              </li>
   
                 <li class="nav-item me-1">
                   <button type='button' class='button-toolbar button-secondary' id='toggle-theme-button' aria-label='toggle dark theme' @click='toggleTheme' :disabled="disableThemeButton">
@@ -55,6 +77,7 @@
 <script>
 
 import Clock from "./Clock.vue";
+import PopupHelp from "./elements/PopupHelp.vue";
 import { mapGetters } from 'vuex';
 
 export default {
@@ -68,6 +91,7 @@ export default {
   },
   components: {
     Clock,
+    PopupHelp
   },
   computed:{
       ...mapGetters([
