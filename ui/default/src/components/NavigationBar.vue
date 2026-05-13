@@ -39,7 +39,7 @@
               <li class="nav-item">
                 <popup-help class="me-2" id="popup-help-nav-bar">
                   <template v-slot:header>
-                      <h5> Interface help </h5>
+                      <h5> Interface help ({{ getUIVersion }})</h5>
                   </template>
                   <template v-slot:body>
                       <b>Layout</b><br>
@@ -96,7 +96,8 @@ export default {
   computed:{
       ...mapGetters([
         'getDarkTheme',
-        'getIsChatOn'
+        'getIsChatOn',
+        'getUIVersion'
       ])
   },
   methods: {

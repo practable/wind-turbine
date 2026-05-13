@@ -33,7 +33,7 @@
               </div>
 
               <seven-segment-display id="seven-segment-display-speed" 
-                  :value="Math.round(100*(getSpeed - getSpeedMin)/(getSpeedMax - getSpeedMin))"
+                  :value="Math.round(getSpeedPercentage)"
                   :reportedValue="Math.round(getReportedSpeedPercentage)"
                   unit="%"
                   fontSize="1em"
@@ -76,7 +76,7 @@
               </div>
 
               <seven-segment-display id="seven-segment-display-pitch" 
-                  :value="Math.round(100*getPitch/getPitchMax)"
+                  :value="Math.round(getPitchPercentage)"
                   :reportedValue="Math.round(getReportedPitchPercentage)"
                   unit="%"
                   fontSize="1em"
@@ -119,7 +119,7 @@
               </div>
 
               <seven-segment-display id="seven-segment-display-yaw" 
-                  :value="Math.round(100*getYaw/getYawMax)"
+                  :value="Math.round(getYawPercentage)"
                   :reportedValue="Math.round(getReportedYawPercentage)"
                   unit="%"
                   fontSize="1em"
@@ -202,25 +202,29 @@ export default {
       'getDataURL',
       'getCurrentMode',
       'getSpeed',
+      'getSpeedPercentage',
       'getSpeedMin',
       'getSpeedMax',
       'getSpeedStep',
       'getReportedSpeed',
       'getReportedSpeedPercentage',
       'getPitch',
+      'getPitchPercentage',
       'getPitchMin',
       'getPitchMax',
       'getPitchStep',
       'getReportedPitch',
       'getReportedPitchPercentage',
       'getYaw',
+      'getYawPercentage',
       'getYawMin',
       'getYawMax',
       'getYawStep',
       'getReportedYaw',
       'getReportedYawPercentage',
       'getPitot',
-      'isMobile'
+      'isMobile',
+      'getConfigJSON'
     ]),
     yaw: {
 			get(){
@@ -261,6 +265,25 @@ export default {
 				console.log(e);
 			}
 		},
+    getConfigJSON(config){
+			if(config.name != undefined){
+				try{
+          this.setMaxSpeed(parseFloat(config.parameters.ui.fanMax));
+          this.setMinSpeed(parseFloat(config.parameters.ui.fanMin));
+          this.setMaxPitch(parseFloat(config.parameters.ui.pitchMax));
+          this.setMinPitch(parseFloat(config.parameters.ui.pitchMin));
+          this.setMaxYaw(parseFloat(config.parameters.ui.yawMax));
+          this.setMinYaw(parseFloat(config.parameters.ui.yawMin));
+          console.log('config parameters set')
+				} catch(e){
+					console.log('config missing, parameters remain at default');
+					//this.setServoMaxPosition(0); //the default of 10% set in the vuex store is not changed
+				}
+			} else{
+				console.log('incorrect config, parameters remain at default');
+				//this.setServoMaxPosition(0); //the default of 10% set in the vuex store is not changed
+			}
+		}
   },
   created(){
       
@@ -275,8 +298,14 @@ export default {
         'sendCommandStop',
         'sendCommandBump',
         'updateSpeed',
+        'setMaxSpeed',
+        'setMinSpeed',
         'updatePitch',
+        'setMaxPitch',
+        'setMinPitch',
         'updateYaw',
+        'setMaxYaw',
+        'setMinYaw',
         'sendCommandUpdateSpeed',
         'sendCommandUpdatePitch',
         'sendCommandUpdateYaw',
@@ -289,7 +318,7 @@ export default {
         'setReportedSpeed',
         'setFanRPM',
         'setTurbineRPM',
-        'getMappingOfFanRPM'
+        //'getMappingOfFanRPM'
         
     ]),
     getApproximateFanRPM(speed){

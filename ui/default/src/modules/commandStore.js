@@ -20,6 +20,8 @@ const commandStore = {
             'max':26, 
             'min':0, 
             'step':1,       //smallest step that the hardware can receive
+            'rangeDeg': 30,
+            'startDeg': 60,
             'updating': false
         },
         yaw:{
@@ -28,6 +30,8 @@ const commandStore = {
             'max':140, 
             'min':0, 
             'step':1,       //smallest step that the hardware can receive
+            'rangeDeg': 90,
+            'startDeg': 0,
             'updating': false           
         }
        }),
@@ -55,11 +59,29 @@ const commandStore = {
         UPDATE_SPEED(state, val){
             state.fan.set = Number(val);
         },
+        SET_MAX_SPEED(state, val){
+            state.fan.max = Number(val);
+        },
+        SET_MIN_SPEED(state, val){
+            state.fan.min = Number(val);
+        },
         UPDATE_PITCH(state, val){
             state.pitch.set = Number(val);
         },
+        SET_MAX_PITCH(state, val){
+            state.pitch.max = Number(val);
+        },
+        SET_MIN_PITCH(state, val){
+            state.pitch.min = Number(val);
+        },
         UPDATE_YAW(state, val){
             state.yaw.set = Number(val);
+        },
+        SET_MAX_YAW(state, val){
+            state.yaw.max = Number(val);
+        },
+        SET_MIN_YAW(state, val){
+            state.yaw.min = Number(val);
         },
         COMMAND_UPDATE_SPEED(state){
             console.log('sending command to update speed = ' + state.fan.set)
@@ -126,6 +148,12 @@ const commandStore = {
             }
             context.commit('UPDATE_SPEED', to_set);
         },
+        setMaxSpeed(context, val){
+            context.commit('SET_MAX_SPEED', val)
+        },
+        setMinSpeed(context, val){
+            context.commit('SET_MIN_SPEED', val)
+        },
         updatePitch(context, val){
             let to_set = val;
             if(val < context.getters.getPitchMin){
@@ -135,6 +163,12 @@ const commandStore = {
             }
             context.commit('UPDATE_PITCH', to_set);
         },
+        setMaxPitch(context, val){
+            context.commit('SET_MAX_PITCH', val)
+        },
+        setMinPitch(context, val){
+            context.commit('SET_MIN_PITCH', val)
+        },
         updateYaw(context, val){
             let to_set = val;
             if(val < context.getters.getYawMin){
@@ -143,6 +177,12 @@ const commandStore = {
                 to_set = context.getters.getYawMax;
             }
             context.commit('UPDATE_YAW', to_set);
+        },
+        setMaxYaw(context, val){
+            context.commit('SET_MAX_YAW', val)
+        },
+        setMinYaw(context, val){
+            context.commit('SET_MIN_YAW', val)
         },
         sendCommandUpdateSpeed(context){
             context.commit('COMMAND_UPDATE_SPEED');
@@ -187,6 +227,13 @@ const commandStore = {
         getSpeed(state){
             return state.fan.set;
         },
+        getSpeedPercentage(state){
+            if(state.fan.set > state.fan.min){
+                return 100*(state.fan.set - state.fan.min)/(state.fan.max - state.fan.min);
+            } else{
+                return 0;
+            }
+        },
         getSpeedMin(state){
             return state.fan.min;
         },
@@ -205,13 +252,19 @@ const commandStore = {
             } else{
                 return 0;
             }
-            
         },
         isSpeedUpdating(state){
             return state.fan.updating;
         },
         getPitch(state){
             return state.pitch.set;
+        },
+        getPitchPercentage(state){
+            if(state.pitch.set > state.pitch.min){
+                return 100*(state.pitch.set - state.pitch.min)/(state.pitch.max - state.pitch.min);
+            } else{
+                return 0;
+            }
         },
         getPitchMin(state){
             return state.pitch.min;
@@ -229,16 +282,26 @@ const commandStore = {
             return 100*(state.pitch.reported - state.pitch.min)/(state.pitch.max - state.pitch.min);
         },
         getPitchInDeg(state){
-            return (Number(state.pitch.set)*(30/26) + 60);
+            //return (Number(state.pitch.set)*(30/26) + 60);
+            //assumes linear response across the range
+            return (state.pitch.set - state.pitch.min)*state.pitch.rangeDeg/(state.pitch.max - state.pitch.min) + state.pitch.startDeg;
         },
         getReportedPitchInDeg(state){
-            return (Number(state.pitch.reported)*(30/26) + 60);
+            //return (Number(state.pitch.reported)*(30/26) + 60);
+            return (state.pitch.reported - state.pitch.min)*state.pitch.rangeDeg/(state.pitch.max - state.pitch.min) + state.pitch.startDeg;
         },
         isPitchUpdating(state){
             return state.pitch.updating;
         },
         getYaw(state){
             return state.yaw.set;
+        },
+        getYawPercentage(state){
+            if(state.yaw.set > state.yaw.min){
+                return 100*(state.yaw.set - state.yaw.min)/(state.yaw.max - state.yaw.min);
+            } else{
+                return 0;
+            }
         },
         getYawMin(state){
             return state.yaw.min;
@@ -256,10 +319,12 @@ const commandStore = {
             return 100*(state.yaw.reported - state.yaw.min)/(state.yaw.max - state.yaw.min);
         },
         getYawInDeg(state){
-            return (state.yaw.set)*90/140;
+            //return (state.yaw.set)*90/140;
+            return (state.yaw.set - state.yaw.min)*state.yaw.rangeDeg/(state.yaw.max - state.yaw.min) + state.yaw.startDeg;
         },
         getReportedYawInDeg(state){
-            return (state.yaw.reported)*90/140;
+            //return (state.yaw.reported)*90/140;
+            return (state.yaw.reported - state.yaw.min)*state.yaw.rangeDeg/(state.yaw.max - state.yaw.min) + state.yaw.startDeg;
         },
         isYawUpdating(state){
             return state.yaw.updating;
