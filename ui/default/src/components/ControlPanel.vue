@@ -274,7 +274,14 @@ export default {
           this.setMinPitch(parseFloat(config.parameters.ui.pitchMin));
           this.setMaxYaw(parseFloat(config.parameters.ui.yawMax));
           this.setMinYaw(parseFloat(config.parameters.ui.yawMin));
+
+          //set the new range and start degree parameters
+          this.setRangePitch(parseFloat(config.parameters.ui.pitchRangeDeg));
+          this.setStartPitch(parseFloat(config.parameters.ui.pitchStartDeg));
+          this.setRangeYaw(parseFloat(config.parameters.ui.yawRangeDeg));
+          this.setStartYaw(parseFloat(config.parameters.ui.yawStartDeg));
           console.log('config parameters set')
+          console.log(`Pitch range = ${parseFloat(config.parameters.ui.pitchRangeDeg)}`)
 				} catch(e){
 					console.log('config missing, parameters remain at default');
 					//this.setServoMaxPosition(0); //the default of 10% set in the vuex store is not changed
@@ -303,9 +310,13 @@ export default {
         'updatePitch',
         'setMaxPitch',
         'setMinPitch',
+        'setRangePitch',
+        'setStartPitch',
         'updateYaw',
         'setMaxYaw',
         'setMinYaw',
+        'setRangeYaw',
+        'setStartYaw',
         'sendCommandUpdateSpeed',
         'sendCommandUpdatePitch',
         'sendCommandUpdateYaw',

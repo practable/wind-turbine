@@ -74,6 +74,12 @@ const commandStore = {
         SET_MIN_PITCH(state, val){
             state.pitch.min = Number(val);
         },
+        SET_RANGE_PITCH(state, val){
+            state.pitch.rangeDeg = val;
+        },
+        SET_START_PITCH(state, val){
+            state.pitch.startDeg = val;
+        },
         UPDATE_YAW(state, val){
             state.yaw.set = Number(val);
         },
@@ -82,6 +88,12 @@ const commandStore = {
         },
         SET_MIN_YAW(state, val){
             state.yaw.min = Number(val);
+        },
+        SET_RANGE_YAW(state, val){
+            state.yaw.rangeDeg = val;
+        },
+        SET_START_YAW(state, val){
+            state.yaw.startDeg = val;
         },
         COMMAND_UPDATE_SPEED(state){
             console.log('sending command to update speed = ' + state.fan.set)
@@ -169,6 +181,12 @@ const commandStore = {
         setMinPitch(context, val){
             context.commit('SET_MIN_PITCH', val)
         },
+        setRangePitch(context, val){
+            context.commit('SET_RANGE_PITCH', val)
+        },
+        setStartPitch(context, val){
+            context.commit('SET_START_PITCH', val)
+        },
         updateYaw(context, val){
             let to_set = val;
             if(val < context.getters.getYawMin){
@@ -183,6 +201,12 @@ const commandStore = {
         },
         setMinYaw(context, val){
             context.commit('SET_MIN_YAW', val)
+        },
+        setRangeYaw(context, val){
+            context.commit('SET_RANGE_YAW', val)
+        },
+        setStartYaw(context, val){
+            context.commit('SET_START_YAW', val)
         },
         sendCommandUpdateSpeed(context){
             context.commit('COMMAND_UPDATE_SPEED');
