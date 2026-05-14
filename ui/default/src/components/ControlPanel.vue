@@ -350,6 +350,12 @@ export default {
       },
       connect(){
           let _this = this;
+          //if there is a pre-existing datasocket, then close it first
+          if(this.getDataSocket){
+            console.log('close existing datasocket before making new one');
+            this.getDataSocket.close();
+          }
+          
           this.dataSocket = new WebSocket(this.getDataURL);
           this.$store.dispatch('setDataSocket', this.dataSocket);
 

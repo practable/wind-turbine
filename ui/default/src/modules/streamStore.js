@@ -10,6 +10,8 @@ const streamStore = {
         streamsObtained: false,
         videoURL: "",
         videoURLObtained: false,
+        videoBURL: "",
+        videoBURLObtained: false,
         dataURL: "",
         dataURLObtained: false,
         logURL: "",
@@ -19,6 +21,7 @@ const streamStore = {
         expiryTime: '',
         camera: '',
         sessionExpired: false,
+        selectedVideoStream: 'B'    //A is the standard stream, B is video-b, C is video-c
         // Pico
         // picoDataURL: "",
         // picoDataURLObtained: false,
@@ -51,6 +54,14 @@ const streamStore = {
           DELETE_VIDEO_URL(state){
             state.videoURL = "";
             state.videoURLObtained = false;
+          },
+          SET_VIDEO_B_URL(state, url){
+            state.videoBURL = url;
+            state.videoBURLObtained = true;
+          },
+          DELETE_VIDEO_B_URL(state){
+            state.videoBURL = "";
+            state.videoBURLObtained = false;
           },
           SET_DATA_URL(state, url){
             state.dataURL = url;
@@ -86,6 +97,9 @@ const streamStore = {
           SET_SESSION_EXPIRED(state, set){
             state.sessionExpired = set;
           },
+          SET_SELECTED_VIDEO_STREAM(state, selected){
+            state.selectedVideoStream = selected;
+          }
           // Pico
           // SET_PICO_DATA_URL(state, url){
           //     state.picoDataURL = url;
@@ -120,6 +134,12 @@ const streamStore = {
            deleteVideoURL(context){
                context.commit("DELETE_VIDEO_URL");
            },
+           setVideoBURL(context,url){
+               context.commit("SET_VIDEO_B_URL", url);
+           },
+           deleteVideoBURL(context){
+               context.commit("DELETE_VIDEO_B_URL");
+           },
            setDataURL(context, url){
                context.commit("SET_DATA_URL", url);
            },
@@ -150,6 +170,9 @@ const streamStore = {
             setSessionExpired(context, set){
               context.commit('SET_SESSION_EXPIRED', set);
             },
+            setSelectedVideoStream(context, selected){
+              context.commit('SET_SELECTED_VIDEO_STREAM', selected);
+            }
             // Pico
             // setPicoDataURL(context, url){
             //     context.commit("SET_PICO_DATA_URL", url);
@@ -190,6 +213,12 @@ const streamStore = {
         getVideoURLObtained(state){
             return state.videoURLObtained;
         },
+        getVideoBURL(state){
+            return state.videoBURL;
+        },
+        getVideoBURLObtained(state){
+            return state.videoBURLObtained;
+        },
         getDataURL(state){
             return state.dataURL;
         },
@@ -229,6 +258,9 @@ const streamStore = {
         getSessionExpired(state){
           return state.sessionExpired;
         },
+        getSelectedVideoStream(state){
+          return state.selectedVideoStream;
+        }
         // Pico
         // getPicoDataURL(state){
         //     return state.picoDataURL;

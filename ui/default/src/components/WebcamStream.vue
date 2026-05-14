@@ -1,53 +1,50 @@
 <template>
-<div class='container-fluid m-2 practable-component'>
-<div class='row' id="video">
-	<div class='col-12'>
-		<!-- <canvas id="video-canvas"></canvas> -->
-		<video-element :url="url" />
-	</div>
-</div>
-</div>
+
 </template>
 
 <script>
-//import * as pendulum from "../pendulum";
-//import { eventBus } from "../main";
-//import { JSMpeg } from "../../public/js/jsmpeg.min.js";
-//import JSMpeg from "jsmpeg";
-//import JSMpeg from '@cycjimmy/jsmpeg-player';
-//playerUrl = scheme + host + ':' + port + '/' + stream;
-//let playerUrl = 'ws://video.practable.io:8080/out/dpr/video0';
 import axios from "axios";
-import VideoElement from "./VideoElement.vue";
+import JSMpeg from "@cycjimmy/jsmpeg-player";
+import { mapGetters } from "vuex";
 
 export default {
 	name: "WebcamStream",
 	components:{
-		VideoElement,
+		
 	},
     data(){
         return{
-			// player: null,
 			stream: Object,
+			player: null,
+			playerB: null
         }
     },
     computed:{
-		urlOK() {
-			return this.$store.getters.getVideoURLObtained;
-		},
+		...mapGetters([
+			'isMobile',
+			'getDataSocket'
+		]),
 		streamOK(){			
 			return this.$store.getters.getStream("video");
 		},
+		streamBOK(){			
+			return this.$store.getters.getStream("video-b");
+		},
 		url(){
 			return this.$store.getters.getVideoURL;
-			
 		},
+		urlB(){
+			return this.$store.getters.getVideoBURL;
+		},
+	},
+	created(){
 		
 	},
 	mounted(){
 		var _this = this;
 		var reconnect = function () {
 			_this.accessVideo();
+			_this.accessVideoB();
 		};
 		//make second and subsequent connections
 		document.addEventListener("streams:dropped", reconnect);
@@ -65,6 +62,27 @@ export default {
 					store.dispatch("setVideoURL", response.data.uri);
 				})
 				.catch((err) => console.log(err));
+		},
+		accessVideoB(){
+			this.stream = this.$store.getters.getStream("video-b");
+				var accessURL = this.stream.url;
+				var token = this.stream.token;
+				var store = this.$store;
+				store.dispatch("deleteVideoBURL");		////THIS HAS BEEN ADDED
+				axios
+				.post(accessURL, {}, { headers: { Authorization: token } })
+				.then((response) => {
+					store.dispatch("setVideoBURL", response.data.uri);
+				})
+				.catch((err) => console.log(err));
+		},
+		createPlayer(url){
+			let canvas = document.getElementById('video-element-A');
+    		this.player = new JSMpeg.Player(url, {canvas: canvas, preserveDrawingBuffer: true});
+		},
+		createPlayerB(url){
+			let canvas = document.getElementById('video-element-B');
+    		this.playerB = new JSMpeg.Player(url, {canvas: canvas, preserveDrawingBuffer: true});
 		}
 	},
 	watch:{
@@ -74,13 +92,36 @@ export default {
 			} else{
 				console.log("no stream");
 			}
-    },
-		// urlOK(is) {
-		// 	if (is) {
-		// 		console.log("get videoURL", this.urlOK, this.url);
-		// 	}
-		// },
-
+    	},
+		streamBOK: function(is) {
+			if (is) {
+				this.accessVideoB();
+			} else{
+				console.log("no stream B");
+			}
+		},
+		url(url){
+			//create player once when the url is obtained
+			this.createPlayer(url);
+		},
+		urlB(url){
+			//create player once when the url is obtained
+			this.createPlayerB(url);
+		},
+		isMobile(){
+			//when the screen size changes between mobile and not, the video elements are destroyed and recreated resulting in
+			//the JSMPEG player not showing. By destroying the player it will trigger a reconnect event that will reconnect video and data streams.
+			//any existing datasocket will be closed during the connect() function in ControlPanel
+			console.log('delete video streams and wait for reconnect event')
+			if(this.player){
+				this.player.destroy();
+			}
+			if(this.playerB){
+				this.playerB.destroy();
+			}
+			
+			
+		}
 	}
 }
 
@@ -88,8 +129,8 @@ export default {
 </script>
 
 <style scoped>
-#video-canvas{
+/* #video-canvas{
 	width:80%;
 	height: 100%;
-}
+} */
 </style>

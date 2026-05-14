@@ -8,32 +8,37 @@
 <div v-else>
   <div class='row'>
       <div class='col-12'>
-        <canvas id="video-canvas"></canvas>
+        <canvas class="video-canvas" :id="id"></canvas>
       </div>
     </div>
     
-   <div class="d-flex flex-row"> 
-    <toolbar parentCanvasID="video-canvas" parentComponentName="webcam" parentDivID='video-element' :showDownload='true' :showPopupHelp='false' :showOptions="false"></toolbar>
-  </div> 
+    <div class="d-flex flex-row toolbar-bottom"> 
+          <toolbar :parentCanvasID="id" parentComponentName="webcam" :parentDivID='id' :showDownload='true' :showPopupHelp='false' :showOptions="false"></toolbar>
+          
+          <button type='button' class='button-toolbar button-secondary ms-auto me-2' id='toggle-video-stream-previous-button' aria-label='toggle video previous stream' @click="setSelectedVideoStream('A')">
+              A
+          </button>
+
+          <button type='button' class='button-toolbar button-secondary me-2' id='toggle-video-stream-next-button' aria-label='toggle video next stream' @click="setSelectedVideoStream('B')">
+              B
+          </button>
+    </div> 
       
-    
 </div>    
     
-    
-    <!-- <div id='videoWrapper'></div> -->
 </template>
 
 <script>
-import JSMpeg from "@cycjimmy/jsmpeg-player";
+import { mapActions } from "vuex";
 import { mapGetters } from 'vuex';
 import Toolbar from './elements/Toolbar.vue';
 
 export default {
   name: "VideoElement",
-  props: ["url"],
+  props: ["url", "id"],
   data(){
         return{
-          player: null,
+          
         }
     },
     components:{
@@ -41,47 +46,28 @@ export default {
     },
     computed:{
       ...mapGetters([
-        'getSessionExpired'
+        'getSessionExpired',
+        'isMobile'
       ]),
     },
-    watch:{
-        url(){
-            let canvas = document.getElementById("video-canvas");
-            this.player = new JSMpeg.Player(this.url, {canvas: canvas, preserveDrawingBuffer: true});
-            // let url = this.$store.getters.getVideoURL;
-            // this.player = new JSMpeg.VideoElement("#videoWrapper", url, {
-            //     autoplay: true,
-            //     chunkSize: 10 * 1024 * 1024,
-            // });
-        }
-    },
-    created(){
-  
-    },
   mounted() {
-    //only for debugging
-    //let canvas = document.getElementById("video-canvas");
-		//let playerUrl = 'wss://video.practable.io:443/out/dpr/video0';		//for robot arm
-		//let playerUrl = 'wss://video.practable.io:443/out/dpr/video1';		//for variable governor
-		//let playerUrl = 'wss://video.practable.io:443/out/dpr/video2';		//for spinner
-		
-    // new JSMpeg.Player(playerUrl, {canvas: canvas});
-    
-      //let canvas = document.getElementById("video-canvas");
-      
-      //this.player = new JSMpeg.Player(this.url, {canvas: canvas});
-    // this.player = new JSMpeg.VideoElement("#videoWrapper", this.url, {
-    //   autoplay: true,
-    //   chunkSize: 10 * 1024 * 1024,
-    // });
+   
   },
+  watch:{
+     
+    },
+  methods:{
+    ...mapActions([
+      'setSelectedVideoStream'
+    ]),
+  }
 };
 
 
 </script>
 
 <style>
-    #video-canvas {
+    .video-canvas {
       width: 100%;
       /* height: 100%; */
     }
