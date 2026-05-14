@@ -118,11 +118,13 @@ export default {
 			//when the screen size changes between mobile and not, the video elements are destroyed and recreated resulting in
 			//the JSMPEG player not showing. By destroying the player it will trigger a reconnect event that will reconnect video and data streams.
 			//any existing datasocket will be closed during the connect() function in ControlPanel
-			console.log('delete video streams and wait for reconnect event')
-			if(this.player){
+			if(this.player && !this.player.beingDestroyed){
+				//if a player is in the process of being destroyed then do not attempt to destroy it again if isMobile updates again in the mean time
+				this.player.beingDestroyed = true;
 				this.player.destroy();
 			}
-			if(this.playerB){
+			if(this.playerB && !this.playerB.beingDestroyed){
+				this.playerB.beingDestroyed = true;
 				this.playerB.destroy();
 			}
 			
