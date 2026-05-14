@@ -21,7 +21,7 @@ const streamStore = {
         expiryTime: '',
         camera: '',
         sessionExpired: false,
-        selectedVideoStream: 'B'    //A is the standard stream, B is video-b, C is video-c
+        selectedVideoStream: 'A'    //A is the standard stream, B is video-b, C is video-c
         // Pico
         // picoDataURL: "",
         // picoDataURLObtained: false,

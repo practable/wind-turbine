@@ -65,6 +65,8 @@ export default {
 		},
 		accessVideoB(){
 			this.stream = this.$store.getters.getStream("video-b");
+			//video-b may not exist if this is a setup with only one video feed
+			if(this.stream.url){
 				var accessURL = this.stream.url;
 				var token = this.stream.token;
 				var store = this.$store;
@@ -75,6 +77,10 @@ export default {
 					store.dispatch("setVideoBURL", response.data.uri);
 				})
 				.catch((err) => console.log(err));
+			} else{
+				console.log('no video-b stream available')
+			}
+				
 		},
 		createPlayer(url){
 			let canvas = document.getElementById('video-element-A');

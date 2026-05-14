@@ -15,11 +15,11 @@
     <div class="d-flex flex-row toolbar-bottom"> 
           <toolbar :parentCanvasID="id" parentComponentName="webcam" :parentDivID='id' :showDownload='true' :showPopupHelp='false' :showOptions="false"></toolbar>
           
-          <button type='button' class='button-toolbar button-secondary ms-auto me-2' id='toggle-video-stream-previous-button' aria-label='toggle video previous stream' @click="setSelectedVideoStream('A')">
+          <button v-if="getVideoBURLObtained" type='button' class='button-toolbar button-secondary ms-auto me-2' id='toggle-video-stream-previous-button' aria-label='toggle video previous stream' @click="setSelectedVideoStream('A')">
               A
           </button>
 
-          <button type='button' class='button-toolbar button-secondary me-2' id='toggle-video-stream-next-button' aria-label='toggle video next stream' @click="setSelectedVideoStream('B')">
+          <button v-if="getVideoBURLObtained" type='button' class='button-toolbar button-secondary me-2' id='toggle-video-stream-next-button' aria-label='toggle video next stream' @click="setSelectedVideoStream('B')">
               B
           </button>
     </div> 
@@ -47,7 +47,7 @@ export default {
     computed:{
       ...mapGetters([
         'getSessionExpired',
-        'isMobile'
+        'getVideoBURLObtained'
       ]),
     },
   mounted() {
