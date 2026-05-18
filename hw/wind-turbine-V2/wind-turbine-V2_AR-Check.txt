@@ -1,0 +1,17 @@
+AR checking written on:
+'C:\Users\iwheard\Documents\0000-kicad\projects\wind-turbine\hw\wind-turbine-V2\wind-turbine-V2_AR-Check.txt'
+'action_menu_annular_check.py'
+version = 1.7.2
+Testing PCB for Annular Rings
+TH Pads >= 0.125 Vias >= 0.125
+PHD margin on PTH = 0
+
+AR Via violation of 0.1 at XY 147.574,114.3
+AR Via violation of 0.1 at XY 147.574,117.064
+AR Via violation of 0.1 at XY 123.275,70.993
+AR Via violation of 0.1 at XY 95.0,75.692
+AR Via violation of 0.1 at XY 91.186,56.896
+AR Via violation of 0.1 at XY 154.305,49.276
+VIAS that Pass = 329; Fails = 6
+TH PADS that Pass = 194; Fails = 0
+NPTH PADS that Pass = 0; Fails = 0
