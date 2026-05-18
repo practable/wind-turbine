@@ -8801,7 +8801,7 @@
 			)
 		)
 		(property "Value" "220uF - 16v"
-			(at 0 4.35 0)
+			(at 0.094 0.254 0)
 			(layer "F.Fab")
 			(uuid "0fb608db-f4f9-47a1-af41-cbdbd8f268d7")
 			(effects
@@ -19985,7 +19985,7 @@
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor handsolder")
 		(property "Reference" "R10"
-			(at 0 -1.43 0)
+			(at -0.041 -1.168 0)
 			(layer "F.SilkS")
 			(uuid "9642e22b-3ffb-40c3-a28d-a3954d14d170")
 			(effects
@@ -19996,7 +19996,7 @@
 			)
 		)
 		(property "Value" "4k7"
-			(at 0 1.43 0)
+			(at 0.086 -0.025 0)
 			(layer "F.Fab")
 			(uuid "bea86efa-833b-4927-a4c8-fdd1c8eaffc7")
 			(effects
@@ -20157,7 +20157,7 @@
 		(descr "2.4 GHz Wi-Fi and Bluetooth module https://docs.espressif.com/projects/esp-dev-kits/en/latest/esp32c3/esp32-c3-devkitm-1/index.html")
 		(tags "esp32 esp32-c3 riscv risc-v wifi bluetooth ble")
 		(property "Reference" "U11"
-			(at 11.43 38.1 270)
+			(at 4.956771 37.334229 270)
 			(unlocked yes)
 			(layer "F.SilkS")
 			(uuid "960dd33a-270a-4ae8-8429-d60d1e713b08")
@@ -23603,7 +23603,7 @@
 			)
 		)
 		(property "Value" "220uF - 16v"
-			(at 0 4.35 0)
+			(at -0.16 0 0)
 			(layer "F.Fab")
 			(uuid "c67633ba-584f-4802-b561-4588d87beaa7")
 			(effects
@@ -24934,7 +24934,7 @@
 			)
 		)
 		(property "Value" "3v3_{every}"
-			(at 2.144 0.254 180)
+			(at 2.144 0.635 180)
 			(layer "F.SilkS")
 			(uuid "bbff432f-83d7-40e0-b613-7c786988c2d9")
 			(effects
@@ -27485,7 +27485,7 @@
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor handsolder")
 		(property "Reference" "R5"
-			(at 0 -1.43 0)
+			(at 0 -1.121 0)
 			(layer "F.SilkS")
 			(uuid "aaccde78-ece7-453a-95a9-e30ba83deb8a")
 			(effects
@@ -27496,7 +27496,7 @@
 			)
 		)
 		(property "Value" "1k"
-			(at 0 1.43 0)
+			(at 0 0 0)
 			(layer "F.Fab")
 			(uuid "d4bca837-dfb2-426c-bf11-93ab66aa5020")
 			(effects
@@ -31238,7 +31238,7 @@
 			)
 		)
 		(property "Value" "220uF - 16v"
-			(at 0 4.35 0)
+			(at 0.602 0.762 0)
 			(layer "F.Fab")
 			(uuid "f3ea4c32-0bf4-4790-8fa8-09ee3328c09d")
 			(effects
@@ -44746,7 +44746,7 @@
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor handsolder")
 		(property "Reference" "R7"
-			(at 0 -1.43 90)
+			(at -2.205 0.003 180)
 			(layer "F.SilkS")
 			(uuid "49d986ca-9f9d-4bc7-8cb6-baa9ef732aa8")
 			(effects
@@ -44757,7 +44757,7 @@
 			)
 		)
 		(property "Value" "1k"
-			(at 0 1.43 90)
+			(at 0 0 90)
 			(layer "F.Fab")
 			(uuid "24344a7a-1917-4caa-bf14-083eb05f8089")
 			(effects
@@ -45194,7 +45194,7 @@
 		(descr "Capacitor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 76, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "capacitor handsolder")
 		(property "Reference" "C1"
-			(at -0.1475 -1.27 0)
+			(at 0.0773 -1.219 0)
 			(layer "F.SilkS")
 			(uuid "a0e007d4-00ff-4726-8b50-6dc3b7b0c810")
 			(effects
@@ -45205,8 +45205,8 @@
 				)
 			)
 		)
-		(property "Value" "100n"
-			(at 0.0265 0 0)
+		(property "Value" "100nF"
+			(at 0.0773 0.051 0)
 			(layer "F.Fab")
 			(uuid "8794fb0c-a893-413c-8e44-9f5be4bea798")
 			(effects
@@ -47053,7 +47053,7 @@
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor handsolder")
 		(property "Reference" "R9"
-			(at 0 -1.43 0)
+			(at 0.086 -1.128 0)
 			(layer "F.SilkS")
 			(uuid "43e7787d-058f-42bd-b3ec-846bd99cf585")
 			(effects
@@ -47064,7 +47064,7 @@
 			)
 		)
 		(property "Value" "10k"
-			(at 0 1.43 0)
+			(at 0.086 0.015 0)
 			(layer "F.Fab")
 			(uuid "b8efc25f-2a1b-4a79-83d3-0b7155636651")
 			(effects
@@ -47325,7 +47325,7 @@
 		(descr "Resistor SMD 0603 (1608 Metric), square (rectangular) end terminal, IPC-7351 nominal with elongated pad for handsoldering. (Body size source: IPC-SM-782 page 72, https://www.pcb-3d.com/wordpress/wp-content/uploads/ipc-sm-782a_amendment_1_and_2.pdf)")
 		(tags "resistor handsolder")
 		(property "Reference" "R6"
-			(at 0 -1.43 0)
+			(at 0 -1.081 0)
 			(layer "F.SilkS")
 			(uuid "7fd5c638-e041-4ae4-afc1-078c91c69414")
 			(effects
@@ -47336,7 +47336,7 @@
 			)
 		)
 		(property "Value" "680r"
-			(at 0 1.43 0)
+			(at 0 0 0)
 			(layer "F.Fab")
 			(uuid "5d2de855-5313-409c-8126-af40f3b908c9")
 			(effects
@@ -83286,12 +83286,16 @@
 		(filled_polygon
 			(layer "In1.Cu")
 			(pts
-				(xy 93.565539 120.13522) (xy 93.571302 120.141756) (xy 93.628826 120.303833) (xy 93.6295 120.307746)
-				(xy 93.6295 121.018064) (xy 93.653384 121.107204) (xy 93.653386 121.107208) (xy 93.699527 121.187126)
-				(xy 93.699531 121.187131) (xy 94.066883 121.554483) (xy 94.07031 121.562756) (xy 94.066883 121.571029)
-				(xy 93.798308 121.839603) (xy 93.790035 121.84303) (xy 93.785355 121.842053) (xy 92.293278 121.190892)
-				(xy 92.287066 121.184442) (xy 92.287235 121.175489) (xy 92.287487 121.174949) (xy 92.658413 120.434668)
-				(xy 92.665179 120.428809) (xy 93.55661 120.134559)
+				(xy 93.560782 120.134867) (xy 93.568691 120.138795) (xy 93.569806 120.140059) (xy 93.572058 120.143886)
+				(xy 93.628491 120.30289) (xy 93.628994 120.304813) (xy 93.62933 120.306762) (xy 93.6295 120.308745)
+				(xy 93.6295 121.018066) (xy 93.653383 121.107202) (xy 93.653384 121.107204) (xy 93.653396 121.107226)
+				(xy 93.699526 121.187125) (xy 93.699534 121.187134) (xy 94.065237 121.552837) (xy 94.067773 121.556631)
+				(xy 94.068455 121.558277) (xy 94.068456 121.567232) (xy 94.068454 121.567237) (xy 94.067772 121.568882)
+				(xy 94.065237 121.572674) (xy 93.799953 121.837957) (xy 93.796157 121.840494) (xy 93.793381 121.841644)
+				(xy 93.793378 121.841645) (xy 93.784423 121.841644) (xy 93.784221 121.841558) (xy 92.29541 121.191822)
+				(xy 92.291664 121.189216) (xy 92.290429 121.187934) (xy 92.287157 121.179599) (xy 92.287157 121.179598)
+				(xy 92.287185 121.178097) (xy 92.288422 121.173082) (xy 92.657372 120.436744) (xy 92.660169 120.433147)
+				(xy 92.663412 120.430338) (xy 92.667399 120.428076) (xy 93.554402 120.135287) (xy 93.558926 120.13473)
 			)
 		)
 	)
