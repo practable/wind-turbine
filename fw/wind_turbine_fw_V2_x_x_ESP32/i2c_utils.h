@@ -4,6 +4,7 @@
 
 // New code using external i2c controller
 
+/*
 void i2c_setup() {
   Wire.begin();
 }
@@ -46,7 +47,7 @@ sensorData_t get_i2c_data() {
     return sensorData;  // return the global with data unchanged
   }
 
-
+*/
 
 
 /*  --Old Things related to Mux--
@@ -122,16 +123,16 @@ void setupMux() {
 
 
 // only used during testing!
-/*
+
 void i2c_scanner() {
-  Serial.println("beggining wire");
-  digitalWrite(I2C_RESET_PIN, LOW);
-  delay(300);
-  digitalWrite(I2C_RESET_PIN, HIGH);
-  delay(300);
-  Wire.begin();
-  Wire.setClock(100000);  // 100kHz
-  Serial.println("wire begun");
+ // Serial.println("beggining wire");
+ // digitalWrite(I2C_RESET_PIN, LOW);
+//  delay(300);
+ // digitalWrite(I2C_RESET_PIN, HIGH);
+ // delay(300);
+ // Wire.begin();
+//  Wire.setClock(100000);  // 100kHz
+ // Serial.println("wire begun");
 
   byte nDevices = 0;
   for (byte address = 0; address < 127; address++) {
@@ -158,7 +159,7 @@ void i2c_scanner() {
       }
       Serial.println(address, HEX);
     } else {
-      Serial.print(F("No Device Found at address 0x"));
+     // Serial.print(F("No Device Found at address 0x"));
       if (address < 0x10) {
         Serial.print("0");
       }
@@ -175,4 +176,3 @@ void i2c_scanner() {
 
   delay(100);
 }
-*/

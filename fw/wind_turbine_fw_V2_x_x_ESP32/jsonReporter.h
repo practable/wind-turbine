@@ -185,5 +185,6 @@ void update_json(int16_t num_samples, stateDef_t currentState) {
     serializeJson(jsonTX, Serial);
 #endif
     Serial.print(F("\n"));
+    delay(2);
   }
 }

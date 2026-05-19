@@ -12,13 +12,14 @@
 #include <ledObject.h>
 #include <autoDelay.h>
 //#include <SPI.h>
-#include <Wire.h>
+
 //#include <SparkFun_I2C_Mux_Arduino_Library.h>
-//#include <Adafruit_BME280.h>
+#include <Adafruit_BME280.h>
 //#include <ms4525do.h>  // airspeed sensor
 //#include <Servo.h>
 #include <ESP32Servo.h>
 #include <ADS1115_WE.h>  // i2c ADC
+#include <Wire.h>
 
 //#include <util/atomic.h>
 
@@ -60,31 +61,36 @@
 #define GPIO39 39  // []         Input only (VN)
 #define GPIO34 34  // [x]         Input only
 #define GPIO35 35  // [x]         Input only
-#define GPIO32 32  // [x]         ADC, RTC
-#define GPIO33 33  // [x]         ADC, RTC
-#define GPIO25 25  // []-         DAC1, ADC
-#define GPIO26 26  // []-         DAC2, ADC
-#define GPIO27 27  // [x]         ADC
+#define GPIO32 32  // [x]         ADC, RTC       PWM GOOD
+#define GPIO33 33  // [x]         ADC, RTC       PWM GOOD
+#define GPIO25 25  // []-         DAC1, ADC     GOOD FOR PWM
+#define GPIO26 26  // []-         DAC2, ADC     GOOD FOR PWM
+#define GPIO27 27  // [x]         ADC            GOOD FOR PWM
 #define GPIO14 14  // [x]         ADC, HSPI CLK
-#define GPIO12 12  // [x]         ADC, HSPI MISO (boot strapping pin)
+#define GPIO12 12  // [x]         ADC, HSPI MISO (boot strapping pin)   AVOID -> flash voltage selection
 #define GPIO13 13  // [x]         ADC, HSPI MOSI
-#define GPIO15 15  // [x]         ADC, HSPI CS (boot strapping pin)
-#define GPIO2 2    // [x]         ADC, boot strapping pin, onboard LED
-#define GPIO4 4    // [x]         ADC
+#define GPIO15 15  // [x]         ADC, HSPI CS (boot strapping pin)      AVOID -> bootstrapping
+#define GPIO2 2    // [x]         ADC, boot strapping pin, onboard LED   AVOID -> bootstrapping
+#define GPIO4 4    // [x]         ADC                                    AVOID ??
 #define GPIO16 16  // []         UART2 RX
-#define GPIO17 17  // []         UART2 TX
-#define GPIO5 5    // [x]         VSPI CS
-#define GPIO18 18  // []         VSPI CLK
-#define GPIO19 19  // [x]         VSPI MISO
+#define GPIO17 17  // [x]         UART2 TX
+#define GPIO5 5    // [x]         VSPI CS                                AVOID 6-11 -> internal flash  AVOID USING PWM/SERVO
+#define GPIO18 18  // []         VSPI CLK                                   AVOID USING PWM/SERVO
+#define GPIO19 19  // [x]         VSPI MISO                                      AVOID USING PWM/SERVO
 #define GPIO21 21  // [x]         I2C SDA
 #define GPIO22 22  // [x]         I2C SCL
-#define GPIO23 23  // [x]         VSPI MOSI
+#define GPIO23 23  // [x]         VSPI MOSI                                   AVOID USING PWM/SERVO
 
 #define GPIO1 1  // UART0 TX (programming / serial)
 #define GPIO3 3  // UART0 RX (programming / serial)
 
 #define GPIO0 0  // Boot button, strapping pin
 
+#define SDA 21// 27
+#define SCL 22  //26
+
+#define SDA_DEPREC 27// 21  // pin conflicts with GPIO 19, so not used for i2c, but set as INPUT for high impedence so MAIN and SPARE i2c can be shorted together to allow use of i2c header terminal blocks
+#define SCL_DEPREC 26//22
 
 // input pin / interrupt
 const int COMPARATOR_INTERRUPT_PIN = GPIO36;
@@ -94,7 +100,8 @@ const int YAW_PIN = GPIO2;     // strapping pin but this use should be fine
 const int PITCH_PIN = GPIO15;  // strapping pin but should be fine
 const int CAP_ENABLE_PIN = GPIO14;
 const int ESC_ENABLE_PIN = GPIO13;
-const int ESC_SPEED_PPM_PIN = GPIO19;
+const int ESC_SPEED_PPM_PIN = GPIO25;  // GPIO25;// GPIO19; // WORKS GPIO25;  //GPIO19;
+const int INPUT_ONLY_MASK_PIN = GPIO19;
 //const int I2C_RESET_PIN = GPIO23; depreciated
 //const int I2C_MUX_PWR_PIN = GPIO32;
 
@@ -104,9 +111,9 @@ const int OUTPUT_PINS[] = { LOAD_ENABLE_PIN, CAP_ENABLE_PIN, ESC_ENABLE_PIN, YAW
 // LED / Indicators
 //#define LED_BUILTIN 13
 const int BLUE_LED_PIN = GPIO33;    // Used as visible UI element, flashes when CMD received
-const int GREEN_LED_PIN = GPIO27;   // Power generation level indicator
+const int GREEN_LED_PIN = GPIO17;   // Power generation level indicator
 const int YELLOW_LED_PIN = GPIO12;  // Power generation level indicator
-const int RED_LED_PIN = GPIO5;      // Power generation level indicator
+const int RED_LED_PIN = GPIO5;      // CHANGED DUE TO i2C ERROR GPIO5;   GPIO16;   // Power generation level indicator
 // LED pins will all be treated as ledObject::LEDS
 
 // analog input pins
@@ -115,6 +122,10 @@ const int dP_VOLTAGE_SENSE_PIN = GPIO35;
 // set these to high impedience but actual measurements are taken by external ADC
 const int GENERATOR_VOLTAGE_SENSE_ADC = ADS1115_COMP_0_GND;
 const int dP_VOLTAGE_SENSE_ADC = ADS1115_COMP_1_GND;
+
+
+
+
 // Unused hardware pins
 //const int GPIO_1 = 3;
 //const int GPIO_2 = 13;
@@ -177,10 +188,10 @@ autoDelay logDelay;
 //uint8_t BME_port = 0;
 //uint8_t pitot_port = 1;
 // Environment Sensing
-//Adafruit_BME280 bme;  // use I2C interface
-//Adafruit_Sensor *bme_temp = bme.getTemperatureSensor();
-//Adafruit_Sensor *bme_pressure = bme.getPressureSensor();
-//Adafruit_Sensor *bme_humidity = bme.getHumiditySensor();
+Adafruit_BME280 bme;  // use I2C interface
+Adafruit_Sensor *bme_temp = bme.getTemperatureSensor();
+Adafruit_Sensor *bme_pressure = bme.getPressureSensor();
+Adafruit_Sensor *bme_humidity = bme.getHumiditySensor();
 
 #define I2C_ADDRESS 0x48
 

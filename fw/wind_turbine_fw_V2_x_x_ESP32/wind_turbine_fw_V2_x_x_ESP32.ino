@@ -24,51 +24,42 @@ Global variables use 24040 bytes (7%) of dynamic memory, leaving 303640 bytes fo
 
 void setup() {
   Serial.begin(115200);
+  delay(4000);
   // Setup IO PIns
-  setup_pins();
-
+  // setup_pins();
   delay(2000);
   print_info();  // print the program info -> enables identification of current loaded firmware
 
-
-
-
-
-  //  power_mux();
-  // recover_i2c_bus();
-  delay(1000);
-  // power_cycle_mux();
-  // reset_mux();  // (latest update havnt even wired in this pin as able to do hard reset) THIS NEEDS TO GO RIGHT HERE DO NOT MOVE IT!
-
-
-
-  // Disable output devices
-  // Configure circuit
+  // Disable ESC
   disable_esc();
-
-
-
+  // Set up Circuit
   enable_smoothing();
   enable_load();
 
 
-  delay(5000);
-  i2c_setup();
-  delay(1000);
+
+  //  i2c_setup();
+  //  Serial.print("SDA: ");
+  // Serial.print(SDA);
+  // Serial.print(" SCL: ");
+  // Serial.print(SCL);
+  delay(200);
+  Wire.begin();  //SDA, SCL
+                 // i2c_scanner();
   begin_adc();
-  delay(5000);
 
 
   // Attach servos & ESC
   yawServo.attach(YAW_PIN, MIN_SERVO_PULSE_WIDTH, MAX_SERVO_PULSE_WIDTH);
   pitchServo.attach(PITCH_PIN, MIN_SERVO_PULSE_WIDTH, MAX_SERVO_PULSE_WIDTH);
-  setup_ESC();
+  //  setup_ESC();
 
   // Write position / Throttle to zero
   esc.write(0);
   yawServo.write(yaw_servo_min);
   pitchServo.write(pitch_servo_min);
-  // turn off all LEDS, then turn on Yellow and Red, this will be the indicator that the program has stalled looking for I2C sensors
+
+
   leds_off();
   delay(300);
   LEDS[LED_RED].turnOn();
@@ -85,7 +76,6 @@ void setup() {
   // Set up memory and logging
   memory.get_cal();  // no cal or settings for this experiment (yet) but treat get_cal as init function
 
-
   lifeLog.init_log();
 
 
@@ -96,7 +86,6 @@ void setup() {
   delay(1000);  // delay to allow system to settle
   LEDS[LED_BLUE].setDefault(true);
   LEDS[LED_BLUE].callBlink(8, 40, 120);
-  delay(5000);
 }
 
 
@@ -109,6 +98,7 @@ void loop() {
   // Json Messenger & State Machine
   jsonStateData_t nextState_data = jsonRX.jsonReadSerialLoop();
 
+
   if (nextState_data.cmd_received) {  // If command is receive
     LEDS[0].callBlink(4, 20, 60);
     esc_active_time_mS = millis();  // reset watchdog on ESC
@@ -117,6 +107,7 @@ void loop() {
       smState = nextState_data.stateEnum;
     }
   }
+
 
   sm_Run(nextState_data);  // This Runs the state machine in the correct state, and is passed all of the data sent by the last command
 
@@ -129,17 +120,10 @@ void loop() {
 
       timestamp_array[samples_written] = millis();
       if (sensors_present & 0x02) {
-
-        // Serial.println("sampling airspeed");
-        //  i2cMux.setPort(pitot_port);
-        // sample_airspeed_one();
       }
-      //  gen_sense_data = oversample_AI(GENERATOR_VOLTAGE_SENSE_PIN, 3.3, 4); // this done at a different rate below
-      // calculate_frequency();
-
       if (sensors_present & 0x01) {
         // Serial.println("sampling BME");
-        //  i2cMux.setPort(BME_port);
+        sample_bme_sensor();
         // sample_data();  // samples environment sensor
       }
       samples_written++;
@@ -148,10 +132,10 @@ void loop() {
 
   if (v_sampleDelay.millisDelay(1000)) {  // slowing down the sample function to allow other things to run
                                           // gen_sense_data = oversample_AI(GENERATOR_VOLTAGE_SENSE_PIN, 5, 4, 4);  // these should be sampled constantly I think
-    //  dP_sense_data = oversample_AI(dP_VOLTAGE_SENSE_PIN, 5, 4, 4);
-    // New Analog Sampling method using external ADC
-  //  gen_sense_data.voltage = readChannel(ADS1115_COMP_0_GND);
-    //                                                                                           dP_sense_data.voltage = readChannel(ADC_IN[1]);
+                                          //  dP_sense_data = oversample_AI(dP_VOLTAGE_SENSE_PIN, 5, 4, 4);
+                                          // New Analog Sampling method using external ADC
+    gen_sense_data.voltage = readChannel(ADS1115_COMP_0_GND);
+    dP_sense_data.voltage = readChannel(ADC_IN[1]);
 
     calculate_frequency();
     diff_pressure_Pa = calc_diff_pressure_SQRT(dP_sense_data.voltage);
@@ -180,7 +164,7 @@ void loop() {
 
 
   // Time Out Tools and utility loop functions
-  ESC_loop();
+  //TEMP-DISABLE ESC_loop();
 
   if (escStatus == ESC_DISABLED || escStatus == ESC_STOPPED) {
     // do nothing
