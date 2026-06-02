@@ -20,7 +20,7 @@ For AVR (EEPROM) and SAMD21 (Flash)
 // Also include a signature that will help validate the saved data
 // Total structure should not exceed 256 Bytes
 
-struct logData_t {
+struct  __attribute__((packed)) logData_t {
   uint32_t recordID;
   uint32_t motorSeconds;
   uint32_t generatorRotations;

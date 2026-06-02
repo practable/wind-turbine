@@ -6,6 +6,12 @@
 #ifdef __AVR__
 #pragma message "persistantLog Compiled for AVR"
 #include <EEPROM.h>
+
+#elif defined(ESP32)
+#pragma "persistantLog Compiled for ESP32"
+#include <Preferences.h>
+Preferences dataLog;
+#define ESP32_DATA_KEY "log"
 #elif defined(ARDUINO_ARCH_SAMD) || defined(ARDUINO_ARCH_SAM)
 #pragma message "persistantLog Compiled for SAMD"
 #include <FlashStorage.h>  // for SAMD21
@@ -87,6 +93,9 @@ void persistantLog::check_eeprom_length() {
 #elif defined(ARDUINO_ARCH_SAMD) || defined(ARDUINO_ARCH_SAM)
   Serial.print("Flash Size: ");
   Serial.println("256 kB - flashUsed");
+#elif defined(ESP32)
+  Serial.println("Using ESP32 Non-Volatile Storage (NVS)");
+  Serial.println("Load balancing is handled by hardware");
 #endif
 }
 
@@ -116,6 +125,10 @@ logData_t persistantLog::get_log(uint8_t _log_IDX) {
   EEPROM.get(addr, recalled_log);
 #elif defined(ARDUINO_ARCH_SAMD) || defined(ARDUINO_ARCH_SAM)
   recalled_log = logs[_log_IDX]->read();
+#elif defined(ESP32)
+  int16_t intBuffer[60];
+  dataLog.getBytes(ESP32_DATA_KEY, intBuffer, sizeof(logData_t));
+  memcpy(&recalled_log, intBuffer, sizeof(logData_t));
 #endif
   return recalled_log;
 }
@@ -182,6 +195,10 @@ int16_t persistantLog::write_log(logData_t new_data) {
   EEPROM.put(addr, new_data);
 #elif defined(ARDUINO_ARCH_SAMD) || defined(ARDUINO_ARCH_SAM)
   logs[log_IDX]->write(new_data);
+#elif defined(ESP32)
+  uint16_t bytesData[sizeof(logData_t)];
+  memcpy(bytesData, &new_data, sizeof(logData_t)); 
+  dataLog.putBytes(ESP32_DATA_KEY, bytesData, sizeof(logData_t));
 #else
   return -1;  // if no valid method return error
 #endif

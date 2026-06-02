@@ -6,27 +6,24 @@
 */
 
 #pragma once
+#pragma "Use ESP32 Version 2.x.x"
 
 // Imported Libraries
 #include <ArduinoJson.h>  // installed version 6.21.5 [Arduino Library Manager]
 #include <ledObject.h>
 #include <autoDelay.h>
 //#include <SPI.h>
-
+#include <Wire.h>
 //#include <SparkFun_I2C_Mux_Arduino_Library.h>
 #include <Adafruit_BME280.h>
 //#include <ms4525do.h>  // airspeed sensor
 //#include <Servo.h>
-#include <ESP32Servo.h>
+//#include <ESP32Servo.h>
+#include <servoESP32.h>
 #include <ADS1115_WE.h>  // i2c ADC
-#include <Wire.h>
-
-//#include <util/atomic.h>
-
-//#define BOARD_TYPE MEGA
 
 
-//#include <trackRAM.h>
+
 
 
 // Included Libraries
@@ -86,11 +83,11 @@
 
 #define GPIO0 0  // Boot button, strapping pin
 
-#define SDA 21// 27
+#define SDA 21  // 27
 #define SCL 22  //26
 
-#define SDA_DEPREC 27// 21  // pin conflicts with GPIO 19, so not used for i2c, but set as INPUT for high impedence so MAIN and SPARE i2c can be shorted together to allow use of i2c header terminal blocks
-#define SCL_DEPREC 26//22
+#define SDA_DEPREC 27  // 21  // pin conflicts with GPIO 19, so not used for i2c, but set as INPUT for high impedence so MAIN and SPARE i2c can be shorted together to allow use of i2c header terminal blocks
+#define SCL_DEPREC 26  //22
 
 // input pin / interrupt
 const int COMPARATOR_INTERRUPT_PIN = GPIO36;
@@ -105,7 +102,7 @@ const int INPUT_ONLY_MASK_PIN = GPIO19;
 //const int I2C_RESET_PIN = GPIO23; depreciated
 //const int I2C_MUX_PWR_PIN = GPIO32;
 
-const int OUTPUT_PINS[] = { LOAD_ENABLE_PIN, CAP_ENABLE_PIN, ESC_ENABLE_PIN, YAW_PIN, PITCH_PIN, ESC_SPEED_PPM_PIN };  // array to allow looping through o/p pins
+const int OUTPUT_PINS[] = { LOAD_ENABLE_PIN, CAP_ENABLE_PIN, ESC_ENABLE_PIN};   // all these pins are used for servo YAW_PIN, PITCH_PIN, ESC_SPEED_PPM_PIN };  // array to allow looping through o/p pins
 
 
 // LED / Indicators
@@ -265,7 +262,7 @@ float air_speeds_one[NUM_AVERAGES];
 
 
 // ESC consts
-Servo esc;
+servoESP32 esc;
 const int ESC_MAX_PULSE_WIDTH = 2000;
 const int ESC_MIN_PULSE_WIDTH = 1000;
 const int ESC_UPPER_LIMIT = 180;
@@ -307,15 +304,15 @@ uint32_t bump_start_time = 0;
 uint32_t esc_active_time_mS = 0;
 
 // Servos
-Servo yawServo;
-Servo pitchServo;
-const int MAX_SERVO_PULSE_WIDTH = 2300;  //milliseconds
+servoESP32 yawServo;
+servoESP32 pitchServo;
+const int MAX_SERVO_PULSE_WIDTH = 2500;  //milliseconds
 const int MIN_SERVO_PULSE_WIDTH = 700;   //milliseconds
 
 const float yaw_servo_min = 0;
-const float yaw_servo_max = 150;
+const float yaw_servo_max = 180;
 const float pitch_servo_min = 0;
-const float pitch_servo_max = 60;
+const float pitch_servo_max = 180;
 
 float yaw_servo_pos = yaw_servo_min;
 float pitch_servo_pos = pitch_servo_min;

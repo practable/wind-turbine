@@ -18,18 +18,27 @@ Global variables use 24040 bytes (7%) of dynamic memory, leaving 303640 bytes fo
 
 
 #include "globals.h"
+#include <WiFi.h>  // only here to turn off periferals
 
-
+//#include <BluetoothSerial.h>
 
 
 void setup() {
+  WiFi.mode(WIFI_OFF);  // disable wifi & bluetooth periferals
+  btStop();
   Serial.begin(115200);
-  delay(4000);
-  // Setup IO PIns
-  // setup_pins();
-  delay(2000);
-  print_info();  // print the program info -> enables identification of current loaded firmware
+  delay(1000);
+  Wire.begin();  //SDA, SCL
+                 // i2c_scanner();
+  begin_adc();
+  delay(1000);
 
+
+  print_info();  // print the program info -> enables identification of current loaded firmware
+  delay(1000);
+
+  // Setup IO PIns
+  setup_pins();
   // Disable ESC
   disable_esc();
   // Set up Circuit
@@ -44,15 +53,13 @@ void setup() {
   // Serial.print(" SCL: ");
   // Serial.print(SCL);
   delay(200);
-  Wire.begin();  //SDA, SCL
-                 // i2c_scanner();
-  begin_adc();
+
 
 
   // Attach servos & ESC
   yawServo.attach(YAW_PIN, MIN_SERVO_PULSE_WIDTH, MAX_SERVO_PULSE_WIDTH);
   pitchServo.attach(PITCH_PIN, MIN_SERVO_PULSE_WIDTH, MAX_SERVO_PULSE_WIDTH);
-  //  setup_ESC();
+  setup_ESC();
 
   // Write position / Throttle to zero
   esc.write(0);
@@ -164,7 +171,7 @@ void loop() {
 
 
   // Time Out Tools and utility loop functions
-  //TEMP-DISABLE ESC_loop();
+  ESC_loop();
 
   if (escStatus == ESC_DISABLED || escStatus == ESC_STOPPED) {
     // do nothing

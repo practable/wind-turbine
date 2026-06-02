@@ -23,11 +23,11 @@ void sample_bme_sensor() {
   if (i2c_attempts < 10) {
     sensors_event_t temp_event, pressure_event, humidity_event;
     bme_temp->getEvent(&temp_event);
-     bme_pressure->getEvent(&pressure_event);
+    bme_pressure->getEvent(&pressure_event);
     bme_humidity->getEvent(&humidity_event);
-     ambient_temp[samples_written] = temp_event.temperature;     //sensorData.temp_degC;      //sensorData.temp_degC; //temp_event.temperature;
-    ambient_press[samples_written] = pressure_event.pressure;  //sensorData.pressure_hPa;  //sensorData.pressure_hPa;// pressure_event.pressure;
-    ambient_humid[samples_written] = humidity_event.relative_humidity;    //sensorData.humidity_pc;   //sensorData.humidity_pc;//humidit
+    ambient_temp[samples_written] = temp_event.temperature;             //sensorData.temp_degC;      //sensorData.temp_degC; //temp_event.temperature;
+    ambient_press[samples_written] = pressure_event.pressure;           //sensorData.pressure_hPa;  //sensorData.pressure_hPa;// pressure_event.pressure;
+    ambient_humid[samples_written] = humidity_event.relative_humidity;  //sensorData.humidity_pc;   //sensorData.humidity_pc;//humidit
   }
 }
 
@@ -62,14 +62,17 @@ void setup_pins() {
     delay(300);
   }
   // set up all other output pins
-  for (uint16_t i = 0; i < sizeof(OUTPUT_PINS) / sizeof(OUTPUT_PINS[0]); i++) {
-    //  Serial.println(i);
+  for (uint16_t i = 0; i < sizeof(OUTPUT_PINS) / sizeof(OUTPUT_PINS[0]); i++) {  //sizeof(OUTPUT_PINS) / sizeof(OUTPUT_PINS[0])
+    //Serial.print("Testing OP: ");
+   // Serial.print(OUTPUT_PINS[i]);
+  //  Serial.print("  , iteration: ");
+ //   Serial.println(i);
     pinMode(OUTPUT_PINS[i], OUTPUT);
     digitalWrite(OUTPUT_PINS[i], LOW);
   }
   // pinMode(LOAD_ENABLE_PIN, OUTPUT);
   // pinMode(CAP_ENABLE_PIN, OUTPUT);
-  // pinMode(ESC_ENABLE_PIN, OUTPUT);
+  digitalWrite(ESC_ENABLE_PIN, LOW);
   // pinMode(YAW_PIN, OUTPUT);
   // pinMode(PITCH_PIN, OUTPUT);
   //  pinMode(ESC_SPEED_PPM_PIN, OUTPUT);  // this breaks i2c GPIO19
@@ -87,8 +90,8 @@ void setup_pins() {
 
 
   // set up interrupt for frequency measurement
-  pinMode(COMPARATOR_INTERRUPT_PIN, INPUT);                                       // should attach interrupt later
-  attachInterrupt(digitalPinToInterrupt(COMPARATOR_INTERRUPT_PIN), isr, RISING);  // interrupt 0 is pin 2  // falling because waveform is cleaner
+ // pinMode(COMPARATOR_INTERRUPT_PIN, INPUT);                                       // should attach interrupt later
+//  attachInterrupt(digitalPinToInterrupt(COMPARATOR_INTERRUPT_PIN), isr, RISING);  // interrupt 0 is pin 2  // falling because waveform is cleaner
   // Set init states for pins in setup
 }
 

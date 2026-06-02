@@ -103,7 +103,8 @@ void update_json(int16_t num_samples, stateDef_t currentState) {
   // jsonTX[F("payload")][F("state")].set(buffer);
 
   // jsonTX[F("payload")][F("state")][F("val")].set(smState);  only needed for debugging state machine
-
+  char floatBuffer[12];
+  formatFloat(gen_sense_data.voltage, floatBuffer, 8, 3);
 
   // Output Data
   // jsonTX[F("payload")][F("servo")].set(arbitaryData);
@@ -111,10 +112,11 @@ void update_json(int16_t num_samples, stateDef_t currentState) {
   jsonTX[payload_n][F("fan")][F("target")].set(fan_speed_target);
   jsonTX[payload_n][F("fan")][F("state")].set(esc_stateNames[escStatus]);
   jsonTX[payload_n][F("gen")][F("freq")].set(generator_frequency);
-  jsonTX[payload_n][F("gen")][F("volts")].set(gen_sense_data.voltage);
-  //jsonTX[payload_n][F("wind")][F("speed")].set(current_air_speed_one);
-  //jsonTX[payload_n][F("wind")][F("avg")].set(avg_air_speed_one); diff_pressure dP_sense_data
-  jsonTX[payload_n][F("air")][F("voltage")].set(dP_sense_data.voltage);
+  jsonTX[payload_n][F("gen")][F("volts")].set(floatBuffer);  //  //gen_sense_data.voltage);
+                                                             //jsonTX[payload_n][F("wind")][F("speed")].set(current_air_speed_one);
+                                                             //jsonTX[payload_n][F("wind")][F("avg")].set(avg_air_speed_one); diff_pressure dP_sense_data
+  formatFloat(dP_sense_data.voltage, floatBuffer, 8, 3);
+  jsonTX[payload_n][F("air")][F("voltage")].set(floatBuffer);  //dP_sense_data.voltage);
   jsonTX[payload_n][F("air")][F("dP_Pa")].set(diff_pressure_Pa);
   jsonTX[payload_n][F("air")][F("dense")].set(air_density_kg_m3);
   jsonTX[payload_n][F("air")][F("speed")].set(airspeed_m_s);

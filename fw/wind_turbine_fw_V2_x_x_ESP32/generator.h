@@ -68,14 +68,14 @@ void calculate_frequency() {
   float single_duration = float(_duration) / (float(_pulsecount));
   generator_frequency = float(1e6) / float(single_duration);  //float(_duration);
                                                               //generator_frequency *= _pulsecount;
-// Serial.print("freq: ");
-//  Serial.print(generator_frequency);
-//  Serial.print(" duration: ");
-//  Serial.print(_duration);
-//  Serial.print(" single duration: ");
-//  Serial.print(single_duration);
-//  Serial.print(" pulse: ");
-//  Serial.println(_pulsecount);
+  // Serial.print("freq: ");
+  //  Serial.print(generator_frequency);
+  //  Serial.print(" duration: ");
+  //  Serial.print(_duration);
+  //  Serial.print(" single duration: ");
+  //  Serial.print(single_duration);
+  //  Serial.print(" pulse: ");
+  //  Serial.println(_pulsecount);
 }
 
 
@@ -100,20 +100,130 @@ analogData_t oversample_AI(const int adc_pin, const float Vref = 5.0, const int 
 }
 
 
-void isr() {
+
+#ifdef __AVR__ || defined(ARDUINO_ARCH_SAMD) || defined(ARDUINO_ARCH_SAM)
+void isr() {  
   uint32_t currentMicros = micros();
-  if (currentMicros - previous_rising_edge_us <= 250){    // debouncing, if ISR is triggered within 250uS of the last, return (equates to 4000 Hz)
+  noInterrupts();
+#elif defined(ESP32)
+void IRAM_ATTR isr() {
+  uint32_t currentMicros = (uint32_t)esp_timer_get_time();
+#endif
+
+
+  if (currentMicros - previous_rising_edge_us <= 250) {  // debouncing, if ISR is triggered within 250uS of the last, return (equates to 4000 Hz)
     return;
   }
-    noInterrupts();  
+
   duration += currentMicros - previous_rising_edge_us;
   previous_rising_edge_us = currentMicros;
-  pulsecount++;  // for rotation speed
+  pulsecount = +1;  // for rotation speed
   pulse_for_rot_count++;
   if (pulse_for_rot_count >= GEN_PULSES_PER_REVOLUTION) {
     gen_rotations++;
     pulse_for_rot_count = 0;
   }
+#ifdef __AVR__ || defined(ARDUINO_ARCH_SAMD) || defined(ARDUINO_ARCH_SAM)
   interrupts();
-  // have_detected = true;
+#endif
 }
+
+
+/*  NOTE: Better way to count pulses in ESP32, dont have time to implement right now but hope to later!
+
+ESP32 PCNT-based pulse counter (Arduino)
+1. Setup PCNT unit
+#include "driver/pcnt.h"
+
+#define PCNT_UNIT      PCNT_UNIT_0
+#define PCNT_CHANNEL   PCNT_CHANNEL_0
+#define PULSE_INPUT_PIN  4   // change to your sensor pin
+
+volatile int32_t pulsecount = 0;
+2. Configure PCNT
+void setupPCNT() {
+  pcnt_config_t pcnt_config = {
+    .pulse_gpio_num = PULSE_INPUT_PIN,
+    .ctrl_gpio_num = PCNT_PIN_NOT_USED,
+    .channel = PCNT_CHANNEL,
+    .unit = PCNT_UNIT,
+
+    // Count on rising edge
+    .pos_mode = PCNT_COUNT_INC,
+    .neg_mode = PCNT_COUNT_DIS,
+
+    .lctrl_mode = PCNT_MODE_KEEP,
+    .hctrl_mode = PCNT_MODE_KEEP,
+
+    .counter_h_lim = 32767,
+    .counter_l_lim = -32768
+  };
+
+  pcnt_unit_config(&pcnt_config);
+
+  // Filter (debounce noise like your 250 µs ISR filter)
+  pcnt_set_filter_value(PCNT_UNIT, 1000);  // adjust ~noise level
+  pcnt_filter_enable(PCNT_UNIT);
+
+  pcnt_counter_pause(PCNT_UNIT);
+  pcnt_counter_clear(PCNT_UNIT);
+  pcnt_counter_resume(PCNT_UNIT);
+}
+3. Read pulse count (safe + clean)
+void updatePulseCount() {
+  int16_t count = 0;
+  pcnt_get_counter_value(PCNT_UNIT, &count);
+  pulsecount = count;
+}
+4. Reset for RPM calculation
+
+Instead of manually tracking pulses in ISR:
+
+void resetPulseCount() {
+  pcnt_counter_clear(PCNT_UNIT);
+}
+5. Example RPM calculation
+
+Assume:
+
+GEN_PULSES_PER_REVOLUTION pulses per revolution
+sample every 1 second
+unsigned long lastTime = 0;
+
+void loop() {
+  if (millis() - lastTime >= 1000) {
+
+    updatePulseCount();
+
+    float rpm = (pulsecount * 60.0) / GEN_PULSES_PER_REVOLUTION;
+
+    Serial.println(rpm);
+
+    resetPulseCount();
+    lastTime = millis();
+  }
+}
+6. Debounce replacement (important)
+
+Instead of your:
+
+if (currentMicros - previous <= 250) return;
+
+Use PCNT filter:
+
+pcnt_set_filter_value(PCNT_UNIT, 1000);
+
+Filter value is in APB clock cycles (~80 MHz), so:
+
+1000 ≈ ~12.5 µs filtering
+increase if you have noisy turbine signals
+7. Optional: interrupt only on overflow (not every pulse)
+
+You can also attach an interrupt only for overflow:
+
+pcnt_event_enable(PCNT_UNIT, PCNT_EVT_H_LIM);
+pcnt_isr_register(...);
+
+
+
+*/
