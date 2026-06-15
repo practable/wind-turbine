@@ -8,6 +8,8 @@ STEP 1:
 
 */
 
+#include <Arduino.h>
+
 #pragma once
 
 
@@ -91,6 +93,13 @@ const char *const stateNames[] PROGMEM = {
   state_F, state_G, state_H
 };
 
+void get_stateName(stateDef_t state, char *buffer){
+     // Serial.print("{\"sm\":\"");
+      strcpy_P(buffer, (char *)pgm_read_ptr(&(stateNames[state])));  // Necessary casts and dereferencing, just copy.
+     // Serial.print(buffer);
+      //  Serial.print(stateNames[smState]);   // old RAM heavy version
+     // Serial.println(F("\"}"));
+}
 // 3. Define a State Names Array, this will allow us to print the enum above in human readable format
 // if RAM available and PROGMEM running low use this older method
 /*

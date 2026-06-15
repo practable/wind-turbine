@@ -1,0 +1,66 @@
+
+#include "globals.h"
+
+
+QueueHandle_t QueueHandle;
+const int QueueElements = 10;
+const jsonStateData_t emptyData = {stateDef_t::STATE_NULL, dataTypes_t::EMPTY, 0, 0, 0.0, false, "", "", false};
+jsonStateData_t nextState_data = emptyData;
+// Object Declaration (+ associated global vars)
+// Indicator LEDs
+ledObject LEDS[4] = { ledObject(BLUE_LED_PIN), ledObject(GREEN_LED_PIN), ledObject(YELLOW_LED_PIN), ledObject(RED_LED_PIN) };
+
+
+// jsonMessenger Object to handle incoming Serial JSON commands
+jsonMessenger jsonRX;  // create a jsonMessenger object to handle commands received over Serial connection
+
+// stateMachine Object now handles all state machine transitions
+stateMachine sm;
+
+
+
+
+// ESC consts
+servoESP32 esc;
+const int ESC_MAX_PULSE_WIDTH = 2000;
+const int ESC_MIN_PULSE_WIDTH = 1000;
+const int ESC_UPPER_LIMIT = 180;
+const int ESC_LOWER_LIMIT = 0;
+const uint32_t FAN_TIMEOUT_S = 300;   // 5 mins
+const uint32_t ESC_TIMEOUT_S = 7200;  //2 hours
+
+const float fan_speed_max = 90;
+const float fan_speed_min = 0;
+const float fan_speed_bump = 80;
+const uint32_t bump_time_mS = 500;
+
+
+
+
+escStatus_t escStatus = ESC_DISABLED;
+
+float fan_speed_target = 0;
+float fan_speed_current = 0;
+uint32_t bump_start_time = 0;
+uint32_t esc_active_time_mS = 0;
+
+
+
+// Servo Stuff
+servoESP32 yawServo;
+servoESP32 pitchServo;
+const int MAX_SERVO_PULSE_WIDTH = 2500;  //milliseconds
+const int MIN_SERVO_PULSE_WIDTH = 700;   //milliseconds
+
+const float yaw_servo_min = 0;
+const float yaw_servo_max = 180;
+const float pitch_servo_min = 0;
+const float pitch_servo_max = 180;
+
+
+float yaw_servo_pos = yaw_servo_min;
+float pitch_servo_pos = pitch_servo_min;
+
+float yaw_servo_target = yaw_servo_pos;
+float pitch_servo_target = pitch_servo_pos;
+

@@ -6,43 +6,48 @@
 */
 // Please read file README.md in the folder containing this example./*
 
-#include <Arduino.h>
-
-#include "jsonMessenger.h"
-#include "tasks.cpp"
-
-jsonMessenger jsonRX;  // create a jsonMessenger object to handle commands received over Serial connection
-
-
-#define MAX_LINE_LENGTH (64)
+#include "globals.h"
+#include <WiFi.h>  // only here to turn off periferals
 
 // new tasks created for jsonMessenger
-void task_readSerial(void *pvParameters);
-
+//void task_readSerial(void *pvParameters);
+//void task_runStateMachine(void *pvParameters);
 
 // Define two tasks for reading and writing from and to the serial port.
-void TaskWriteToSerial(void *pvParameters);
-void TaskReadFromSerial(void *pvParameters);
+// void TaskWriteToSerial(void *pvParameters);
+// void TaskReadFromSerial(void *pvParameters);
 
-// Define Queue handle
-QueueHandle_t QueueHandle;
-const int QueueElementSize = 10;
+void setup() {
+  Serial.begin(115200);
+  delay(2000);
+  Serial.println("Info");
 
-typedef struct {
-  char line[MAX_LINE_LENGTH];
-  uint8_t line_length;
-} message_t;
+  //print info
+}
 
+
+void loop() {
+  jsonStateData_t nextState_data = jsonRX.jsonReadSerialLoop();
+
+
+  if (nextState_data.cmd_received) {  // If command is received
+    printf("command: %i", nextState_data.signedInt);
+  }
+}
+
+/*
 
 
 // The setup function runs once when you press reset or power on the board.
 void setup() {
   // Initialize serial communication at 115200 bits per second:
   Serial.begin(115200);
+  delay(2000);
+  Serial.println("Testing jsonMessenger within freeRTOS Framework");
 
   // Create the queue which will have <QueueElementSize> number of elements, each of size `message_t` and pass the address to <QueueHandle>.
-//  QueueHandle = xQueueCreate(QueueElementSize, sizeof(message_t));
- QueueHandle = xQueueCreate(QueueElementSize, sizeof(jsonStateData_t));
+  //  QueueHandle = xQueueCreate(QueueElementSize, sizeof(message_t));
+  QueueHandle = xQueueCreate(QueueElementSize, sizeof(jsonStateData_t));
 
   // Check if the queue was successfully created
   if (QueueHandle == NULL) {
@@ -53,35 +58,18 @@ void setup() {
   }
 
   // Set up two tasks to run independently.
+  xTaskCreate(task_runStateMachine, "Task Run State Machine", 2048, NULL, 3, NULL);
+  // xTaskCreate(function, name,  stacksize, paramter, priority, task handle)
+  //The stack size can be checked by calling `uxHighWaterMark = uxTaskGetStackHighWaterMark(NULL);`
+  //// No parameter is used  (void *)&blink_delay  // Task parameter which can modify the task behavior. This must be passed as pointer to void.
+  // Priority, with 3 (configMAX_PRIORITIES - 1) being the highest, and 0 being the lowest.
+  // Task handle is not used here
   xTaskCreate(
-    TaskWriteToSerial, "Task Write To Serial"  // A name just for humans
-    ,
-    2048  // The stack size can be checked by calling `uxHighWaterMark = uxTaskGetStackHighWaterMark(NULL);`
-    ,
-    NULL  // No parameter is used  (void *)&blink_delay  // Task parameter which can modify the task behavior. This must be passed as pointer to void.
-    ,
-    2  // Priority, with 3 (configMAX_PRIORITIES - 1) being the highest, and 0 being the lowest.
-    ,
-    NULL  // Task handle is not used here
-  );
+    task_readSerial, "jsonMessenger ReadSerialLoop", 2048, NULL, 2, NULL);
 
-  xTaskCreate(
-    task_readSerial, "jsonMessenger ReadSerialLoop"
-    ,
-    2048  // Stack size
-    ,
-    NULL  // No parameter is used (void *)&blink_delay  // Task parameter which can modify the task behavior. This must be passed as pointer to void.
-    ,
-    1  // Priority
-    ,
-    NULL  // Task handle is not used here &analog_read_task_handle  // With task handle we will be able to manipulate with this task.
-  );
   delay(2000);
   // Now the task scheduler, which takes over control of scheduling individual tasks, is automatically started.
-  Serial.printf(
-    "\nAnything you write will return as echo.\nMaximum line length is %d characters (+ terminating '0').\nAnything longer will be sent as a separate "
-    "line.\n\n",
-    MAX_LINE_LENGTH - 1);
+  Serial.printf("\nTask Sheduler Started.\n\n");
 }
 
 void loop() {
@@ -89,11 +77,13 @@ void loop() {
 
   delay(1000);  // While not being used yield the CPU to other tasks
 }
-
+*/
 /*--------------------------------------------------*/
 /*---------------------- Tasks ---------------------*/
 /*--------------------------------------------------*/
 
+
+/*
 void TaskWriteToSerial(void *pvParameters) {  // This is a task.
   message_t message;
   for (;;) {  // A Task shall never return or exit.
@@ -144,3 +134,5 @@ void TaskReadFromSerial(void *pvParameters) {  // This is a task.
     }              // Serial buffer check
   }                // Infinite loop
 }
+
+*/
