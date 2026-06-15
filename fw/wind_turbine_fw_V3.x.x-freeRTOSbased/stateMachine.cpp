@@ -104,13 +104,16 @@ void stateMachine::sm_state_set_yaw(jsonStateData_t &stateData) {
 
     if (stateData.floatData >= yaw_servo_min && stateData.floatData <= yaw_servo_max) {
       yaw_servo_target = stateData.floatData;
+      yawServo.set_target(stateData.floatData);
+      xTaskNotifyGive(servoTaskHandle);  // servo task now needs to be notified 
       // lifeCounters.yawsCommanded++;  // shouldnt interact with this directly but otherwise will need a function for each data
     } else {
       json_error("WARNING", "yaw target out of range");
     }
     lastState = smState;
   }
-  smState = STATE_WAIT;
+  stateMachine::change_state(STATE_WAIT);
+  //  smState = STATE_WAIT;
 }
 
 void stateMachine::sm_state_set_pitch(jsonStateData_t &stateData) {
@@ -120,13 +123,16 @@ void stateMachine::sm_state_set_pitch(jsonStateData_t &stateData) {
 #endif
     if (stateData.floatData >= pitch_servo_min && stateData.floatData <= pitch_servo_max) {
       pitch_servo_target = stateData.floatData;
-    //  lifeCounters.pitchCommanded++;  // shouldnt interact with this directly but otherwise will need a function for each data
+      pitchServo.set_target(stateData.floatData);
+      xTaskNotifyGive(servoTaskHandle);  // servo task now needs to be notified
+      //  lifeCounters.pitchCommanded++;  // shouldnt interact with this directly but otherwise will need a function for each data
     } else {
       json_error("WARNING", "pitch target out of range");
     }
     lastState = smState;
   }
-  smState = STATE_WAIT;
+  stateMachine::change_state(STATE_WAIT);
+  //smState = STATE_WAIT;
 }
 
 void stateMachine::sm_state_stop(jsonStateData_t &stateData) {

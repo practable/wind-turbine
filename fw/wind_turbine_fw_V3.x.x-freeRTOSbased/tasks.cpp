@@ -60,14 +60,28 @@ void task_dequeue_command(void *pvParameters) {
 
 void task_run_statemachine(void *pvParameters) {
   for (;;) {
+    // Serial.printf("STATE = %d\n", sm.smState);
     sm.sm_Run(nextState_data);
+    vTaskDelay(pdMS_TO_TICKS(5));
+    //  taskYIELD();  -> started crashing do not use for now
   }
 }
 
 
 void task_run_servos(void *pvParameters) {
+  int8_t pitchState;
+  int8_t yawState;
   for (;;) {
-    pitchServo.servo_update();
-    yawServo.servo_update();
+    // wait indefinatly untill update is called
+    ulTaskNotifyTake(pdTRUE, portMAX_DELAY);  // notify action with: xTaskNotifyGive(servoTaskHandle);
+    pitchState = 1;
+    yawState = 1;
+    // Serial.printf("HWM=%u\n", uxTaskGetStackHighWaterMark(NULL));
+    // Serial.println("servo task alive");
+    while (pitchState != 0 || yawState != 0) {
+      pitchState = pitchServo.servo_update();
+      yawState = yawServo.servo_update();
+    }
+    //vTaskDelay(pdMS_TO_TICKS(1));
   }
 }

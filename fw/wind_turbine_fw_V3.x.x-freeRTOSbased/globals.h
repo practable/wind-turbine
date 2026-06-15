@@ -155,6 +155,8 @@ extern const int QueueElements;  // = 10;
 extern jsonStateData_t nextState_data;
 extern const jsonStateData_t emptyData;
 
+extern TaskHandle_t servoTaskHandle; // = NULL;
+
 
 // Object Declaration (+ associated global vars)
 // Indicator LEDs

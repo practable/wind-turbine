@@ -28,10 +28,10 @@ void setup() {
   Serial.print(" by: ");
   Serial.println(DEVELOPER);
   jsonRX.jsonBegin();
- // esc.attach(ESC_SPEED_PPM_PIN, ESC_MIN_PULSE_WIDTH, ESC_MAX_PULSE_WIDTH);
+  // esc.attach(ESC_SPEED_PPM_PIN, ESC_MIN_PULSE_WIDTH, ESC_MAX_PULSE_WIDTH);
   yawServo.attach(YAW_PIN, MIN_SERVO_PULSE_WIDTH, MAX_SERVO_PULSE_WIDTH);
   pitchServo.attach(PITCH_PIN, MIN_SERVO_PULSE_WIDTH, MAX_SERVO_PULSE_WIDTH);
-  esc.write(0);
+  //  esc.write(0);
   yawServo.write(yaw_servo_min);
   pitchServo.write(pitch_servo_min);
 
@@ -48,14 +48,16 @@ void setup() {
   // Set up tasks to run independently.  // typical statck assignment = 2048
   xTaskCreate(task_enqueue_command, "Task Enqueue Command", 4096, NULL, 2, NULL);  //8192 working stacksize // (functionName, humanName, stacksize, parameter, priority (0-3), task handle) `uxHighWaterMark = uxTaskGetStackHighWaterMark(NULL);`
   xTaskCreate(task_dequeue_command, "Task Dequeue Command", 4096, NULL, 1, NULL);  // (functionName, humanName, stacksize, parameter, priority (0-3), task handle) `uxHighWaterMark = uxTaskGetStackHighWaterMark(NULL);`
-  xTaskCreate(task_run_statemachine, "Task Run State Machine", 4096, NULL, 2, NULL);
-  xTaskCreate(task_run_servos, "Task Run Servos", 2048, NULL, 0, NULL);
+  xTaskCreate(task_run_statemachine, "Task Run State Machine", 4096, NULL, 1, NULL);
+  xTaskCreate(task_run_servos, "Task Run Servos", 4096, NULL, 3, &servoTaskHandle); // was working at 2048
   // Now the task scheduler, which takes over control of scheduling individual tasks, is automatically started.
+  xTaskNotifyGive(servoTaskHandle);  // make sure servo task starts
 }
 
 
 void loop() {
   // loop free to do other work
   delay(1000);
+ // Serial.print(yawServo.servoTarget);
   // Serial.printf("Remaining stack words: %u\n", uxTaskGetStackHighWaterMark(NULL));
 }

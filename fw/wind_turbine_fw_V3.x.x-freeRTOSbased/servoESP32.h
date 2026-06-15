@@ -38,6 +38,9 @@ public:
   uint16_t min_pulse_width;
   uint16_t max_pulse_width;
 
+  float servoTarget = 0.0;
+  float currentPos = 0.0;
+
   // Constructor
 
   servoESP32(int attachTo)
@@ -62,18 +65,18 @@ public:
 
   void set_target(float angle);  // set a target for servo position, then use servo_update to drive towards target at definitive rate
 
+
+
   void set_update_delay(uint32_t newDelay);
 
-  void servo_update();  // returns error between target and currentPos
+  int8_t servo_update();  // returns 1 when active, 0 when target reached
 
 
 
 private:
-  uint32_t update_delay_mS = 100;
-  uint32_t last_update_mS = 0;
+  uint32_t update_delay_uS = 4;
+  uint32_t last_update_uS = 0;
   bool servoAttached = false;
-  float servoTarget = 0.0;
-  float currentPos = 0.0;
 };
 
 #endif

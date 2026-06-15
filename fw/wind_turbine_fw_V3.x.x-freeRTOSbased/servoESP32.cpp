@@ -27,8 +27,8 @@ void servoESP32::attach(uint16_t _min_pulse_width, uint16_t _max_pulse_width) {
 void servoESP32::write(float angle) {
   if (servoAttached) {
 
-    Serial.print("angle: ");
-    Serial.println(angle);
+ //   Serial.print("angle: ");
+  //  Serial.println(angle);
 
 
     // clamp input
@@ -47,8 +47,8 @@ void servoESP32::write(float angle) {
     // 2) convert pulse width to 12-bit duty
     uint32_t duty = (pulse * PWM_MAX) / PWM_PERIOD_US;
 
-    Serial.print("Duty: ");
-    Serial.println(duty);
+  // Serial.print("Duty: ");
+  //  Serial.println(duty);
     duty = constrain(duty, 0, 65535);
 
     ledcWrite(pwm_pin, duty);
@@ -66,23 +66,31 @@ void servoESP32::write_mS(uint16_t pulse) {
 
 void servoESP32::set_target(float angle) {  // set a target for servo position, then use servo_update to drive towards target at definitive rate
   servoTarget = angle;
+ // Serial.print("Servo Target: ");
+ // Serial.println(servoTarget);
+//  Serial.printf("SET this=%p target=%f\n", this, servoTarget);
+//  delay(2000);
 }
 
 void servoESP32::set_update_delay(uint32_t newDelay) {  // set a target for servo position, then use servo_update to drive towards target at definitive rate
-  update_delay_mS = newDelay;
+  update_delay_uS = newDelay;
 }
 
 
-
-void servoESP32::servo_update() {
-  if (currentPos != servoTarget) {
-    if (millis() - last_update_mS >= update_delay_mS) {
+// returns 1 while updating, 0 when in position
+int8_t servoESP32::servo_update() {
+  if (fabs(servoTarget - currentPos) > 0.5f) {
+  // Serial.printf("SET this=%p target=%f\n", this, servoTarget);
+  //  if (micros() - last_update_uS >= update_delay_uS) {
+     // last_update_uS = micros();
       if (currentPos < servoTarget) {
         currentPos++;
       } else {
         currentPos--;
       }
       servoESP32::write(currentPos);
-    }
+  //  }
+  return 1;
   }
+  return 0;
 }
