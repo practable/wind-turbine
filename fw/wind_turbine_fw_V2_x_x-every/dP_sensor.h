@@ -19,52 +19,57 @@ For this purpose square root is likely better as greater resolution at lower dP 
 #define dP_SENSE_RANGE 125   //Pa    // should be 125 or 500 for these sensors
 #define dP_CURVE_SELECT LIN  //SQRT or LIN
 
+struct SDP816Config {
+  float scale_factor;
+  float offset;
+};
 
-// do not modify -> from datasheet for senserion SPD816 sensor
-#define LIN_OFFSET_500Pa 150.0
-#define LIN_OFFSET_125Pa 38.0
-
-#if dP_CURVE_SELECT == SQRT
-#define SCALE_FACTOR_500Pa 525
-#define SCALE_FACTOR_125Pa 133
-#elif dP_CURVE_SELECT == LIN
-#define SCALE_FACTOR_500Pa 750
-#define SCALE_FACTOR_125Pa 190
-#endif
+constexpr SDP816Config SDP816_125_LIN = { 190.0f, 38.0f };
+constexpr SDP816Config SDP816_500_LIN = { 750.0f, 150.0f };
 
 
-#if dP_SENSE_RANGE == 125
-const int scale_factor = SCALE_FACTOR_125Pa;
-const float lin_offset = LIN_OFFSET_500Pa;
-#elif dP_SENSE_RANGE == 500
-const int scale_factor = SCALE_FACTOR_500Pa;
-const float lin_offset = LIN_OFFSET_500Pa;
-#endif
+constexpr SDP816Config SDP816_125_SQRT = { 133.0f, 0.0f };
+constexpr SDP816Config SDP816_500_SQRT = { 525.0f, 0.0f };
+
+
 
 #define DIFF_PRESSURE_OFFSET 0  // 0.94366
 
-const float Vadc_max = 4.7;
+const float Vadc_max = 3.3;  // sensor is powered from 3.3v, Vdd is 3.3*0.9
 
 // function to calculate dP using square root method
-#if dP_CURVE_SELECT == SQRT
+
 float calc_diff_pressure_SQRT(float voltage) {
   float dP_Pa;
-  // Serial.print("scale_factor: ");
-  //  Serial.println(scale_factor);
+  float scale_factor;
+#if dP_SENSE_RANGE == 125
+  scale_factor = SDP816_125_SQRT.scale_factor;
+#elif dP_SENSE_RANGE == 500
+  scale_factor = SDP816_500_SQRT.scale_factor;
+#endif
   dP_Pa = ((voltage / Vadc_max) - 0.5) * (sq((voltage / (Vadc_max * 0.4)) - 1.25)) * float(scale_factor);  // this seems correct but isnt working great
   return dP_Pa + DIFF_PRESSURE_OFFSET;
 }
-#endif
+
 
 
 // function to calculate dP using linear method
-#if dP_CURVE_SELECT == LIN
+
 float calc_diff_pressure_LIN(float voltage) {
   float dP;
+  float scale_factor;
+  float lin_offset;
+#if dP_SENSE_RANGE == 125
+  scale_factor = SDP816_125_LIN.scale_factor;
+  lin_offset = SDP816_125_LIN.offset;
+#elif dP_SENSE_RANGE == 500
+  scale_factor = SDP816_500_SQRT.scale_factor;
+  lin_offset = SDP816_500_LIN.offset;
+#endif
   dP = ((float(scale_factor) * voltage) / Vadc_max) - lin_offset;
   return dP;
 }
-#endif
+
 
 
 float deg_to_kelvin(float temp_degC) {
