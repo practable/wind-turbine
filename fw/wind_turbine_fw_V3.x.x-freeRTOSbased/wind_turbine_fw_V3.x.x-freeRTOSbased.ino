@@ -28,10 +28,10 @@ void setup() {
   Serial.print(" by: ");
   Serial.println(DEVELOPER);
   jsonRX.jsonBegin();
-  // esc.attach(ESC_SPEED_PPM_PIN, ESC_MIN_PULSE_WIDTH, ESC_MAX_PULSE_WIDTH);
+  esc.attach(ESC_SPEED_PPM_PIN, ESC_MIN_PULSE_WIDTH, ESC_MAX_PULSE_WIDTH);
   yawServo.attach(YAW_PIN, MIN_SERVO_PULSE_WIDTH, MAX_SERVO_PULSE_WIDTH);
   pitchServo.attach(PITCH_PIN, MIN_SERVO_PULSE_WIDTH, MAX_SERVO_PULSE_WIDTH);
-  //  esc.write(0);
+  esc.write(0);
   yawServo.write(yaw_servo_min);
   pitchServo.write(pitch_servo_min);
 
@@ -50,6 +50,7 @@ void setup() {
   xTaskCreate(task_dequeue_command, "Task Dequeue Command", 4096, NULL, 1, NULL);  // (functionName, humanName, stacksize, parameter, priority (0-3), task handle) `uxHighWaterMark = uxTaskGetStackHighWaterMark(NULL);`
   xTaskCreate(task_run_statemachine, "Task Run State Machine", 4096, NULL, 1, NULL);
   xTaskCreate(task_run_servos, "Task Run Servos", 4096, NULL, 3, &servoTaskHandle); // was working at 2048
+  xTaskCreate(task_run_esc, "Task Run ESCs", 2048, NULL, 3, NULL); // was working at 2048
   // Now the task scheduler, which takes over control of scheduling individual tasks, is automatically started.
   xTaskNotifyGive(servoTaskHandle);  // make sure servo task starts
 }

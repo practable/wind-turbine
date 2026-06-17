@@ -27,6 +27,7 @@
 
 // Other Headers
 #include "servoESP32.h"
+#include "esc.h"
 #include "jsonReporter.h"  //
 #include "utilities.h"  // utilities may be shared
 #include "tasks.h"      // tasks only pulls from others

@@ -85,3 +85,10 @@ void task_run_servos(void *pvParameters) {
     //vTaskDelay(pdMS_TO_TICKS(1));
   }
 }
+
+
+void task_run_esc(void *pvParameters){
+
+
+  vTaskDelay(pdMS_TO_TICKS(10));
+}

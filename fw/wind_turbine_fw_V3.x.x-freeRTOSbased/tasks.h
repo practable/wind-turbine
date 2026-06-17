@@ -16,7 +16,6 @@ void task_dequeue_command(void *pvParameters);
 void task_run_statemachine(void *pvParameters);
 void task_run_servos(void *pvParameters);
 
-
 void task_run_esc(void *pvParameters);
 
 #endif
