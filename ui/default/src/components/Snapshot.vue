@@ -24,7 +24,7 @@
                     <td class='current'>{{getReportedYawPercentage.toFixed(0)}}</td>
                     <td class='current'>{{getReportedYawInDeg.toFixed(0)}}</td>
                     <td class='current'>{{getReportedSpeedPercentage.toFixed(0)}}</td>
-                    <td class='current'>{{getFanRPM.toFixed(0)}}</td>
+                    <!-- <td class='current'>{{getFanRPM.toFixed(0)}}</td> -->
                     <td class='current'>{{getTurbineRPM.toFixed(0)}}</td>
                     <td class='current'>{{getVoltage.toFixed(2)}}</td>
                     <td class='current'>{{getPitot.a.latest != null ? getPitot.a.latest.toFixed(1) : ''}}</td>
@@ -140,7 +140,7 @@ export default {
                 yaw: (this.getReportedYawPercentage).toFixed(0), 
                 yawDeg: (this.getReportedYawInDeg).toFixed(0),
                 speed: (this.getReportedSpeedPercentage).toFixed(0), 
-                fanRPM: (this.getFanRPM).toFixed(0),
+                // fanRPM: (this.getFanRPM).toFixed(0),
                 turbineRPM: (this.getTurbineRPM).toFixed(0),
                 voltage: (this.getVoltage).toFixed(2),
                 pitot: (this.getPitot.a.latest).toFixed(1)};
@@ -163,7 +163,7 @@ export default {
             filename = 'WindTurbine_' + date.getDate().toString() + (date.getMonth() + 1).toString() + date.getFullYear().toString();
           
               //csv = 'Time/s,pitch/deg,yaw/deg,speed[rpm],pitot[m/s],voltage[V]\n';
-              csv = 'Time[s],Pitch[%],Pitch[deg],Yaw[%],Yaw[deg],Fan[%],Fan[RPM],Turbine[RPM],EMF[V],AirSpeed[m/s]\n';
+              csv = 'Time[s],Pitch[%],Pitch[deg],Yaw[%],Yaw[deg],Fan[%],Turbine[RPM],EMF[V],AirSpeed[m/s]\n';
             
             this.getData.forEach(function(d){
                 csv += d.time.toString();
@@ -177,8 +177,8 @@ export default {
                 csv += d.yawDeg.toString();
                 csv += ',';
                 csv += d.speed.toString();
-                csv += ',';
-                csv += d.fanRPM.toString();
+                // csv += ',';
+                // csv += d.fanRPM.toString();
                 csv += ',';
                 csv += d.turbineRPM.toString();
                 csv += ',';

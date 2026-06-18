@@ -44,8 +44,8 @@
                     />
                 </svg>
 
-                <!-- Fan RPM -->
-                <p class='fan-rpm-label' id='fan-rpm-label'>{{ getFanRPM.toFixed(0) }} rpm</p>
+                <!-- Fan speed as a percentage -->
+                <p class='fan-rpm-label' id='fan-rpm-label'>{{ getReportedSpeedPercentage.toFixed(0) }} %</p>
                 <svg class='svg-data-pointer-fan-rpm' id='fan-rpm-label-datapointer' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
                     <path
                         fill="black"
@@ -134,7 +134,8 @@ export default {
             'getVoltage',
             'getFanRPM',
             'getPitchInDeg',
-            'getYawInDeg'
+            'getYawInDeg',
+            'getReportedSpeedPercentage'
         ]),
         
     },
