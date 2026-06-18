@@ -12,11 +12,14 @@
 #include <ledObject.h>
 #include <autoDelay.h>
 //#include <SPI.h>
-#include <Wire.h>
+
 //#include <SparkFun_I2C_Mux_Arduino_Library.h>
-//#include <Adafruit_BME280.h>
+#include <Adafruit_BME280.h>
 //#include <ms4525do.h>  // airspeed sensor
-#include <Servo.h>
+//#include <Servo.h>
+#include <ESP32Servo.h>
+#include <ADS1115_WE.h>  // i2c ADC
+#include <Wire.h>
 
 //#include <util/atomic.h>
 
@@ -41,64 +44,98 @@
 // stateMachine is defined at the end of this file, as it needs access to all globals
 
 // Program Attributes
-#define EXPERIMENT_NAME "wind-turbine"
-#define FIRMWARE_VERSION "0.2.0"
+#define EXPERIMENT_NAME "wind-turbine-ESP32"
+#define FIRMWARE_VERSION "2.0.0"
 #define DEVELOPER "Imogen-Wren"
 
 
-// Hardware Definitions
-// Pins & IOs
-#define INTERRUPT_0_PIN 2
-#define INTERRUPT_1_PIN 3
-// input pin / interrupt
-const int COMPARATOR_INTERRUPT_PIN = 2;
-// output pins
-const int LOAD_ENABLE_PIN = 4;
-const int YAW_PIN = 6;
-const int PITCH_PIN = 5;
-const int CAP_ENABLE_PIN = 7;
-const int ESC_ENABLE_PIN = 8;
-const int ESC_SPEED_PPM_PIN = 9;
-const int I2C_RESET_PIN = 13;
-const int I2C_MUX_PWR_PIN = A7;
 
-const int OUTPUT_PINS[] = { LOAD_ENABLE_PIN, CAP_ENABLE_PIN, ESC_ENABLE_PIN, I2C_RESET_PIN, YAW_PIN, PITCH_PIN, ESC_SPEED_PPM_PIN, I2C_MUX_PWR_PIN };  // array to allow looping through o/p pins
+
+
+// Hardware Definitions
+// Interrupt Pins
+// On ESP32 all input pins can be used as interrupts
+// ESP32 Pins & IOs
+//      name   num  // [x] used?  Description
+#define GPIO36 36  // [x]        Input only (VP)
+#define GPIO39 39  // []         Input only (VN)
+#define GPIO34 34  // [x]         Input only
+#define GPIO35 35  // [x]         Input only
+#define GPIO32 32  // [x]         ADC, RTC       PWM GOOD
+#define GPIO33 33  // [x]         ADC, RTC       PWM GOOD
+#define GPIO25 25  // []-         DAC1, ADC     GOOD FOR PWM
+#define GPIO26 26  // []-         DAC2, ADC     GOOD FOR PWM
+#define GPIO27 27  // [x]         ADC            GOOD FOR PWM
+#define GPIO14 14  // [x]         ADC, HSPI CLK
+#define GPIO12 12  // [x]         ADC, HSPI MISO (boot strapping pin)   AVOID -> flash voltage selection
+#define GPIO13 13  // [x]         ADC, HSPI MOSI
+#define GPIO15 15  // [x]         ADC, HSPI CS (boot strapping pin)      AVOID -> bootstrapping
+#define GPIO2 2    // [x]         ADC, boot strapping pin, onboard LED   AVOID -> bootstrapping
+#define GPIO4 4    // [x]         ADC                                    AVOID ??
+#define GPIO16 16  // []         UART2 RX
+#define GPIO17 17  // [x]         UART2 TX
+#define GPIO5 5    // [x]         VSPI CS                                AVOID 6-11 -> internal flash  AVOID USING PWM/SERVO
+#define GPIO18 18  // []         VSPI CLK                                   AVOID USING PWM/SERVO
+#define GPIO19 19  // [x]         VSPI MISO                                      AVOID USING PWM/SERVO
+#define GPIO21 21  // [x]         I2C SDA
+#define GPIO22 22  // [x]         I2C SCL
+#define GPIO23 23  // [x]         VSPI MOSI                                   AVOID USING PWM/SERVO
+
+#define GPIO1 1  // UART0 TX (programming / serial)
+#define GPIO3 3  // UART0 RX (programming / serial)
+
+#define GPIO0 0  // Boot button, strapping pin
+
+#define SDA 21// 27
+#define SCL 22  //26
+
+#define SDA_DEPREC 27// 21  // pin conflicts with GPIO 19, so not used for i2c, but set as INPUT for high impedence so MAIN and SPARE i2c can be shorted together to allow use of i2c header terminal blocks
+#define SCL_DEPREC 26//22
+
+// input pin / interrupt
+const int COMPARATOR_INTERRUPT_PIN = GPIO36;
+// output pins
+const int LOAD_ENABLE_PIN = GPIO4;
+const int YAW_PIN = GPIO2;     // strapping pin but this use should be fine
+const int PITCH_PIN = GPIO15;  // strapping pin but should be fine
+const int CAP_ENABLE_PIN = GPIO14;
+const int ESC_ENABLE_PIN = GPIO13;
+const int ESC_SPEED_PPM_PIN = GPIO25;  // GPIO25;// GPIO19; // WORKS GPIO25;  //GPIO19;
+const int INPUT_ONLY_MASK_PIN = GPIO19;
+//const int I2C_RESET_PIN = GPIO23; depreciated
+//const int I2C_MUX_PWR_PIN = GPIO32;
+
+const int OUTPUT_PINS[] = { LOAD_ENABLE_PIN, CAP_ENABLE_PIN, ESC_ENABLE_PIN, YAW_PIN, PITCH_PIN, ESC_SPEED_PPM_PIN };  // array to allow looping through o/p pins
 
 
 // LED / Indicators
 //#define LED_BUILTIN 13
-const int BLUE_LED_PIN = 12;    // Used as visible UI element, flashes when CMD received
-const int GREEN_LED_PIN = 11;   // Power generation level indicator
-const int YELLOW_LED_PIN = 10;  // Power generation level indicator
-const int RED_LED_PIN = A2;     // Power generation level indicator
+const int BLUE_LED_PIN = GPIO33;    // Used as visible UI element, flashes when CMD received
+const int GREEN_LED_PIN = GPIO17;   // Power generation level indicator
+const int YELLOW_LED_PIN = GPIO12;  // Power generation level indicator
+const int RED_LED_PIN = GPIO5;      // CHANGED DUE TO i2C ERROR GPIO5;   GPIO16;   // Power generation level indicator
 // LED pins will all be treated as ledObject::LEDS
 
 // analog input pins
-const int GENERATOR_VOLTAGE_SENSE_PIN = A0;
-const int dP_VOLTAGE_SENSE_PIN = A1;
+const int GENERATOR_VOLTAGE_SENSE_PIN = GPIO34;
+const int dP_VOLTAGE_SENSE_PIN = GPIO35;
+// set these to high impedience but actual measurements are taken by external ADC
+const int GENERATOR_VOLTAGE_SENSE_ADC = ADS1115_COMP_0_GND;
+const int dP_VOLTAGE_SENSE_ADC = ADS1115_COMP_1_GND;
+
+
 
 
 // Unused hardware pins
-const int GPIO_1 = 3;
+//const int GPIO_1 = 3;
 //const int GPIO_2 = 13;
 
-const int AI_1 = A1;
-const int AI_2 = A3;
-const int AI_3 = A6;
+//const int AI_1 = A1;
+//const int AI_2 = 36;
+//const int AI_3 = 39;
 
 
 
-
-// Hardware Consts
-//spi
-#define CS 10
-#define MOSI 11
-#define MISO 12
-#define SCK 13
-
-// i2C
-#define SDA A4
-#define SCL A5
 
 
 // Limits & Timeouts
@@ -151,10 +188,15 @@ autoDelay logDelay;
 //uint8_t BME_port = 0;
 //uint8_t pitot_port = 1;
 // Environment Sensing
-//Adafruit_BME280 bme;  // use I2C interface
-//Adafruit_Sensor *bme_temp = bme.getTemperatureSensor();
-//Adafruit_Sensor *bme_pressure = bme.getPressureSensor();
-//Adafruit_Sensor *bme_humidity = bme.getHumiditySensor();
+Adafruit_BME280 bme;  // use I2C interface
+Adafruit_Sensor *bme_temp = bme.getTemperatureSensor();
+Adafruit_Sensor *bme_pressure = bme.getPressureSensor();
+Adafruit_Sensor *bme_humidity = bme.getHumiditySensor();
+
+#define I2C_ADDRESS 0x48
+
+ADS1115_WE adc = ADS1115_WE(I2C_ADDRESS);
+
 
 
 // i2c External Controller
@@ -228,10 +270,10 @@ const int ESC_MAX_PULSE_WIDTH = 2000;
 const int ESC_MIN_PULSE_WIDTH = 1000;
 const int ESC_UPPER_LIMIT = 180;
 const int ESC_LOWER_LIMIT = 0;
-const uint32_t FAN_TIMEOUT_S = 300;  // 5 mins
+const uint32_t FAN_TIMEOUT_S = 300;   // 5 mins
 const uint32_t ESC_TIMEOUT_S = 7200;  //2 hours
 
-const float fan_speed_max = 60;
+const float fan_speed_max = 90;
 const float fan_speed_min = 0;
 const float fan_speed_bump = 80;
 const uint32_t bump_time_mS = 500;
@@ -273,7 +315,7 @@ const int MIN_SERVO_PULSE_WIDTH = 700;   //milliseconds
 const float yaw_servo_min = 0;
 const float yaw_servo_max = 150;
 const float pitch_servo_min = 0;
-const float pitch_servo_max = 30;
+const float pitch_servo_max = 60;
 
 float yaw_servo_pos = yaw_servo_min;
 float pitch_servo_pos = pitch_servo_min;
@@ -324,7 +366,14 @@ float generator_frequency = 0;
 bool smooth_state = false;
 bool load_state = false;
 
+// New values for i2c ADC
 
+ADS1115_MUX ADC_IN[4] = {
+  ADS1115_COMP_0_GND,
+  ADS1115_COMP_1_GND,
+  ADS1115_COMP_2_GND,
+  ADS1115_COMP_3_GND
+};
 
 
 
@@ -378,6 +427,7 @@ uint8_t sensors_present = 0;  // used as guard to lock out sensor calls if senso
 
 // Include headers that need to pull from globals right at the end
 // Include headers that stateMachine needs before stateMachine
+#include "adc_utils.h"
 #include "generator.h"
 #include "jsonReporter.h"
 #include "i2c_utils.h"

@@ -17,7 +17,7 @@ For this purpose square root is likely better as greater resolution at lower dP 
 #include <math.h>
 
 #define dP_SENSE_RANGE 125   //Pa    // should be 125 or 500 for these sensors
-#define dP_CURVE_SELECT SQRT  //SQRT or LIN
+#define dP_CURVE_SELECT LIN  //SQRT or LIN
 
 
 // do not modify -> from datasheet for senserion SPD816 sensor
@@ -43,7 +43,7 @@ const float lin_offset = LIN_OFFSET_500Pa;
 
 #define DIFF_PRESSURE_OFFSET 0  // 0.94366
 
-const float Vadc_max = 5.0;
+const float Vadc_max = 4.7;
 
 // function to calculate dP using square root method
 #if dP_CURVE_SELECT == SQRT
