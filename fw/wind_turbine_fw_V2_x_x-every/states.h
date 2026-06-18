@@ -107,7 +107,10 @@ void sm_state_set_pitch(jsonStateData_t &stateData) {
 #if DEBUG_STATES == true
     Serial.println(F("state: SETPITCH"));
 #endif
-    if (stateData.floatData >= pitch_servo_min && stateData.floatData <= pitch_servo_max) {
+    if (stateData.floatData <= pitch_servo_max) {
+      if (stateData.floatData < pitch_servo_min){
+        stateData.floatData = pitch_servo_min;
+      }
       pitch_servo_target = stateData.floatData;
       lifeCounters.pitchCommanded++;  // shouldnt interact with this directly but otherwise will need a function for each data
     } else {

@@ -16,22 +16,17 @@
 #include <Adafruit_BME280.h>
 #include <ADS1115_WE.h>  // i2c ADC
 //#include <SparkFun_I2C_Mux_Arduino_Library.h>
-//#include <Adafruit_BME280.h>
 //#include <ms4525do.h>  // airspeed sensor
 #include <Servo.h>
 
-//#include <util/atomic.h>
 
-//#define BOARD_TYPE MEGA
-
-
-//#include <trackRAM.h>
 
 
 // Included Libraries
 #include "secretObject.h"
 #include "persistantLog.h"
 
+#include "limits.h"  //devolved limits to single header for easy modification
 
 // Included Headers (Called from within any JSON-state-machine header or class)
 
@@ -232,14 +227,18 @@ float air_speeds_one[NUM_AVERAGES];
 Servo esc;
 const int ESC_MAX_PULSE_WIDTH = 2000;
 const int ESC_MIN_PULSE_WIDTH = 1000;
-const int ESC_UPPER_LIMIT = 180;
+
+
+
+
+const int ESC_UPPER_LIMIT = FAN_SPEED_MAX ;
 const int ESC_LOWER_LIMIT = 0;
 const uint32_t FAN_TIMEOUT_S = 300;   // 5 mins
 const uint32_t ESC_TIMEOUT_S = 7200;  //2 hours
 
 const float fan_speed_max = 90;
 const float fan_speed_min = 0;
-const float fan_speed_bump = 80;
+const float fan_speed_bump = FAN_BUMP_SPEED;
 const uint32_t bump_time_mS = 500;
 
 // Example of state enum, can be more useful than bools as easily expanded to additional states
@@ -276,10 +275,18 @@ Servo pitchServo;
 const int MAX_SERVO_PULSE_WIDTH = 2300;  //milliseconds
 const int MIN_SERVO_PULSE_WIDTH = 700;   //milliseconds
 
-const float yaw_servo_min = 0;
-const float yaw_servo_max = 150;
-const float pitch_servo_min = 0;
-const float pitch_servo_max = 60;
+
+
+
+
+
+
+
+
+const float yaw_servo_min = YAW_MIN ;
+const float yaw_servo_max = YAW_MAX;
+const float pitch_servo_min = PITCH_MIN;
+const float pitch_servo_max = PITCH_MAX;
 
 float yaw_servo_pos = yaw_servo_min;
 float pitch_servo_pos = pitch_servo_min;

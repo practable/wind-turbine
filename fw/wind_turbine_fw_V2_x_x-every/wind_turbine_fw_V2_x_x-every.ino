@@ -146,9 +146,10 @@ void loop() {
                                                                            // USING Native ADC pins
     gen_sense_data = oversample_AI(GENERATOR_VOLTAGE_SENSE_PIN, 5, 4, 4);  // these should be sampled constantly I think
     dP_sense_data = oversample_AI(dP_VOLTAGE_SENSE_PIN, 5, 4, 4);
-   
+
     calculate_frequency();
     diff_pressure_Pa = calc_diff_pressure_LIN(dP_sense_data.voltage);
+    // diff_pressure_Pa = calc_diff_pressure_SQRT(dP_sense_data.voltage);
     if (i2c_attempts < 10) {
       air_density_kg_m3 = calculate_air_density(sensorData.pressure_hPa * 100.0f, sensorData.temp_degC, sensorData.humidity_pc);  // dP is in mBar or hPa, must be in Pa for calculator, temp is passed as degC and converted to K in the function
     } else {

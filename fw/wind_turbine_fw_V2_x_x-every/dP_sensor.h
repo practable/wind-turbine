@@ -16,8 +16,13 @@ For this purpose square root is likely better as greater resolution at lower dP 
 
 #include <math.h>
 
-#define dP_SENSE_RANGE 125   //Pa    // should be 125 or 500 for these sensors
+#define dP_SENSE_RANGE 500   //Pa    // should be 125 or 500 for these sensors
 #define dP_CURVE_SELECT LIN  //SQRT or LIN
+
+
+// SPEED_OFFSETS found via experimentation and comparason of reported values from MCU with Anemometer
+#define SPEED_CORRECTION_FACTOR 0.7238
+#define SPEED_CORRECTION_OFFSET 0.1762
 
 struct SDP816Config {
   float scale_factor;
@@ -63,10 +68,14 @@ float calc_diff_pressure_LIN(float voltage) {
   scale_factor = SDP816_125_LIN.scale_factor;
   lin_offset = SDP816_125_LIN.offset;
 #elif dP_SENSE_RANGE == 500
-  scale_factor = SDP816_500_SQRT.scale_factor;
+  scale_factor = SDP816_500_LIN.scale_factor;
   lin_offset = SDP816_500_LIN.offset;
 #endif
-  dP = ((float(scale_factor) * voltage) / Vadc_max) - lin_offset;
+ // Serial.print("SF: ");
+ // Serial.println(scale_factor);
+ // Serial.print("offset: ");
+//  Serial.println(lin_offset);
+  dP = (((float(scale_factor) * voltage) / Vadc_max) - lin_offset);
   return dP;
 }
 
@@ -134,5 +143,5 @@ float calculate_air_density(float pressure_Pa, float temp_degC, float humidity_p
 float calculate_airspeed(float dP, float density) {
   float velocity_m_s;
   velocity_m_s = sqrtf((2.0f * dP) / density);  // this needs a squareroot
-  return velocity_m_s;
+  return (velocity_m_s*SPEED_CORRECTION_FACTOR)+SPEED_CORRECTION_OFFSET;
 }
