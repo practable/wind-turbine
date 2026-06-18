@@ -85,12 +85,14 @@
                         <h5> Data Display </h5>
                     </template>
                     <template v-slot:body>
-                        This component presents a live feed of the data received from the hardware as well as the desired set position of the blade pitch and turbine yaw.
+                        This component presents a live feed of the data received from the hardware as well as the approximate set position of the blade pitch and turbine yaw in degrees.
                         The following data is available:<br>
                         - Wind speed in the test section in m/s<br>
                         - Generated voltage in V<br>
                         - Turbine rotational speed in revolutions per minute (RPM)<br>
-                        - Fan speed (wind driver) as an approximate RPM based on pre-recorded values for the set speed.
+                        - Fan speed (wind driver) as a percentage of full fan speed.<br>
+                        - Pitch angle as an approximate angle in degrees for the outer blade tip measured relative to the wind direction.<br>
+                        - Yaw angle as an approximate angle in degrees measured relative to the wind direction. <br>
 
                     </template>
                 </popup-help>

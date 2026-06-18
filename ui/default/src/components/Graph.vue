@@ -160,7 +160,7 @@
                 <li><a class="dropdown-item" id="graph-x-selection-yaw" @click="() => changeXParameter('yaw')">yaw</a></li>
                 <li><a class="dropdown-item" id="graph-x-selection-yawDeg" @click="() => changeXParameter('yawDeg')">yawDeg</a></li>
                 <li><a class="dropdown-item" id="graph-x-selection-speed" @click="() => changeXParameter('speed')">fan</a></li>
-                <li><a class="dropdown-item" id="graph-x-selection-fanRPM" @click="() => changeXParameter('fanRPM')">fanRPM</a></li>
+                <!-- <li><a class="dropdown-item" id="graph-x-selection-fanRPM" @click="() => changeXParameter('fanRPM')">fanRPM</a></li> -->
                 <li><a class="dropdown-item" id="graph-x-selection-turbineRPM" @click="() => changeXParameter('turbineRPM')">turbineRPM</a></li>
                 <li><a class="dropdown-item" id="graph-x-selection-voltage" @click="() => changeXParameter('voltage')">voltage</a></li>
                 <li><a class="dropdown-item" id="graph-x-selection-pitot" @click="() => changeXParameter('pitot')">wind speed</a></li>
@@ -179,7 +179,7 @@
                 <li><a class="dropdown-item" id="graph-y-selection-yaw" @click="() => changeYParameter('yaw')">yaw</a></li>
                 <li><a class="dropdown-item" id="graph-y-selection-yawDeg" @click="() => changeYParameter('yawDeg')">yawDeg</a></li>
                 <li><a class="dropdown-item" id="graph-y-selection-speed" @click="() => changeYParameter('speed')">fan</a></li>
-                <li><a class="dropdown-item" id="graph-y-selection-fanRPM" @click="() => changeYParameter('fanRPM')">fanRPM</a></li>
+                <!-- <li><a class="dropdown-item" id="graph-y-selection-fanRPM" @click="() => changeYParameter('fanRPM')">fanRPM</a></li> -->
                 <li><a class="dropdown-item" id="graph-y-selection-turbineRPM" @click="() => changeYParameter('turbineRPM')">turbineRPM</a></li>
                 <li><a class="dropdown-item" id="graph-y-selection-voltage" @click="() => changeYParameter('voltage')">voltage</a></li>
                 <li><a class="dropdown-item" id="graph-y-selection-pitot" @click="() => changeYParameter('pitot')">wind speed</a></li>
@@ -239,7 +239,7 @@ export default {
             dark_colours: ['rgba(255, 255, 255, 1)', 'rgba(255, 0, 255, 1)', 'rgba(0, 255, 0, 1)', 'rgba(0, 255, 255, 1)', 'rgba(255, 255, 0, 1)', 'rgba(255, 0, 0, 1)'],
             showPlotting: false,
             selected_x_parameter: 'time',
-            selected_y_parameter: 'fanRPM'
+            selected_y_parameter: 'speed'
         }
     },
     mounted() {

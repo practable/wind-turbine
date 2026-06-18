@@ -164,12 +164,10 @@
                 yet equal as the update is in progress. The 'Stop' button will switch off the fan, but will leave pitch and yaw in their current positions. 
                 After stopping the fan, to get it started again simply make a change to the fan speed using the buttons or slider.
                 <br>
-                Values are displayed here as a percentage of the maximum values that can be set. For pitch and yaw, the set position in degrees can be seen in the 
-                data display panel. For fan speed, the corresponding angular speed of the fan (in rpm) is displayed in the snapshot recorder.
-
+                Values are displayed here as a percentage of the maximum values that can be set. For pitch and yaw, the (approximate) set position in degrees can be seen in the 
+                data display panel.
                 <br>
 
-                <b>The maximum fan speed is currently limited to medium wind speeds for the production prototype.</b>
             </template>
         </popup-help>
   </div>
