@@ -67,8 +67,12 @@
                 </div>
             </div>
 
-            <div class='image-buffer'>
-                <p>Hidden</p>
+            <div class='image-wrapper'>
+                <!-- <p>Hidden</p> -->
+                 <div>
+                    <img id='wind-direction-image' src='/images/wind-direction.svg' alt='direction of wind relative to pitch and yaw'>
+                 </div>
+                 
             </div>
 
             <div class="image-wrapper">
