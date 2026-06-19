@@ -49,8 +49,8 @@ const float Vadc_max = 4.7;
 #if dP_CURVE_SELECT == SQRT
 float calc_diff_pressure_SQRT(float voltage) {
   float dP_Pa;
-  // Serial.print("scale_factor: ");
-  //  Serial.println(scale_factor);
+   Serial.print("scale_factor: ");
+    Serial.println(scale_factor);
   dP_Pa = ((voltage / Vadc_max) - 0.5) * (sq((voltage / (Vadc_max * 0.4)) - 1.25)) * float(scale_factor);  // this seems correct but isnt working great
   return dP_Pa + DIFF_PRESSURE_OFFSET;
 }

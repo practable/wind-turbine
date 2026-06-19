@@ -1,0 +1,225 @@
+/* Wind Turbine Firmware V0.x.x
+ - Written for Arduino Nano Every
+ - Author: Imogen Heard
+ - Data:   24/03/2026
+
+*/
+
+
+/*  Changelog
+V0.1.0  -> currently on github as "V0.0.1"
+
+V0.2.0  -> Nano Every Updated with new sensor values
+
+V1.0.0 -> (Nano Every Scaled for Passthrough)
+
+V2.0.0 Not Running At All
+Sketch uses 45238 bytes (92%) of program storage space. Maximum is 49152 bytes.
+Global variables use 1458 bytes (23%) of dynamic memory, leaving 4686 bytes for local variables. Maximum is 6144 bytes.
+
+V2.0.0 Running but crashes
+Sketch uses 44456 bytes (90%) of program storage space. Maximum is 49152 bytes.
+Global variables use 1416 bytes (23%) of dynamic memory, leaving 4728 bytes for local variables. Maximum is 6144 bytes.
+
+*/
+
+
+#include "globals.h"
+
+
+
+
+void setup() {
+  Serial.begin(115200);
+  delay(2000);
+  print_info();  // print the program info -> enables identification of current loaded firmware
+
+
+
+  Wire.begin();
+  delay(1000);
+  // begin_adc();                       // not compatable with nano every using this hardware PCB use onboard ADC instead
+  //  if (!bme.begin(0x76)) {
+  //  Serial.println(F("Could not find a valid BME280 sensor, check wiring!"));
+  //   while (1) delay(10);
+  //  }
+  //  delay(1000);
+  setup_pins();
+
+  // Disable output devices
+  // Configure circuit
+  disable_esc();
+
+  enable_smoothing();
+  enable_load();
+
+
+
+
+
+  delay(200);
+
+  // Attach servos & ESC
+  yawServo.attach(YAW_PIN, MIN_SERVO_PULSE_WIDTH, MAX_SERVO_PULSE_WIDTH);
+  pitchServo.attach(PITCH_PIN, MIN_SERVO_PULSE_WIDTH, MAX_SERVO_PULSE_WIDTH);
+  setup_ESC();
+
+  // Write position / Throttle to zero
+  esc.write(0);
+  yawServo.write(yaw_servo_min);
+  pitchServo.write(pitch_servo_min);
+  // turn off all LEDS, then turn on Yellow and Red, this will be the indicator that the program has stalled looking for I2C sensors
+  leds_off();
+  delay(300);
+  LEDS[LED_RED].turnOn();
+  LEDS[LED_YELLOW].turnOn();
+
+
+
+  sensors_present = 0x03;
+
+
+  if (sensors_present == 0x03) {
+    //  json_error("info", "All Sensors Found");
+  }
+
+
+
+  // Set up memory and logging
+  memory.get_cal();  // no cal or settings for this experiment (yet) but treat get_cal as init function
+
+
+  lifeLog.init_log();
+
+
+
+  // Start/Calibrate Sensors -> load scales from memory
+
+
+  delay(1000);  // delay to allow system to settle
+  LEDS[LED_BLUE].setDefault(true);
+  LEDS[LED_BLUE].callBlink(8, 40, 120);
+}
+
+
+
+
+
+void loop() {
+  //  Serial.println("Start of Loop");
+
+  // Json Messenger & State Machine
+  jsonStateData_t nextState_data = jsonRX.jsonReadSerialLoop();
+
+  if (nextState_data.cmd_received) {  // If command is receive
+    LEDS[0].callBlink(4, 20, 60);
+    esc_active_time_mS = millis();  // reset watchdog on ESC
+    // This is the bit that parses the command recieved by user, and sets the state machine to go to the correct state
+    if (nextState_data.stateEnum != STATE_NULL) {
+      smState = nextState_data.stateEnum;
+    }
+  }
+
+  sm_Run(nextState_data);  // This Runs the state machine in the correct state, and is passed all of the data sent by the last command
+
+
+  // Timed/timeout functions
+  // Do sampling Data at the specified rate
+
+  if (sampleDelay.millisDelay(sampleDelay_mS)) {
+    if (samples_written < num_samples_req && samples_written < DATA_ARRAY_SIZE) {  // check to make sure collecting the correct number of samples for the samplerate, and smaller than the
+
+      timestamp_array[samples_written] = millis();
+      if (sensors_present & 0x02) {
+      }
+      if (sensors_present & 0x01) {
+        sample_data();  // samples environment sensor
+      }
+      samples_written++;
+    }
+  }
+
+  if (v_sampleDelay.millisDelay(1000)) {                                   // slowing down the sample function to allow other things to run
+                                                                           // USING External ADC
+                                                                           //  gen_sense_data.voltage = readChannel(ADS1115_COMP_0_GND);
+                                                                           //  dP_sense_data.voltage = readChannel(ADS1115_COMP_1_GND);
+                                                                           // USING Native ADC pins
+    gen_sense_data = oversample_AI(GENERATOR_VOLTAGE_SENSE_PIN, 5, 4, 4);  // these should be sampled constantly I think
+    dP_sense_data = oversample_AI(dP_VOLTAGE_SENSE_PIN, 5, 4, 4);
+
+    calculate_frequency();
+    diff_pressure_Pa = calc_diff_pressure_LIN(dP_sense_data.voltage);
+    // diff_pressure_Pa = calc_diff_pressure_SQRT(dP_sense_data.voltage);
+    if (i2c_attempts < 10) {
+      air_density_kg_m3 = calculate_air_density(sensorData.pressure_hPa * 100.0f, sensorData.temp_degC, sensorData.humidity_pc);  // dP is in mBar or hPa, must be in Pa for calculator, temp is passed as degC and converted to K in the function
+    } else {
+      air_density_kg_m3 = FALLOVER_AIR_DENSITY;  // If sensor stops working again, just use this value
+    }
+    airspeed_m_s = calculate_airspeed(diff_pressure_Pa, air_density_kg_m3);
+  }
+
+  // Periodic Measurements & limits go here -> they might use data sampled above to make decisions
+
+
+
+  // do streaming data at the specified rate
+  if (samples_written >= num_samples_req) {  // REMOVED PRINT TIMER because the number of samples taken is already calculated to meet the printing time   // if (printDelay.millisDelay(print_delay_mS)) {
+    sampleDelay.resetDelayTime_mS();         // makes sure that the sample loop is synced to the printing loop //moved to try and improve timings (doing this first so next sample is sooner)
+    if (streaming_active || snapshop_active) {
+      //print the sampled data
+      update_json(samples_written, smState);
+    }
+    samples_written = 0;
+  }
+
+
+
+  // Time Out Tools and utility loop functions
+  ESC_loop();
+
+  if (escStatus == ESC_DISABLED || escStatus == ESC_STOPPED) {
+    // do nothing
+  } else {
+    if (millis() - lastMotorCountTime_mS >= 1000) {
+      lifeCounters.motorSeconds++;
+    }
+  }
+
+  // Servo Loop // in utility functions
+  servo_loop();
+
+
+  // Internal logging functions
+  if (logDelay.secondsDelay(memory_update_period_mins * 60)) {
+    logData_t stats = lifeLog.get_current();
+    stats.motorSeconds += lifeCounters.motorSeconds;
+    stats.generatorRotations += gen_rotations;
+    stats.yawsCommanded += lifeCounters.yawsCommanded;
+    stats.pitchCommanded += lifeCounters.pitchCommanded;
+    lifeLog.write_log(stats);
+    lifeCounters = {};  // reset global counters
+    gen_rotations = 0;
+    json_error("info", "lifetime stats saved to persistant memory");
+  }
+
+  // Additional data streaming i2c?
+
+
+
+
+  led_indication_handler(gen_sense_data.voltage);
+  LEDS[0].performBlink();
+}
+
+
+
+// Interrupt Functions if Required
+// Interrupt on A changing state
+void isr_A() {
+  // encoder._isr_A();  // example of calling ISR from library
+}
+
+// Interrupt on B changing state
+void isr_B() {
+  //encoder._isr_B();
+}
