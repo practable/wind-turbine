@@ -1,7 +1,7 @@
 #pragma once
 
 #include "esc.h"
-
+#include "globals.h"
 
 void throttle_reset() {
   for (int i = 0; i < 40; i++) {
