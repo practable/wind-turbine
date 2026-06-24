@@ -87,21 +87,33 @@ void calculate_frequency() {
 //#define GENERATOR_V_WARNING 3.0
 //#define GENERATOR_V_MAX 3.5
 
+uint32_t lastMessage_mS = 0;
+#define MESSAGE_DELAY_mS 500
+
 void speed_limiter(float gen_frequency) {
-  if (gen_frequency > TURBINE_SPEED_WARNING_HZ) {
-    json_error_data("INFO", "Turbine Speed Approaching Cutoff Limit", "limit", TURBINE_SPEED_MAX_HZ);
-  } else if (gen_frequency > TURBINE_SPEED_MAX_HZ) {
+  if (gen_frequency > TURBINE_SPEED_MAX_HZ) {
     json_error_data("WARNING", "Turbine Overspeed! Fan Stopping", "limit", TURBINE_SPEED_MAX_HZ);
     stop_ESC();
+  } else if (gen_frequency > TURBINE_SPEED_WARNING_HZ) {
+    if (millis() - lastMessage_mS >= MESSAGE_DELAY_mS) {
+      json_error_data("INFO", "Turbine Speed Approaching Cutoff Limit", "limit", TURBINE_SPEED_MAX_HZ);
+      lastMessage_mS = millis();
+    }
   }
 }
 
+
+
+
 void voltage_limiter(float gen_voltage) {
-  if (gen_voltage > GENERATOR_V_WARNING) {
-    json_error_data("INFO", "Generator Voltage Approaching Cutoff Limit", "limit", GENERATOR_V_MAX);
-  } else if (gen_voltage > GENERATOR_V_MAX) {
-    json_error_data("WARNING", "Generator Overvoltage! Fan Stopping","limit",GENERATOR_V_MAX);
+  if (gen_voltage > GENERATOR_V_MAX) {
+    json_error_data("WARNING", "Generator Overvoltage! Fan Stopping", "limit", GENERATOR_V_MAX);
     stop_ESC();
+  } else if (gen_voltage > GENERATOR_V_WARNING) {
+    if (millis() - lastMessage_mS >= MESSAGE_DELAY_mS) {
+      json_error_data("INFO", "Generator Voltage Approaching Cutoff Limit", "limit", GENERATOR_V_MAX);
+      lastMessage_mS = millis();
+    }
   }
 }
 
