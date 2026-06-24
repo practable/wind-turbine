@@ -169,7 +169,7 @@ extern stateMachine sm;
 
 
 // ESC consts
-extern servoESP32 esc;
+extern ESC esc;
 
 extern const int ESC_MAX_PULSE_WIDTH;
 extern const int ESC_MIN_PULSE_WIDTH;

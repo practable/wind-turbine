@@ -391,11 +391,12 @@ uint8_t sensors_present = 0;  // used as guard to lock out sensor calls if senso
 
 // Include headers that need to pull from globals right at the end
 // Include headers that stateMachine needs before stateMachine
-#include "generator.h"
+
 #include "jsonReporter.h"
 #include "i2c_utils.h"
-#include "utilityFunctions.h"
 #include "esc.h"
+#include "generator.h"
+#include "utilityFunctions.h"
 #include "pitot.h"
 #include "dP_sensor.h"
 #include "adc_utils.h"

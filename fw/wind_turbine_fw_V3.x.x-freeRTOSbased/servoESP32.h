@@ -30,11 +30,13 @@ static const uint16_t PWM_MAX = 65535;
 
 class servoESP32 {
   // Constants
-
+protected:
+  int pwm_pin;
+  bool servoAttached = false;
 
 public:
 
-  int pwm_pin;
+
   uint16_t min_pulse_width;
   uint16_t max_pulse_width;
 
@@ -76,7 +78,6 @@ public:
 private:
   uint32_t update_delay_uS = 4;
   uint32_t last_update_uS = 0;
-  bool servoAttached = false;
 };
 
 #endif

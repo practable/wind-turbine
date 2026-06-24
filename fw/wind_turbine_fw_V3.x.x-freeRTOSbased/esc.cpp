@@ -3,7 +3,14 @@
 #include "esc.h"
 #include "globals.h"
 
-void throttle_reset() {
+
+ESC::ESC(){
+
+}
+
+
+
+void ESC::throttle_reset() {
   for (int i = 0; i < 40; i++) {
     esc.write(i);
     delay(20);
@@ -16,11 +23,11 @@ void throttle_reset() {
 }
 
 
-void disable_esc() {
+void ESC::disable_esc() {
   digitalWrite(ESC_ENABLE_PIN, HIGH);  // disable fan
 }
 
-void enable_esc() {
+void ESC::enable_esc() {
   digitalWrite(ESC_ENABLE_PIN, LOW);
   delay(1000);
   // needs function to move throttle?
@@ -28,19 +35,19 @@ void enable_esc() {
   delay(1000);
 }
 
-float estimate_rpm(float escVal = 0){
+float ESC::estimate_rpm(float escVal){
   // to be filled in later if required
   return escVal;
 }
 
-void setup_ESC() {
+void ESC::setup_ESC() {
   // pinMode(ESC_SPEED_PPM_PIN, OUTPUT);
   esc.attach(ESC_SPEED_PPM_PIN, ESC_MIN_PULSE_WIDTH, ESC_MAX_PULSE_WIDTH);
   esc.write(0);
 }
 
 
-void ESC_loop() {
+void ESC::ESC_loop() {
 
   if (escStatus != ESC_DISABLED) {
     if (fan_speed_current > 20){
@@ -96,7 +103,8 @@ void ESC_loop() {
         fan_speed_current = fan_speed_max;
       }
       if (escStatus != ESC_STOPPING) {
-        if (absDiff(fan_speed_current, fan_speed_target) < 0.9) {  // if we are within 0.9 of correct, go to target value directly
+        // absDiff(float, float) replaced with fabs((float - float))
+        if (fabs(fan_speed_current - fan_speed_target) < 0.9) {  // if we are within 0.9 of correct, go to target value directly
           fan_speed_current = fan_speed_target;
           escStatus = ESC_RUNNING;
         }

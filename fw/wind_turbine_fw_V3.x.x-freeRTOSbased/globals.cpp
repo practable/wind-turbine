@@ -27,7 +27,7 @@ stateMachine sm;
 
 
 // ESC consts
-servoESP32 esc;
+ESC esc;
 const int ESC_MAX_PULSE_WIDTH = 2000;
 const int ESC_MIN_PULSE_WIDTH = 1000;
 const int ESC_UPPER_LIMIT = 180;

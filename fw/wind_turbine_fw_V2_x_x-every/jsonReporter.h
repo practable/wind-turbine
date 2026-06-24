@@ -18,8 +18,8 @@ void json_error(const char *level, const char *message) {
   Serial.println();
 }
 
-void json_error_data(const char *level, const char *message, const char *label, const int16_t data) {
-  StaticJsonDocument<1250> jsonError;
+void json_error_data(const char *level, const char *message, const char *label, const float data) {
+  StaticJsonDocument<500> jsonError;
   jsonError[level].set(message);
   jsonError[label].set(data);
   serializeJson(jsonError, Serial);

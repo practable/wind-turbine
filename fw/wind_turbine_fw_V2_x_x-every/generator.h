@@ -2,6 +2,7 @@
 #pragma once
 
 #include "globals.h"
+//#include "esc.h"
 
 //#define VOLTAGE_OFFSET -0.02
 
@@ -68,14 +69,40 @@ void calculate_frequency() {
   float single_duration = float(_duration) / (float(_pulsecount));
   generator_frequency = float(1e6) / float(single_duration);  //float(_duration);
                                                               //generator_frequency *= _pulsecount;
-// Serial.print("freq: ");
-//  Serial.print(generator_frequency);
-//  Serial.print(" duration: ");
-//  Serial.print(_duration);
-//  Serial.print(" single duration: ");
-//  Serial.print(single_duration);
-//  Serial.print(" pulse: ");
-//  Serial.println(_pulsecount);
+  // Serial.print("freq: ");
+  //  Serial.print(generator_frequency);
+  //  Serial.print(" duration: ");
+  //  Serial.print(_duration);
+  //  Serial.print(" single duration: ");
+  //  Serial.print(single_duration);
+  //  Serial.print(" pulse: ");
+  //  Serial.println(_pulsecount);
+}
+
+
+
+//#define TURBINE_SPEED_WARNING_HZ 4000
+//#define TURBINE_SPEED_MAX_HZ 4500
+
+//#define GENERATOR_V_WARNING 3.0
+//#define GENERATOR_V_MAX 3.5
+
+void speed_limiter(float gen_frequency) {
+  if (gen_frequency > TURBINE_SPEED_WARNING_HZ) {
+    json_error_data("INFO", "Turbine Speed Approaching Cutoff Limit", "limit", TURBINE_SPEED_MAX_HZ);
+  } else if (gen_frequency > TURBINE_SPEED_MAX_HZ) {
+    json_error_data("WARNING", "Turbine Overspeed! Fan Stopping", "limit", TURBINE_SPEED_MAX_HZ);
+    stop_ESC();
+  }
+}
+
+void voltage_limiter(float gen_voltage) {
+  if (gen_voltage > GENERATOR_V_WARNING) {
+    json_error_data("INFO", "Generator Voltage Approaching Cutoff Limit", "limit", GENERATOR_V_MAX);
+  } else if (gen_voltage > GENERATOR_V_MAX) {
+    json_error_data("WARNING", "Generator Overvoltage! Fan Stopping","limit",GENERATOR_V_MAX);
+    stop_ESC();
+  }
 }
 
 
@@ -102,10 +129,10 @@ analogData_t oversample_AI(const int adc_pin, const float Vref = 5.0, const int 
 
 void isr() {
   uint32_t currentMicros = micros();
-  if (currentMicros - previous_rising_edge_us <= 250){    // debouncing, if ISR is triggered within 250uS of the last, return (equates to 4000 Hz)
+  if (currentMicros - previous_rising_edge_us <= 250) {  // debouncing, if ISR is triggered within 250uS of the last, return (equates to 4000 Hz)
     return;
   }
-    noInterrupts();  
+  noInterrupts();
   duration += currentMicros - previous_rising_edge_us;
   previous_rising_edge_us = currentMicros;
   pulsecount++;  // for rotation speed

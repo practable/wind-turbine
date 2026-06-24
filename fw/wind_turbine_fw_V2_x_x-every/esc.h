@@ -2,6 +2,8 @@
 
 #include "globals.h"
 
+#include <Arduino.h>
+
 
 void throttle_reset() {
   for (int i = 0; i < 40; i++) {
@@ -39,6 +41,10 @@ void setup_ESC() {
   esc.write(0);
 }
 
+void stop_ESC(){
+    escStatus = ESC_STOPPING;
+    fan_speed_target = 0;
+}
 
 void ESC_loop() {
 
@@ -96,7 +102,8 @@ void ESC_loop() {
         fan_speed_current = fan_speed_max;
       }
       if (escStatus != ESC_STOPPING) {
-        if (absDiff(fan_speed_current, fan_speed_target) < 0.9) {  // if we are within 0.9 of correct, go to target value directly
+       // absDiff(fan_speed_current, fan_speed_target)
+        if (fabs(fan_speed_current - fan_speed_target) < 0.9) {  // if we are within 0.9 of correct, go to target value directly
           fan_speed_current = fan_speed_target;
           escStatus = ESC_RUNNING;
         }
