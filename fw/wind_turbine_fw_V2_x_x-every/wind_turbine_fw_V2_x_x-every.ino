@@ -177,7 +177,7 @@ void loop() {
   // Time Out Tools and utility loop functions
   ESC_loop();
   speed_limiter(generator_frequency);
-  voltage_limiter(gen_sense_data.voltage);
+ // voltage_limiter(gen_sense_data.voltage);
 
   if (escStatus == ESC_DISABLED || escStatus == ESC_STOPPED) {
     // do nothing
