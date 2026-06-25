@@ -42,13 +42,15 @@ void setup_ESC() {
 }
 
 void stop_ESC() {
-  escStatus = ESC_STOPPING;
+  esc.write(0);
+  escStatus = ESC_STOPPED;
   fan_speed_target = 0;
+  fan_speed_current = 0;
 }
 
 
 uint32_t lastMotorUpdate_mS = 0;
-#define MOTOR_UPDATE_DELAY_mS  10 // 50
+
 
 
 void ESC_loop() {

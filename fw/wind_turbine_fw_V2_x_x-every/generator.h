@@ -83,7 +83,7 @@ void calculate_frequency() {
 
 void calculate_accelleration() {
   uint32_t time_mS = millis();
-  accelleration_dHz_S = (generator_frequency - last_frequency_Hz) / (time_mS - last_acc_calc_mS);
+  accelleration_dHz_S = (generator_frequency - last_frequency_Hz) / ((time_mS - last_acc_calc_mS) / 1000);
   last_frequency_Hz = generator_frequency;
   last_acc_calc_mS = time_mS;
 }
@@ -99,13 +99,30 @@ void calculate_accelleration() {
 uint32_t lastMessage_mS = 0;
 #define MESSAGE_DELAY_mS 500
 
+
+
 void speed_limiter(float gen_frequency) {
+  bool print_info = false;
+  bool print_warning = false;
   if (gen_frequency > TURBINE_SPEED_MAX_HZ) {
-    json_error_data("WARNING", "Turbine Overspeed! Fan Stopping", "limit", TURBINE_SPEED_MAX_HZ);
     stop_ESC();
+    print_warning = true;
   } else if (gen_frequency > TURBINE_SPEED_WARNING_HZ) {
+    print_info = true;
+  } else {
+    lastMessage_mS = 0;  // reset this so message triggers instantly on next time
+    print_info = false;
+    print_warning = false;
+    return;
+  }
+  if (print_warning) {
     if (millis() - lastMessage_mS >= MESSAGE_DELAY_mS) {
-      json_error_data("INFO", "Turbine Speed Approaching Cutoff Limit", "limit", TURBINE_SPEED_MAX_HZ);
+      json_error_two_data("WARNING", "Turbine Overspeed! Fan Stopping", "limit", TURBINE_SPEED_MAX_HZ, "actual", gen_frequency);
+      lastMessage_mS = millis();
+    }
+  } else if (print_info) {
+    if (millis() - lastMessage_mS >= MESSAGE_DELAY_mS) {
+      json_error_two_data("INFO", "Turbine Speed Approaching Cutoff Limit", "limit", TURBINE_SPEED_MAX_HZ, "actual", gen_frequency);
       lastMessage_mS = millis();
     }
   }
@@ -115,12 +132,27 @@ void speed_limiter(float gen_frequency) {
 
 
 void voltage_limiter(float gen_voltage) {
+  bool print_info = false;
+  bool print_warning = false;
   if (gen_voltage > GENERATOR_V_MAX) {
-    json_error_data("WARNING", "Generator Overvoltage! Fan Stopping", "limit", GENERATOR_V_MAX);
     stop_ESC();
+    print_warning = true;
   } else if (gen_voltage > GENERATOR_V_WARNING) {
+    print_info = true;
+  } else {
+    lastMessage_mS = 0;  // reset this so message triggers instantly on next time
+    print_info = false;
+    print_warning = false;
+    return;
+  }
+  if (print_warning) {
     if (millis() - lastMessage_mS >= MESSAGE_DELAY_mS) {
-      json_error_data("INFO", "Generator Voltage Approaching Cutoff Limit", "limit", GENERATOR_V_MAX);
+      json_error_two_data("WARNING", "Generator Overvoltage! Fan Stopping", "limit", GENERATOR_V_MAX, "actual", gen_voltage);
+      lastMessage_mS = millis();
+    }
+  } else if (print_info) {
+    if (millis() - lastMessage_mS >= MESSAGE_DELAY_mS) {
+      json_error_two_data("INFO", "Generator Voltage Approaching Cutoff Limit", "limit", GENERATOR_V_MAX, "actual", gen_voltage);
       lastMessage_mS = millis();
     }
   }
@@ -129,12 +161,27 @@ void voltage_limiter(float gen_voltage) {
 
 
 void accelleration_limiter(float turbine_accelleration) {
+  bool print_info = false;
+  bool print_warning = false;
   if (turbine_accelleration > TURBINE_ACC_MAX_dHZ_S) {
-    json_error_data("WARNING", "Turbine Accelleration Limit Surpassed! Fan Stopping", "limit", TURBINE_ACC_MAX_dHZ_S);
     stop_ESC();
+    print_warning = true;
   } else if (turbine_accelleration > TURBINE_ACC_WARNING_dHZ_S) {
+    print_info = true;
+  } else {
+    lastMessage_mS = 0;  // reset this so message triggers instantly on next time
+    print_info = false;
+    print_warning = false;
+    return;
+  }
+  if (print_warning) {
     if (millis() - lastMessage_mS >= MESSAGE_DELAY_mS) {
-      json_error_data("INFO", "Turbine Accelleration Approaching Cutoff Limit", "limit", TURBINE_ACC_MAX_dHZ_S);
+      json_error_two_data("WARNING", "Turbine Accelleration Limit Surpassed! Fan Stopping", "limit", TURBINE_ACC_MAX_dHZ_S, "actual", turbine_accelleration);
+      lastMessage_mS = millis();
+    }
+  } else if (print_info) {
+    if (millis() - lastMessage_mS >= MESSAGE_DELAY_mS) {
+      json_error_two_data("INFO", "Turbine Accelleration Approaching Cutoff Limit", "limit", TURBINE_ACC_MAX_dHZ_S, "actual", turbine_accelleration);
       lastMessage_mS = millis();
     }
   }

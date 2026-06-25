@@ -26,6 +26,15 @@ void json_error_data(const char *level, const char *message, const char *label, 
   Serial.println();
 }
 
+void json_error_two_data(const char *level, const char *message, const char *label, const float data,const char *label2, const float data2) {
+  StaticJsonDocument<500> jsonError;
+  jsonError[level].set(message);
+  jsonError[label].set(data);
+  jsonError[label2].set(data2);
+  serializeJson(jsonError, Serial);
+  Serial.println();
+}
+
 
 // rounds a number to 2 decimal places
 // example: round(3.14159) -> 3.14
