@@ -334,6 +334,10 @@ volatile uint16_t pulse_for_rot_count = 0;
 uint32_t _duration;  // buffered value to avoid mid interrupt calculations
 float generator_frequency = 0;
 
+float last_frequency_Hz = 0;
+float accelleration_dHz_S = 0;
+uint32_t last_acc_calc_mS = 0;
+
 bool smooth_state = false;
 bool load_state = false;
 

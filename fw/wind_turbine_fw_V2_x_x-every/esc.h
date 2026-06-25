@@ -48,11 +48,10 @@ void stop_ESC() {
 
 
 uint32_t lastMotorUpdate_mS = 0;
-#define MOTOR_UPDATE_DELAY_mS 50
+#define MOTOR_UPDATE_DELAY_mS  10 // 50
 
 
 void ESC_loop() {
-
   if (escStatus != ESC_DISABLED) {
     if (fan_speed_current > 20) {
       uint32_t currentTime = millis();

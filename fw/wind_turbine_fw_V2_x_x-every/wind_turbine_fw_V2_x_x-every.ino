@@ -148,6 +148,7 @@ void loop() {
     dP_sense_data = oversample_AI(dP_VOLTAGE_SENSE_PIN, 5, 4, 4);
 
     calculate_frequency();
+    calculate_accelleration();
     diff_pressure_Pa = calc_diff_pressure_LIN(dP_sense_data.voltage);
     // diff_pressure_Pa = calc_diff_pressure_SQRT(dP_sense_data.voltage);
     if (i2c_attempts < 10) {
@@ -178,6 +179,7 @@ void loop() {
   ESC_loop();
   speed_limiter(generator_frequency);
  // voltage_limiter(gen_sense_data.voltage);
+ accelleration_limiter(accelleration_dHz_S);
 
   if (escStatus == ESC_DISABLED || escStatus == ESC_STOPPED) {
     // do nothing

@@ -81,6 +81,15 @@ void calculate_frequency() {
 
 
 
+void calculate_accelleration() {
+  uint32_t time_mS = millis();
+  accelleration_dHz_S = (generator_frequency - last_frequency_Hz) / (time_mS - last_acc_calc_mS);
+  last_frequency_Hz = generator_frequency;
+  last_acc_calc_mS = time_mS;
+}
+
+
+
 //#define TURBINE_SPEED_WARNING_HZ 4000
 //#define TURBINE_SPEED_MAX_HZ 4500
 
@@ -112,6 +121,20 @@ void voltage_limiter(float gen_voltage) {
   } else if (gen_voltage > GENERATOR_V_WARNING) {
     if (millis() - lastMessage_mS >= MESSAGE_DELAY_mS) {
       json_error_data("INFO", "Generator Voltage Approaching Cutoff Limit", "limit", GENERATOR_V_MAX);
+      lastMessage_mS = millis();
+    }
+  }
+}
+
+
+
+void accelleration_limiter(float turbine_accelleration) {
+  if (turbine_accelleration > TURBINE_ACC_MAX_dHZ_S) {
+    json_error_data("WARNING", "Turbine Accelleration Limit Surpassed! Fan Stopping", "limit", TURBINE_ACC_MAX_dHZ_S);
+    stop_ESC();
+  } else if (turbine_accelleration > TURBINE_ACC_WARNING_dHZ_S) {
+    if (millis() - lastMessage_mS >= MESSAGE_DELAY_mS) {
+      json_error_data("INFO", "Turbine Accelleration Approaching Cutoff Limit", "limit", TURBINE_ACC_MAX_dHZ_S);
       lastMessage_mS = millis();
     }
   }
