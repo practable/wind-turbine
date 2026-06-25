@@ -178,8 +178,8 @@ void loop() {
   // Time Out Tools and utility loop functions
   ESC_loop();
   speed_limiter(generator_frequency);
- // voltage_limiter(gen_sense_data.voltage);
- accelleration_limiter(accelleration_dHz_S);
+  voltage_limiter(gen_sense_data.voltage);
+  accelleration_limiter(accelleration_dHz_S);
 
   if (escStatus == ESC_DISABLED || escStatus == ESC_STOPPED) {
     // do nothing
