@@ -40,7 +40,7 @@
 
 // Program Attributes
 #define EXPERIMENT_NAME "wind-turbine-nanoevery"
-#define FIRMWARE_VERSION "2.1.0"
+#define FIRMWARE_VERSION "2.1.1"
 #define DEVELOPER "Imogen-Wren"
 
 
@@ -239,7 +239,7 @@ const uint32_t ESC_TIMEOUT_S = 7200;  //2 hours
 const float fan_speed_max = 90;
 const float fan_speed_min = 0;
 const float fan_speed_bump = FAN_BUMP_SPEED;
-const uint32_t bump_time_mS = 500;
+const uint32_t bump_time_mS = 250;
 
 // Example of state enum, can be more useful than bools as easily expanded to additional states
 typedef enum {
