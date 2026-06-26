@@ -83,9 +83,12 @@ void calculate_frequency() {
 
 void calculate_accelleration() {
   uint32_t time_mS = millis();
-  accelleration_dHz_S = (generator_frequency - last_frequency_Hz) / ((time_mS - last_acc_calc_mS) / 1000);
+  //  Serial.println(generator_frequency - last_frequency_Hz);
+  //  Serial.println(float(time_mS - last_acc_calc_mS)/1000.0);
+  accelleration_dHz_S = (generator_frequency - last_frequency_Hz) / (float(time_mS - last_acc_calc_mS) / 1000.0);
   last_frequency_Hz = generator_frequency;
   last_acc_calc_mS = time_mS;
+  // Serial.println(accelleration_dHz_S);
 }
 
 
@@ -99,90 +102,156 @@ void calculate_accelleration() {
 uint32_t lastMessage_mS = 0;
 #define MESSAGE_DELAY_mS 500
 
+typedef enum {
+  NO_WARNING = 0b0000,  // Initial State  (not used atm)
+  INFO_MSG = 0b0001,
+  WARN_MSG = 0b0010,
+  INFO_TIMEOUT = 0b0100,
+  WARN_TIMEOUT = 0b1000
+} warnFlags_t;
+
+typedef uint8_t warnState_t;
 
 
+warnState_t speedWarn;
+uint32_t lastSpeedMSG_mS = 0;
+
+
+// this looks complicated but its intent is just that both warning messages can fire once, before some fixed timeout
 void speed_limiter(float gen_frequency) {
-  bool print_info = false;
-  bool print_warning = false;
   if (gen_frequency > TURBINE_SPEED_MAX_HZ) {
     stop_ESC();
-    print_warning = true;
-  } else if (gen_frequency > TURBINE_SPEED_WARNING_HZ) {
-    print_info = true;
+    speedWarn |= WARN_MSG;  // set bit
   } else {
-    lastMessage_mS = 0;  // reset this so message triggers instantly on next time
-    print_info = false;
-    print_warning = false;
+    speedWarn &= ~WARN_MSG;  // clear bit
+  }
+
+  if (gen_frequency > TURBINE_SPEED_WARNING_HZ) {
+    speedWarn |= INFO_MSG;
+  } else {
+    speedWarn &= ~INFO_MSG;
+  }
+
+  if (((speedWarn & WARN_MSG) == 0) && ((speedWarn & INFO_MSG) == 0)) {  // neither bit has been set so
+    lastSpeedMSG_mS = 0;                                                 // reset this so message triggers instantly on next time
     return;
   }
-  if (print_warning) {
-    if (millis() - lastMessage_mS >= MESSAGE_DELAY_mS) {
-      json_error_two_data("WARNING", "Turbine Overspeed! Fan Stopping", "limit", TURBINE_SPEED_MAX_HZ, "actual", gen_frequency);
-      lastMessage_mS = millis();
+
+  if ((speedWarn & WARN_MSG) && ((speedWarn & WARN_TIMEOUT) == 0)) {  // if warning bit has been set, but timeout has not
+    json_error_two_data("WARNING", "Turbine Overspeed! Fan Stopping", "limit", TURBINE_SPEED_MAX_HZ, "actual", gen_frequency);
+    speedWarn |= WARN_TIMEOUT;   // set timeout bit
+    lastSpeedMSG_mS = millis();  // record message time
+  }
+  if ((speedWarn & INFO_MSG) && ((speedWarn & INFO_TIMEOUT) == 0)) {
+    json_error_two_data("INFO", "Turbine Speed Approaching Cutoff Limit", "limit", TURBINE_SPEED_MAX_HZ, "actual", gen_frequency);
+    lastSpeedMSG_mS = millis();
+    speedWarn |= INFO_TIMEOUT;
+  }
+
+  if (speedWarn & WARN_TIMEOUT) {  // if timeout has been set
+    if (millis() - lastSpeedMSG_mS >= MESSAGE_DELAY_mS) {
+      speedWarn &= ~WARN_TIMEOUT;  // unset after some fixed delay so message can print again
     }
-  } else if (print_info) {
-    if (millis() - lastMessage_mS >= MESSAGE_DELAY_mS) {
-      json_error_two_data("INFO", "Turbine Speed Approaching Cutoff Limit", "limit", TURBINE_SPEED_MAX_HZ, "actual", gen_frequency);
-      lastMessage_mS = millis();
+  }
+
+  if (speedWarn & INFO_TIMEOUT) {
+    if (millis() - lastSpeedMSG_mS >= MESSAGE_DELAY_mS) {
+      speedWarn &= ~INFO_TIMEOUT;
     }
   }
 }
 
 
 
+
+warnState_t voltWarn;
+uint32_t lastVoltMSG_mS = 0;
 
 void voltage_limiter(float gen_voltage) {
-  bool print_info = false;
-  bool print_warning = false;
   if (gen_voltage > GENERATOR_V_MAX) {
     stop_ESC();
-    print_warning = true;
-  } else if (gen_voltage > GENERATOR_V_WARNING) {
-    print_info = true;
+    voltWarn |= WARN_MSG;
   } else {
-    lastMessage_mS = 0;  // reset this so message triggers instantly on next time
-    print_info = false;
-    print_warning = false;
+    voltWarn &= ~WARN_MSG;
+  }
+
+  if (gen_voltage > GENERATOR_V_WARNING) {
+    voltWarn |= INFO_MSG;
+  } else {
+    voltWarn &= ~INFO_MSG;
+  }
+
+ if (((voltWarn & WARN_MSG) == 0) && ((voltWarn & INFO_MSG) == 0)) {  // neither bit has been set so
+    lastVoltMSG_mS = 0;  // reset this so message triggers instantly on next time
     return;
   }
-  if (print_warning) {
-    if (millis() - lastMessage_mS >= MESSAGE_DELAY_mS) {
-      json_error_two_data("WARNING", "Generator Overvoltage! Fan Stopping", "limit", GENERATOR_V_MAX, "actual", gen_voltage);
-      lastMessage_mS = millis();
+
+  if ((voltWarn & WARN_MSG) && ((voltWarn & WARN_TIMEOUT) == 0)) {
+    json_error_two_data("WARNING", "Generator Overvoltage! Fan Stopping", "limit", GENERATOR_V_MAX, "actual", gen_voltage);
+    voltWarn |= WARN_TIMEOUT;
+    lastVoltMSG_mS = millis();
+  }
+  if ((voltWarn & INFO_MSG) && ((voltWarn & INFO_TIMEOUT) == 0)) {
+    json_error_two_data("INFO", "Generator Voltage Approaching Cutoff Limit", "limit", GENERATOR_V_MAX, "actual", gen_voltage);
+    lastVoltMSG_mS = millis();
+    voltWarn |= INFO_TIMEOUT;
+  }
+  if (voltWarn & WARN_TIMEOUT) {
+    if (millis() - lastVoltMSG_mS >= MESSAGE_DELAY_mS) {
+      lastVoltMSG_mS &= ~WARN_TIMEOUT;
     }
-  } else if (print_info) {
-    if (millis() - lastMessage_mS >= MESSAGE_DELAY_mS) {
-      json_error_two_data("INFO", "Generator Voltage Approaching Cutoff Limit", "limit", GENERATOR_V_MAX, "actual", gen_voltage);
-      lastMessage_mS = millis();
+  }
+  if (voltWarn & INFO_TIMEOUT) {
+    if (millis() - lastVoltMSG_mS >= MESSAGE_DELAY_mS) {
+      voltWarn &= ~INFO_TIMEOUT;
     }
   }
 }
 
-
+warnState_t accWarn;
+uint32_t lastAccMSG_mS = 0;
 
 void accelleration_limiter(float turbine_accelleration) {
-  bool print_info = false;
-  bool print_warning = false;
   if (turbine_accelleration > TURBINE_ACC_MAX_dHZ_S) {
     stop_ESC();
-    print_warning = true;
-  } else if (turbine_accelleration > TURBINE_ACC_WARNING_dHZ_S) {
-    print_info = true;
+    accWarn |= WARN_MSG;
   } else {
-    lastMessage_mS = 0;  // reset this so message triggers instantly on next time
-    print_info = false;
-    print_warning = false;
+   accWarn &= ~WARN_MSG;
+  }
+  
+  
+  if (turbine_accelleration > TURBINE_ACC_WARNING_dHZ_S) {
+    accWarn |= INFO_MSG;
+  } else {
+   accWarn &= ~INFO_MSG;
+  }
+  
+if (((accWarn & WARN_MSG) == 0) && ((accWarn & INFO_MSG) == 0)) {  // neither bit has been set so
+    lastAccMSG_mS = 0;  // reset this so message triggers instantly on next time
     return;
   }
-  if (print_warning) {
-    if (millis() - lastMessage_mS >= MESSAGE_DELAY_mS) {
-      json_error_two_data("WARNING", "Turbine Accelleration Limit Surpassed! Fan Stopping", "limit", TURBINE_ACC_MAX_dHZ_S, "actual", turbine_accelleration);
-      lastMessage_mS = millis();
+  //Serial.println(accWarn);
+  //Serial.println(accWarn & WARN_MSG);
+  //Serial.println(accWarn & WARN_TIMEOUT);
+  if ((accWarn & WARN_MSG) && ((accWarn & WARN_TIMEOUT) == 0)) {
+    json_error_two_data("WARNING", "Turbine Accelleration Limit Surpassed! Fan Stopping", "limit", TURBINE_ACC_MAX_dHZ_S, "actual", turbine_accelleration);
+    accWarn |= WARN_TIMEOUT;
+    lastAccMSG_mS = millis();
+  }
+
+  if ((accWarn & INFO_MSG) && ((accWarn & INFO_TIMEOUT) == 0)) {
+    json_error_two_data("INFO", "Turbine Accelleration Approaching Cutoff Limit", "limit", TURBINE_ACC_MAX_dHZ_S, "actual", turbine_accelleration);
+    lastAccMSG_mS = millis();
+    accWarn |= INFO_TIMEOUT;
+  }
+  if (accWarn & WARN_TIMEOUT) {
+    if (millis() - lastAccMSG_mS >= MESSAGE_DELAY_mS) {
+      accWarn &= ~WARN_TIMEOUT;
     }
-  } else if (print_info) {
-    if (millis() - lastMessage_mS >= MESSAGE_DELAY_mS) {
-      json_error_two_data("INFO", "Turbine Accelleration Approaching Cutoff Limit", "limit", TURBINE_ACC_MAX_dHZ_S, "actual", turbine_accelleration);
-      lastMessage_mS = millis();
+  }
+  if (accWarn & INFO_TIMEOUT) {
+    if (millis() - lastAccMSG_mS >= MESSAGE_DELAY_mS) {
+      accWarn &= ~INFO_TIMEOUT;
     }
   }
 }
