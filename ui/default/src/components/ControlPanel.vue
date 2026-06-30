@@ -158,7 +158,7 @@
           </svg>
           <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" @click="clearWarningLimits"></button>
           <div>
-            {{ limitMessage }}
+            {{ limitWarningMessage }}
           </div>
         </div>
 
@@ -169,7 +169,7 @@
           </svg>
           <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" @click="clearDangerLimits"></button>
           <div>
-            {{ limitMessage }}
+            {{ limitDangerMessage }}
           </div>
         </div>
 
