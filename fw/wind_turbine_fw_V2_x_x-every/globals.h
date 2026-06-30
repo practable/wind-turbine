@@ -40,7 +40,7 @@
 
 // Program Attributes
 #define EXPERIMENT_NAME "wind-turbine-nanoevery"
-#define FIRMWARE_VERSION "2.1.1"
+#define FIRMWARE_VERSION "2.1.2"
 #define DEVELOPER "Imogen-Wren"
 
 
