@@ -92,7 +92,7 @@ const int YAW_PIN = GPIO2;     // strapping pin but this use should be fine
 const int PITCH_PIN = GPIO15;  // strapping pin but should be fine
 const int CAP_ENABLE_PIN = GPIO14;
 const int ESC_ENABLE_PIN = GPIO13;
-const int ESC_SPEED_PPM_PIN = GPIO25;  // GPIO25;// GPIO19; // WORKS GPIO25;  //GPIO19;
+const int ESC_SPEED_PPM_PIN = GPIO25; // GPIO25;  // GPIO25;// GPIO19; // WORKS GPIO25;  //GPIO19;
 const int INPUT_ONLY_MASK_PIN = GPIO19;
 //const int I2C_RESET_PIN = GPIO23; depreciated
 //const int I2C_MUX_PWR_PIN = GPIO32;
@@ -169,7 +169,8 @@ extern stateMachine sm;
 
 
 // ESC consts
-extern servoESP32 esc;
+extern ESC esc;
+
 extern const int ESC_MAX_PULSE_WIDTH;
 extern const int ESC_MIN_PULSE_WIDTH;
 extern const int ESC_UPPER_LIMIT;

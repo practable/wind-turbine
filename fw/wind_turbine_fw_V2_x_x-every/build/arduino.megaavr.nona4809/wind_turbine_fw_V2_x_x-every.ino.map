@@ -115,59 +115,59 @@ c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino
 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_umulhisi3.o)
                               c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_muluhisi3.o) (__umulhisi3)
 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libm.a(addsf3.o)
-                              C:\Users\iwheard\AppData\Local\Temp\ccB2aNZQ.ltrans0.ltrans.o (__subsf3)
+                              C:\Users\iwheard\AppData\Local\Temp\ccJjE1qt.ltrans0.ltrans.o (__subsf3)
 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libm.a(addsf3x.o)
                               c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libm.a(addsf3.o) (__addsf3x)
 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libm.a(divsf3.o)
-                              C:\Users\iwheard\AppData\Local\Temp\ccB2aNZQ.ltrans0.ltrans.o (__divsf3)
+                              C:\Users\iwheard\AppData\Local\Temp\ccJjE1qt.ltrans0.ltrans.o (__divsf3)
 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libm.a(divsf3x.o)
                               c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libm.a(divsf3.o) (__divsf3x)
 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libm.a(fixsfsi.o)
-                              C:\Users\iwheard\AppData\Local\Temp\ccB2aNZQ.ltrans0.ltrans.o (__fixsfsi)
+                              C:\Users\iwheard\AppData\Local\Temp\ccJjE1qt.ltrans0.ltrans.o (__fixsfsi)
 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libm.a(fixunssfsi.o)
-                              C:\Users\iwheard\AppData\Local\Temp\ccB2aNZQ.ltrans0.ltrans.o (__fixunssfsi)
+                              C:\Users\iwheard\AppData\Local\Temp\ccJjE1qt.ltrans0.ltrans.o (__fixunssfsi)
 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libm.a(floatdisf.o)
-                              C:\Users\iwheard\AppData\Local\Temp\ccB2aNZQ.ltrans0.ltrans.o (__floatdisf)
+                              C:\Users\iwheard\AppData\Local\Temp\ccJjE1qt.ltrans0.ltrans.o (__floatdisf)
 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libm.a(floatundisf.o)
                               c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libm.a(floatdisf.o) (__fp_di2sf)
 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libm.a(fp_negdi.o)
                               c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libm.a(floatdisf.o) (__fp_negdi)
 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libm.a(gesf2.o)
-                              C:\Users\iwheard\AppData\Local\Temp\ccB2aNZQ.ltrans0.ltrans.o (__gesf2)
+                              C:\Users\iwheard\AppData\Local\Temp\ccJjE1qt.ltrans0.ltrans.o (__gesf2)
 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libm.a(sqrt.o)
-                              C:\Users\iwheard\AppData\Local\Temp\ccB2aNZQ.ltrans0.ltrans.o (sqrtf)
+                              C:\Users\iwheard\AppData\Local\Temp\ccJjE1qt.ltrans0.ltrans.o (sqrtf)
 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libm.a(unordsf2.o)
-                              C:\Users\iwheard\AppData\Local\Temp\ccB2aNZQ.ltrans0.ltrans.o (__unordsf2)
+                              C:\Users\iwheard\AppData\Local\Temp\ccJjE1qt.ltrans0.ltrans.o (__unordsf2)
 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libm.a(fp_mpack.o)
                               c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libm.a(sqrt.o) (__fp_mpack)
 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libm.a(fp_norm2.o)
                               c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libm.a(sqrt.o) (__fp_norm2)
 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_mulsi3.o)
-                              C:\Users\iwheard\AppData\Local\Temp\ccB2aNZQ.ltrans0.ltrans.o (__mulsi3)
+                              C:\Users\iwheard\AppData\Local\Temp\ccJjE1qt.ltrans0.ltrans.o (__mulsi3)
 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_udivmodqi4.o)
-                              C:\Users\iwheard\AppData\Local\Temp\ccB2aNZQ.ltrans0.ltrans.o (__udivmodqi4)
+                              C:\Users\iwheard\AppData\Local\Temp\ccJjE1qt.ltrans0.ltrans.o (__udivmodqi4)
 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_udivmodhi4.o)
-                              C:\Users\iwheard\AppData\Local\Temp\ccB2aNZQ.ltrans0.ltrans.o (__udivmodhi4)
+                              C:\Users\iwheard\AppData\Local\Temp\ccJjE1qt.ltrans0.ltrans.o (__udivmodhi4)
 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_udivmodsi4.o)
-                              C:\Users\iwheard\AppData\Local\Temp\ccB2aNZQ.ltrans0.ltrans.o (__udivmodsi4)
+                              C:\Users\iwheard\AppData\Local\Temp\ccJjE1qt.ltrans0.ltrans.o (__udivmodsi4)
 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_divmodsi4.o)
-                              C:\Users\iwheard\AppData\Local\Temp\ccB2aNZQ.ltrans0.ltrans.o (__divmodsi4)
+                              C:\Users\iwheard\AppData\Local\Temp\ccJjE1qt.ltrans0.ltrans.o (__divmodsi4)
 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_negsi2.o)
                               c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_divmodsi4.o) (__negsi2)
 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_copy_data.o)
-                              C:\Users\iwheard\AppData\Local\Temp\ccB2aNZQ.ltrans0.ltrans.o (__do_copy_data)
+                              C:\Users\iwheard\AppData\Local\Temp\ccJjE1qt.ltrans0.ltrans.o (__do_copy_data)
 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_ctors.o)
-                              C:\Users\iwheard\AppData\Local\Temp\ccB2aNZQ.ltrans0.ltrans.o (__do_global_ctors)
+                              C:\Users\iwheard\AppData\Local\Temp\ccJjE1qt.ltrans0.ltrans.o (__do_global_ctors)
 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_dtors.o)
-                              C:\Users\iwheard\AppData\Local\Temp\ccB2aNZQ.ltrans0.ltrans.o (__do_global_dtors)
+                              C:\Users\iwheard\AppData\Local\Temp\ccJjE1qt.ltrans0.ltrans.o (__do_global_dtors)
 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_mulshisi3.o)
-                              C:\Users\iwheard\AppData\Local\Temp\ccB2aNZQ.ltrans0.ltrans.o (__mulshisi3)
+                              C:\Users\iwheard\AppData\Local\Temp\ccJjE1qt.ltrans0.ltrans.o (__mulshisi3)
 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_muldi3.o)
-                              C:\Users\iwheard\AppData\Local\Temp\ccB2aNZQ.ltrans0.ltrans.o (__muldi3)
+                              C:\Users\iwheard\AppData\Local\Temp\ccJjE1qt.ltrans0.ltrans.o (__muldi3)
 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_muldi3_6.o)
                               c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_muldi3.o) (__muldi3_6)
 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_divdi3.o)
-                              C:\Users\iwheard\AppData\Local\Temp\ccB2aNZQ.ltrans0.ltrans.o (__divdi3)
+                              C:\Users\iwheard\AppData\Local\Temp\ccJjE1qt.ltrans0.ltrans.o (__divdi3)
 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_udivdi3.o)
                               c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_divdi3.o) (__udivdi3_umoddi3)
 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_udivmod64.o)
@@ -175,29 +175,29 @@ c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino
 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_negdi2.o)
                               c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_divdi3.o) (__negdi2)
 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_ashldi3.o)
-                              C:\Users\iwheard\AppData\Local\Temp\ccB2aNZQ.ltrans0.ltrans.o (__ashldi3)
+                              C:\Users\iwheard\AppData\Local\Temp\ccJjE1qt.ltrans0.ltrans.o (__ashldi3)
 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_ashrdi3.o)
-                              C:\Users\iwheard\AppData\Local\Temp\ccB2aNZQ.ltrans0.ltrans.o (__ashrdi3)
+                              C:\Users\iwheard\AppData\Local\Temp\ccJjE1qt.ltrans0.ltrans.o (__ashrdi3)
 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_adddi3.o)
-                              C:\Users\iwheard\AppData\Local\Temp\ccB2aNZQ.ltrans0.ltrans.o (__adddi3)
+                              C:\Users\iwheard\AppData\Local\Temp\ccJjE1qt.ltrans0.ltrans.o (__adddi3)
 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_subdi3.o)
-                              C:\Users\iwheard\AppData\Local\Temp\ccB2aNZQ.ltrans0.ltrans.o (__subdi3)
+                              C:\Users\iwheard\AppData\Local\Temp\ccJjE1qt.ltrans0.ltrans.o (__subdi3)
 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_cmpdi2_s8.o)
-                              C:\Users\iwheard\AppData\Local\Temp\ccB2aNZQ.ltrans0.ltrans.o (__cmpdi2_s8)
+                              C:\Users\iwheard\AppData\Local\Temp\ccJjE1qt.ltrans0.ltrans.o (__cmpdi2_s8)
 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_tablejump2.o)
                               c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_ctors.o) (__tablejump2__)
 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(malloc.o)
-                              C:\Users\iwheard\AppData\Local\Temp\ccB2aNZQ.ltrans0.ltrans.o (malloc)
+                              C:\Users\iwheard\AppData\Local\Temp\ccJjE1qt.ltrans0.ltrans.o (malloc)
 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(memmove.o)
-                              C:\Users\iwheard\AppData\Local\Temp\ccB2aNZQ.ltrans0.ltrans.o (memmove)
+                              C:\Users\iwheard\AppData\Local\Temp\ccJjE1qt.ltrans0.ltrans.o (memmove)
 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(memset.o)
-                              C:\Users\iwheard\AppData\Local\Temp\ccB2aNZQ.ltrans0.ltrans.o (memset)
+                              C:\Users\iwheard\AppData\Local\Temp\ccJjE1qt.ltrans0.ltrans.o (memset)
 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(strcmp.o)
-                              C:\Users\iwheard\AppData\Local\Temp\ccB2aNZQ.ltrans0.ltrans.o (strcmp)
+                              C:\Users\iwheard\AppData\Local\Temp\ccJjE1qt.ltrans0.ltrans.o (strcmp)
 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(strncpy.o)
-                              C:\Users\iwheard\AppData\Local\Temp\ccB2aNZQ.ltrans0.ltrans.o (strncpy)
+                              C:\Users\iwheard\AppData\Local\Temp\ccJjE1qt.ltrans0.ltrans.o (strncpy)
 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(sprintf.o)
-                              C:\Users\iwheard\AppData\Local\Temp\ccB2aNZQ.ltrans0.ltrans.o (sprintf)
+                              C:\Users\iwheard\AppData\Local\Temp\ccJjE1qt.ltrans0.ltrans.o (sprintf)
 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(vfprintf_std.o)
                               c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(sprintf.o) (vfprintf)
 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(strnlen_P.o)
@@ -488,13 +488,11 @@ Discarded input sections
                 0x00000000        0x0 C:\Users\iwheard\AppData\Local\arduino\sketches\E260675B7E34ECBA92836C121EE67E16\sketch\wind_turbine_fw_V2_x_x-every.ino.cpp.o (symbol from plugin)
  .gnu.linkonce.t._ZN11ArduinoJson8V6215LB118StaticJsonDocumentILj125EEC5Ev
                 0x00000000        0x0 C:\Users\iwheard\AppData\Local\arduino\sketches\E260675B7E34ECBA92836C121EE67E16\sketch\wind_turbine_fw_V2_x_x-every.ino.cpp.o (symbol from plugin)
- .gnu.linkonce.t._ZN11ArduinoJson8V6215LB118StaticJsonDocumentILj1250EEC5Ev
+ .gnu.linkonce.t._ZN11ArduinoJson8V6215LB118StaticJsonDocumentILj500EEC5Ev
                 0x00000000        0x0 C:\Users\iwheard\AppData\Local\arduino\sketches\E260675B7E34ECBA92836C121EE67E16\sketch\wind_turbine_fw_V2_x_x-every.ino.cpp.o (symbol from plugin)
  .gnu.linkonce.t._ZN11ArduinoJson8V6215LB118StaticJsonDocumentILj2000EEC5Ev
                 0x00000000        0x0 C:\Users\iwheard\AppData\Local\arduino\sketches\E260675B7E34ECBA92836C121EE67E16\sketch\wind_turbine_fw_V2_x_x-every.ino.cpp.o (symbol from plugin)
  .gnu.linkonce.t._ZNK11ArduinoJson8V6215LB16detail7pgm_ptrIdEixEi
-                0x00000000        0x0 C:\Users\iwheard\AppData\Local\arduino\sketches\E260675B7E34ECBA92836C121EE67E16\sketch\wind_turbine_fw_V2_x_x-every.ino.cpp.o (symbol from plugin)
- .gnu.linkonce.t._ZN11ArduinoJson8V6215LB16detail11VariantData10setIntegerIiEENS1_9enable_ifIXsrNS1_9is_signedIT_EE5valueEvE4typeES6_
                 0x00000000        0x0 C:\Users\iwheard\AppData\Local\arduino\sketches\E260675B7E34ECBA92836C121EE67E16\sketch\wind_turbine_fw_V2_x_x-every.ino.cpp.o (symbol from plugin)
  .gnu.linkonce.t._ZN11ArduinoJson8V6215LB16detail11VariantData10setIntegerIjEENS1_9enable_ifIXsrNS1_11is_unsignedIT_EE5valueEvE4typeES6_
                 0x00000000        0x0 C:\Users\iwheard\AppData\Local\arduino\sketches\E260675B7E34ECBA92836C121EE67E16\sketch\wind_turbine_fw_V2_x_x-every.ino.cpp.o (symbol from plugin)
@@ -1371,7 +1369,7 @@ Address of section .data set to 0x802800
 LOAD c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3/crtatmega4809.o
 Address of section .text set to 0x0
 LOAD C:\Users\iwheard\AppData\Local\arduino\sketches\E260675B7E34ECBA92836C121EE67E16\sketch\jsonMessenger.cpp.o
-LOAD C:\Users\iwheard\AppData\Local\Temp\ccB2aNZQ.ltrans0.ltrans.o
+LOAD C:\Users\iwheard\AppData\Local\Temp\ccJjE1qt.ltrans0.ltrans.o
 LOAD C:\Users\iwheard\AppData\Local\arduino\sketches\E260675B7E34ECBA92836C121EE67E16\sketch\persistantLog.cpp.o
 LOAD C:\Users\iwheard\AppData\Local\arduino\sketches\E260675B7E34ECBA92836C121EE67E16\sketch\secretObject.cpp.o
 LOAD C:\Users\iwheard\AppData\Local\arduino\sketches\E260675B7E34ECBA92836C121EE67E16\sketch\wind_turbine_fw_V2_x_x-every.ino.cpp.o
@@ -1504,7 +1502,7 @@ END GROUP
 .rela.plt
  *(.rela.plt)
 
-.text           0x00000000     0xa10a
+.text           0x00000000     0xa788
  *(.vectors)
  .vectors       0x00000000       0xa0 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3/crtatmega4809.o
                 0x00000000                __vector_default
@@ -1521,341 +1519,341 @@ END GROUP
  *libc.a:*(.progmem.data)
  .progmem.data  0x000000a0       0xfa c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(ftoa_engine.o)
  *(.progmem*)
- .progmem.data  0x0000019a      0x5e4 C:\Users\iwheard\AppData\Local\Temp\ccB2aNZQ.ltrans0.ltrans.o
-                0x0000077e                . = ALIGN (0x2)
+ .progmem.data  0x0000019a      0x5ec C:\Users\iwheard\AppData\Local\Temp\ccJjE1qt.ltrans0.ltrans.o
+                0x00000786                . = ALIGN (0x2)
  *(.jumptables)
  *(.jumptables*)
  *(.lowtext)
  *(.lowtext*)
-                0x0000077e                __ctors_start = .
+                0x00000786                __ctors_start = .
  *(.ctors)
- .ctors         0x0000077e        0x2 C:\Users\iwheard\AppData\Local\Temp\ccB2aNZQ.ltrans0.ltrans.o
-                0x00000780                __ctors_end = .
-                0x00000780                __dtors_start = .
+ .ctors         0x00000786        0x2 C:\Users\iwheard\AppData\Local\Temp\ccJjE1qt.ltrans0.ltrans.o
+                0x00000788                __ctors_end = .
+                0x00000788                __dtors_start = .
  *(.dtors)
- .dtors         0x00000780        0x2 C:\Users\iwheard\AppData\Local\Temp\ccB2aNZQ.ltrans0.ltrans.o
-                0x00000782                __dtors_end = .
+ .dtors         0x00000788        0x2 C:\Users\iwheard\AppData\Local\Temp\ccJjE1qt.ltrans0.ltrans.o
+                0x0000078a                __dtors_end = .
  SORT(*)(.ctors)
  SORT(*)(.dtors)
  *(.init0)
- .init0         0x00000782        0x0 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3/crtatmega4809.o
-                0x00000782                __init
+ .init0         0x0000078a        0x0 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3/crtatmega4809.o
+                0x0000078a                __init
  *(.init0)
  *(.init1)
  *(.init1)
  *(.init2)
- .init2         0x00000782        0xc c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3/crtatmega4809.o
+ .init2         0x0000078a        0xc c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3/crtatmega4809.o
  *(.init2)
  *(.init3)
  *(.init3)
  *(.init4)
- .init4         0x0000078e       0x10 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_clear_bss.o)
-                0x0000078e                __do_clear_bss
- .init4         0x0000079e       0x16 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_copy_data.o)
-                0x0000079e                __do_copy_data
+ .init4         0x00000796       0x10 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_clear_bss.o)
+                0x00000796                __do_clear_bss
+ .init4         0x000007a6       0x16 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_copy_data.o)
+                0x000007a6                __do_copy_data
  *(.init4)
  *(.init5)
  *(.init5)
  *(.init6)
- .init6         0x000007b4       0x16 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_ctors.o)
-                0x000007b4                __do_global_ctors
+ .init6         0x000007bc       0x16 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_ctors.o)
+                0x000007bc                __do_global_ctors
  *(.init6)
  *(.init7)
  *(.init7)
  *(.init8)
  *(.init8)
  *(.init9)
- .init9         0x000007ca        0x8 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3/crtatmega4809.o
+ .init9         0x000007d2        0x8 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3/crtatmega4809.o
  *(.init9)
  *(.text)
- .text          0x000007d2        0x4 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3/crtatmega4809.o
-                0x000007d2                __vector_22
-                0x000007d2                __vector_28
-                0x000007d2                __vector_1
-                0x000007d2                __vector_32
-                0x000007d2                __vector_12
-                0x000007d2                __bad_interrupt
-                0x000007d2                __vector_31
-                0x000007d2                __vector_39
-                0x000007d2                __vector_3
-                0x000007d2                __vector_23
-                0x000007d2                __vector_30
-                0x000007d2                __vector_11
-                0x000007d2                __vector_13
-                0x000007d2                __vector_17
-                0x000007d2                __vector_19
-                0x000007d2                __vector_7
-                0x000007d2                __vector_27
-                0x000007d2                __vector_5
-                0x000007d2                __vector_33
-                0x000007d2                __vector_4
-                0x000007d2                __vector_9
-                0x000007d2                __vector_2
-                0x000007d2                __vector_21
-                0x000007d2                __vector_8
-                0x000007d2                __vector_26
-                0x000007d2                __vector_10
-                0x000007d2                __vector_16
-                0x000007d2                __vector_18
- .text          0x000007d6     0x65ae C:\Users\iwheard\AppData\Local\Temp\ccB2aNZQ.ltrans0.ltrans.o
-                0x0000656c                __vector_36
-                0x00006634                __vector_29
-                0x0000667e                __vector_35
-                0x000066c8                __vector_20
-                0x00006712                __vector_24
-                0x0000675c                __vector_34
-                0x000067a6                __vector_6
-                0x000067f0                __vector_38
-                0x0000683c                __vector_37
-                0x000068ce                __vector_25
-                0x00006aa2                __vector_14
-                0x00006c04                __vector_15
-                0x00006d84                . = ALIGN (0x2)
+ .text          0x000007da        0x4 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3/crtatmega4809.o
+                0x000007da                __vector_22
+                0x000007da                __vector_28
+                0x000007da                __vector_1
+                0x000007da                __vector_32
+                0x000007da                __vector_12
+                0x000007da                __bad_interrupt
+                0x000007da                __vector_31
+                0x000007da                __vector_39
+                0x000007da                __vector_3
+                0x000007da                __vector_23
+                0x000007da                __vector_30
+                0x000007da                __vector_11
+                0x000007da                __vector_13
+                0x000007da                __vector_17
+                0x000007da                __vector_19
+                0x000007da                __vector_7
+                0x000007da                __vector_27
+                0x000007da                __vector_5
+                0x000007da                __vector_33
+                0x000007da                __vector_4
+                0x000007da                __vector_9
+                0x000007da                __vector_2
+                0x000007da                __vector_21
+                0x000007da                __vector_8
+                0x000007da                __vector_26
+                0x000007da                __vector_10
+                0x000007da                __vector_16
+                0x000007da                __vector_18
+ .text          0x000007de     0x6722 C:\Users\iwheard\AppData\Local\Temp\ccJjE1qt.ltrans0.ltrans.o
+                0x000066e8                __vector_36
+                0x000067b0                __vector_29
+                0x000067fa                __vector_35
+                0x00006844                __vector_20
+                0x0000688e                __vector_24
+                0x000068d8                __vector_34
+                0x00006922                __vector_6
+                0x0000696c                __vector_38
+                0x000069b8                __vector_37
+                0x00006a4a                __vector_25
+                0x00006c1e                __vector_14
+                0x00006d80                __vector_15
+                0x00006f00                . = ALIGN (0x2)
  *(.text.*)
- .text.startup  0x00006d84     0x1ba4 C:\Users\iwheard\AppData\Local\Temp\ccB2aNZQ.ltrans0.ltrans.o
-                0x000070a2                main
- .text.exit     0x00008928       0x8a C:\Users\iwheard\AppData\Local\Temp\ccB2aNZQ.ltrans0.ltrans.o
+ .text.startup  0x00006f00     0x20a6 C:\Users\iwheard\AppData\Local\Temp\ccJjE1qt.ltrans0.ltrans.o
+                0x0000721e                main
+ .text.exit     0x00008fa6       0x8a C:\Users\iwheard\AppData\Local\Temp\ccJjE1qt.ltrans0.ltrans.o
  .text.avr-libc
-                0x000089b2       0x3c c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(dtostrf.o)
-                0x000089b2                dtostrf
+                0x00009030       0x3c c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(dtostrf.o)
+                0x00009030                dtostrf
  .text.avr-libc
-                0x000089ee       0x1a c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(memcmp_P.o)
-                0x000089ee                memcmp_P
+                0x0000906c       0x1a c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(memcmp_P.o)
+                0x0000906c                memcmp_P
  .text.avr-libc
-                0x00008a08       0x12 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(memcpy_P.o)
-                0x00008a08                memcpy_P
+                0x00009086       0x12 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(memcpy_P.o)
+                0x00009086                memcpy_P
  .text.avr-libc
-                0x00008a1a        0xe c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(strcpy_P.o)
-                0x00008a1a                strcpy_P
+                0x00009098        0xe c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(strcpy_P.o)
+                0x00009098                strcpy_P
  .text.avr-libc
-                0x00008a28       0x12 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(strlen_P.o)
-                0x00008a28                __strlen_P
+                0x000090a6       0x12 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(strlen_P.o)
+                0x000090a6                __strlen_P
  .text.avr-libc
-                0x00008a3a      0x2be c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(dtoa_prf.o)
-                0x00008a3a                dtoa_prf
+                0x000090b8      0x2be c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(dtoa_prf.o)
+                0x000090b8                dtoa_prf
  .text.avr-libc
-                0x00008cf8      0x1b0 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(ftoa_engine.o)
-                0x00008cf8                __ftoa_engine
+                0x00009376      0x1b0 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(ftoa_engine.o)
+                0x00009376                __ftoa_engine
  .text.avr-libc.fplib
-                0x00008ea8        0xa c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(cmpsf2.o)
-                0x00008ea8                __nesf2
-                0x00008ea8                __eqsf2
-                0x00008ea8                __cmpsf2
-                0x00008ea8                __ltsf2
-                0x00008ea8                __lesf2
+                0x00009526        0xa c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(cmpsf2.o)
+                0x00009526                __nesf2
+                0x00009526                __eqsf2
+                0x00009526                __cmpsf2
+                0x00009526                __ltsf2
+                0x00009526                __lesf2
  .text.avr-libc.fplib
-                0x00008eb2       0x7a c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(floatsisf.o)
-                0x00008eb2                __floatunsisf
-                0x00008eb6                __floatsisf
+                0x00009530       0x7a c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(floatsisf.o)
+                0x00009530                __floatunsisf
+                0x00009534                __floatsisf
  .text.avr-libc.fplib
-                0x00008f2c       0x48 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(fp_cmp.o)
-                0x00008f2c                __fp_cmp
+                0x000095aa       0x48 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(fp_cmp.o)
+                0x000095aa                __fp_cmp
  .text.avr-libc.fplib
-                0x00008f74        0x8 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(mulsf3.o)
-                0x00008f74                __mulsf3
+                0x000095f2        0x8 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(mulsf3.o)
+                0x000095f2                __mulsf3
  .text.avr-libc.fplib
-                0x00008f7c       0xd2 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(mulsf3x.o)
-                0x00008f9a                __mulsf3x
-                0x00008fa0                __mulsf3_pse
+                0x000095fa       0xd2 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(mulsf3x.o)
+                0x00009618                __mulsf3x
+                0x0000961e                __mulsf3_pse
  .text.avr-libc.fplib
-                0x0000904e        0xc c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(fp_inf.o)
-                0x0000904e                __fp_inf
+                0x000096cc        0xc c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(fp_inf.o)
+                0x000096cc                __fp_inf
  .text.avr-libc.fplib
-                0x0000905a        0x6 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(fp_nan.o)
-                0x0000905a                __fp_nan
+                0x000096d8        0x6 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(fp_nan.o)
+                0x000096d8                __fp_nan
  .text.avr-libc.fplib
-                0x00009060        0xe c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(fp_pscA.o)
-                0x00009060                __fp_pscA
+                0x000096de        0xe c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(fp_pscA.o)
+                0x000096de                __fp_pscA
  .text.avr-libc.fplib
-                0x0000906e        0xe c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(fp_pscB.o)
-                0x0000906e                __fp_pscB
+                0x000096ec        0xe c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(fp_pscB.o)
+                0x000096ec                __fp_pscB
  .text.avr-libc.fplib
-                0x0000907c       0x22 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(fp_round.o)
-                0x0000907c                __fp_round
+                0x000096fa       0x22 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(fp_round.o)
+                0x000096fa                __fp_round
  .text.avr-libc.fplib
-                0x0000909e       0x44 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(fp_split3.o)
-                0x0000909e                __fp_split3
-                0x000090ae                __fp_splitA
+                0x0000971c       0x44 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(fp_split3.o)
+                0x0000971c                __fp_split3
+                0x0000972c                __fp_splitA
  .text.avr-libc.fplib
-                0x000090e2        0xe c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(fp_zero.o)
-                0x000090e2                __fp_zero
-                0x000090e4                __fp_szero
+                0x00009760        0xe c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(fp_zero.o)
+                0x00009760                __fp_zero
+                0x00009762                __fp_szero
  .text.avr-libc
-                0x000090f0       0x10 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libatmega4809.a(eerd_byte.o)
-                0x000090f0                eeprom_read_byte
-                0x000090f8                eeprom_mapen
+                0x0000976e       0x10 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libatmega4809.a(eerd_byte.o)
+                0x0000976e                eeprom_read_byte
+                0x00009776                eeprom_mapen
  .text.avr-libc
-                0x00009100       0x28 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libatmega4809.a(eewr_byte.o)
-                0x00009100                eeprom_write_byte
-                0x00009102                eeprom_write_r18
+                0x0000977e       0x28 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libatmega4809.a(eewr_byte.o)
+                0x0000977e                eeprom_write_byte
+                0x00009780                eeprom_write_r18
  .text.libgcc.mul
-                0x00009128       0x16 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_muluhisi3.o)
-                0x00009128                __muluhisi3
+                0x000097a6       0x16 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_muluhisi3.o)
+                0x000097a6                __muluhisi3
  .text.libgcc.prologue
-                0x0000913e       0x32 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_prologue.o)
-                0x0000913e                __prologue_saves__
+                0x000097bc       0x32 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_prologue.o)
+                0x000097bc                __prologue_saves__
  .text.libgcc.prologue
-                0x00009170       0x30 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_epilogue.o)
-                0x00009170                __epilogue_restores__
+                0x000097ee       0x30 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_epilogue.o)
+                0x000097ee                __epilogue_restores__
  .text.libgcc.mul
-                0x000091a0       0x1e c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_umulhisi3.o)
-                0x000091a0                __umulhisi3
+                0x0000981e       0x1e c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_umulhisi3.o)
+                0x0000981e                __umulhisi3
  .text.avr-libc.fplib
-                0x000091be        0xe c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libm.a(addsf3.o)
-                0x000091be                __subsf3
-                0x000091c0                __addsf3
+                0x0000983c        0xe c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libm.a(addsf3.o)
+                0x0000983c                __subsf3
+                0x0000983e                __addsf3
  .text.avr-libc.fplib
-                0x000091cc       0xcc c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libm.a(addsf3x.o)
-                0x000091ee                __addsf3x
+                0x0000984a       0xcc c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libm.a(addsf3x.o)
+                0x0000986c                __addsf3x
  .text.avr-libc.fplib
-                0x00009298        0x8 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libm.a(divsf3.o)
-                0x00009298                __divsf3
+                0x00009916        0x8 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libm.a(divsf3.o)
+                0x00009916                __divsf3
  .text.avr-libc.fplib
-                0x000092a0       0xdc c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libm.a(divsf3x.o)
-                0x000092c0                __divsf3x
-                0x000092c6                __divsf3_pse
+                0x0000991e       0xdc c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libm.a(divsf3x.o)
+                0x0000993e                __divsf3x
+                0x00009944                __divsf3_pse
  .text.avr-libc.fplib
-                0x0000937c        0xe c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libm.a(fixsfsi.o)
-                0x0000937c                __fixsfsi
+                0x000099fa        0xe c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libm.a(fixsfsi.o)
+                0x000099fa                __fixsfsi
  .text.avr-libc.fplib
-                0x0000938a       0x5e c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libm.a(fixunssfsi.o)
-                0x0000938a                __fixunssfsi
+                0x00009a08       0x5e c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libm.a(fixunssfsi.o)
+                0x00009a08                __fixunssfsi
  .text.avr-libc.fplib
-                0x000093e8        0xc c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libm.a(floatdisf.o)
-                0x000093e8                __floatdisf
+                0x00009a66        0xc c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libm.a(floatdisf.o)
+                0x00009a66                __floatdisf
  .text.avr-libc.fplib
-                0x000093f4       0x7c c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libm.a(floatundisf.o)
-                0x000093f4                __floatundisf
-                0x000093f6                __fp_di2sf
+                0x00009a72       0x7c c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libm.a(floatundisf.o)
+                0x00009a72                __floatundisf
+                0x00009a74                __fp_di2sf
  .text.avr-libc.fplib
-                0x00009470       0x20 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libm.a(fp_negdi.o)
-                0x00009470                __fp_negdi
+                0x00009aee       0x20 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libm.a(fp_negdi.o)
+                0x00009aee                __fp_negdi
  .text.avr-libc.fplib
-                0x00009490        0xa c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libm.a(gesf2.o)
-                0x00009490                __gesf2
-                0x00009490                __gtsf2
+                0x00009b0e        0xa c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libm.a(gesf2.o)
+                0x00009b0e                __gesf2
+                0x00009b0e                __gtsf2
  .text.avr-libc.fplib
-                0x0000949a       0x8c c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libm.a(sqrt.o)
-                0x000094a6                sqrtf
-                0x000094a6                sqrt
+                0x00009b18       0x8c c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libm.a(sqrt.o)
+                0x00009b24                sqrtf
+                0x00009b24                sqrt
  .text.avr-libc.fplib
-                0x00009526        0xa c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libm.a(unordsf2.o)
-                0x00009526                __unordsf2
+                0x00009ba4        0xa c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libm.a(unordsf2.o)
+                0x00009ba4                __unordsf2
  .text.avr-libc.fplib
-                0x00009530       0x1c c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libm.a(fp_mpack.o)
-                0x00009530                __fp_mpack
-                0x00009534                __fp_mpack_finite
+                0x00009bae       0x1c c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libm.a(fp_mpack.o)
+                0x00009bae                __fp_mpack
+                0x00009bb2                __fp_mpack_finite
  .text.avr-libc.fplib
-                0x0000954c        0xe c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libm.a(fp_norm2.o)
-                0x0000954c                __fp_norm2
+                0x00009bca        0xe c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libm.a(fp_norm2.o)
+                0x00009bca                __fp_norm2
  .text.libgcc.mul
-                0x0000955a       0x20 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_mulsi3.o)
-                0x0000955a                __mulsi3
+                0x00009bd8       0x20 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_mulsi3.o)
+                0x00009bd8                __mulsi3
  .text.libgcc.div
-                0x0000957a       0x18 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_udivmodqi4.o)
-                0x0000957a                __udivmodqi4
+                0x00009bf8       0x18 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_udivmodqi4.o)
+                0x00009bf8                __udivmodqi4
  .text.libgcc.div
-                0x00009592       0x28 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_udivmodhi4.o)
-                0x00009592                __udivmodhi4
+                0x00009c10       0x28 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_udivmodhi4.o)
+                0x00009c10                __udivmodhi4
  .text.libgcc.div
-                0x000095ba       0x44 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_udivmodsi4.o)
-                0x000095ba                __udivmodsi4
+                0x00009c38       0x44 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_udivmodsi4.o)
+                0x00009c38                __udivmodsi4
  .text.libgcc.div
-                0x000095fe       0x2e c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_divmodsi4.o)
-                0x000095fe                __divmodsi4
+                0x00009c7c       0x2e c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_divmodsi4.o)
+                0x00009c7c                __divmodsi4
  .text.libgcc.div
-                0x0000962c       0x10 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_negsi2.o)
-                0x0000962c                __negsi2
+                0x00009caa       0x10 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_negsi2.o)
+                0x00009caa                __negsi2
  .text.libgcc.mul
-                0x0000963c       0x10 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_mulshisi3.o)
-                0x0000963c                __mulshisi3
-                0x00009642                __mulohisi3
+                0x00009cba       0x10 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_mulshisi3.o)
+                0x00009cba                __mulshisi3
+                0x00009cc0                __mulohisi3
  .text.libgcc.mul
-                0x0000964c       0x9e c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_muldi3.o)
-                0x0000964c                __muldi3
+                0x00009cca       0x9e c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_muldi3.o)
+                0x00009cca                __muldi3
  .text.libgcc.mul
-                0x000096ea       0x12 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_muldi3_6.o)
-                0x000096ea                __muldi3_6
+                0x00009d68       0x12 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_muldi3_6.o)
+                0x00009d68                __muldi3_6
  .text.libgcc.div
-                0x000096fc       0x62 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_divdi3.o)
-                0x000096fc                __moddi3
-                0x00009700                __divdi3
-                0x00009702                __divdi3_moddi3
+                0x00009d7a       0x62 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_divdi3.o)
+                0x00009d7a                __moddi3
+                0x00009d7e                __divdi3
+                0x00009d80                __divdi3_moddi3
  .text.libgcc.div
-                0x0000975e       0x1c c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_udivdi3.o)
-                0x0000975e                __umoddi3
-                0x00009762                __udivdi3
-                0x00009764                __udivdi3_umoddi3
+                0x00009ddc       0x1c c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_udivdi3.o)
+                0x00009ddc                __umoddi3
+                0x00009de0                __udivdi3
+                0x00009de2                __udivdi3_umoddi3
  .text.libgcc.div
-                0x0000977a       0xa2 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_udivmod64.o)
-                0x0000977a                __udivmod64
- .text.libgcc   0x0000981c       0x20 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_negdi2.o)
-                0x0000981c                __negdi2
+                0x00009df8       0xa2 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_udivmod64.o)
+                0x00009df8                __udivmod64
+ .text.libgcc   0x00009e9a       0x20 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_negdi2.o)
+                0x00009e9a                __negdi2
  .text.libgcc.builtins
-                0x0000983c       0x32 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_ashldi3.o)
-                0x0000983c                __ashldi3
+                0x00009eba       0x32 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_ashldi3.o)
+                0x00009eba                __ashldi3
  .text.libgcc.builtins
-                0x0000986e       0x3a c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_ashrdi3.o)
-                0x0000986e                __ashrdi3
-                0x00009872                __lshrdi3
- .text.libgcc   0x000098a8       0x12 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_adddi3.o)
-                0x000098a8                __adddi3
- .text.libgcc   0x000098ba       0x12 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_subdi3.o)
-                0x000098ba                __subdi3
- .text.libgcc   0x000098cc       0x18 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_cmpdi2_s8.o)
-                0x000098cc                __cmpdi2_s8
- .text.libgcc   0x000098e4        0xc c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_tablejump2.o)
-                0x000098e4                __tablejump2__
+                0x00009eec       0x3a c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_ashrdi3.o)
+                0x00009eec                __ashrdi3
+                0x00009ef0                __lshrdi3
+ .text.libgcc   0x00009f26       0x12 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_adddi3.o)
+                0x00009f26                __adddi3
+ .text.libgcc   0x00009f38       0x12 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_subdi3.o)
+                0x00009f38                __subdi3
+ .text.libgcc   0x00009f4a       0x18 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_cmpdi2_s8.o)
+                0x00009f4a                __cmpdi2_s8
+ .text.libgcc   0x00009f62        0xc c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_tablejump2.o)
+                0x00009f62                __tablejump2__
  .text.avr-libc
-                0x000098f0      0x24a c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(malloc.o)
-                0x000098f0                malloc
-                0x00009a28                free
+                0x00009f6e      0x24a c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(malloc.o)
+                0x00009f6e                malloc
+                0x0000a0a6                free
  .text.avr-libc
-                0x00009b3a       0x24 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(memmove.o)
-                0x00009b3a                memmove
+                0x0000a1b8       0x24 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(memmove.o)
+                0x0000a1b8                memmove
  .text.avr-libc
-                0x00009b5e        0xe c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(memset.o)
-                0x00009b5e                memset
+                0x0000a1dc        0xe c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(memset.o)
+                0x0000a1dc                memset
  .text.avr-libc
-                0x00009b6c       0x12 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(strcmp.o)
-                0x00009b6c                strcmp
+                0x0000a1ea       0x12 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(strcmp.o)
+                0x0000a1ea                strcmp
  .text.avr-libc
-                0x00009b7e       0x1e c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(strncpy.o)
-                0x00009b7e                strncpy
+                0x0000a1fc       0x1e c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(strncpy.o)
+                0x0000a1fc                strncpy
  .text.avr-libc
-                0x00009b9c       0x46 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(sprintf.o)
-                0x00009b9c                sprintf
+                0x0000a21a       0x46 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(sprintf.o)
+                0x0000a21a                sprintf
  .text.avr-libc
-                0x00009be2      0x3b4 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(vfprintf_std.o)
-                0x00009be2                vfprintf
+                0x0000a260      0x3b4 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(vfprintf_std.o)
+                0x0000a260                vfprintf
  .text.avr-libc
-                0x00009f96       0x16 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(strnlen_P.o)
-                0x00009f96                strnlen_P
+                0x0000a614       0x16 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(strnlen_P.o)
+                0x0000a614                strnlen_P
  .text.avr-libc
-                0x00009fac       0x12 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(memcpy.o)
-                0x00009fac                memcpy
+                0x0000a62a       0x12 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(memcpy.o)
+                0x0000a62a                memcpy
  .text.avr-libc
-                0x00009fbe       0x16 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(strnlen.o)
-                0x00009fbe                strnlen
+                0x0000a63c       0x16 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(strnlen.o)
+                0x0000a63c                strnlen
  .text.avr-libc
-                0x00009fd4       0x60 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(fputc.o)
-                0x00009fd4                fputc
+                0x0000a652       0x60 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(fputc.o)
+                0x0000a652                fputc
  .text.avr-libc
-                0x0000a034       0xbc c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(ultoa_invert.o)
-                0x0000a034                __ultoa_invert
-                0x0000a0f0                . = ALIGN (0x2)
+                0x0000a6b2       0xbc c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(ultoa_invert.o)
+                0x0000a6b2                __ultoa_invert
+                0x0000a76e                . = ALIGN (0x2)
  *(.fini9)
- .fini9         0x0000a0f0        0x0 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_exit.o)
-                0x0000a0f0                _exit
-                0x0000a0f0                exit
+ .fini9         0x0000a76e        0x0 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_exit.o)
+                0x0000a76e                _exit
+                0x0000a76e                exit
  *(.fini9)
  *(.fini8)
  *(.fini8)
  *(.fini7)
  *(.fini7)
  *(.fini6)
- .fini6         0x0000a0f0       0x16 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_dtors.o)
-                0x0000a0f0                __do_global_dtors
+ .fini6         0x0000a76e       0x16 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_dtors.o)
+                0x0000a76e                __do_global_dtors
  *(.fini6)
  *(.fini5)
  *(.fini5)
@@ -1868,23 +1866,23 @@ END GROUP
  *(.fini1)
  *(.fini1)
  *(.fini0)
- .fini0         0x0000a106        0x4 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_exit.o)
+ .fini0         0x0000a784        0x4 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_exit.o)
  *(.fini0)
-                0x0000a10a                _etext = .
+                0x0000a788                _etext = .
 
-.rodata         0x0000e10a      0x6ea load address 0x0000a10a
+.rodata         0x0000e788      0x7f5 load address 0x0000a788
  *(.rodata)
- .rodata        0x0000e10a      0x3ba C:\Users\iwheard\AppData\Local\Temp\ccB2aNZQ.ltrans0.ltrans.o
+ .rodata        0x0000e788      0x3ba C:\Users\iwheard\AppData\Local\Temp\ccJjE1qt.ltrans0.ltrans.o
  *(.rodata*)
  .rodata.str1.1
-                0x0000e4c4      0x330 C:\Users\iwheard\AppData\Local\Temp\ccB2aNZQ.ltrans0.ltrans.o
-                                0x33c (size before relaxing)
+                0x0000eb42      0x43b C:\Users\iwheard\AppData\Local\Temp\ccJjE1qt.ltrans0.ltrans.o
+                                0x447 (size before relaxing)
  *(.gnu.linkonce.r*)
 
-.data           0x00802800       0xf8 load address 0x0000a7f4
+.data           0x00802800       0xf8 load address 0x0000af7d
                 0x00802800                PROVIDE (__data_start, .)
  *(.data)
- .data          0x00802800       0xf1 C:\Users\iwheard\AppData\Local\Temp\ccB2aNZQ.ltrans0.ltrans.o
+ .data          0x00802800       0xf1 C:\Users\iwheard\AppData\Local\Temp\ccJjE1qt.ltrans0.ltrans.o
  .data          0x008028f1        0x6 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(malloc.o)
                 0x008028f1                __malloc_heap_end
                 0x008028f3                __malloc_heap_start
@@ -1896,25 +1894,25 @@ END GROUP
                 0x008028f8                _edata = .
                 0x008028f8                PROVIDE (__data_end, .)
 
-.bss            0x008028f8      0x492
+.bss            0x008028f8      0x4b1
                 0x008028f8                PROVIDE (__bss_start, .)
  *(.bss)
- .bss           0x008028f8      0x48e C:\Users\iwheard\AppData\Local\Temp\ccB2aNZQ.ltrans0.ltrans.o
+ .bss           0x008028f8      0x4ad C:\Users\iwheard\AppData\Local\Temp\ccJjE1qt.ltrans0.ltrans.o
  *(.bss*)
  *(COMMON)
- COMMON         0x00802d86        0x4 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(malloc.o)
-                0x00802d86                __brkval
-                0x00802d88                __flp
-                0x00802d8a                PROVIDE (__bss_end, .)
-                0x0000a7f4                __data_load_start = LOADADDR (.data)
-                0x0000a8ec                __data_load_end = (__data_load_start + SIZEOF (.data))
+ COMMON         0x00802da5        0x4 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(malloc.o)
+                0x00802da5                __brkval
+                0x00802da7                __flp
+                0x00802da9                PROVIDE (__bss_end, .)
+                0x0000af7d                __data_load_start = LOADADDR (.data)
+                0x0000b075                __data_load_end = (__data_load_start + SIZEOF (.data))
 
-.noinit         0x00802d8a        0x0
+.noinit         0x00802da9        0x0
                 [!provide]                PROVIDE (__noinit_start, .)
  *(.noinit*)
                 [!provide]                PROVIDE (__noinit_end, .)
-                0x00802d8a                _end = .
-                0x00802d8a                PROVIDE (__heap_start, .)
+                0x00802da9                _end = .
+                0x00802da9                PROVIDE (__heap_start, .)
 
 .eeprom         0x00810000        0x0
  *(.eeprom*)
@@ -1955,7 +1953,7 @@ END GROUP
 
 .comment        0x00000000       0x11
  *(.comment)
- .comment       0x00000000       0x12 C:\Users\iwheard\AppData\Local\Temp\ccB2aNZQ.ltrans0.ltrans.o
+ .comment       0x00000000       0x12 C:\Users\iwheard\AppData\Local\Temp\ccJjE1qt.ltrans0.ltrans.o
  .comment       0x00000000       0x11 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(dtostrf.o)
                                  0x12 (size before relaxing)
  .comment       0x00000011       0x12 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libc.a(dtoa_prf.o)
@@ -1987,7 +1985,7 @@ END GROUP
 .debug_aranges  0x00000000      0x3f8
  *(.debug_aranges)
  .debug_aranges
-                0x00000000       0x38 C:\Users\iwheard\AppData\Local\Temp\ccB2aNZQ.ltrans0.ltrans.o
+                0x00000000       0x38 C:\Users\iwheard\AppData\Local\Temp\ccJjE1qt.ltrans0.ltrans.o
  .debug_aranges
                 0x00000038       0x20 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_exit.o)
  .debug_aranges
@@ -2052,124 +2050,124 @@ END GROUP
 .debug_pubnames
  *(.debug_pubnames)
 
-.debug_info     0x00000000    0x1f5cb
+.debug_info     0x00000000    0x20373
  *(.debug_info .gnu.linkonce.wi.*)
  .debug_info    0x00000000     0x249d c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3/crtatmega4809.o
- .debug_info    0x0000249d    0x1baf0 C:\Users\iwheard\AppData\Local\Temp\ccB2aNZQ.ltrans0.ltrans.o
- .debug_info    0x0001df8d       0xc0 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_exit.o)
- .debug_info    0x0001e04d       0x9f c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libatmega4809.a(eerd_byte.o)
- .debug_info    0x0001e0ec       0x9f c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libatmega4809.a(eewr_byte.o)
- .debug_info    0x0001e18b       0xc0 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_clear_bss.o)
- .debug_info    0x0001e24b       0xc0 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_muluhisi3.o)
- .debug_info    0x0001e30b       0xc0 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_prologue.o)
- .debug_info    0x0001e3cb       0xc0 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_epilogue.o)
- .debug_info    0x0001e48b       0xc0 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_umulhisi3.o)
- .debug_info    0x0001e54b       0xc0 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_mulsi3.o)
- .debug_info    0x0001e60b       0xc0 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_udivmodqi4.o)
- .debug_info    0x0001e6cb       0xc0 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_udivmodhi4.o)
- .debug_info    0x0001e78b       0xc0 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_udivmodsi4.o)
- .debug_info    0x0001e84b       0xc0 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_divmodsi4.o)
- .debug_info    0x0001e90b       0xc0 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_negsi2.o)
- .debug_info    0x0001e9cb       0xc0 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_copy_data.o)
- .debug_info    0x0001ea8b       0xc0 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_ctors.o)
- .debug_info    0x0001eb4b       0xc0 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_dtors.o)
- .debug_info    0x0001ec0b       0xc0 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_mulshisi3.o)
- .debug_info    0x0001eccb       0xc0 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_muldi3.o)
- .debug_info    0x0001ed8b       0xc0 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_muldi3_6.o)
- .debug_info    0x0001ee4b       0xc0 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_divdi3.o)
- .debug_info    0x0001ef0b       0xc0 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_udivdi3.o)
- .debug_info    0x0001efcb       0xc0 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_udivmod64.o)
- .debug_info    0x0001f08b       0xc0 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_negdi2.o)
- .debug_info    0x0001f14b       0xc0 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_ashldi3.o)
- .debug_info    0x0001f20b       0xc0 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_ashrdi3.o)
- .debug_info    0x0001f2cb       0xc0 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_adddi3.o)
- .debug_info    0x0001f38b       0xc0 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_subdi3.o)
- .debug_info    0x0001f44b       0xc0 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_cmpdi2_s8.o)
- .debug_info    0x0001f50b       0xc0 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_tablejump2.o)
+ .debug_info    0x0000249d    0x1c898 C:\Users\iwheard\AppData\Local\Temp\ccJjE1qt.ltrans0.ltrans.o
+ .debug_info    0x0001ed35       0xc0 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_exit.o)
+ .debug_info    0x0001edf5       0x9f c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libatmega4809.a(eerd_byte.o)
+ .debug_info    0x0001ee94       0x9f c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libatmega4809.a(eewr_byte.o)
+ .debug_info    0x0001ef33       0xc0 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_clear_bss.o)
+ .debug_info    0x0001eff3       0xc0 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_muluhisi3.o)
+ .debug_info    0x0001f0b3       0xc0 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_prologue.o)
+ .debug_info    0x0001f173       0xc0 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_epilogue.o)
+ .debug_info    0x0001f233       0xc0 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_umulhisi3.o)
+ .debug_info    0x0001f2f3       0xc0 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_mulsi3.o)
+ .debug_info    0x0001f3b3       0xc0 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_udivmodqi4.o)
+ .debug_info    0x0001f473       0xc0 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_udivmodhi4.o)
+ .debug_info    0x0001f533       0xc0 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_udivmodsi4.o)
+ .debug_info    0x0001f5f3       0xc0 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_divmodsi4.o)
+ .debug_info    0x0001f6b3       0xc0 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_negsi2.o)
+ .debug_info    0x0001f773       0xc0 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_copy_data.o)
+ .debug_info    0x0001f833       0xc0 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_ctors.o)
+ .debug_info    0x0001f8f3       0xc0 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_dtors.o)
+ .debug_info    0x0001f9b3       0xc0 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_mulshisi3.o)
+ .debug_info    0x0001fa73       0xc0 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_muldi3.o)
+ .debug_info    0x0001fb33       0xc0 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_muldi3_6.o)
+ .debug_info    0x0001fbf3       0xc0 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_divdi3.o)
+ .debug_info    0x0001fcb3       0xc0 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_udivdi3.o)
+ .debug_info    0x0001fd73       0xc0 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_udivmod64.o)
+ .debug_info    0x0001fe33       0xc0 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_negdi2.o)
+ .debug_info    0x0001fef3       0xc0 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_ashldi3.o)
+ .debug_info    0x0001ffb3       0xc0 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_ashrdi3.o)
+ .debug_info    0x00020073       0xc0 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_adddi3.o)
+ .debug_info    0x00020133       0xc0 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_subdi3.o)
+ .debug_info    0x000201f3       0xc0 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_cmpdi2_s8.o)
+ .debug_info    0x000202b3       0xc0 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_tablejump2.o)
 
-.debug_abbrev   0x00000000     0x35f5
+.debug_abbrev   0x00000000     0x36d7
  *(.debug_abbrev)
  .debug_abbrev  0x00000000     0x22a8 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3/crtatmega4809.o
- .debug_abbrev  0x000022a8     0x10f5 C:\Users\iwheard\AppData\Local\Temp\ccB2aNZQ.ltrans0.ltrans.o
- .debug_abbrev  0x0000339d       0x14 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_exit.o)
- .debug_abbrev  0x000033b1       0x14 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libatmega4809.a(eerd_byte.o)
- .debug_abbrev  0x000033c5       0x14 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libatmega4809.a(eewr_byte.o)
- .debug_abbrev  0x000033d9       0x14 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_clear_bss.o)
- .debug_abbrev  0x000033ed       0x14 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_muluhisi3.o)
- .debug_abbrev  0x00003401       0x14 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_prologue.o)
- .debug_abbrev  0x00003415       0x14 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_epilogue.o)
- .debug_abbrev  0x00003429       0x14 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_umulhisi3.o)
- .debug_abbrev  0x0000343d       0x14 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_mulsi3.o)
- .debug_abbrev  0x00003451       0x14 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_udivmodqi4.o)
- .debug_abbrev  0x00003465       0x14 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_udivmodhi4.o)
- .debug_abbrev  0x00003479       0x14 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_udivmodsi4.o)
- .debug_abbrev  0x0000348d       0x14 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_divmodsi4.o)
- .debug_abbrev  0x000034a1       0x14 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_negsi2.o)
- .debug_abbrev  0x000034b5       0x14 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_copy_data.o)
- .debug_abbrev  0x000034c9       0x14 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_ctors.o)
- .debug_abbrev  0x000034dd       0x14 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_dtors.o)
- .debug_abbrev  0x000034f1       0x14 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_mulshisi3.o)
- .debug_abbrev  0x00003505       0x14 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_muldi3.o)
- .debug_abbrev  0x00003519       0x14 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_muldi3_6.o)
- .debug_abbrev  0x0000352d       0x14 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_divdi3.o)
- .debug_abbrev  0x00003541       0x14 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_udivdi3.o)
- .debug_abbrev  0x00003555       0x14 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_udivmod64.o)
- .debug_abbrev  0x00003569       0x14 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_negdi2.o)
- .debug_abbrev  0x0000357d       0x14 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_ashldi3.o)
- .debug_abbrev  0x00003591       0x14 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_ashrdi3.o)
- .debug_abbrev  0x000035a5       0x14 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_adddi3.o)
- .debug_abbrev  0x000035b9       0x14 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_subdi3.o)
- .debug_abbrev  0x000035cd       0x14 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_cmpdi2_s8.o)
- .debug_abbrev  0x000035e1       0x14 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_tablejump2.o)
+ .debug_abbrev  0x000022a8     0x11d7 C:\Users\iwheard\AppData\Local\Temp\ccJjE1qt.ltrans0.ltrans.o
+ .debug_abbrev  0x0000347f       0x14 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_exit.o)
+ .debug_abbrev  0x00003493       0x14 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libatmega4809.a(eerd_byte.o)
+ .debug_abbrev  0x000034a7       0x14 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libatmega4809.a(eewr_byte.o)
+ .debug_abbrev  0x000034bb       0x14 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_clear_bss.o)
+ .debug_abbrev  0x000034cf       0x14 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_muluhisi3.o)
+ .debug_abbrev  0x000034e3       0x14 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_prologue.o)
+ .debug_abbrev  0x000034f7       0x14 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_epilogue.o)
+ .debug_abbrev  0x0000350b       0x14 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_umulhisi3.o)
+ .debug_abbrev  0x0000351f       0x14 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_mulsi3.o)
+ .debug_abbrev  0x00003533       0x14 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_udivmodqi4.o)
+ .debug_abbrev  0x00003547       0x14 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_udivmodhi4.o)
+ .debug_abbrev  0x0000355b       0x14 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_udivmodsi4.o)
+ .debug_abbrev  0x0000356f       0x14 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_divmodsi4.o)
+ .debug_abbrev  0x00003583       0x14 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_negsi2.o)
+ .debug_abbrev  0x00003597       0x14 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_copy_data.o)
+ .debug_abbrev  0x000035ab       0x14 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_ctors.o)
+ .debug_abbrev  0x000035bf       0x14 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_dtors.o)
+ .debug_abbrev  0x000035d3       0x14 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_mulshisi3.o)
+ .debug_abbrev  0x000035e7       0x14 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_muldi3.o)
+ .debug_abbrev  0x000035fb       0x14 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_muldi3_6.o)
+ .debug_abbrev  0x0000360f       0x14 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_divdi3.o)
+ .debug_abbrev  0x00003623       0x14 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_udivdi3.o)
+ .debug_abbrev  0x00003637       0x14 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_udivmod64.o)
+ .debug_abbrev  0x0000364b       0x14 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_negdi2.o)
+ .debug_abbrev  0x0000365f       0x14 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_ashldi3.o)
+ .debug_abbrev  0x00003673       0x14 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_ashrdi3.o)
+ .debug_abbrev  0x00003687       0x14 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_adddi3.o)
+ .debug_abbrev  0x0000369b       0x14 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_subdi3.o)
+ .debug_abbrev  0x000036af       0x14 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_cmpdi2_s8.o)
+ .debug_abbrev  0x000036c3       0x14 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_tablejump2.o)
 
-.debug_line     0x00000000     0x73f0
+.debug_line     0x00000000     0x76df
  *(.debug_line .debug_line.* .debug_line_end)
  .debug_line    0x00000000      0x187 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3/crtatmega4809.o
- .debug_line    0x00000187     0x5d8f C:\Users\iwheard\AppData\Local\Temp\ccB2aNZQ.ltrans0.ltrans.o
- .debug_line    0x00005f16       0x62 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_exit.o)
- .debug_line    0x00005f78       0x79 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libatmega4809.a(eerd_byte.o)
- .debug_line    0x00005ff1       0xc1 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libatmega4809.a(eewr_byte.o)
- .debug_line    0x000060b2       0x86 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_clear_bss.o)
- .debug_line    0x00006138       0x92 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_muluhisi3.o)
- .debug_line    0x000061ca       0xec c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_prologue.o)
- .debug_line    0x000062b6       0xe6 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_epilogue.o)
- .debug_line    0x0000639c       0xb0 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_umulhisi3.o)
- .debug_line    0x0000644c       0xb0 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_mulsi3.o)
- .debug_line    0x000064fc       0x9e c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_udivmodqi4.o)
- .debug_line    0x0000659a       0xce c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_udivmodhi4.o)
- .debug_line    0x00006668      0x122 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_udivmodsi4.o)
- .debug_line    0x0000678a       0xce c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_divmodsi4.o)
- .debug_line    0x00006858       0x62 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_negsi2.o)
- .debug_line    0x000068ba       0x98 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_copy_data.o)
- .debug_line    0x00006952       0x92 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_ctors.o)
- .debug_line    0x000069e4       0x92 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_dtors.o)
- .debug_line    0x00006a76       0x7a c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_mulshisi3.o)
- .debug_line    0x00006af0      0x170 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_muldi3.o)
- .debug_line    0x00006c60       0x86 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_muldi3_6.o)
- .debug_line    0x00006ce6       0xf2 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_divdi3.o)
- .debug_line    0x00006dd8       0xa4 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_udivdi3.o)
- .debug_line    0x00006e7c      0x146 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_udivmod64.o)
- .debug_line    0x00006fc2       0x7a c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_negdi2.o)
- .debug_line    0x0000703c       0xec c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_ashldi3.o)
- .debug_line    0x00007128      0x104 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_ashrdi3.o)
- .debug_line    0x0000722c       0x68 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_adddi3.o)
- .debug_line    0x00007294       0x68 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_subdi3.o)
- .debug_line    0x000072fc       0x7a c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_cmpdi2_s8.o)
- .debug_line    0x00007376       0x7a c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_tablejump2.o)
+ .debug_line    0x00000187     0x607e C:\Users\iwheard\AppData\Local\Temp\ccJjE1qt.ltrans0.ltrans.o
+ .debug_line    0x00006205       0x62 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_exit.o)
+ .debug_line    0x00006267       0x79 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libatmega4809.a(eerd_byte.o)
+ .debug_line    0x000062e0       0xc1 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3\libatmega4809.a(eewr_byte.o)
+ .debug_line    0x000063a1       0x86 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_clear_bss.o)
+ .debug_line    0x00006427       0x92 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_muluhisi3.o)
+ .debug_line    0x000064b9       0xec c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_prologue.o)
+ .debug_line    0x000065a5       0xe6 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_epilogue.o)
+ .debug_line    0x0000668b       0xb0 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_umulhisi3.o)
+ .debug_line    0x0000673b       0xb0 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_mulsi3.o)
+ .debug_line    0x000067eb       0x9e c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_udivmodqi4.o)
+ .debug_line    0x00006889       0xce c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_udivmodhi4.o)
+ .debug_line    0x00006957      0x122 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_udivmodsi4.o)
+ .debug_line    0x00006a79       0xce c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_divmodsi4.o)
+ .debug_line    0x00006b47       0x62 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_negsi2.o)
+ .debug_line    0x00006ba9       0x98 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_copy_data.o)
+ .debug_line    0x00006c41       0x92 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_ctors.o)
+ .debug_line    0x00006cd3       0x92 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_dtors.o)
+ .debug_line    0x00006d65       0x7a c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_mulshisi3.o)
+ .debug_line    0x00006ddf      0x170 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_muldi3.o)
+ .debug_line    0x00006f4f       0x86 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_muldi3_6.o)
+ .debug_line    0x00006fd5       0xf2 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_divdi3.o)
+ .debug_line    0x000070c7       0xa4 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_udivdi3.o)
+ .debug_line    0x0000716b      0x146 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_udivmod64.o)
+ .debug_line    0x000072b1       0x7a c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_negdi2.o)
+ .debug_line    0x0000732b       0xec c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_ashldi3.o)
+ .debug_line    0x00007417      0x104 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_ashrdi3.o)
+ .debug_line    0x0000751b       0x68 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_adddi3.o)
+ .debug_line    0x00007583       0x68 c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_subdi3.o)
+ .debug_line    0x000075eb       0x7a c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_cmpdi2_s8.o)
+ .debug_line    0x00007665       0x7a c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/avrxmega3\libgcc.a(_tablejump2.o)
 
-.debug_frame    0x00000000     0x1b3c
+.debug_frame    0x00000000     0x1bd4
  *(.debug_frame)
- .debug_frame   0x00000000     0x1b3c C:\Users\iwheard\AppData\Local\Temp\ccB2aNZQ.ltrans0.ltrans.o
+ .debug_frame   0x00000000     0x1bd4 C:\Users\iwheard\AppData\Local\Temp\ccJjE1qt.ltrans0.ltrans.o
 
-.debug_str      0x00000000     0xa0fd
+.debug_str      0x00000000     0xa2ab
  *(.debug_str)
  .debug_str     0x00000000      0xf8b c:/programdata/arduino15/packages/arduino/tools/avr-gcc/7.3.0-atmel3.6.1-arduino5/bin/../lib/gcc/avr/7.3.0/../../../../avr/lib/avrxmega3/crtatmega4809.o
- .debug_str     0x00000f8b     0x9172 C:\Users\iwheard\AppData\Local\Temp\ccB2aNZQ.ltrans0.ltrans.o
-                               0x95dd (size before relaxing)
+ .debug_str     0x00000f8b     0x9320 C:\Users\iwheard\AppData\Local\Temp\ccJjE1qt.ltrans0.ltrans.o
+                               0x979b (size before relaxing)
 
-.debug_loc      0x00000000     0xe91c
+.debug_loc      0x00000000     0xee1d
  *(.debug_loc)
- .debug_loc     0x00000000     0xe91c C:\Users\iwheard\AppData\Local\Temp\ccB2aNZQ.ltrans0.ltrans.o
+ .debug_loc     0x00000000     0xee1d C:\Users\iwheard\AppData\Local\Temp\ccJjE1qt.ltrans0.ltrans.o
 
 .debug_macinfo
  *(.debug_macinfo)
@@ -2189,9 +2187,9 @@ END GROUP
 .debug_pubtypes
  *(.debug_pubtypes)
 
-.debug_ranges   0x00000000     0x12b0
+.debug_ranges   0x00000000     0x12f8
  *(.debug_ranges)
- .debug_ranges  0x00000000     0x12b0 C:\Users\iwheard\AppData\Local\Temp\ccB2aNZQ.ltrans0.ltrans.o
+ .debug_ranges  0x00000000     0x12f8 C:\Users\iwheard\AppData\Local\Temp\ccJjE1qt.ltrans0.ltrans.o
 
 .debug_macro
  *(.debug_macro)

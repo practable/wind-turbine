@@ -50,7 +50,7 @@ void setup() {
   xTaskCreate(task_dequeue_command, "Task Dequeue Command", 4096, NULL, 1, NULL);  // (functionName, humanName, stacksize, parameter, priority (0-3), task handle) `uxHighWaterMark = uxTaskGetStackHighWaterMark(NULL);`
   xTaskCreate(task_run_statemachine, "Task Run State Machine", 4096, NULL, 1, NULL);
   xTaskCreate(task_run_servos, "Task Run Servos", 4096, NULL, 3, &servoTaskHandle); // was working at 2048
-  xTaskCreate(task_run_esc, "Task Run ESCs", 2048, NULL, 3, NULL); // was working at 2048
+  xTaskCreate(task_run_esc, "Task Run ESC", 2048, NULL, 3, NULL); // was working at 2048
   // Now the task scheduler, which takes over control of scheduling individual tasks, is automatically started.
   xTaskNotifyGive(servoTaskHandle);  // make sure servo task starts
 }

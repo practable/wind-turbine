@@ -40,7 +40,7 @@
 
 // Program Attributes
 #define EXPERIMENT_NAME "wind-turbine-nanoevery"
-#define FIRMWARE_VERSION "2.0.0"
+#define FIRMWARE_VERSION "2.1.2"
 #define DEVELOPER "Imogen-Wren"
 
 
@@ -239,7 +239,7 @@ const uint32_t ESC_TIMEOUT_S = 7200;  //2 hours
 const float fan_speed_max = 90;
 const float fan_speed_min = 0;
 const float fan_speed_bump = FAN_BUMP_SPEED;
-const uint32_t bump_time_mS = 500;
+const uint32_t bump_time_mS = 250;
 
 // Example of state enum, can be more useful than bools as easily expanded to additional states
 typedef enum {
@@ -334,6 +334,10 @@ volatile uint16_t pulse_for_rot_count = 0;
 uint32_t _duration;  // buffered value to avoid mid interrupt calculations
 float generator_frequency = 0;
 
+float last_frequency_Hz = 0;
+float accelleration_dHz_S = 0;
+uint32_t last_acc_calc_mS = 0;
+
 bool smooth_state = false;
 bool load_state = false;
 
@@ -391,11 +395,12 @@ uint8_t sensors_present = 0;  // used as guard to lock out sensor calls if senso
 
 // Include headers that need to pull from globals right at the end
 // Include headers that stateMachine needs before stateMachine
-#include "generator.h"
+
 #include "jsonReporter.h"
 #include "i2c_utils.h"
-#include "utilityFunctions.h"
 #include "esc.h"
+#include "generator.h"
+#include "utilityFunctions.h"
 #include "pitot.h"
 #include "dP_sensor.h"
 #include "adc_utils.h"

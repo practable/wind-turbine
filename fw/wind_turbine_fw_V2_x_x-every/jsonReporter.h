@@ -18,10 +18,30 @@ void json_error(const char *level, const char *message) {
   Serial.println();
 }
 
-void json_error_data(const char *level, const char *message, const char *label, const int16_t data) {
-  StaticJsonDocument<1250> jsonError;
+void json_error_data(const char *level, const char *message, const char *label, const float data) {
+  StaticJsonDocument<500> jsonError;
   jsonError[level].set(message);
   jsonError[label].set(data);
+  serializeJson(jsonError, Serial);
+  Serial.println();
+}
+
+void json_error_two_data(const char *level, const char *message, const char *label, const float data,const char *label2, const float data2) {
+  StaticJsonDocument<500> jsonError;
+  jsonError[level].set(message);
+  jsonError[label].set(data);
+  jsonError[label2].set(data2);
+  serializeJson(jsonError, Serial);
+  Serial.println();
+}
+
+
+void json_error_type_2_data(const char *level, const char *message,const char *type, const char *label, const float data,const char *label2, const float data2){
+  StaticJsonDocument<600> jsonError;
+  jsonError[level].set(message);
+  jsonError["type"].set(type);
+  jsonError[label].set(data);
+  jsonError[label2].set(data2);
   serializeJson(jsonError, Serial);
   Serial.println();
 }
@@ -111,6 +131,9 @@ void update_json(int16_t num_samples, stateDef_t currentState) {
   jsonTX[payload_n]["fan"][F("target")].set(fan_speed_target);
   jsonTX[payload_n]["fan"][F("state")].set(esc_stateNames[escStatus]);
   jsonTX[payload_n][F("gen")][F("freq")].set(generator_frequency);
+  jsonTX[payload_n][F("gen")][F("acc")].set(accelleration_dHz_S);
+ // jsonTX[payload_n][F("gen")][F("pulse")].set(pulsecount);
+ // jsonTX[payload_n][F("gen")][F("dura")].set(duration/1e6);
   jsonTX[payload_n][F("gen")][F("volts")].set(gen_sense_data.voltage);
   //jsonTX[payload_n][F("wind")][F("speed")].set(current_air_speed_one);
   //jsonTX[payload_n][F("wind")][F("avg")].set(avg_air_speed_one); diff_pressure dP_sense_data
