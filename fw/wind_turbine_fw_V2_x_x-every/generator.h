@@ -119,34 +119,34 @@ uint32_t lastSpeedMSG_mS = 0;
 
 // this looks complicated but its intent is just that both warning messages can fire once, before some fixed timeout
 void speed_limiter(float gen_frequency) {
-  if (gen_frequency > TURBINE_SPEED_MAX_HZ) {
-    stop_ESC();
-    speedWarn |= WARN_MSG;  // set bit
+  if (gen_frequency > TURBINE_SPEED_MAX_HZ) {    // the the generator frequency is greater than the max limit
+    stop_ESC();                                   // stop the ESC now
+    speedWarn |= WARN_MSG;                        // set bit to alert that warning message should be sent           
   } else {
-    speedWarn &= ~WARN_MSG;  // clear bit
+    speedWarn &= ~WARN_MSG;                        // else if speed is below max, clear bit  (could this be clearing it too quickly if message is not sent on first loop?)
   }
 
-  if (gen_frequency > TURBINE_SPEED_WARNING_HZ) {
+  if (gen_frequency > TURBINE_SPEED_WARNING_HZ) {   // same but for INFO message
     speedWarn |= INFO_MSG;
   } else {
     speedWarn &= ~INFO_MSG;
   }
 
   if (((speedWarn & WARN_MSG) == 0) && ((speedWarn & INFO_MSG) == 0)) {  // neither bit has been set so
-    lastSpeedMSG_mS = 0;                                                 // reset this so message triggers instantly on next time
-    return;
+    lastSpeedMSG_mS = 0;                                                 // reset timer so message triggers instantly on next trigger conditions
+    return;                                                                // no warnings need to be sent so exit loop (could this be causing issue?)
   }
 
   if ((speedWarn & WARN_MSG) && ((speedWarn & WARN_TIMEOUT) == 0)) {  // if warning bit has been set, but timeout has not
                                                                       //  json_error_two_data("WARNING", "Turbine Overspeed! Fan Stopping", "limit", TURBINE_SPEED_MAX_HZ, "actual", gen_frequency);
     json_error_type_2_data("WARNING", "Turbine speed limit reached. Fan Stopping", "speed", "limit", TURBINE_SPEED_MAX_HZ, "actual", gen_frequency);
     speedWarn |= WARN_TIMEOUT;   // set timeout bit
-    lastSpeedMSG_mS = millis();  // record message time
+    lastSpeedMSG_mS = millis();  // record message time   (Maybe this just needs 2 independent timers)
   }
   if ((speedWarn & INFO_MSG) && ((speedWarn & INFO_TIMEOUT) == 0)) {
     //json_error_two_data("INFO", "Turbine Speed Approaching Cutoff Limit", "limit", TURBINE_SPEED_MAX_HZ, "actual", gen_frequency);
     json_error_type_2_data("INFO", "Turbine Speed Approaching Cutoff Limit", "speed", "limit", TURBINE_SPEED_MAX_HZ, "actual", gen_frequency);
-    lastSpeedMSG_mS = millis();
+    lastSpeedMSG_mS = millis();     
     speedWarn |= INFO_TIMEOUT;
   }
 
