@@ -150,30 +150,74 @@
           <!-- <button type="button" class="button-hardware-command" id="bump-command-button" @click="sendCommandBump">Gust</button> -->
            <!-- <button type="button" class="button-hardware-command button-hardware-primary" id="start-command-button" @click="sendCommandUpdateSpeed">Start</button> -->
       
+          <!-- LIMIT REACHED DANGER BOX-->
+          <div v-if="limitDangerSpeed.triggered" class="alert alert-danger d-flex align-items-center alert-dismissible fade show" role="alert">
+          <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="currentColor" class="bi bi-exclamation-triangle" viewBox="0 0 16 16">
+            <path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.15.15 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.2.2 0 0 1-.054.06.1.1 0 0 1-.066.017H1.146a.1.1 0 0 1-.066-.017.2.2 0 0 1-.054-.06.18.18 0 0 1 .002-.183L7.884 2.073a.15.15 0 0 1 .054-.057m1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767z"/>
+            <path d="M7.002 12a1 1 0 1 1 2 0 1 1 0 0 1-2 0M7.1 5.995a.905.905 0 1 1 1.8 0l-.35 3.507a.552.552 0 0 1-1.1 0z"/>
+          </svg>
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" @click="clearDangerLimits('speed')"></button>
+          <div>
+            {{ limitDangerSpeed.message }}
+          </div>
+        </div>
+
+        <div v-if="limitDangerGenerator.triggered" class="alert alert-danger d-flex align-items-center alert-dismissible fade show" role="alert">
+          <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="currentColor" class="bi bi-exclamation-triangle" viewBox="0 0 16 16">
+            <path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.15.15 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.2.2 0 0 1-.054.06.1.1 0 0 1-.066.017H1.146a.1.1 0 0 1-.066-.017.2.2 0 0 1-.054-.06.18.18 0 0 1 .002-.183L7.884 2.073a.15.15 0 0 1 .054-.057m1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767z"/>
+            <path d="M7.002 12a1 1 0 1 1 2 0 1 1 0 0 1-2 0M7.1 5.995a.905.905 0 1 1 1.8 0l-.35 3.507a.552.552 0 0 1-1.1 0z"/>
+          </svg>
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" @click="clearDangerLimits('voltage')"></button>
+          <div>
+            {{ limitDangerGenerator.message }}
+          </div>
+        </div>
+
+        <div v-if="limitDangerAcceleration.triggered" class="alert alert-danger d-flex align-items-center alert-dismissible fade show" role="alert">
+          <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="currentColor" class="bi bi-exclamation-triangle" viewBox="0 0 16 16">
+            <path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.15.15 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.2.2 0 0 1-.054.06.1.1 0 0 1-.066.017H1.146a.1.1 0 0 1-.066-.017.2.2 0 0 1-.054-.06.18.18 0 0 1 .002-.183L7.884 2.073a.15.15 0 0 1 .054-.057m1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767z"/>
+            <path d="M7.002 12a1 1 0 1 1 2 0 1 1 0 0 1-2 0M7.1 5.995a.905.905 0 1 1 1.8 0l-.35 3.507a.552.552 0 0 1-1.1 0z"/>
+          </svg>
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" @click="clearDangerLimits('acceleration')"></button>
+          <div>
+            {{ limitDangerAcceleration.message }}
+          </div>
+        </div>
+
+
         <!-- LIMIT REACHED WARNING BOX-->
-        <div v-if="limitWarning" class="alert alert-warning d-flex align-items-center alert-dismissible fade show" role="alert">
+        <div v-if="limitWarningSpeed.triggered" class="alert alert-warning d-flex align-items-center alert-dismissible fade show" role="alert">
           <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="currentColor" class="bi bi-exclamation-triangle" viewBox="0 0 16 16">
             <path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.15.15 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.2.2 0 0 1-.054.06.1.1 0 0 1-.066.017H1.146a.1.1 0 0 1-.066-.017.2.2 0 0 1-.054-.06.18.18 0 0 1 .002-.183L7.884 2.073a.15.15 0 0 1 .054-.057m1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767z"/>
             <path d="M7.002 12a1 1 0 1 1 2 0 1 1 0 0 1-2 0M7.1 5.995a.905.905 0 1 1 1.8 0l-.35 3.507a.552.552 0 0 1-1.1 0z"/>
           </svg>
-          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" @click="clearWarningLimits"></button>
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" @click="clearWarningLimits('speed')"></button>
           <div>
-            {{ limitWarningMessage }}
+            {{ limitWarningSpeed.message }}
           </div>
         </div>
 
-        <div v-if="limitDanger" class="alert alert-danger d-flex align-items-center alert-dismissible fade show" role="alert">
+        <div v-if="limitWarningGenerator.triggered" class="alert alert-warning d-flex align-items-center alert-dismissible fade show" role="alert">
           <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="currentColor" class="bi bi-exclamation-triangle" viewBox="0 0 16 16">
             <path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.15.15 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.2.2 0 0 1-.054.06.1.1 0 0 1-.066.017H1.146a.1.1 0 0 1-.066-.017.2.2 0 0 1-.054-.06.18.18 0 0 1 .002-.183L7.884 2.073a.15.15 0 0 1 .054-.057m1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767z"/>
             <path d="M7.002 12a1 1 0 1 1 2 0 1 1 0 0 1-2 0M7.1 5.995a.905.905 0 1 1 1.8 0l-.35 3.507a.552.552 0 0 1-1.1 0z"/>
           </svg>
-          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" @click="clearDangerLimits"></button>
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" @click="clearWarningLimits('voltage')"></button>
           <div>
-            {{ limitDangerMessage }}
+            {{ limitWarningGenerator.message }}
           </div>
         </div>
 
-        
+        <div v-if="limitWarningAcceleration.triggered" class="alert alert-warning d-flex align-items-center alert-dismissible fade show" role="alert">
+          <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="currentColor" class="bi bi-exclamation-triangle" viewBox="0 0 16 16">
+            <path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.15.15 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.2.2 0 0 1-.054.06.1.1 0 0 1-.066.017H1.146a.1.1 0 0 1-.066-.017.2.2 0 0 1-.054-.06.18.18 0 0 1 .002-.183L7.884 2.073a.15.15 0 0 1 .054-.057m1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767z"/>
+            <path d="M7.002 12a1 1 0 1 1 2 0 1 1 0 0 1-2 0M7.1 5.995a.905.905 0 1 1 1.8 0l-.35 3.507a.552.552 0 0 1-1.1 0z"/>
+          </svg>
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" @click="clearWarningLimits('acceleration')"></button>
+          <div>
+            {{ limitWarningAcceleration.message }}
+          </div>
+        </div>
       
       </div>
 
@@ -211,10 +255,13 @@ export default {
   name: 'ControlPanel',
   data () {
     return {
-        limitWarningMessage: "",
-        limitWarning: false,      //when warning of getting close to a limit
-        limitDangerMessage: "",
-        limitDanger: false,       //when over limit and fan has stopped
+        limitWarningSpeed: {triggered: false, message: '', timeout: true, delay: 2000},
+        limitWarningGenerator: {triggered: false, message: '', timeout: true, delay: 2000},
+        limitWarningAcceleration: {triggered: false, message: '', timeout: true, delay: 2000},
+        limitDangerSpeed: {triggered: false, message: '', timeout: false, delay: 0},
+        limitDangerGenerator: {triggered: false, message: '', timeout: false, delay: 0},
+        limitDangerAcceleration: {triggered: false, message: '', timeout: false, delay: 0},
+
         firstMessageReceived: false,
     }
   },
@@ -227,7 +274,6 @@ export default {
       'getDataSocket',
       'getDataURLObtained',
       'getDataURL',
-      'getCurrentMode',
       'getSpeed',
       'getSpeedPercentage',
       'getSpeedMin',
@@ -372,13 +418,30 @@ export default {
       //   //this.getDataSocket.send(JSON.stringify(this.message));
       //   this.getDataSocket.send(this.message);
       // },
-      clearWarningLimits(){
-        this.limitWarningMessage = '';
-        this.limitWarning = false;
+      clearWarningLimits(limit_to_clear){
+        if(limit_to_clear == 'speed'){
+          this.limitWarningSpeed.triggered = false;
+          this.limitWarningSpeed.message = '';
+        } else if(limit_to_clear == 'voltage'){
+          this.limitWarningGenerator.triggered = false;
+          this.limitWarningGenerator.message = '';
+        } else if(limit_to_clear == 'acceleration'){
+          this.limitWarningAcceleration.triggered = false;
+          this.limitWarningAcceleration.message = '';
+        }
       },
-      clearDangerLimits(){
-        this.limitDangerMessage = '';
-        this.limitDanger = false;
+      clearDangerLimits(limit_to_clear){
+        if(limit_to_clear == 'speed'){
+          this.limitDangerSpeed.triggered = false;
+          this.limitDangerSpeed.message = '';
+        } else if(limit_to_clear == 'voltage'){
+          this.limitDangerGenerator.triggered = false;
+          this.limitDangerGenerator.message = '';
+        } else if(limit_to_clear == 'acceleration'){
+          this.limitDangerAcceleration.triggered = false;
+          this.limitDangerAcceleration.message = '';
+        }
+    
       },
       connect(){
           let _this = this;
@@ -431,17 +494,68 @@ export default {
                   }
                 } else if(Object.keys(response).includes('INFO')){
                   console.log('limit warning: ' + response['type'])
-                  this.limitWarning = true;
-                  this.limitWarningMessage = response['INFO'];
+
+                  if(response['type'] == 'speed'){
+                    _this.limitWarningSpeed.triggered = true;
+                    _this.limitWarningSpeed.message = response['INFO'];
+                    if(_this.limitWarningSpeed.timeout){
+                      setTimeout(() => {
+                        _this.limitWarningSpeed.triggered = false;
+                        _this.limitWarningSpeed.message = '';
+                      }, _this.limitWarningSpeed.delay);
+                    }
+                  } else if(response['type'] == 'voltage'){
+                    _this.limitWarningGenerator.triggered = true;
+                    _this.limitWarningGenerator.message = response['INFO'];
+                    if(_this.limitWarningGenerator.timeout){
+                      setTimeout(() => {
+                        _this.limitWarningGenerator.triggered = false;
+                        _this.limitWarningGenerator.message = '';
+                      }, _this.limitWarningGenerator.delay);
+                    }
+                  } else if(response['type'] == 'acceleration'){
+                    _this.limitWarningAcceleration.triggered = true;
+                    _this.limitWarningAcceleration.message = response['INFO'];
+                    if(_this.limitWarningAcceleration.timeout){
+                      setTimeout(() => {
+                        _this.limitWarningAcceleration.triggered = false;
+                        _this.limitWarningAcceleration.message = '';
+                      }, _this.limitWarningAcceleration.delay);
+                    }
+                  }
 
                 } else if(Object.keys(response).includes('WARNING')){
                   console.log('limit reached: ' + response['type'])
-                  this.limitDanger = true;
-                  this.limitDangerMessage = response['WARNING'];
+                  if(response['type'] == 'speed'){
+                    _this.limitDangerSpeed.triggered = true;
+                    _this.limitDangerSpeed.message = response['WARNING'];
+                    if(_this.limitDangerSpeed.timeout){
+                      setTimeout(() => {
+                        _this.limitDangerSpeed.triggered = false;
+                        _this.limitDangerSpeed.message = '';
+                      }, _this.limitDangerSpeed.delay);
+                    }
+                  } else if(response['type'] == 'voltage'){
+                    _this.limitDangerGenerator.triggered = true;
+                    _this.limitDangerGenerator.message = response['WARNING'];
+                    if(_this.limitDangerGenerator.timeout){
+                      setTimeout(() => {
+                        _this.limitDangerGenerator.triggered = false;
+                        _this.limitDangerGenerator.message = '';
+                      }, _this.limitDangerGenerator.delay);
+                    }
+                  } else if(response['type'] == 'acceleration'){
+                    _this.limitDangerAcceleration.triggered = true;
+                    _this.limitDangerAcceleration.message = response['WARNING'];
+                    if(_this.limitDangerAcceleration.timeout){
+                      setTimeout(() => {
+                        _this.limitDangerAcceleration.triggered = false;
+                        _this.limitDangerAcceleration.message = '';
+                      }, _this.limitDangerAcceleration.delay);
+                    }
+                  }
                 }
                 
-                  
-      
               } catch (e) {
                   console.log(e)
               }
