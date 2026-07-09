@@ -18,18 +18,18 @@
                     :step="getSpeedStep" 
                     v-model="speed" 
                     @mousedown="setDraggable(false)" 
-                    @mouseup="setDraggable(true); sendCommandUpdateSpeed()" 
+                    @mouseup="setDraggable(true); sendCommandUpdateSpeed(); clearAllDangerLimits()" 
                     @mouseleave="setDraggable(true)">
               </div>
           </div>
              
               <div v-if="isMobile" class="d-flex flex-column mt-2">
-                <button id="speed-step-negative-10" class="button-control-panel-small" aria-label="decrease speed by 10 percent" @click="() => {speed -= 2; sendCommandUpdateSpeed()}">--</button>
-                <button id="speed-step-negative-1" class="button-control-panel-small" aria-label="decrease speed by 5 percent" @click="() => {speed -= 1; sendCommandUpdateSpeed()}">-</button>
+                <button id="speed-step-negative-10" class="button-control-panel-small" aria-label="decrease speed by 10 percent" @click="() => {speed -= 2; sendCommandUpdateSpeed(); clearAllDangerLimits()}">--</button>
+                <button id="speed-step-negative-1" class="button-control-panel-small" aria-label="decrease speed by 5 percent" @click="() => {speed -= 1; sendCommandUpdateSpeed(); clearAllDangerLimits()}">-</button>
               </div>
               <div v-else class="d-flex flex-column mt-2">
-                <button id="speed-step-positive-1" class="button-control-panel-small" aria-label="increase speed by 1 step" @click="() => {speed += 1; sendCommandUpdateSpeed()}">+</button>
-                <button id="speed-step-negative-1" class="button-control-panel-small" aria-label="decrease speed by 1 step" @click="() => {speed -= 1; sendCommandUpdateSpeed()}">-</button>
+                <button id="speed-step-positive-1" class="button-control-panel-small" aria-label="increase speed by 1 step" @click="() => {speed += 1; sendCommandUpdateSpeed(); clearAllDangerLimits()}">+</button>
+                <button id="speed-step-negative-1" class="button-control-panel-small" aria-label="decrease speed by 1 step" @click="() => {speed -= 1; sendCommandUpdateSpeed(); clearAllDangerLimits()}">-</button>
               </div>
 
               <seven-segment-display id="seven-segment-display-speed" 
@@ -45,8 +45,8 @@
                 />
 
                 <div v-if="isMobile" class="d-flex flex-column mt-2">
-                  <button id="speed-step-positive-10" class="button-control-panel-small" aria-label="increase speed by 10 percent" @click="() => {speed += 2; sendCommandUpdateSpeed()}">++</button>
-                  <button id="speed-step-positive-1" class="button-control-panel-small" aria-label="increase speed by 5 percent" @click="() => {speed += 1; sendCommandUpdateSpeed()}">+</button>
+                  <button id="speed-step-positive-10" class="button-control-panel-small" aria-label="increase speed by 10 percent" @click="() => {speed += 2; sendCommandUpdateSpeed(); clearAllDangerLimits()}">++</button>
+                  <button id="speed-step-positive-1" class="button-control-panel-small" aria-label="increase speed by 5 percent" @click="() => {speed += 1; sendCommandUpdateSpeed(); clearAllDangerLimits()}">+</button>
                 </div>
         </div>
           
@@ -146,16 +146,16 @@
         <!-- STOP WAS ORIGINALLY A STATE THAT COULD BE SENT, BUT THIS HAS BEEN REMOVED FROM FIRMWARE, SO NOW STOP BUTTON SHOULD JUST SEND FAN SPEED COMMAND 0-->
          <!-- SIMILARLY, THERE IS NO LONGER A START STATE THAT CAN RESTART WITH THE SPEED THAT WAS PREVIOUSLY SET, SO REMOVE START BUTTON COMPLETELY-->
           <!-- <button type="button" class="button-hardware-command button-hardware-warning" id="stop-command-button" @click="sendCommandStop">Stop</button> -->
-          <button type="button" class="button-hardware-command button-hardware-warning" id="stop-command-button" @click="() => {speed = 0; sendCommandUpdateSpeed()}">Stop</button>
+          <button type="button" class="button-hardware-command button-hardware-warning" id="stop-command-button" @click="() => {speed = 0; sendCommandUpdateSpeed(); clearAllDangerLimits()}">Stop</button>
           <!-- <button type="button" class="button-hardware-command" id="bump-command-button" @click="sendCommandBump">Gust</button> -->
            <!-- <button type="button" class="button-hardware-command button-hardware-primary" id="start-command-button" @click="sendCommandUpdateSpeed">Start</button> -->
       
           <!-- LIMIT REACHED DANGER BOX-->
           <div v-if="limitDangerSpeed.triggered" class="alert alert-danger d-flex align-items-center alert-dismissible fade show" role="alert">
-          <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="currentColor" class="bi bi-exclamation-triangle" viewBox="0 0 16 16">
+          <!-- <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="currentColor" class="bi bi-exclamation-triangle" viewBox="0 0 16 16">
             <path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.15.15 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.2.2 0 0 1-.054.06.1.1 0 0 1-.066.017H1.146a.1.1 0 0 1-.066-.017.2.2 0 0 1-.054-.06.18.18 0 0 1 .002-.183L7.884 2.073a.15.15 0 0 1 .054-.057m1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767z"/>
             <path d="M7.002 12a1 1 0 1 1 2 0 1 1 0 0 1-2 0M7.1 5.995a.905.905 0 1 1 1.8 0l-.35 3.507a.552.552 0 0 1-1.1 0z"/>
-          </svg>
+          </svg> -->
           <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" @click="clearDangerLimits('speed')"></button>
           <div>
             {{ limitDangerSpeed.message }}
@@ -163,10 +163,10 @@
         </div>
 
         <div v-if="limitDangerGenerator.triggered" class="alert alert-danger d-flex align-items-center alert-dismissible fade show" role="alert">
-          <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="currentColor" class="bi bi-exclamation-triangle" viewBox="0 0 16 16">
+          <!-- <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="currentColor" class="bi bi-exclamation-triangle" viewBox="0 0 16 16">
             <path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.15.15 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.2.2 0 0 1-.054.06.1.1 0 0 1-.066.017H1.146a.1.1 0 0 1-.066-.017.2.2 0 0 1-.054-.06.18.18 0 0 1 .002-.183L7.884 2.073a.15.15 0 0 1 .054-.057m1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767z"/>
             <path d="M7.002 12a1 1 0 1 1 2 0 1 1 0 0 1-2 0M7.1 5.995a.905.905 0 1 1 1.8 0l-.35 3.507a.552.552 0 0 1-1.1 0z"/>
-          </svg>
+          </svg> -->
           <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" @click="clearDangerLimits('voltage')"></button>
           <div>
             {{ limitDangerGenerator.message }}
@@ -174,10 +174,10 @@
         </div>
 
         <div v-if="limitDangerAcceleration.triggered" class="alert alert-danger d-flex align-items-center alert-dismissible fade show" role="alert">
-          <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="currentColor" class="bi bi-exclamation-triangle" viewBox="0 0 16 16">
+          <!-- <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="currentColor" class="bi bi-exclamation-triangle" viewBox="0 0 16 16">
             <path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.15.15 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.2.2 0 0 1-.054.06.1.1 0 0 1-.066.017H1.146a.1.1 0 0 1-.066-.017.2.2 0 0 1-.054-.06.18.18 0 0 1 .002-.183L7.884 2.073a.15.15 0 0 1 .054-.057m1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767z"/>
             <path d="M7.002 12a1 1 0 1 1 2 0 1 1 0 0 1-2 0M7.1 5.995a.905.905 0 1 1 1.8 0l-.35 3.507a.552.552 0 0 1-1.1 0z"/>
-          </svg>
+          </svg> -->
           <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" @click="clearDangerLimits('acceleration')"></button>
           <div>
             {{ limitDangerAcceleration.message }}
@@ -187,10 +187,10 @@
 
         <!-- LIMIT REACHED WARNING BOX-->
         <div v-if="limitWarningSpeed.triggered" class="alert alert-warning d-flex align-items-center alert-dismissible fade show" role="alert">
-          <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="currentColor" class="bi bi-exclamation-triangle" viewBox="0 0 16 16">
+          <!-- <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="currentColor" class="bi bi-exclamation-triangle" viewBox="0 0 16 16">
             <path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.15.15 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.2.2 0 0 1-.054.06.1.1 0 0 1-.066.017H1.146a.1.1 0 0 1-.066-.017.2.2 0 0 1-.054-.06.18.18 0 0 1 .002-.183L7.884 2.073a.15.15 0 0 1 .054-.057m1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767z"/>
             <path d="M7.002 12a1 1 0 1 1 2 0 1 1 0 0 1-2 0M7.1 5.995a.905.905 0 1 1 1.8 0l-.35 3.507a.552.552 0 0 1-1.1 0z"/>
-          </svg>
+          </svg> -->
           <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" @click="clearWarningLimits('speed')"></button>
           <div>
             {{ limitWarningSpeed.message }}
@@ -198,10 +198,10 @@
         </div>
 
         <div v-if="limitWarningGenerator.triggered" class="alert alert-warning d-flex align-items-center alert-dismissible fade show" role="alert">
-          <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="currentColor" class="bi bi-exclamation-triangle" viewBox="0 0 16 16">
+          <!-- <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="currentColor" class="bi bi-exclamation-triangle" viewBox="0 0 16 16">
             <path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.15.15 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.2.2 0 0 1-.054.06.1.1 0 0 1-.066.017H1.146a.1.1 0 0 1-.066-.017.2.2 0 0 1-.054-.06.18.18 0 0 1 .002-.183L7.884 2.073a.15.15 0 0 1 .054-.057m1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767z"/>
             <path d="M7.002 12a1 1 0 1 1 2 0 1 1 0 0 1-2 0M7.1 5.995a.905.905 0 1 1 1.8 0l-.35 3.507a.552.552 0 0 1-1.1 0z"/>
-          </svg>
+          </svg> -->
           <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" @click="clearWarningLimits('voltage')"></button>
           <div>
             {{ limitWarningGenerator.message }}
@@ -209,10 +209,10 @@
         </div>
 
         <div v-if="limitWarningAcceleration.triggered" class="alert alert-warning d-flex align-items-center alert-dismissible fade show" role="alert">
-          <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="currentColor" class="bi bi-exclamation-triangle" viewBox="0 0 16 16">
+          <!-- <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="currentColor" class="bi bi-exclamation-triangle" viewBox="0 0 16 16">
             <path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.15.15 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.2.2 0 0 1-.054.06.1.1 0 0 1-.066.017H1.146a.1.1 0 0 1-.066-.017.2.2 0 0 1-.054-.06.18.18 0 0 1 .002-.183L7.884 2.073a.15.15 0 0 1 .054-.057m1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767z"/>
             <path d="M7.002 12a1 1 0 1 1 2 0 1 1 0 0 1-2 0M7.1 5.995a.905.905 0 1 1 1.8 0l-.35 3.507a.552.552 0 0 1-1.1 0z"/>
-          </svg>
+          </svg> -->
           <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" @click="clearWarningLimits('acceleration')"></button>
           <div>
             {{ limitWarningAcceleration.message }}
@@ -442,6 +442,11 @@ export default {
           this.limitDangerAcceleration.message = '';
         }
     
+      },
+      clearAllDangerLimits(){
+        this.clearDangerLimits('speed');
+        this.clearDangerLimits('voltage');
+        this.clearDangerLimits('acceleration');
       },
       connect(){
           let _this = this;
