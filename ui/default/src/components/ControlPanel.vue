@@ -255,12 +255,12 @@ export default {
   name: 'ControlPanel',
   data () {
     return {
-        limitWarningSpeed: {triggered: false, message: '', timeout: true, delay: 2000},
-        limitWarningGenerator: {triggered: false, message: '', timeout: true, delay: 2000},
-        limitWarningAcceleration: {triggered: false, message: '', timeout: true, delay: 2000},
-        limitDangerSpeed: {triggered: false, message: '', timeout: false, delay: 0},
-        limitDangerGenerator: {triggered: false, message: '', timeout: false, delay: 0},
-        limitDangerAcceleration: {triggered: false, message: '', timeout: false, delay: 0},
+        limitWarningSpeed: {triggered: false, message: '', timeout: true, delay: 2000, id: ''},
+        limitWarningGenerator: {triggered: false, message: '', timeout: true, delay: 2000, id: ''},
+        limitWarningAcceleration: {triggered: false, message: '', timeout: true, delay: 2000, id: ''},
+        limitDangerSpeed: {triggered: false, message: '', timeout: false, delay: 0, id: ''},
+        limitDangerGenerator: {triggered: false, message: '', timeout: false, delay: 0, id: ''},
+        limitDangerAcceleration: {triggered: false, message: '', timeout: false, delay: 0, id: ''},
 
         firstMessageReceived: false,
     }
@@ -499,7 +499,10 @@ export default {
                     _this.limitWarningSpeed.triggered = true;
                     _this.limitWarningSpeed.message = response['INFO'];
                     if(_this.limitWarningSpeed.timeout){
-                      setTimeout(() => {
+                      if(_this.limitWarningSpeed.id != ''){
+                        clearTimeout(_this.limitWarningSpeed.id);
+                      }
+                      _this.limitWarningSpeed.id = setTimeout(() => {
                         _this.limitWarningSpeed.triggered = false;
                         _this.limitWarningSpeed.message = '';
                       }, _this.limitWarningSpeed.delay);
@@ -508,7 +511,10 @@ export default {
                     _this.limitWarningGenerator.triggered = true;
                     _this.limitWarningGenerator.message = response['INFO'];
                     if(_this.limitWarningGenerator.timeout){
-                      setTimeout(() => {
+                      if(_this.limitWarningGenerator.id != ''){
+                        clearTimeout(_this.limitWarningGenerator.id);
+                      }
+                      _this.limitWarningGenerator.id = setTimeout(() => {
                         _this.limitWarningGenerator.triggered = false;
                         _this.limitWarningGenerator.message = '';
                       }, _this.limitWarningGenerator.delay);
@@ -517,7 +523,10 @@ export default {
                     _this.limitWarningAcceleration.triggered = true;
                     _this.limitWarningAcceleration.message = response['INFO'];
                     if(_this.limitWarningAcceleration.timeout){
-                      setTimeout(() => {
+                      if(_this.limitWarningAcceleration.id != ''){
+                        clearTimeout(_this.limitWarningAcceleration.id);
+                      }
+                      _this.limitWarningAcceleration.id = setTimeout(() => {
                         _this.limitWarningAcceleration.triggered = false;
                         _this.limitWarningAcceleration.message = '';
                       }, _this.limitWarningAcceleration.delay);
@@ -530,7 +539,10 @@ export default {
                     _this.limitDangerSpeed.triggered = true;
                     _this.limitDangerSpeed.message = response['WARNING'];
                     if(_this.limitDangerSpeed.timeout){
-                      setTimeout(() => {
+                      if(_this.limitDangerSpeed.id != ''){
+                        clearTimeout(_this.limitDangerSpeed.id);
+                      }
+                      _this.limitDangerSpeed.id = setTimeout(() => {
                         _this.limitDangerSpeed.triggered = false;
                         _this.limitDangerSpeed.message = '';
                       }, _this.limitDangerSpeed.delay);
@@ -539,7 +551,10 @@ export default {
                     _this.limitDangerGenerator.triggered = true;
                     _this.limitDangerGenerator.message = response['WARNING'];
                     if(_this.limitDangerGenerator.timeout){
-                      setTimeout(() => {
+                      if(_this.limitDangerGenerator.id != ''){
+                        clearTimeout(_this.limitDangerGenerator.id);
+                      }
+                      _this.limitDangerGenerator.id = setTimeout(() => {
                         _this.limitDangerGenerator.triggered = false;
                         _this.limitDangerGenerator.message = '';
                       }, _this.limitDangerGenerator.delay);
@@ -548,7 +563,10 @@ export default {
                     _this.limitDangerAcceleration.triggered = true;
                     _this.limitDangerAcceleration.message = response['WARNING'];
                     if(_this.limitDangerAcceleration.timeout){
-                      setTimeout(() => {
+                      if(_this.limitDangerAcceleration.id != ''){
+                        clearTimeout(_this.limitDangerAcceleration.id);
+                      }
+                      _this.limitDangerAcceleration.id = setTimeout(() => {
                         _this.limitDangerAcceleration.triggered = false;
                         _this.limitDangerAcceleration.message = '';
                       }, _this.limitDangerAcceleration.delay);
