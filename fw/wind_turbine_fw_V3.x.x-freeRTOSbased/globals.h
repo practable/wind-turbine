@@ -35,8 +35,8 @@
 
 
 // Program Attributes
-#define PROGRAM_NAME "RTOS json-driven event machine"
-#define FIRMWARE_VERSION "0.0.0"
+#define PROGRAM_NAME "wind-turbine-freeRTOS"
+#define FIRMWARE_VERSION "3.0.0"
 #define DEVELOPER "Imogen-Wren"
 
 
