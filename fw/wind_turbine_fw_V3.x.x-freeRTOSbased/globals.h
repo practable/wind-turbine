@@ -142,7 +142,7 @@ const int RED_LED_PIN = GPIO5;      // CHANGED DUE TO i2C ERROR GPIO5;   GPIO16;
 #define EEPROM_ADDRESS 0xFF  // EEPROM location for calibration data if required
 
 // Debugging
-#define DEBUG_STATES true
+#define DEBUG_STATES false
 #define DEBUG_STATE_MACHINE true
 
 
