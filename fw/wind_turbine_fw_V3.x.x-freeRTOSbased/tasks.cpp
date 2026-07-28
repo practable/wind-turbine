@@ -81,14 +81,15 @@ void task_run_servos(void *pvParameters) {
     while (pitchState != 0 || yawState != 0) {
       pitchState = pitchServo.servo_update();
       yawState = yawServo.servo_update();
+      vTaskDelay(pdMS_TO_TICKS(1));
     }
-    //vTaskDelay(pdMS_TO_TICKS(1));
   }
 }
 
 
-void task_run_esc(void *pvParameters){
-
-
-  vTaskDelay(pdMS_TO_TICKS(10));
+void task_run_esc(void *pvParameters) {
+  for (;;) {
+    esc.ESC_loop();
+    vTaskDelay(pdMS_TO_TICKS(10));
+  }
 }

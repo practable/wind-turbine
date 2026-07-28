@@ -28,7 +28,7 @@
 #define ESC_TIMEOUT_S 7200  //2 hours
 
 
-#define FAN_SPEED_MAX 101
+#define FAN_SPEED_MAX 180
 #define FAN_BUMP_SPEED 60
 
 
@@ -36,7 +36,7 @@
 #define ESC_LOWER_LIMIT 0
 #define THROTTLE_BUMP_SPEED 90
 
-class ESC : public servoESP32 {
+class ESC {
 public:
   // constructor
   ESC(int attachTo)
@@ -49,6 +49,7 @@ public:
     pinMode(enable_pin, OUTPUT);
     digitalWrite(enable_pin, HIGH);
   }
+
 
   ESC();
 
@@ -73,20 +74,24 @@ public:
 
 
 
-  uint16_t currentThrottle;
-  uint16_t targetThrottle;
-  uint16_t throttleBumpSpeed = THROTTLE_BUMP_SPEED;
 
-  void setup_ESC(int speed_ppm_pin, int min_pulse = 1000, int max_pulse = 2000);
+
+  int16_t throttleBumpSpeed = THROTTLE_BUMP_SPEED;
+
+  void setup_ESC(int speed_ppm_pin, int min_pulse = 800, int max_pulse = 2200);
   void setup_ESC();
 
   void set_throttle_target(uint16_t new_throttle_target = 0);
 
   void set_throttle(uint16_t new_throttle_target = 0);
 
+  int16_t get_current_throttle();
+
+  int16_t get_throttle_target();
+
   void start_bump();
 
-  void esc_brake(); 
+  void esc_brake();
 
 
 
@@ -99,9 +104,12 @@ public:
   void ESC_loop();
 
 private:
-  uint32_t esc_active_time_mS;                     // Used for safety and power saving purposes                  
-  uint32_t motorMillis = 0;  //                    // periodic accumulator to record total time throttle has been active
-  uint32_t lastMotorCountTime_mS = 0;                 
+  servoESP32 servo;    // generates PPM control signal  
+  int16_t currentThrottle = 0;
+  int16_t targetThrottle = 0;
+  uint32_t esc_active_time_mS;  // Used for safety and power saving purposes
+  uint32_t motorMillis = 0;     //                    // periodic accumulator to record total time throttle has been active
+  uint32_t lastMotorCountTime_mS = 0;
   const uint32_t fan_timeout_S = FAN_TIMEOUT_S;
   const uint32_t esc_timeout_S = ESC_TIMEOUT_S;
   const uint16_t throttle_max = ESC_UPPER_LIMIT;

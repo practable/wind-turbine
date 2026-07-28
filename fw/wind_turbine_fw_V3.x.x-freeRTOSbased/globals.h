@@ -146,6 +146,9 @@ const int RED_LED_PIN = GPIO5;      // CHANGED DUE TO i2C ERROR GPIO5;   GPIO16;
 #define DEBUG_STATE_MACHINE true
 
 
+
+
+
 // globals for queue functions
 // Define the Queue Handler
 extern QueueHandle_t QueueHandle;
@@ -171,12 +174,12 @@ extern stateMachine sm;
 // ESC consts
 extern ESC esc;
 
-extern const int ESC_MAX_PULSE_WIDTH;
-extern const int ESC_MIN_PULSE_WIDTH;
-extern const int ESC_UPPER_LIMIT;
-extern const int ESC_LOWER_LIMIT;
-extern const uint32_t FAN_TIMEOUT_S;   // 5 mins
-extern const uint32_t ESC_TIMEOUT_S;  //2 hours
+//extern const int ESC_MAX_PULSE_WIDTH;
+//extern const int ESC_MIN_PULSE_WIDTH;
+//extern const int ESC_UPPER_LIMIT;
+//extern const int ESC_LOWER_LIMIT;
+//extern const uint32_t FAN_TIMEOUT_S;   // 5 mins
+//extern const uint32_t ESC_TIMEOUT_S;  //2 hours
 
 extern const float fan_speed_max;
 extern const float fan_speed_min;
@@ -184,6 +187,7 @@ extern const float fan_speed_bump;
 extern const uint32_t bump_time_mS;
 
 // Example of state enum, can be more useful than bools as easily expanded to additional states
+/*
 typedef enum {
   ESC_INIT,  // Initial State  (not used atm)
   ESC_DISABLED,
@@ -203,9 +207,9 @@ static char esc_stateNames[][12] = {
   "STOPPING",
   "STOPPED"
 };
+*/
 
-
-extern escStatus_t escStatus;
+//extern escStatus_t escStatus;
 
 extern float fan_speed_target;
 extern float fan_speed_current;

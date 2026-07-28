@@ -27,13 +27,13 @@ stateMachine sm;
 
 
 // ESC consts
-ESC esc;
-const int ESC_MAX_PULSE_WIDTH = 2000;
-const int ESC_MIN_PULSE_WIDTH = 1000;
-const int ESC_UPPER_LIMIT = 180;
-const int ESC_LOWER_LIMIT = 0;
-const uint32_t FAN_TIMEOUT_S = 300;   // 5 mins
-const uint32_t ESC_TIMEOUT_S = 7200;  //2 hours
+ESC esc(ESC_SPEED_PPM_PIN, ESC_ENABLE_PIN);
+//const int ESC_MAX_PULSE_WIDTH = 2000;
+//const int ESC_MIN_PULSE_WIDTH = 1000;
+//const int ESC_UPPER_LIMIT = 180;
+//const int ESC_LOWER_LIMIT = 0;
+//const uint32_t FAN_TIMEOUT_S = 300;   // 5 mins
+//const uint32_t ESC_TIMEOUT_S = 7200;  //2 hours
 
 const float fan_speed_max = 90;
 const float fan_speed_min = 0;
@@ -43,7 +43,7 @@ const uint32_t bump_time_mS = 500;
 
 
 
-escStatus_t escStatus = ESC_DISABLED;
+//escStatus_t escStatus = ESC_DISABLED;
 
 float fan_speed_target = 0;
 float fan_speed_current = 0;
