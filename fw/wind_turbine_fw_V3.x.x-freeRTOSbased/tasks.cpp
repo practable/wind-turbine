@@ -93,3 +93,9 @@ void task_run_esc(void *pvParameters) {
     vTaskDelay(pdMS_TO_TICKS(10));
   }
 }
+
+void task_print_data(void *pvParameters){
+  for (;;){
+    vTaskDelay(pdMS_TO_TICKS(1000));
+  }
+}
