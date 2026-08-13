@@ -14,6 +14,8 @@ e.g. In these states, the pulse state is blocking while it sends one wave out. T
 #include "stateMachine.h"
 #include "stateDatatypes.h"
 #include "globals.h"
+//#include "jsonError.h"
+//#include "ArduinoJson.h"
 
 //#define DEBUG_STATES true
 
@@ -81,14 +83,14 @@ void stateMachine::sm_state_set_fan(jsonStateData_t &stateData) {
         //fan_speed_current = fan_speed_bump;  // function in main loop to slowly move esc towards target speed
         //esc.write(fan_speed_current);
         //escStatus = ESC_BUMP;
-      } else {
-        json_error("WARNING", "Fan speed commanded out of range");
+      } else {        
+      error.json_error("WARNING", "Fan speed commanded out of range");
       }
     } else if (fabs(stateData.floatData) < 0.9 || stateData.floatData <= 0.0) {  // is value is close to 0 then just set to zero and assume fan is stopping
       esc.set_throttle_target(0);
       esc.esc_brake();
     } else {
-      json_error("WARNING", "Fan speed commanded out of range");
+      error.json_error("WARNING", "Fan speed commanded out of range");
     }
     lastState = smState;
   }
@@ -107,7 +109,7 @@ void stateMachine::sm_state_set_yaw(jsonStateData_t &stateData) {
       xTaskNotifyGive(servoTaskHandle);  // servo task now needs to be notified
       // lifeCounters.yawsCommanded++;  // shouldnt interact with this directly but otherwise will need a function for each data
     } else {
-      json_error("WARNING", "yaw target out of range");
+      error.json_error("WARNING", "yaw target out of range");
     }
     lastState = smState;
   }
@@ -126,7 +128,7 @@ void stateMachine::sm_state_set_pitch(jsonStateData_t &stateData) {
       xTaskNotifyGive(servoTaskHandle);  // servo task now needs to be notified
       //  lifeCounters.pitchCommanded++;  // shouldnt interact with this directly but otherwise will need a function for each data
     } else {
-      json_error("WARNING", "pitch target out of range");
+      error.json_error("WARNING", "pitch target out of range");
     }
     lastState = smState;
   }

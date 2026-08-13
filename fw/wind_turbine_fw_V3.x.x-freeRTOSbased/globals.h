@@ -29,6 +29,9 @@
 #include "servoESP32.h"
 #include "esc.h"
 #include "jsonReporter.h"  //
+#include "jsonError.h"
+#include "generator.h"
+
 #include "utilities.h"  // utilities may be shared
 #include "tasks.h"      // tasks only pulls from others
 
@@ -85,7 +88,8 @@
 
 
 // input pin / interrupt
-const int COMPARATOR_INTERRUPT_PIN = GPIO36;
+const int GENERATOR_PULSE_PIN = GPIO36;
+const int GENERATOR_V_PIN = GPIO34;
 // output pins
 const int LOAD_ENABLE_PIN = GPIO4;
 const int YAW_PIN = GPIO2;     // strapping pin but this use should be fine
@@ -170,6 +174,10 @@ extern jsonMessenger jsonRX;  // create a jsonMessenger object to handle command
 // stateMachine
 extern stateMachine sm;
 
+// JSONerror
+extern jsonError error;
+// Generator
+extern generator gen;
 
 // ESC consts
 extern ESC esc;

@@ -23,6 +23,11 @@ jsonMessenger jsonRX;  // create a jsonMessenger object to handle commands recei
 // stateMachine Object now handles all state machine transitions
 stateMachine sm;
 
+// JSON error reporting
+jsonError error;
+
+//  generator handles all calculations based on generator voltage and frequency
+generator gen(GENERATOR_V_PIN, GENERATOR_PULSE_PIN, LOAD_ENABLE_PIN, CAP_ENABLE_PIN);
 
 
 

@@ -22,9 +22,8 @@
 
 
 
-void json_error(const char *level, const char *message);
 
-void json_error_data(const char *level, const char *message, const char *label, const int16_t data);
+
 
 // rounds a number to 2 decimal places
 // example: round(3.14159) -> 3.14

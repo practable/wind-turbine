@@ -10,23 +10,6 @@
 #include "jsonReporter.h"
 
 
-
-void json_error(const char *level, const char *message) {
-  StaticJsonDocument<125> jsonError;
-  jsonError[level].set(message);
-  serializeJson(jsonError, Serial);
-  Serial.println();
-}
-
-void json_error_data(const char *level, const char *message, const char *label, const int16_t data) {
-  StaticJsonDocument<1250> jsonError;
-  jsonError[level].set(message);
-  jsonError[label].set(data);
-  serializeJson(jsonError, Serial);
-  Serial.println();
-}
-
-
 // rounds a number to 2 decimal places
 // example: round(3.14159) -> 3.14
 float round2(double value) {

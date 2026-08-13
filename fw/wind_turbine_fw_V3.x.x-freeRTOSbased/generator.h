@@ -26,97 +26,150 @@
 #include <wProgram.h>
 #endif
 
+#include "jsonError.h"
 
-#include "HardwareSerial.h"   // <- Y who knows?
-#pragma once
 
-#include "globals.h"
+
+//#include "HardwareSerial.h"  // <- Y who knows?
+//#pragma once
+
+//#include "globals.h"
 //#include "esc.h"
 
 //#define VOLTAGE_OFFSET -0.02
 
+
+struct analogData_t {
+  int32_t adcVal;
+  float voltage;
+};
+
+const float LOW_LEVEL_INDICATOR = 0.8;
+const float MID_LEVEL_INDICATOR = 1.5;
+const float HIGH_LEVEL_INDICATOR = 2.0;
+
+
+#define TURBINE_SPEED_WARNING_HZ 32.0
+#define TURBINE_SPEED_MAX_HZ 38.0
+
+#define GENERATOR_V_WARNING 1.8
+#define GENERATOR_V_MAX 2.08
+
+#define TURBINE_ACC_WARNING_dHZ_S 10.0
+#define TURBINE_ACC_MAX_dHZ_S 16.0
+
+const float ADC_MAX_V = 3.3;
+
+const float voltage_correction = 0.0;
+
 class generator {
-  public:
-
-  private:
 
 
 
-void enable_smoothing() ;
+public:
 
-void disable_smoothing();
 
-void enable_load();
-
-void disable_load();
+  generator(int gen_V_sense_pin, int gen_pulse_pin, int load_pin, int cap_pin);
 
 
 
-void led_handler(int ledNum, bool ledState);
-
-void led_indication_handler(float voltage);
-
+  bool smooth_state = false;
+  bool load_state = false;
 
 
-void calculate_frequency();
+  float accelleration_dHz_S;
+  float generator_frequency;
+  float last_frequency_Hz;
+
+  uint32_t last_acc_calc_mS;
+
+
+  void enable_smoothing();
+
+  void disable_smoothing();
+
+  void enable_load();
+
+  void disable_load();
 
 
 
-void calculate_accelleration();
+  void led_handler(int ledNum, bool ledState);
+
+  void led_indication_handler(float voltage);
 
 
 
-//#define TURBINE_SPEED_WARNING_HZ 4000
-//#define TURBINE_SPEED_MAX_HZ 4500
+  void calculate_frequency();
 
-//#define GENERATOR_V_WARNING 3.0
-//#define GENERATOR_V_MAX 3.5
 
-uint32_t lastMessage_mS = 0;
+
+  void calculate_accelleration();
+
+
+
+  //#define TURBINE_SPEED_WARNING_HZ 4000
+  //#define TURBINE_SPEED_MAX_HZ 4500
+
+  //#define GENERATOR_V_WARNING 3.0
+  //#define GENERATOR_V_MAX 3.5
+
+  uint32_t lastMessage_mS = 0;
 #define MESSAGE_DELAY_mS 500
 
-typedef enum {
-  NO_WARNING = 0b0000,  // Initial State  (not used atm)
-  INFO_MSG = 0b0001,
-  WARN_MSG = 0b0010,
-  INFO_TIMEOUT = 0b0100,
-  WARN_TIMEOUT = 0b1000
-} warnFlags_t;
+  typedef enum {
+    NO_WARNING = 0b0000,  // Initial State  (not used atm)
+    INFO_MSG = 0b0001,
+    WARN_MSG = 0b0010,
+    INFO_TIMEOUT = 0b0100,
+    WARN_TIMEOUT = 0b1000
+  } warnFlags_t;
 
-typedef uint8_t warnState_t;
-
-
-warnState_t speedWarn;
-uint32_t lastSpeedInfo_mS = 0;
-uint32_t lastSpeedWarn_mS = 0;
+  typedef uint8_t warnState_t;
 
 
-// this looks complicated but its intent is just that both warning messages can fire once, before some fixed timeout
-void speed_limiter(float gen_frequency);
+  warnState_t speedWarn;
+  uint32_t lastSpeedInfo_mS = 0;
+  uint32_t lastSpeedWarn_mS = 0;
 
 
-
-
-warnState_t voltWarn;
-uint32_t lastVoltWarn_mS = 0;
-uint32_t lastVoltInfo_mS = 0;
-
-void voltage_limiter(float gen_voltage);
-
-
-warnState_t accWarn;
-uint32_t lastAccInfo_mS = 0;
-uint32_t lastAccWarn_mS = 0;
-
-void accelleration_limiter(float turbine_accelleration);
-
-
-// oversamples selected analog input averages and decimates, returns structure with ADC value and voltage. (adc_pin, Vref, additional_bits)
-analogData_t oversample_AI(const int adc_pin, const float Vref = 5.0, const int n = 4, const int averaging_samples = 5);
+  // this looks complicated but its intent is just that both warning messages can fire once, before some fixed timeout
+  // returns 1 if ESC should stop now
+  int16_t speed_limiter(float gen_frequency);
 
 
 
-void isr();
+
+  warnState_t voltWarn;
+  uint32_t lastVoltWarn_mS = 0;
+  uint32_t lastVoltInfo_mS = 0;
+
+  int16_t voltage_limiter(float gen_voltage);
+
+
+  warnState_t accWarn;
+  uint32_t lastAccInfo_mS = 0;
+  uint32_t lastAccWarn_mS = 0;
+
+  int16_t accelleration_limiter(float turbine_accelleration);
+
+
+  // oversamples selected analog input averages and decimates, returns structure with ADC value and voltage. (adc_pin, Vref, additional_bits)
+  analogData_t sample_generator(const float Vref = 5.0, const int n = 4, const int averaging_samples = 5);
+
+private:
+
+  int gen_V_pin;
+  int gen_freq_pin;
+  int cap_enable_pin;
+  int load_enable_pin;
+
+  float adc_max = ADC_MAX_V;
+
+  jsonError gen_error;
+
+  void isr();
+};
 
 
 #endif
