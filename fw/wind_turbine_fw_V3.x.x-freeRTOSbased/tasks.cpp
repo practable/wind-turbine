@@ -94,8 +94,10 @@ void task_run_esc(void *pvParameters) {
   }
 }
 
-void task_print_data(void *pvParameters){
-  for (;;){
+void task_print_data(void *pvParameters) {
+  for (;;) {
     vTaskDelay(pdMS_TO_TICKS(1000));
+    gen.get_frequency();
+    Serial.printf("Remaining stack words: %u\n", uxTaskGetStackHighWaterMark(NULL));
   }
 }

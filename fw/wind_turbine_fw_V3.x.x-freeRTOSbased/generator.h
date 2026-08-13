@@ -27,7 +27,8 @@
 #endif
 
 #include "jsonError.h"
-
+#include "driver/pulse_cnt.h"
+#include "esp_timer.h"
 
 
 //#include "HardwareSerial.h"  // <- Y who knows?
@@ -71,7 +72,7 @@ public:
 
   generator(int gen_V_sense_pin, int gen_pulse_pin, int load_pin, int cap_pin);
 
-
+  void setup_pulse_counter();
 
   bool smooth_state = false;
   bool load_state = false;
@@ -83,6 +84,7 @@ public:
 
   uint32_t last_acc_calc_mS;
 
+  float get_frequency();
 
   void enable_smoothing();
 
@@ -158,6 +160,9 @@ public:
   analogData_t sample_generator(const float Vref = 5.0, const int n = 4, const int averaging_samples = 5);
 
 private:
+
+  pcnt_unit_handle_t pcnt_unit = NULL;
+  pcnt_channel_handle_t pcnt_channel = NULL;
 
   int gen_V_pin;
   int gen_freq_pin;

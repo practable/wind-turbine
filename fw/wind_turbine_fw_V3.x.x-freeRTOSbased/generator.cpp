@@ -15,6 +15,87 @@ generator::generator(int gen_V_sense_pin, int gen_pulse_pin, int load_pin, int c
     cap_enable_pin(cap_pin) {
 }
 
+
+void generator::setup_pulse_counter() {
+  pcnt_unit_config_t unit_config = {};
+  unit_config.low_limit = -32768;
+  unit_config.high_limit = 32767;
+
+  ESP_ERROR_CHECK(pcnt_new_unit(&unit_config, &pcnt_unit));
+
+  pcnt_chan_config_t chan_config = {};
+  chan_config.edge_gpio_num = gen_freq_pin;
+  chan_config.level_gpio_num = -1;
+
+  ESP_ERROR_CHECK(pcnt_new_channel(pcnt_unit, &chan_config, &pcnt_channel));
+
+  // Count rising edges
+  ESP_ERROR_CHECK(pcnt_channel_set_edge_action(pcnt_channel, PCNT_CHANNEL_EDGE_ACTION_INCREASE, PCNT_CHANNEL_EDGE_ACTION_HOLD));
+
+  ESP_ERROR_CHECK(pcnt_unit_enable(pcnt_unit));
+  ESP_ERROR_CHECK(pcnt_unit_clear_count(pcnt_unit));
+  ESP_ERROR_CHECK(pcnt_unit_start(pcnt_unit));
+
+  Serial.println("PCNT started");
+}
+
+
+float generator::get_frequency() {
+  static int64_t last_time = 0;
+
+  int count = 0;
+
+  // Read the counter
+  ESP_ERROR_CHECK(pcnt_unit_get_count(pcnt_unit, &count));
+
+  // Get current time in microseconds
+  int64_t now = esp_timer_get_time();
+
+  // Calculate elapsed time since previous reading
+  int64_t elapsed_us = now - last_time;
+
+  // Clear counter ready for next measurement
+  ESP_ERROR_CHECK(
+    pcnt_unit_clear_count(pcnt_unit));
+
+  // First call: establish the timestamp
+  if (last_time == 0) {
+    last_time = now;
+    return 0;
+  }
+
+  last_time = now;
+
+  if (elapsed_us <= 0) {
+    return 0;
+  }
+
+  // frequency = pulses / seconds
+  float frequency =
+    (float)count * 1000000.0f / (float)elapsed_us;
+
+  Serial.print("Count: ");
+  Serial.print(count);
+  Serial.print("  Time: ");
+  Serial.print(elapsed_us);
+  Serial.print(" us  Frequency: ");
+  Serial.println(frequency);
+
+  return frequency;
+}
+
+// Old get frequency function()
+/*
+  int count = 0;
+
+  ESP_ERROR_CHECK(pcnt_unit_get_count(pcnt_unit, &count));
+
+  Serial.print("Pulses counted in 1 second: ");
+  Serial.println(count);
+  pcnt_unit_clear_count(pcnt_unit);
+  return count;
+*/
+
 void generator::enable_smoothing() {
   smooth_state = true;
   digitalWrite(cap_enable_pin, HIGH);  // enable smoothing capacitor

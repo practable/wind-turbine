@@ -17,6 +17,8 @@
 #include <WiFi.h>         // only here to turn off periferals
 #include <ArduinoJson.h>  // installed version 6.21.5 [Arduino Library Manager]
 #include <ledObject.h>
+#include "driver/pulse_cnt.h"
+
 
 
 
@@ -178,6 +180,8 @@ extern stateMachine sm;
 extern jsonError error;
 // Generator
 extern generator gen;
+//#define SIGNAL_PIN 36
+
 
 // ESC consts
 extern ESC esc;
