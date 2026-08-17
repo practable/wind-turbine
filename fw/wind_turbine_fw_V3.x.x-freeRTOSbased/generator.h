@@ -26,6 +26,8 @@
 #include <wProgram.h>
 #endif
 
+#include "analog.h"
+
 #include "jsonError.h"
 #include "driver/pulse_cnt.h"
 #include "esp_timer.h"
@@ -40,10 +42,7 @@
 //#define VOLTAGE_OFFSET -0.02
 
 
-struct analogData_t {
-  int32_t adcVal;
-  float voltage;
-};
+
 
 const float LOW_LEVEL_INDICATOR = 0.8;
 const float MID_LEVEL_INDICATOR = 1.5;
@@ -61,16 +60,17 @@ const float HIGH_LEVEL_INDICATOR = 2.0;
 
 const float ADC_MAX_V = 3.3;
 
-const float voltage_correction = 0.0;
 
 class generator {
-
-
 
 public:
 
 
-  generator(int gen_V_sense_pin, int gen_pulse_pin, int load_pin, int cap_pin);
+  generator(int gen_V_sense_pin, float Vref, int gen_pulse_pin, int load_pin, int cap_pin);
+
+  void begin();
+
+  analog ai;
 
   void setup_pulse_counter();
 
@@ -102,11 +102,11 @@ public:
 
 
 
-  void calculate_frequency();
+  void calculate_frequency();  // DEPRECIATED IN RTOS (uses hardware counter and get_frequency())
 
 
 
-  void calculate_accelleration();
+  float calculate_accelleration();
 
 
 
@@ -157,23 +157,26 @@ public:
 
 
   // oversamples selected analog input averages and decimates, returns structure with ADC value and voltage. (adc_pin, Vref, additional_bits)
-  analogData_t sample_generator(const float Vref = 5.0, const int n = 4, const int averaging_samples = 5);
+  float sample_generator(const int n = 4, const int averaging_samples = 5);
 
 private:
+
+
 
   pcnt_unit_handle_t pcnt_unit = NULL;
   pcnt_channel_handle_t pcnt_channel = NULL;
 
-  int gen_V_pin;
+  // int gen_V_pin; -> now passed direct to analog object
   int gen_freq_pin;
-  int cap_enable_pin;
   int load_enable_pin;
+  int cap_enable_pin;
+
+
+
 
   float adc_max = ADC_MAX_V;
 
   jsonError gen_error;
-
-  void isr();
 };
 
 

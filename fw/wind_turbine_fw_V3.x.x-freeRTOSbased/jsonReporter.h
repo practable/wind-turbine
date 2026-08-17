@@ -6,7 +6,7 @@
 */
 
 
-
+#include "esc.h"   //pulls datatypes from here
 
 
 #ifndef jsonReporter_h
@@ -18,10 +18,11 @@
 #include <wProgram.h>
 #endif
 
-#include "globals.h"
+//
+#include "datastore.h"
 
 
-
+extern bool print_json_active; //= false;
 
 
 
@@ -33,7 +34,7 @@ float round2(double value);
 void formatFloat(float value, char *buffer, size_t length, int decimalPlaces = 2);
 
 
-//void update_json(int16_t num_samples, stateDef_t currentState);
+void update_json(const instrumentData_t &data);
 
 
 #endif

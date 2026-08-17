@@ -5,9 +5,14 @@
 */
 
 
-
+#include "globals.h"
+#include "esc.h"  //pulls datatypes from here
 
 #include "jsonReporter.h"
+
+
+bool print_json_active = true;
+
 
 
 // rounds a number to 2 decimal places
@@ -18,7 +23,7 @@ float round2(double value) {
 
 
 // rounds a number to X decimal places and ensures fixed width of signed and unsigned
-void formatFloat(float value, char *buffer, size_t length, int decimalPlaces ) {
+void formatFloat(float value, char *buffer, size_t length, int decimalPlaces) {
   if (length < 4) {  // Ensure buffer is large enough
     if (length > 0) buffer[0] = '\0';
     return;
@@ -52,9 +57,10 @@ void formatFloat(float value, char *buffer, size_t length, int decimalPlaces ) {
 }
 
 
-/*
 
-void update_json(int16_t num_samples, stateDef_t currentState) {
+
+void update_json(const instrumentData_t &data) {
+
 
   StaticJsonDocument<JSON_TX_BUFFER_SIZE> jsonTX;
 
@@ -74,7 +80,7 @@ void update_json(int16_t num_samples, stateDef_t currentState) {
 
   // new method to get state name text from progmem
   char buffer[14];
-  strcpy_P(buffer, (char *)pgm_read_ptr(&(stateNames[currentState])));  // Necessary casts and dereferencing, just copy.
+  strcpy_P(buffer, (char *)pgm_read_ptr(&(stateNames[data.status.prog_state])));  // Necessary casts and dereferencing, just copy.
   jsonTX[payload_n][F("state")].set(buffer);
 
 
@@ -87,22 +93,25 @@ void update_json(int16_t num_samples, stateDef_t currentState) {
 
   // jsonTX[F("payload")][F("state")][F("val")].set(smState);  only needed for debugging state machine
   char floatBuffer[12];
-  formatFloat(gen_sense_data.voltage, floatBuffer, 8, 3);
+
 
   // Output Data
   // jsonTX[F("payload")][F("servo")].set(arbitaryData);
-  jsonTX[payload_n][F("fan")][F("speed")].set(fan_speed_current);
-  jsonTX[payload_n][F("fan")][F("target")].set(fan_speed_target);
-  jsonTX[payload_n][F("fan")][F("state")].set(esc_stateNames[escStatus]);
-  jsonTX[payload_n][F("gen")][F("freq")].set(generator_frequency);
-  jsonTX[payload_n][F("gen")][F("volts")].set(floatBuffer);  //  //gen_sense_data.voltage);
-                                                             //jsonTX[payload_n][F("wind")][F("speed")].set(current_air_speed_one);
-                                                             //jsonTX[payload_n][F("wind")][F("avg")].set(avg_air_speed_one); diff_pressure dP_sense_data
-  formatFloat(dP_sense_data.voltage, floatBuffer, 8, 3);
+  jsonTX[payload_n][F("fan")][F("speed")].set(data.outputs.fan_speed);
+  jsonTX[payload_n][F("fan")][F("target")].set(data.commands.fan_target);
+  jsonTX[payload_n][F("fan")][F("state")].set(esc.esc_stateNames[data.status.fan_state]);  // this conversion should not be done here
+
+  formatFloat(data.sensors.gen_freq_hz, floatBuffer, 8, 3);
+  jsonTX[payload_n][F("gen")][F("freq")].set(floatBuffer);
+  formatFloat(data.sensors.gen_volts_V, floatBuffer, 8, 3);
+  jsonTX[payload_n][F("gen")][F("volts")].set(floatBuffer);
+  jsonTX[payload_n][F("gen")][F("acc")].set(data.sensors.gen_acc_dHz_s);
+
+  formatFloat(data.sensors.dP_sense_V, floatBuffer, 8, 3);
   jsonTX[payload_n][F("air")][F("voltage")].set(floatBuffer);  //dP_sense_data.voltage);
-  jsonTX[payload_n][F("air")][F("dP_Pa")].set(diff_pressure_Pa);
-  jsonTX[payload_n][F("air")][F("dense")].set(air_density_kg_m3);
-  jsonTX[payload_n][F("air")][F("speed")].set(airspeed_m_s);
+  jsonTX[payload_n][F("air")][F("dP_Pa")].set(data.sensors.dP_pressure_Pa);
+  jsonTX[payload_n][F("air")][F("dense")].set(data.sensors.dP_dense_gk_m3);
+  jsonTX[payload_n][F("air")][F("speed")].set(data.sensors.dP_airspeed_m_s);
 
 
 
@@ -115,40 +124,41 @@ void update_json(int16_t num_samples, stateDef_t currentState) {
   JsonArray jsonArrayTwo = jsonTX[payload_n][sense_n].createNestedArray("press");
   JsonArray jsonArrayThree = jsonTX[payload_n][sense_n].createNestedArray("humid");
 
-  jsonTX[payload_n][servo_n][F("yaw")].set(yaw_servo_pos);
-  jsonTX[payload_n][servo_n][F("yaw_trgt")].set(yaw_servo_target);
-  jsonTX[payload_n][servo_n][F("pitch")].set(pitch_servo_pos);
-  jsonTX[payload_n][servo_n][F("pitch_trgt")].set(pitch_servo_target);
+  jsonTX[payload_n][servo_n][F("yaw")].set(data.outputs.yaw_servo_pos);
+  jsonTX[payload_n][servo_n][F("yaw_trgt")].set(data.commands.yaw_servo_target);
+  jsonTX[payload_n][servo_n][F("pitch")].set(data.outputs.pitch_servo_pos);
+  jsonTX[payload_n][servo_n][F("pitch_trgt")].set(data.commands.pitch_servo_target);
 
-  jsonTX["state"][F("dmmy_ld")].set(load_state);
-  jsonTX["state"][F("smooth")].set(smooth_state);
+  jsonTX["state"][F("dmmy_ld")].set(data.outputs.dummy_load_state);
+  jsonTX["state"][F("smooth")].set(data.outputs.smoothing_cap_state);
 
-  logData_t current_log = lifeLog.get_current();
-  jsonTX[life_n][F("motor_h")].set(float(current_log.motorSeconds + lifeCounters.motorSeconds) / 3600.0);
-  jsonTX[life_n][F("gen_rot")].set(current_log.generatorRotations + gen_rotations);
-  jsonTX[life_n][F("yaws")].set(current_log.yawsCommanded + lifeCounters.yawsCommanded);
-  jsonTX[life_n][F("pitches")].set(current_log.pitchCommanded + lifeCounters.pitchCommanded);
+  // logData_t current_log = lifeLog.get_current();   // this line needs to be doing its thing elsewhere and putting its data into the datastore
+
+  jsonTX[life_n][F("motor_h")].set(float(data.lifetime.motor_hours) / 3600.0);  //   current_log.motorSeconds + lifeCounters.motorSeconds
+  jsonTX[life_n][F("gen_rot")].set(data.lifetime.gen_rotations);                //   current_log.generatorRotations + gen_rotations
+  jsonTX[life_n][F("yaws")].set(data.lifetime.yaws_cmd);                        // current_log.yawsCommanded + lifeCounters.yawsCommanded
+  jsonTX[life_n][F("pitches")].set(data.lifetime.pitches_cmd);                  // current_log.pitchCommanded + lifeCounters.pitchCommanded
 
   // jsonTX[F("payload")][("meta")][F("samples")].set(num_samples);
   JsonArray timeArray = jsonTX[payload_n][F("meta")].createNestedArray("time");
 
   // for loop to place data into arrays (is it possible to just pass whole string without looping up to 200 times!?)
-  for (int i = 0; i < num_samples; i++) {
-    char float_buffer_one[8];  // issues caused by reusing buffer
-    formatFloat(ambient_temp[i], float_buffer_one, sizeof(float_buffer_one), 2);
-    jsonArrayOne.add(float_buffer_one);
+  // for (int i = 0; i < num_samples; i++) {
+  char float_buffer_one[8];  // issues caused by reusing buffer
+  formatFloat(data.sensors.atmos_temp_C, float_buffer_one, sizeof(float_buffer_one), 2);
+  jsonArrayOne.add(float_buffer_one);
 
-    char float_buffer_two[8];
-    formatFloat(ambient_press[i], float_buffer_two, sizeof(float_buffer_two), 2);
-    jsonArrayTwo.add(float_buffer_two);
+  char float_buffer_two[8];
+  formatFloat(data.sensors.atmos_pressure_Pa, float_buffer_two, sizeof(float_buffer_two), 2);
+  jsonArrayTwo.add(float_buffer_two);
 
 
-    char float_buffer_three[8];
-    formatFloat(ambient_humid[i], float_buffer_three, sizeof(float_buffer_three), 2);
-    jsonArrayThree.add(float_buffer_three);
+  char float_buffer_three[8];
+  formatFloat(data.sensors.atmos_humid_pc, float_buffer_three, sizeof(float_buffer_three), 2);
+  jsonArrayThree.add(float_buffer_three);
 
-    timeArray.add(timestamp_array[i]);
-  }
+  timeArray.add(data.sensors.timestamp_mS);  //timestamp_array[i]
+                                             // }
 
 
 
@@ -161,7 +171,7 @@ void update_json(int16_t num_samples, stateDef_t currentState) {
   //Serial.print("Size of JSON: ");
   //Serial.println(JSON_bytes);
 
-  if (PRINT_JSON) {
+  if (print_json_active) {
 #if PRETTY_PRINT_JSON == true
     //#pragma JSON set to Pretty Print !-May experience problems with Machine Parsing
     serializeJsonPretty(jsonTX, Serial);
@@ -173,6 +183,3 @@ void update_json(int16_t num_samples, stateDef_t currentState) {
     delay(2);
   }
 }
-
-
-*/

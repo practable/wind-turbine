@@ -23,15 +23,18 @@
 
 
 class stateMachine {
-  public:
+public:
   // constructor
   stateMachine();
 
 
   stateDef_t smState = STATE_INIT;
   stateDef_t lastState;
+
+
   //stateHandler_t stateHandler[];  // ties together states with the state ENUM   // previously extern
   void change_state(stateDef_t new_state);
+  stateDef_t get_state();
 
   void sm_Run(jsonStateData_t &stateData);
 
@@ -41,12 +44,12 @@ class stateMachine {
   void sm_state_wait(jsonStateData_t &stateData);
   // Experiment Specific States
   void sm_state_set_fan(jsonStateData_t &stateData);
-  void sm_state_set_yaw( jsonStateData_t &stateData);
+  void sm_state_set_yaw(jsonStateData_t &stateData);
   void sm_state_set_pitch(jsonStateData_t &stateData);
   void sm_state_stop(jsonStateData_t &stateData);
-  void sm_state_bump( jsonStateData_t &stateData);
+  void sm_state_bump(jsonStateData_t &stateData);
   void sm_state_set_load(jsonStateData_t &stateData);
-  void sm_state_set_smooth( jsonStateData_t &stateData);
+  void sm_state_set_smooth(jsonStateData_t &stateData);
   // new states here now
   void sm_state_set_m_rntm(jsonStateData_t &stateData);
   void sm_state_set_gen_rots(jsonStateData_t &stateData);
@@ -68,9 +71,9 @@ class stateMachine {
   typedef void (stateMachine::*stateFunc_t)(jsonStateData_t &stateData);
 
   typedef struct {
-  stateDef_t State;                          //< Defines thestate enum
-  stateFunc_t func;                              //void (*func)(stateMachine* self, jsonStateData_t &stateData);  //< Defines the function to run
-} stateHandler_t;
+    stateDef_t State;  //< Defines thestate enum
+    stateFunc_t func;  //void (*func)(stateMachine* self, jsonStateData_t &stateData);  //< Defines the function to run
+  } stateHandler_t;
 
   uint16_t stateTableCount = NUM_STATES;
 
@@ -100,7 +103,7 @@ class stateMachine {
     { STATE_INFO, &stateMachine::sm_state_info },
     { STATE_HELP, &stateMachine::sm_state_help }
   };
-  private:
+private:
 };
 
 

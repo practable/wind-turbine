@@ -22,6 +22,10 @@ e.g. In these states, the pulse state is blocking while it sends one wave out. T
 stateMachine::stateMachine() {
 }
 
+stateDef_t stateMachine::get_state(){
+  return smState;
+}
+
 
 void stateMachine::sm_state_null(jsonStateData_t &stateData) {
   Serial.println(F("ERROR: NULL STATE!"));
@@ -72,7 +76,7 @@ void stateMachine::sm_state_set_fan(jsonStateData_t &stateData) {
     // Serial.println(absDiff(0.0, stateData.floatData));
 
     if (stateData.floatData > fan_speed_min) {
-      if (esc.get_status() == esc.ESC_DISABLED) {
+      if (esc.get_status() == ESC_DISABLED) {
         esc.enable_esc();
       }
       if (stateData.floatData <= fan_speed_max && stateData.floatData > fan_speed_min) {
@@ -358,6 +362,7 @@ void stateMachine::sm_state_start_stream(jsonStateData_t &stateData) {
     Serial.println(F("st: STARTSTREAM"));
 #endif
     stateData.uInt++;
+    print_json_active = true;
     lastState = smState;
   }
   // streaming_active = true;
@@ -375,6 +380,7 @@ void stateMachine::sm_state_stop_stream(jsonStateData_t &stateData) {
     Serial.println(F("state: STOPSTREAM"));
 #endif
     stateData.uInt++;
+    print_json_active = false;
     lastState = smState;
   }
   // streaming_active = false;

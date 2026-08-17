@@ -8,11 +8,16 @@
 //#define VOLTAGE_OFFSET -0.02
 
 
-generator::generator(int gen_V_sense_pin, int gen_pulse_pin, int load_pin, int cap_pin)
-  : gen_V_pin(gen_V_sense_pin),
+generator::generator(int gen_V_sense_pin, float Vref, int gen_pulse_pin, int load_pin, int cap_pin)
+  : ai(gen_V_sense_pin, Vref),
     gen_freq_pin(gen_pulse_pin),
     load_enable_pin(load_pin),
     cap_enable_pin(cap_pin) {
+}
+
+void generator::begin(){
+  pinMode(cap_enable_pin, OUTPUT);
+  pinMode(load_enable_pin, OUTPUT);
 }
 
 
@@ -74,6 +79,110 @@ float generator::get_frequency() {
   float frequency =
     (float)count * 1000000.0f / (float)elapsed_us;
 
+  //  Serial.print("Count: ");
+  //  Serial.print(count);
+  //  Serial.print("  Time: ");
+  // Serial.print(elapsed_us);
+  //  Serial.print(" us  Frequency: ");
+  //  Serial.println(frequency);
+
+  return frequency;
+}
+
+
+// New get frrequency (unconvinved)
+/*
+  static bool first_reading = true;
+  static int64_t previous_time = 0;
+  static int previous_count = 0;
+
+  int current_count = 0;
+
+  ESP_ERROR_CHECK(pcnt_unit_get_count(pcnt_unit, &current_count));
+
+  const int64_t current_time = esp_timer_get_time();
+
+  // First call: establish our reference point
+  if (first_reading) {
+    previous_count = current_count;
+    previous_time = current_time;
+    first_reading = false;
+    return 0;
+  }
+
+  // Calculate elapsed time
+  const int64_t elapsed_us = current_time - previous_time;
+
+  // Calculate pulse difference, including PCNT rollover
+  int pulse_count = current_count - previous_count;
+
+  if (pulse_count < 0) {
+    // Counter crossed from +32767 to -32768
+    pulse_count += 65536;
+  }
+
+  // Update reference values for next call
+  previous_count = current_count;
+  previous_time = current_time;
+
+  if (elapsed_us <= 0) {
+    return 0;
+  }
+
+  // pulses / seconds
+  const float frequency =
+    (float)pulse_count * 1000000.0f / (float)elapsed_us;
+
+  Serial.print("Count: ");
+  Serial.print(pulse_count);
+
+  Serial.print("  dt: ");
+  Serial.print(elapsed_us);
+  Serial.print(" us");
+
+  Serial.print("  Frequency: ");
+  Serial.print(frequency, 2);
+  Serial.println(" Hz");
+
+  return frequency;
+*/
+
+
+// less old get frequency()
+/*
+  static int64_t last_time = 0;
+
+  int count = 0;
+
+  // Read the counter
+  ESP_ERROR_CHECK(pcnt_unit_get_count(pcnt_unit, &count));
+
+  // Get current time in microseconds
+  int64_t now = esp_timer_get_time();
+
+  // Calculate elapsed time since previous reading
+  int64_t elapsed_us = now - last_time;
+
+  // Clear counter ready for next measurement
+  ESP_ERROR_CHECK(
+    pcnt_unit_clear_count(pcnt_unit));
+
+  // First call: establish the timestamp
+  if (last_time == 0) {
+    last_time = now;
+    return 0;
+  }
+
+  last_time = now;
+
+  if (elapsed_us <= 0) {
+    return 0;
+  }
+
+  // frequency = pulses / seconds
+  float frequency =
+    (float)count * 1000000.0f / (float)elapsed_us;
+
   Serial.print("Count: ");
   Serial.print(count);
   Serial.print("  Time: ");
@@ -82,7 +191,8 @@ float generator::get_frequency() {
   Serial.println(frequency);
 
   return frequency;
-}
+
+*/
 
 // Old get frequency function()
 /*
@@ -95,6 +205,8 @@ float generator::get_frequency() {
   pcnt_unit_clear_count(pcnt_unit);
   return count;
 */
+
+
 
 void generator::enable_smoothing() {
   smooth_state = true;
@@ -171,7 +283,7 @@ void generator::calculate_frequency() {
 
 
 
-void generator::calculate_accelleration() {
+float generator::calculate_accelleration() {
   uint32_t time_mS = millis();
   //  Serial.println(generator_frequency - last_frequency_Hz);
   //  Serial.println(float(time_mS - last_acc_calc_mS)/1000.0);
@@ -179,6 +291,7 @@ void generator::calculate_accelleration() {
   last_frequency_Hz = generator_frequency;
   last_acc_calc_mS = time_mS;
   // Serial.println(accelleration_dHz_S);
+  return accelleration_dHz_S;
 }
 
 
@@ -375,42 +488,7 @@ int16_t generator::accelleration_limiter(float turbine_accelleration) {
 
 
 // oversamples selected analog input averages and decimates, returns structure with ADC value and voltage. (adc_pin, Vref, additional_bits)
-analogData_t generator::sample_generator(const float Vref, const int n, const int averaging_samples) {
-  float samples_f = pow(4, static_cast<float>(n));
-  int samples = static_cast<int>(samples_f + 0.5);
-
-  adc_max = pow(2, n + 10);
-  long dv = 0;
-  for (byte avg = 0; avg < averaging_samples; avg++) {  // averaging loop
-    for (int i = 0; i < samples; i++) {                 // oversampling loop
-      int newVal = analogRead(gen_V_pin);
-      dv += newVal;
-    }
-  }
-
-  dv = (dv / averaging_samples);
-  dv = dv >> n;
-  analogData_t returnVals = { dv, ((Vref / adc_max) * dv) + voltage_correction };
-  return returnVals;
-}
-
-
-void isr() {
-  /*
-  uint32_t currentMicros = micros();
-  if (currentMicros - previous_rising_edge_us <= 250) {  // debouncing, if ISR is triggered within 250uS of the last, return (equates to 4000 Hz)
-    return;
-  }
-  noInterrupts();
-  duration += currentMicros - previous_rising_edge_us;
-  previous_rising_edge_us = currentMicros;
-  pulsecount++;  // for rotation speed
-  pulse_for_rot_count++;
-  if (pulse_for_rot_count >= GEN_PULSES_PER_REVOLUTION) {
-    gen_rotations++;
-    pulse_for_rot_count = 0;
-  }
-  interrupts();
-  // have_detected = true;
-  */
+float generator::sample_generator(const int n, const int averaging_samples) {
+  float analogVal = ai.oversample();
+  return analogVal;
 }

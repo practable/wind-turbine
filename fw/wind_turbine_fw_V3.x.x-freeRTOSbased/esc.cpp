@@ -102,8 +102,9 @@ void ESC::enable_esc() {
   delay(1000);
 }
 
-ESC::escStatus_t ESC::get_status() {
-  return ESC::escStatus;
+//ESC::
+escStatus_t ESC::get_status() {
+  return escStatus;
 }
 
 float ESC::estimate_rpm(float escVal) {

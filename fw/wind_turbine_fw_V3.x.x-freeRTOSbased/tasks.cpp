@@ -1,5 +1,6 @@
 
 #include "tasks.h"
+//#include "globals.h"
 
 
 void task_enqueue_command(void *pvParameters) {
@@ -96,8 +97,44 @@ void task_run_esc(void *pvParameters) {
 
 void task_print_data(void *pvParameters) {
   for (;;) {
+    datastore.sensors.timestamp_mS = millis();
+
+    update_json(datastore);
+    // Serial.printf("Remaining stack words (print): %u\n", uxTaskGetStackHighWaterMark(NULL));
     vTaskDelay(pdMS_TO_TICKS(1000));
-    gen.get_frequency();
-    Serial.printf("Remaining stack words: %u\n", uxTaskGetStackHighWaterMark(NULL));
+  }
+}
+
+void task_update_datastore(void *pvParameters) {
+  for (;;) {
+    datastore.status.prog_state = sm.get_state();
+    datastore.status.fan_state = esc.get_status();
+
+
+    datastore.outputs.fan_speed = esc.get_current_throttle();
+    datastore.outputs.yaw_servo_pos = yawServo.get_position();
+    datastore.outputs.pitch_servo_pos = pitchServo.get_position();
+    datastore.outputs.dummy_load_state = gen.load_state;
+    datastore.outputs.smoothing_cap_state = gen.smooth_state;
+
+
+    datastore.commands.yaw_servo_target = yawServo.get_target();
+    datastore.commands.pitch_servo_target = pitchServo.get_target();
+
+    // Serial.printf("Remaining stack words (print): %u\n", uxTaskGetStackHighWaterMark(NULL));
+    vTaskDelay(pdMS_TO_TICKS(500));
+  }
+}
+
+void task_manage_generator(void *pvParameters) {
+  for (;;) {
+    datastore.sensors.gen_freq_hz = gen.get_frequency();
+    datastore.sensors.gen_volts_V = gen.sample_generator();
+    datastore.sensors.gen_acc_dHz_s = gen.calculate_accelleration();
+    //   gen.speed_limiter(datastore.sensors.gen_freq_hz);
+    //   gen.voltage_limiter(datastore.sensors.gen_volts_V);
+    //   gen.accelleration_limiter(datastore.sensors.gen_acc_dHz_s);
+    // Serial.printf("Remaining stack words (print): %u\n", uxTaskGetStackHighWaterMark(NULL));
+    vTaskDelay(pdMS_TO_TICKS(1000));
   }
 }

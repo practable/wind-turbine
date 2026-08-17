@@ -1,6 +1,7 @@
 
 #include "globals.h"
 
+const float adc_Vref = 3.3;
 
 QueueHandle_t QueueHandle;
 const int QueueElements = 10;
@@ -27,7 +28,7 @@ stateMachine sm;
 jsonError error;
 
 //  generator handles all calculations based on generator voltage and frequency
-generator gen(GENERATOR_V_PIN, GENERATOR_PULSE_PIN, LOAD_ENABLE_PIN, CAP_ENABLE_PIN);
+generator gen(GENERATOR_V_PIN, adc_Vref, GENERATOR_PULSE_PIN, LOAD_ENABLE_PIN, CAP_ENABLE_PIN);
 
 
 
@@ -39,6 +40,9 @@ ESC esc(ESC_SPEED_PPM_PIN, ESC_ENABLE_PIN);
 //const int ESC_LOWER_LIMIT = 0;
 //const uint32_t FAN_TIMEOUT_S = 300;   // 5 mins
 //const uint32_t ESC_TIMEOUT_S = 7200;  //2 hours
+
+// dP sensor
+dP_sensor pitot(DP_SENSOR_PIN, adc_Vref);
 
 const float fan_speed_max = 90;
 const float fan_speed_min = 0;
@@ -75,3 +79,6 @@ float pitch_servo_pos = pitch_servo_min;
 float yaw_servo_target = yaw_servo_pos;
 float pitch_servo_target = pitch_servo_pos;
 
+
+
+instrumentData_t datastore{};

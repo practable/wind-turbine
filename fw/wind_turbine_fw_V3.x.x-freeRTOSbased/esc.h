@@ -37,6 +37,16 @@
 #define ESC_LOWER_LIMIT 0
 #define THROTTLE_BUMP_SPEED 90
 
+  typedef enum {
+    ESC_INIT,  // Initial State  (not used atm)
+    ESC_DISABLED,
+    ESC_ENABLED,
+    ESC_RUNNING,
+    ESC_BUMP,
+    ESC_STOPPING,
+    ESC_STOPPED
+  } escStatus_t;
+
 
 
 class ESC {
@@ -57,15 +67,7 @@ public:
   ESC();
 
 
-  typedef enum {
-    ESC_INIT,  // Initial State  (not used atm)
-    ESC_DISABLED,
-    ESC_ENABLED,
-    ESC_RUNNING,
-    ESC_BUMP,
-    ESC_STOPPING,
-    ESC_STOPPED
-  } escStatus_t;
+
 
   static const char esc_stateNames[8][12];
 

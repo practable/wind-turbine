@@ -23,19 +23,26 @@
 
 
 // Included Headers (Called from within any JSON-state-machine header or class)
+
 #include "jsonMessenger.h"  // jsonMessenger also relies on variables desifined in jsonConfig
 #include "stateMachine.h"
 
 
+
 // Other Headers
-#include "servoESP32.h"
-#include "esc.h"
-#include "jsonReporter.h"  //
-#include "jsonError.h"
-#include "generator.h"
+// self contained
+#include "servoESP32.h"   // self contained
+#include "esc.h"          // Self contained (dependency servoESP32)
+#include "jsonError.h"    // Self Contained
+#include "dP_sensor.h"    // self contained
+
+// 
+#include "datastore.h"     // Dependent
+#include "generator.h"    // dependent on |datastore?|
+#include "jsonReporter.h"  // Dependent
 
 #include "utilities.h"  // utilities may be shared
-#include "tasks.h"      // tasks only pulls from others
+#include "tasks.h"      // Dependent
 
 
 
@@ -92,18 +99,19 @@
 // input pin / interrupt
 const int GENERATOR_PULSE_PIN = GPIO36;
 const int GENERATOR_V_PIN = GPIO34;
+const int DP_SENSOR_PIN = GPIO35;
 // output pins
 const int LOAD_ENABLE_PIN = GPIO4;
 const int YAW_PIN = GPIO2;     // strapping pin but this use should be fine
 const int PITCH_PIN = GPIO15;  // strapping pin but should be fine
 const int CAP_ENABLE_PIN = GPIO14;
 const int ESC_ENABLE_PIN = GPIO13;
-const int ESC_SPEED_PPM_PIN = GPIO25; // GPIO25;  // GPIO25;// GPIO19; // WORKS GPIO25;  //GPIO19;
+const int ESC_SPEED_PPM_PIN = GPIO25;  // GPIO25;  // GPIO25;// GPIO19; // WORKS GPIO25;  //GPIO19;
 const int INPUT_ONLY_MASK_PIN = GPIO19;
 //const int I2C_RESET_PIN = GPIO23; depreciated
 //const int I2C_MUX_PWR_PIN = GPIO32;
 
-const int OUTPUT_PINS[] = { LOAD_ENABLE_PIN, CAP_ENABLE_PIN, ESC_ENABLE_PIN};   // all these pins are used for servo YAW_PIN, PITCH_PIN, ESC_SPEED_PPM_PIN };  // array to allow looping through o/p pins
+const int OUTPUT_PINS[] = { LOAD_ENABLE_PIN, CAP_ENABLE_PIN, ESC_ENABLE_PIN };  // all these pins are used for servo YAW_PIN, PITCH_PIN, ESC_SPEED_PPM_PIN };  // array to allow looping through o/p pins
 
 
 
@@ -151,8 +159,9 @@ const int RED_LED_PIN = GPIO5;      // CHANGED DUE TO i2C ERROR GPIO5;   GPIO16;
 #define DEBUG_STATES false
 #define DEBUG_STATE_MACHINE true
 
+extern const float adc_Vref;
 
-
+extern instrumentData_t datastore;
 
 
 // globals for queue functions
@@ -165,7 +174,7 @@ extern const int QueueElements;  // = 10;
 extern jsonStateData_t nextState_data;
 extern const jsonStateData_t emptyData;
 
-extern TaskHandle_t servoTaskHandle; // = NULL;
+extern TaskHandle_t servoTaskHandle;  // = NULL;
 
 
 // Object Declaration (+ associated global vars)
@@ -180,7 +189,8 @@ extern stateMachine sm;
 extern jsonError error;
 // Generator
 extern generator gen;
-//#define SIGNAL_PIN 36
+// dP sensor
+extern dP_sensor pitot;
 
 
 // ESC consts
@@ -233,12 +243,12 @@ extern uint32_t esc_active_time_mS;
 // Servo Stuff
 extern servoESP32 yawServo;
 extern servoESP32 pitchServo;
-extern const int MAX_SERVO_PULSE_WIDTH;   //= 2500;  //milliseconds
-extern const int MIN_SERVO_PULSE_WIDTH; // = //700;   //milliseconds
+extern const int MAX_SERVO_PULSE_WIDTH;  //= 2500;  //milliseconds
+extern const int MIN_SERVO_PULSE_WIDTH;  // = //700;   //milliseconds
 
-extern const float yaw_servo_min;     //= 0;
-extern const float yaw_servo_max;     //= 180;
-extern const float pitch_servo_min;   //= 0;
+extern const float yaw_servo_min;    //= 0;
+extern const float yaw_servo_max;    //= 180;
+extern const float pitch_servo_min;  //= 0;
 extern const float pitch_servo_max;  // = 180;
 
 
