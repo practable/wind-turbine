@@ -118,8 +118,40 @@ void task_update_datastore(void *pvParameters) {
     datastore.outputs.smoothing_cap_state = gen.smooth_state;
 
 
+    datastore.commands.fan_target = esc.get_throttle_target();
     datastore.commands.yaw_servo_target = yawServo.get_target();
     datastore.commands.pitch_servo_target = pitchServo.get_target();
+
+    datastore.alarms.overacc;
+    datastore.alarms.overspeed;
+    datastore.alarms.overvolt;
+    datastore.alarms.timeout;
+
+
+    datastore.sensors.atmos_humid_pc;
+    datastore.sensors.atmos_temp_C;
+    datastore.sensors.atmos_pressure_Pa;
+
+    datastore.sensors.dP_pressure_Pa;
+    datastore.sensors.dP_airspeed_m_s;
+    datastore.sensors.dP_dense_gk_m3;
+    datastore.sensors.dP_sense_V;
+
+    datastore.sensors.gen_acc_dHz_s;
+    datastore.sensors.gen_freq_hz;
+    datastore.sensors.gen_volts_V;
+
+    datastore.sensors.timestamp_mS = millis();
+
+
+    datastore.lifetime.gen_rotations;
+    datastore.lifetime.motor_hours;
+    datastore.lifetime.pitches_cmd;
+    datastore.lifetime.yaws_cmd;
+
+
+    
+    
 
     // Serial.printf("Remaining stack words (print): %u\n", uxTaskGetStackHighWaterMark(NULL));
     vTaskDelay(pdMS_TO_TICKS(500));
