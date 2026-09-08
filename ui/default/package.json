@@ -1,0 +1,48 @@
+{
+  "name": "wind-turbine",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "serve": "vite preview",
+    "test:unit": "vitest"
+  },
+  "dependencies": {
+    "@cycjimmy/jsmpeg-player": "github:practable/jsmpeg-player",
+    "@popperjs/core": "^2.9.2",
+    "@vitejs/plugin-vue": "^6.0.6",
+    "axios": "^1.13.2",
+    "bootstrap": "^5.0.2",
+    "chart.js": "^4.5.1",
+    "dayjs": "^1.10.4",
+    "es6-promise": "^4.2.8",
+    "eslint-plugin-vue": "^10.8.0",
+    "html2canvas": "^1.4.1",
+    "vite": "^7.2.1",
+    "vue": "^3.2.31",
+    "vuex": "^4.0.0"
+  },
+  "devDependencies": {
+    "@vue/compiler-sfc": "^3.2.20",
+    "cypress": "^15.13.1",
+    "eslint": "^9.39.1",
+    "jsdom": "^24.0.0",
+    "typescript": "^5.9.3"
+  },
+  "eslintConfig": {
+    "root": true,
+    "env": {
+      "node": true
+    },
+    "extends": [
+      "plugin:vue/vue3-essential",
+      "eslint:recommended"
+    ]
+  },
+  "browserslist": [
+    "> 1%",
+    "last 2 versions",
+    "not dead"
+  ]
+}

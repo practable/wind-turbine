@@ -1,0 +1,17 @@
+// control commands
+{"set":"yaw","to":<int>}	//restrained values between 0 - 120. servo.write signal as angle between 0 - 180 deg MAX
+{"set":"pitch","to":<int>}	//restrained values between 0 - 32. servo.write signal as angle between 0 - 180 deg MAX
+{"set":"speed","to":<int>}	//between 0 - 180
+
+{"set":"bump"}	//increases motor speed to get turbine going
+
+{"set":"load","to":<bool>}	//true then small load R gets added to circuit, false, then only large R.
+
+// changing the state directly
+{"set":"state","to":"stop"}
+{"set":"state","to":"standby"}
+{"set":"state","to":"start"}
+{"set":"state","to":"setup"}
+
+//potential other commands
+{"set":"state","to":"reset"}
