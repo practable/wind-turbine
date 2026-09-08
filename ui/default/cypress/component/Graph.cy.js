@@ -153,8 +153,8 @@ describe('<Graph />', () => {
           cy.wrap(component).its('selected_x_parameter').should('equal', 'speed')
 
           cy.get('#graph-y-axis-select').click();
-          cy.get('#graph-y-selection-fanRPM').click();
-          cy.wrap(component).its('selected_y_parameter').should('equal', 'fanRPM')
+          cy.get('#graph-y-selection-turbineRPM').click();
+          cy.wrap(component).its('selected_y_parameter').should('equal', 'turbineRPM')
 
         })
     })

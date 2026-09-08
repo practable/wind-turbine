@@ -53,6 +53,10 @@
                        <b>Fan control</b><br>
                        Note that on first starting the fan you may notice a slight delay as, in order to reduce power consumption, the fan motor is powered down 
                        if it receives no commands within a 2 hour period.
+                       <br>
+                       <b>Graph</b><br>
+                       A graphing component is available by scrolling down the page. You can select any recorded variables to plot and this will happen automatically 
+                       when snapshots are taken with the Record Snapshot button in the data component.
 
                   </template>
               </popup-help>

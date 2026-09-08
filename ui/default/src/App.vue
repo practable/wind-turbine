@@ -49,7 +49,7 @@
 
             <div :class="isMobile ? '' : 'd-flex'" id='second-row'>
               <div :class="isMobile ? 'drop-area drop-area-mobile' : 'drop-area drop-area-two-fifths'" id='drop_1_0' :draggable='getDraggable' @dragstart="dragComponent" @drop='dropComponent' @dragover.prevent @dragenter='dragEnter' @dragleave="dragLeave"><control-panel id="control-panel" /></div>
-              <div :class="isMobile ? 'drop-area drop-area-mobile' : 'drop-area drop-area-three-fifths'" id='drop_1_1' :draggable='getDraggable' @dragstart="dragComponent" @drop='dropComponent' @dragover.prevent @dragenter='dragEnter' @dragleave="dragLeave"><snapshot id="snapshot" :headings="['Time\n[s]', 'Pitch\n[%]', 'Pitch\n[deg]', 'Yaw\n[%]', 'Yaw\n[deg]', 'Fan\n[%]', 'Fan\n[RPM]', 'Turbine\n[RPM]', 'EMF\n[V]', 'AirSpeed\n[m/s]']" /></div>
+              <div :class="isMobile ? 'drop-area drop-area-mobile' : 'drop-area drop-area-three-fifths'" id='drop_1_1' :draggable='getDraggable' @dragstart="dragComponent" @drop='dropComponent' @dragover.prevent @dragenter='dragEnter' @dragleave="dragLeave"><snapshot id="snapshot" :headings="['Time\n[s]', 'Pitch\n[%]', 'Pitch\n[deg]', 'Yaw\n[%]', 'Yaw\n[deg]', 'Fan\n[%]', 'Turbine\n[RPM]', 'EMF\n[V]', 'AirSpeed\n[m/s]']" /></div>
             </div>
 
             <div :class="isMobile ? '' : 'd-flex'" id='third-row'>

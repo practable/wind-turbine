@@ -18,18 +18,18 @@
                     :step="getSpeedStep" 
                     v-model="speed" 
                     @mousedown="setDraggable(false)" 
-                    @mouseup="setDraggable(true); sendCommandUpdateSpeed()" 
+                    @mouseup="setDraggable(true); sendCommandUpdateSpeed(); clearAllDangerLimits()" 
                     @mouseleave="setDraggable(true)">
               </div>
           </div>
              
               <div v-if="isMobile" class="d-flex flex-column mt-2">
-                <button id="speed-step-negative-10" class="button-control-panel-small" aria-label="decrease speed by 10 percent" @click="() => {speed -= 2; sendCommandUpdateSpeed()}">--</button>
-                <button id="speed-step-negative-1" class="button-control-panel-small" aria-label="decrease speed by 5 percent" @click="() => {speed -= 1; sendCommandUpdateSpeed()}">-</button>
+                <button id="speed-step-negative-10" class="button-control-panel-small" aria-label="decrease speed by 10 percent" @click="() => {speed -= 2; sendCommandUpdateSpeed(); clearAllDangerLimits()}">--</button>
+                <button id="speed-step-negative-1" class="button-control-panel-small" aria-label="decrease speed by 5 percent" @click="() => {speed -= 1; sendCommandUpdateSpeed(); clearAllDangerLimits()}">-</button>
               </div>
               <div v-else class="d-flex flex-column mt-2">
-                <button id="speed-step-positive-1" class="button-control-panel-small" aria-label="increase speed by 1 step" @click="() => {speed += 1; sendCommandUpdateSpeed()}">+</button>
-                <button id="speed-step-negative-1" class="button-control-panel-small" aria-label="decrease speed by 1 step" @click="() => {speed -= 1; sendCommandUpdateSpeed()}">-</button>
+                <button id="speed-step-positive-1" class="button-control-panel-small" aria-label="increase speed by 1 step" @click="() => {speed += 1; sendCommandUpdateSpeed(); clearAllDangerLimits()}">+</button>
+                <button id="speed-step-negative-1" class="button-control-panel-small" aria-label="decrease speed by 1 step" @click="() => {speed -= 1; sendCommandUpdateSpeed(); clearAllDangerLimits()}">-</button>
               </div>
 
               <seven-segment-display id="seven-segment-display-speed" 
@@ -45,8 +45,8 @@
                 />
 
                 <div v-if="isMobile" class="d-flex flex-column mt-2">
-                  <button id="speed-step-positive-10" class="button-control-panel-small" aria-label="increase speed by 10 percent" @click="() => {speed += 2; sendCommandUpdateSpeed()}">++</button>
-                  <button id="speed-step-positive-1" class="button-control-panel-small" aria-label="increase speed by 5 percent" @click="() => {speed += 1; sendCommandUpdateSpeed()}">+</button>
+                  <button id="speed-step-positive-10" class="button-control-panel-small" aria-label="increase speed by 10 percent" @click="() => {speed += 2; sendCommandUpdateSpeed(); clearAllDangerLimits()}">++</button>
+                  <button id="speed-step-positive-1" class="button-control-panel-small" aria-label="increase speed by 5 percent" @click="() => {speed += 1; sendCommandUpdateSpeed(); clearAllDangerLimits()}">+</button>
                 </div>
         </div>
           
@@ -146,9 +146,79 @@
         <!-- STOP WAS ORIGINALLY A STATE THAT COULD BE SENT, BUT THIS HAS BEEN REMOVED FROM FIRMWARE, SO NOW STOP BUTTON SHOULD JUST SEND FAN SPEED COMMAND 0-->
          <!-- SIMILARLY, THERE IS NO LONGER A START STATE THAT CAN RESTART WITH THE SPEED THAT WAS PREVIOUSLY SET, SO REMOVE START BUTTON COMPLETELY-->
           <!-- <button type="button" class="button-hardware-command button-hardware-warning" id="stop-command-button" @click="sendCommandStop">Stop</button> -->
-          <button type="button" class="button-hardware-command button-hardware-warning" id="stop-command-button" @click="() => {speed = 0; sendCommandUpdateSpeed()}">Stop</button>
+          <button type="button" class="button-hardware-command button-hardware-warning" id="stop-command-button" @click="() => {speed = 0; sendCommandUpdateSpeed(); clearAllDangerLimits()}">Stop</button>
           <!-- <button type="button" class="button-hardware-command" id="bump-command-button" @click="sendCommandBump">Gust</button> -->
            <!-- <button type="button" class="button-hardware-command button-hardware-primary" id="start-command-button" @click="sendCommandUpdateSpeed">Start</button> -->
+      
+          <!-- LIMIT REACHED DANGER BOX-->
+          <div v-if="limitDangerSpeed.triggered" class="alert alert-danger d-flex align-items-center alert-dismissible fade show" role="alert">
+          <!-- <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="currentColor" class="bi bi-exclamation-triangle" viewBox="0 0 16 16">
+            <path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.15.15 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.2.2 0 0 1-.054.06.1.1 0 0 1-.066.017H1.146a.1.1 0 0 1-.066-.017.2.2 0 0 1-.054-.06.18.18 0 0 1 .002-.183L7.884 2.073a.15.15 0 0 1 .054-.057m1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767z"/>
+            <path d="M7.002 12a1 1 0 1 1 2 0 1 1 0 0 1-2 0M7.1 5.995a.905.905 0 1 1 1.8 0l-.35 3.507a.552.552 0 0 1-1.1 0z"/>
+          </svg> -->
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" @click="clearDangerLimits('speed')"></button>
+          <div>
+            {{ limitDangerSpeed.message }}
+          </div>
+        </div>
+
+        <div v-if="limitDangerGenerator.triggered" class="alert alert-danger d-flex align-items-center alert-dismissible fade show" role="alert">
+          <!-- <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="currentColor" class="bi bi-exclamation-triangle" viewBox="0 0 16 16">
+            <path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.15.15 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.2.2 0 0 1-.054.06.1.1 0 0 1-.066.017H1.146a.1.1 0 0 1-.066-.017.2.2 0 0 1-.054-.06.18.18 0 0 1 .002-.183L7.884 2.073a.15.15 0 0 1 .054-.057m1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767z"/>
+            <path d="M7.002 12a1 1 0 1 1 2 0 1 1 0 0 1-2 0M7.1 5.995a.905.905 0 1 1 1.8 0l-.35 3.507a.552.552 0 0 1-1.1 0z"/>
+          </svg> -->
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" @click="clearDangerLimits('voltage')"></button>
+          <div>
+            {{ limitDangerGenerator.message }}
+          </div>
+        </div>
+
+        <div v-if="limitDangerAcceleration.triggered" class="alert alert-danger d-flex align-items-center alert-dismissible fade show" role="alert">
+          <!-- <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="currentColor" class="bi bi-exclamation-triangle" viewBox="0 0 16 16">
+            <path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.15.15 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.2.2 0 0 1-.054.06.1.1 0 0 1-.066.017H1.146a.1.1 0 0 1-.066-.017.2.2 0 0 1-.054-.06.18.18 0 0 1 .002-.183L7.884 2.073a.15.15 0 0 1 .054-.057m1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767z"/>
+            <path d="M7.002 12a1 1 0 1 1 2 0 1 1 0 0 1-2 0M7.1 5.995a.905.905 0 1 1 1.8 0l-.35 3.507a.552.552 0 0 1-1.1 0z"/>
+          </svg> -->
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" @click="clearDangerLimits('acceleration')"></button>
+          <div>
+            {{ limitDangerAcceleration.message }}
+          </div>
+        </div>
+
+
+        <!-- LIMIT REACHED WARNING BOX-->
+        <div v-if="limitWarningSpeed.triggered" class="alert alert-warning d-flex align-items-center alert-dismissible fade show" role="alert">
+          <!-- <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="currentColor" class="bi bi-exclamation-triangle" viewBox="0 0 16 16">
+            <path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.15.15 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.2.2 0 0 1-.054.06.1.1 0 0 1-.066.017H1.146a.1.1 0 0 1-.066-.017.2.2 0 0 1-.054-.06.18.18 0 0 1 .002-.183L7.884 2.073a.15.15 0 0 1 .054-.057m1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767z"/>
+            <path d="M7.002 12a1 1 0 1 1 2 0 1 1 0 0 1-2 0M7.1 5.995a.905.905 0 1 1 1.8 0l-.35 3.507a.552.552 0 0 1-1.1 0z"/>
+          </svg> -->
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" @click="clearWarningLimits('speed')"></button>
+          <div>
+            {{ limitWarningSpeed.message }}
+          </div>
+        </div>
+
+        <div v-if="limitWarningGenerator.triggered" class="alert alert-warning d-flex align-items-center alert-dismissible fade show" role="alert">
+          <!-- <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="currentColor" class="bi bi-exclamation-triangle" viewBox="0 0 16 16">
+            <path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.15.15 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.2.2 0 0 1-.054.06.1.1 0 0 1-.066.017H1.146a.1.1 0 0 1-.066-.017.2.2 0 0 1-.054-.06.18.18 0 0 1 .002-.183L7.884 2.073a.15.15 0 0 1 .054-.057m1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767z"/>
+            <path d="M7.002 12a1 1 0 1 1 2 0 1 1 0 0 1-2 0M7.1 5.995a.905.905 0 1 1 1.8 0l-.35 3.507a.552.552 0 0 1-1.1 0z"/>
+          </svg> -->
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" @click="clearWarningLimits('voltage')"></button>
+          <div>
+            {{ limitWarningGenerator.message }}
+          </div>
+        </div>
+
+        <div v-if="limitWarningAcceleration.triggered" class="alert alert-warning d-flex align-items-center alert-dismissible fade show" role="alert">
+          <!-- <svg xmlns="http://www.w3.org/2000/svg" width="36" height="36" fill="currentColor" class="bi bi-exclamation-triangle" viewBox="0 0 16 16">
+            <path d="M7.938 2.016A.13.13 0 0 1 8.002 2a.13.13 0 0 1 .063.016.15.15 0 0 1 .054.057l6.857 11.667c.036.06.035.124.002.183a.2.2 0 0 1-.054.06.1.1 0 0 1-.066.017H1.146a.1.1 0 0 1-.066-.017.2.2 0 0 1-.054-.06.18.18 0 0 1 .002-.183L7.884 2.073a.15.15 0 0 1 .054-.057m1.044-.45a1.13 1.13 0 0 0-1.96 0L.165 13.233c-.457.778.091 1.767.98 1.767h13.713c.889 0 1.438-.99.98-1.767z"/>
+            <path d="M7.002 12a1 1 0 1 1 2 0 1 1 0 0 1-2 0M7.1 5.995a.905.905 0 1 1 1.8 0l-.35 3.507a.552.552 0 0 1-1.1 0z"/>
+          </svg> -->
+          <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close" @click="clearWarningLimits('acceleration')"></button>
+          <div>
+            {{ limitWarningAcceleration.message }}
+          </div>
+        </div>
+      
       </div>
 
 
@@ -164,12 +234,10 @@
                 yet equal as the update is in progress. The 'Stop' button will switch off the fan, but will leave pitch and yaw in their current positions. 
                 After stopping the fan, to get it started again simply make a change to the fan speed using the buttons or slider.
                 <br>
-                Values are displayed here as a percentage of the maximum values that can be set. For pitch and yaw, the set position in degrees can be seen in the 
-                data display panel. For fan speed, the corresponding angular speed of the fan (in rpm) is displayed in the snapshot recorder.
-
+                Values are displayed here as a percentage of the maximum values that can be set. For pitch and yaw, the (approximate) set position in degrees can be seen in the 
+                data display panel.
                 <br>
 
-                <b>The maximum fan speed is currently limited to medium wind speeds for the production prototype.</b>
             </template>
         </popup-help>
   </div>
@@ -187,7 +255,13 @@ export default {
   name: 'ControlPanel',
   data () {
     return {
-        message: "",
+        limitWarningSpeed: {triggered: false, message: '', timeout: true, delay: 2000, id: ''},
+        limitWarningGenerator: {triggered: false, message: '', timeout: true, delay: 2000, id: ''},
+        limitWarningAcceleration: {triggered: false, message: '', timeout: true, delay: 2000, id: ''},
+        limitDangerSpeed: {triggered: false, message: '', timeout: false, delay: 0, id: ''},
+        limitDangerGenerator: {triggered: false, message: '', timeout: false, delay: 0, id: ''},
+        limitDangerAcceleration: {triggered: false, message: '', timeout: false, delay: 0, id: ''},
+
         firstMessageReceived: false,
     }
   },
@@ -200,7 +274,6 @@ export default {
       'getDataSocket',
       'getDataURLObtained',
       'getDataURL',
-      'getCurrentMode',
       'getSpeed',
       'getSpeedPercentage',
       'getSpeedMin',
@@ -341,12 +414,39 @@ export default {
       }
       
     },
-      sendMessage(){
-        //this.getDataSocket.send(JSON.stringify(this.message));
-        this.getDataSocket.send(this.message);
+      // sendMessage(){
+      //   //this.getDataSocket.send(JSON.stringify(this.message));
+      //   this.getDataSocket.send(this.message);
+      // },
+      clearWarningLimits(limit_to_clear){
+        if(limit_to_clear == 'speed'){
+          this.limitWarningSpeed.triggered = false;
+          this.limitWarningSpeed.message = '';
+        } else if(limit_to_clear == 'voltage'){
+          this.limitWarningGenerator.triggered = false;
+          this.limitWarningGenerator.message = '';
+        } else if(limit_to_clear == 'acceleration'){
+          this.limitWarningAcceleration.triggered = false;
+          this.limitWarningAcceleration.message = '';
+        }
       },
-      clearMessage(){
-        this.message = ''
+      clearDangerLimits(limit_to_clear){
+        if(limit_to_clear == 'speed'){
+          this.limitDangerSpeed.triggered = false;
+          this.limitDangerSpeed.message = '';
+        } else if(limit_to_clear == 'voltage'){
+          this.limitDangerGenerator.triggered = false;
+          this.limitDangerGenerator.message = '';
+        } else if(limit_to_clear == 'acceleration'){
+          this.limitDangerAcceleration.triggered = false;
+          this.limitDangerAcceleration.message = '';
+        }
+    
+      },
+      clearAllDangerLimits(){
+        this.clearDangerLimits('speed');
+        this.clearDangerLimits('voltage');
+        this.clearDangerLimits('acceleration');
       },
       connect(){
           let _this = this;
@@ -397,10 +497,88 @@ export default {
                     this.setFanRPM(fan_rpm);            //THIS EFFECTIVELY USES A MAPPING OF PRE-RECORDED FAN SPEEDS FOR KNOWN ESC SIGNALS
                     this.setTurbineRPM(turbine_rpm);
                   }
+                } else if(Object.keys(response).includes('INFO')){
+                  console.log('limit warning: ' + response['type'])
+
+                  if(response['type'] == 'speed'){
+                    _this.limitWarningSpeed.triggered = true;
+                    _this.limitWarningSpeed.message = response['INFO'];
+                    if(_this.limitWarningSpeed.timeout){
+                      if(_this.limitWarningSpeed.id != ''){
+                        clearTimeout(_this.limitWarningSpeed.id);
+                      }
+                      _this.limitWarningSpeed.id = setTimeout(() => {
+                        _this.limitWarningSpeed.triggered = false;
+                        _this.limitWarningSpeed.message = '';
+                      }, _this.limitWarningSpeed.delay);
+                    }
+                  } else if(response['type'] == 'voltage'){
+                    _this.limitWarningGenerator.triggered = true;
+                    _this.limitWarningGenerator.message = response['INFO'];
+                    if(_this.limitWarningGenerator.timeout){
+                      if(_this.limitWarningGenerator.id != ''){
+                        clearTimeout(_this.limitWarningGenerator.id);
+                      }
+                      _this.limitWarningGenerator.id = setTimeout(() => {
+                        _this.limitWarningGenerator.triggered = false;
+                        _this.limitWarningGenerator.message = '';
+                      }, _this.limitWarningGenerator.delay);
+                    }
+                  } else if(response['type'] == 'acceleration'){
+                    _this.limitWarningAcceleration.triggered = true;
+                    _this.limitWarningAcceleration.message = response['INFO'];
+                    if(_this.limitWarningAcceleration.timeout){
+                      if(_this.limitWarningAcceleration.id != ''){
+                        clearTimeout(_this.limitWarningAcceleration.id);
+                      }
+                      _this.limitWarningAcceleration.id = setTimeout(() => {
+                        _this.limitWarningAcceleration.triggered = false;
+                        _this.limitWarningAcceleration.message = '';
+                      }, _this.limitWarningAcceleration.delay);
+                    }
+                  }
+
+                } else if(Object.keys(response).includes('WARNING')){
+                  console.log('limit reached: ' + response['type'])
+                  if(response['type'] == 'speed'){
+                    _this.limitDangerSpeed.triggered = true;
+                    _this.limitDangerSpeed.message = response['WARNING'];
+                    if(_this.limitDangerSpeed.timeout){
+                      if(_this.limitDangerSpeed.id != ''){
+                        clearTimeout(_this.limitDangerSpeed.id);
+                      }
+                      _this.limitDangerSpeed.id = setTimeout(() => {
+                        _this.limitDangerSpeed.triggered = false;
+                        _this.limitDangerSpeed.message = '';
+                      }, _this.limitDangerSpeed.delay);
+                    }
+                  } else if(response['type'] == 'voltage'){
+                    _this.limitDangerGenerator.triggered = true;
+                    _this.limitDangerGenerator.message = response['WARNING'];
+                    if(_this.limitDangerGenerator.timeout){
+                      if(_this.limitDangerGenerator.id != ''){
+                        clearTimeout(_this.limitDangerGenerator.id);
+                      }
+                      _this.limitDangerGenerator.id = setTimeout(() => {
+                        _this.limitDangerGenerator.triggered = false;
+                        _this.limitDangerGenerator.message = '';
+                      }, _this.limitDangerGenerator.delay);
+                    }
+                  } else if(response['type'] == 'acceleration'){
+                    _this.limitDangerAcceleration.triggered = true;
+                    _this.limitDangerAcceleration.message = response['WARNING'];
+                    if(_this.limitDangerAcceleration.timeout){
+                      if(_this.limitDangerAcceleration.id != ''){
+                        clearTimeout(_this.limitDangerAcceleration.id);
+                      }
+                      _this.limitDangerAcceleration.id = setTimeout(() => {
+                        _this.limitDangerAcceleration.triggered = false;
+                        _this.limitDangerAcceleration.message = '';
+                      }, _this.limitDangerAcceleration.delay);
+                    }
+                  }
                 }
                 
-                  
-      
               } catch (e) {
                   console.log(e)
               }

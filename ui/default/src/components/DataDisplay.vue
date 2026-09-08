@@ -44,8 +44,8 @@
                     />
                 </svg>
 
-                <!-- Fan RPM -->
-                <p class='fan-rpm-label' id='fan-rpm-label'>{{ getFanRPM.toFixed(0) }} rpm</p>
+                <!-- Fan speed as a percentage -->
+                <p class='fan-rpm-label' id='fan-rpm-label'>{{ getReportedSpeedPercentage.toFixed(0) }} %</p>
                 <svg class='svg-data-pointer-fan-rpm' id='fan-rpm-label-datapointer' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
                     <path
                         fill="black"
@@ -67,8 +67,12 @@
                 </div>
             </div>
 
-            <div class='image-buffer'>
-                <p>Hidden</p>
+            <div class='image-wrapper'>
+                <!-- <p>Hidden</p> -->
+                 <div>
+                    <img id='wind-direction-image' src='/images/wind-direction.svg' alt='direction of wind relative to pitch and yaw'>
+                 </div>
+                 
             </div>
 
             <div class="image-wrapper">
@@ -85,12 +89,14 @@
                         <h5> Data Display </h5>
                     </template>
                     <template v-slot:body>
-                        This component presents a live feed of the data received from the hardware as well as the desired set position of the blade pitch and turbine yaw.
+                        This component presents a live feed of the data received from the hardware as well as the approximate set position of the blade pitch and turbine yaw in degrees.
                         The following data is available:<br>
                         - Wind speed in the test section in m/s<br>
                         - Generated voltage in V<br>
                         - Turbine rotational speed in revolutions per minute (RPM)<br>
-                        - Fan speed (wind driver) as an approximate RPM based on pre-recorded values for the set speed.
+                        - Fan speed (wind driver) as a percentage of full fan speed.<br>
+                        - Pitch angle as an approximate angle in degrees for the outer blade tip measured relative to the wind direction.<br>
+                        - Yaw angle as an approximate angle in degrees measured relative to the wind direction. <br>
 
                     </template>
                 </popup-help>
@@ -134,7 +140,8 @@ export default {
             'getVoltage',
             'getFanRPM',
             'getPitchInDeg',
-            'getYawInDeg'
+            'getYawInDeg',
+            'getReportedSpeedPercentage'
         ]),
         
     },
