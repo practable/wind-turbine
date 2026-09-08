@@ -19,6 +19,7 @@
 | M2, M3            | Pin headers 2.54mm             |                |   in stock                                                     |
 | D12, D13, D14, D15, D16, D17, D18, D19 |  SM4001 Rectifier Diode | 250-268   |  https://uk.rs-online.com/web/p/schottky-diodes-rectifiers/0250268                                                              | 
 | J9               |  8 Pin Terminal Block 2.54mm |        173-1628                 |    https://uk.rs-online.com/web/p/pcb-terminal-blocks/1731628                                                             | 
+| R(additional)     | 1 M Resistor                  |                              |  Between pin 1 R46 (south side) to pin 4 of IC U10 |  
 
 
 ## Jumper Settings
