@@ -18,8 +18,6 @@ Simple example activities can be found [here](./docs/Wind_Turbine_Activity_Bookl
 
 # Versions
 
-A section should describe the release versions, e.g.:
-
 - v1.1.0: video layout responsiveness update and edge-case reconnection bug fixes
 - v1.0.0: production release for the end of project (June 2026)
 
