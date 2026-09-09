@@ -255,14 +255,15 @@ export default {
   name: 'ControlPanel',
   data () {
     return {
-        limitWarningSpeed: {triggered: false, message: '', timeout: true, delay: 2000, id: ''},
-        limitWarningGenerator: {triggered: false, message: '', timeout: true, delay: 2000, id: ''},
-        limitWarningAcceleration: {triggered: false, message: '', timeout: true, delay: 2000, id: ''},
-        limitDangerSpeed: {triggered: false, message: '', timeout: false, delay: 0, id: ''},
-        limitDangerGenerator: {triggered: false, message: '', timeout: false, delay: 0, id: ''},
-        limitDangerAcceleration: {triggered: false, message: '', timeout: false, delay: 0, id: ''},
+      dataSocket: null,
+      limitWarningSpeed: {triggered: false, message: '', timeout: true, delay: 2000, id: ''},
+      limitWarningGenerator: {triggered: false, message: '', timeout: true, delay: 2000, id: ''},
+      limitWarningAcceleration: {triggered: false, message: '', timeout: true, delay: 2000, id: ''},
+      limitDangerSpeed: {triggered: false, message: '', timeout: false, delay: 0, id: ''},
+      limitDangerGenerator: {triggered: false, message: '', timeout: false, delay: 0, id: ''},
+      limitDangerAcceleration: {triggered: false, message: '', timeout: false, delay: 0, id: ''},
 
-        firstMessageReceived: false,
+      firstMessageReceived: false,
     }
   },
   components: {
@@ -326,18 +327,22 @@ export default {
 
   },
   watch:{
-    getDataURLObtained(obtained){
-        try{
-          if(obtained){
-            this.connect();	
-          } else{
-            console.log('disconnecting: ');
-          }
+    // getDataURLObtained(obtained){
+    //     try{
+    //       if(obtained){
+    //         this.connect();	
+    //       } else{
+    //         console.log('disconnecting: ');
+    //       }
 				
-			} catch(e){
-				console.log(e);
-			}
-		},
+		// 	} catch(e){
+		// 		console.log(e);
+		// 	}
+		// },
+    getDataURL(newUrl){
+      if (newUrl) this.connect();
+      else this.disconnect();
+    },
     getConfigJSON(config){
 			if(config.name != undefined){
 				try{
@@ -367,6 +372,10 @@ export default {
   },
   created(){
       
+  },
+  beforeUnmount(){                  
+    this.disconnect();
+    //window.removeEventListener('keydown', this.hotkey, false);
   },
   mounted(){
       
@@ -448,13 +457,26 @@ export default {
         this.clearDangerLimits('voltage');
         this.clearDangerLimits('acceleration');
       },
+      disconnect(){
+        const ws = this.dataSocket;
+        this.dataSocket = null;
+        if (!ws) return;
+
+        ws.onopen = null;
+        ws.onmessage = null;
+        ws.onclose = null;
+        ws.onerror = null;
+
+        try { ws.close(); } catch(e) { /* already closing */ }
+      },
       connect(){
           let _this = this;
           //if there is a pre-existing datasocket, then close it first
-          if(this.getDataSocket){
-            console.log('close existing datasocket before making new one');
-            this.getDataSocket.close();
-          }
+          this.disconnect();
+          // if(this.getDataSocket){
+          //   console.log('close existing datasocket before making new one');
+          //   this.getDataSocket.close();
+          // }
           
           this.dataSocket = new WebSocket(this.getDataURL);
           this.$store.dispatch('setDataSocket', this.dataSocket);

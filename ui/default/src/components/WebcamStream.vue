@@ -40,6 +40,11 @@ export default {
 	created(){
 		
 	},
+	beforeUnmount() { 
+      this.destroyPlayer();
+	  this.destroyPlayerB();
+	  document.removeEventListener("streams:dropped", this.reconnect);
+    },
 	mounted(){
 		var _this = this;
 		var reconnect = function () {
@@ -82,14 +87,52 @@ export default {
 			}
 				
 		},
-		createPlayer(url){
+		// createPlayer(url){
+		// 	let canvas = document.getElementById('video-element-A');
+    	// 	this.player = new JSMpeg.Player(url, {canvas: canvas, preserveDrawingBuffer: true});
+		// },
+		createPlayer(url) {
+			this.destroyPlayer();
 			let canvas = document.getElementById('video-element-A');
-    		this.player = new JSMpeg.Player(url, {canvas: canvas, preserveDrawingBuffer: true});
-		},
-		createPlayerB(url){
+			if (!canvas || !url) return;
+
+			this.player = new JSMpeg.Player(this.url, {
+			canvas: canvas, 
+			preserveDrawingBuffer: true
+			});
+      	},
+		createPlayerB(url) {
+			this.destroyPlayerB();
 			let canvas = document.getElementById('video-element-B');
-    		this.playerB = new JSMpeg.Player(url, {canvas: canvas, preserveDrawingBuffer: true});
-		}
+			if (!canvas || !url) return;
+
+			this.playerB = new JSMpeg.Player(this.urlB, {
+			canvas: canvas, 
+			preserveDrawingBuffer: true
+			});
+      	},
+		destroyPlayer() {
+			if (!this.player) return;
+			try {
+				this.player.destroy();
+			} catch (e) {
+				console.warn('player destroy failed', e);
+			}
+			this.player = null;
+		},
+		destroyPlayerB() {
+			if (!this.playerB) return;
+			try {
+				this.playerB.destroy();
+			} catch (e) {
+				console.warn('player destroy failed', e);
+			}
+			this.playerB = null;
+		},
+		// createPlayerB(url){
+		// 	let canvas = document.getElementById('video-element-B');
+    	// 	this.playerB = new JSMpeg.Player(url, {canvas: canvas, preserveDrawingBuffer: true});
+		// }
 	},
 	watch:{
 		streamOK: function(is) {
@@ -106,30 +149,24 @@ export default {
 				console.log("no stream B");
 			}
 		},
-		url(url){
-			//create player once when the url is obtained
-			this.createPlayer(url);
-		},
-		urlB(url){
-			//create player once when the url is obtained
-			this.createPlayerB(url);
-		},
-		// isMobile(){
-		// 	//when the screen size changes between mobile and not, the video elements are destroyed and recreated resulting in
-		// 	//the JSMPEG player not showing. By destroying the player it will trigger a reconnect event that will reconnect video and data streams.
-		// 	//any existing datasocket will be closed during the connect() function in ControlPanel
-		// 	if(this.player && !this.player.beingDestroyed){
-		// 		//if a player is in the process of being destroyed then do not attempt to destroy it again if isMobile updates again in the mean time
-		// 		this.player.beingDestroyed = true;
-		// 		this.player.destroy();
-		// 	}
-		// 	if(this.playerB && !this.playerB.beingDestroyed){
-		// 		this.playerB.beingDestroyed = true;
-		// 		this.playerB.destroy();
-		// 	}
-			
-			
-		// }
+        url:{
+           immediate: true,
+            handler(newUrl, oldUrl) {
+              if (newUrl === oldUrl) return;
+              this.destroyPlayer();
+              if (!newUrl) return;            
+              this.createPlayer(newUrl);
+            }
+         },
+        urlB:{
+           immediate: true,
+            handler(newUrl, oldUrl) {
+              if (newUrl === oldUrl) return;
+              this.destroyPlayerB();
+              if (!newUrl) return;                      
+              this.createPlayerB(newUrl);
+            }
+         }
 	}
 }
 
