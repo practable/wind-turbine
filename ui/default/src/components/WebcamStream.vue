@@ -46,15 +46,19 @@ export default {
 	  document.removeEventListener("streams:dropped", this.reconnect);
     },
 	mounted(){
-		var _this = this;
-		var reconnect = function () {
-			_this.accessVideo();
-			_this.accessVideoB();
-		};
+		// var _this = this;
+		// var reconnect = function () {
+		// 	_this.accessVideo();
+		// 	_this.accessVideoB();
+		// };
 		//make second and subsequent connections
-		document.addEventListener("streams:dropped", reconnect);
+		document.addEventListener("streams:dropped", this.reconnect);
 	},
 	methods:{
+		reconnect(){
+			this.accessVideo();
+			this.accessVideoB();
+		},
 		accessVideo(){
 			this.stream = this.$store.getters.getStream("video");
 				var accessURL = this.stream.url;
