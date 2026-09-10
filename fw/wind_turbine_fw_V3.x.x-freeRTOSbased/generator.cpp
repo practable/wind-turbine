@@ -15,7 +15,7 @@ generator::generator(int gen_V_sense_pin, float Vref, int gen_pulse_pin, int loa
     cap_enable_pin(cap_pin) {
 }
 
-void generator::begin(){
+void generator::begin() {
   pinMode(cap_enable_pin, OUTPUT);
   pinMode(load_enable_pin, OUTPUT);
 }
@@ -36,6 +36,13 @@ void generator::setup_pulse_counter() {
 
   // Count rising edges
   ESP_ERROR_CHECK(pcnt_channel_set_edge_action(pcnt_channel, PCNT_CHANNEL_EDGE_ACTION_INCREASE, PCNT_CHANNEL_EDGE_ACTION_HOLD));
+
+  // Set glitch Filter
+  pcnt_glitch_filter_config_t filter_config = {
+    .max_glitch_ns = 250,
+  };
+  ESP_ERROR_CHECK(pcnt_unit_set_glitch_filter(pcnt_unit, &filter_config));
+
 
   ESP_ERROR_CHECK(pcnt_unit_enable(pcnt_unit));
   ESP_ERROR_CHECK(pcnt_unit_clear_count(pcnt_unit));
