@@ -3149,6 +3149,16 @@
 		)
 		(uuid "945d83ac-0a1f-400a-92fc-3294f42359b0")
 	)
+	(text "Lower to 10nF?"
+		(exclude_from_sim no)
+		(at 97.282 127.762 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "de965e60-5903-4625-99bf-422a52fa4c17")
+	)
 	(junction
 		(at 111.76 181.61)
 		(diameter 0)
