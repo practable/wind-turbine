@@ -10,6 +10,12 @@
 #ifndef globals_h
 #define globals_h
 
+#if (ARDUINO >= 100)
+#include <Arduino.h>
+#else
+#include <wProgram.h>
+#endif
+
 
 //#pragma "Use ESP32 Version 3.x.x"
 
@@ -17,7 +23,7 @@
 #include <WiFi.h>         // only here to turn off periferals
 #include <ArduinoJson.h>  // installed version 6.21.5 [Arduino Library Manager]
 #include <ledObject.h>
-#include "driver/pulse_cnt.h"
+#include <driver/pulse_cnt.h>
 
 
 

@@ -39,6 +39,9 @@ void setup() {
   yawServo.set_position(yaw_servo_min);
   pitchServo.set_position(pitch_servo_min);
 
+  gen.begin();  // setup generator class
+  gen.enable_load();  // enable load on generator 
+  gen.enable_smoothing();  // enable smoothing capacitor 
   gen.setup_pulse_counter();
 
   // Create the queue which will have <QueueElements> number of elements, each of size `message_t` and pass the address to <QueueHandle>.

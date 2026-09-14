@@ -32,22 +32,17 @@
 #include "driver/pulse_cnt.h"
 #include "esp_timer.h"
 
+// #include "HardwareSerial.h"  // <- Y who knows?
+// #pragma once
 
-//#include "HardwareSerial.h"  // <- Y who knows?
-//#pragma once
+// #include "globals.h"
+// #include "esc.h"
 
-//#include "globals.h"
-//#include "esc.h"
-
-//#define VOLTAGE_OFFSET -0.02
-
-
-
+// #define VOLTAGE_OFFSET -0.02
 
 const float LOW_LEVEL_INDICATOR = 0.8;
 const float MID_LEVEL_INDICATOR = 1.5;
 const float HIGH_LEVEL_INDICATOR = 2.0;
-
 
 #define TURBINE_SPEED_WARNING_HZ 32.0
 #define TURBINE_SPEED_MAX_HZ 38.0
@@ -60,12 +55,10 @@ const float HIGH_LEVEL_INDICATOR = 2.0;
 
 const float ADC_MAX_V = 3.3;
 
-
-class generator {
+class generator
+{
 
 public:
-
-
   generator(int gen_V_sense_pin, float Vref, int gen_pulse_pin, int load_pin, int cap_pin);
 
   void begin();
@@ -76,7 +69,6 @@ public:
 
   bool smooth_state = false;
   bool load_state = false;
-
 
   float accelleration_dHz_S;
   float generator_frequency;
@@ -94,33 +86,26 @@ public:
 
   void disable_load();
 
-
-
   void led_handler(int ledNum, bool ledState);
 
   void led_indication_handler(float voltage);
 
-
-
-  void calculate_frequency();  // DEPRECIATED IN RTOS (uses hardware counter and get_frequency())
-
-
+  void calculate_frequency(); // DEPRECIATED IN RTOS (uses hardware counter and get_frequency())
 
   float calculate_accelleration();
 
+  // #define TURBINE_SPEED_WARNING_HZ 4000
+  // #define TURBINE_SPEED_MAX_HZ 4500
 
-
-  //#define TURBINE_SPEED_WARNING_HZ 4000
-  //#define TURBINE_SPEED_MAX_HZ 4500
-
-  //#define GENERATOR_V_WARNING 3.0
-  //#define GENERATOR_V_MAX 3.5
+  // #define GENERATOR_V_WARNING 3.0
+  // #define GENERATOR_V_MAX 3.5
 
   uint32_t lastMessage_mS = 0;
 #define MESSAGE_DELAY_mS 500
 
-  typedef enum {
-    NO_WARNING = 0b0000,  // Initial State  (not used atm)
+  typedef enum
+  {
+    NO_WARNING = 0b0000, // Initial State  (not used atm)
     INFO_MSG = 0b0001,
     WARN_MSG = 0b0010,
     INFO_TIMEOUT = 0b0100,
@@ -129,18 +114,13 @@ public:
 
   typedef uint8_t warnState_t;
 
-
   warnState_t speedWarn;
   uint32_t lastSpeedInfo_mS = 0;
   uint32_t lastSpeedWarn_mS = 0;
 
-
   // this looks complicated but its intent is just that both warning messages can fire once, before some fixed timeout
   // returns 1 if ESC should stop now
   int16_t speed_limiter(float gen_frequency);
-
-
-
 
   warnState_t voltWarn;
   uint32_t lastVoltWarn_mS = 0;
@@ -148,21 +128,16 @@ public:
 
   int16_t voltage_limiter(float gen_voltage);
 
-
   warnState_t accWarn;
   uint32_t lastAccInfo_mS = 0;
   uint32_t lastAccWarn_mS = 0;
 
   int16_t accelleration_limiter(float turbine_accelleration);
 
-
   // oversamples selected analog input averages and decimates, returns structure with ADC value and voltage. (adc_pin, Vref, additional_bits)
   float sample_generator(const int n = 4, const int averaging_samples = 5);
 
 private:
-
-
-
   pcnt_unit_handle_t pcnt_unit = NULL;
   pcnt_channel_handle_t pcnt_channel = NULL;
 
@@ -171,13 +146,9 @@ private:
   int load_enable_pin;
   int cap_enable_pin;
 
-
-
-
   float adc_max = ADC_MAX_V;
 
   jsonError gen_error;
 };
-
 
 #endif
