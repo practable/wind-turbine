@@ -9863,6 +9863,16 @@
 		)
 		(uuid "2505a783-4103-46e5-b211-2ef6f7e59314")
 	)
+	(text "Moved from D19"
+		(exclude_from_sim no)
+		(at 181.61 119.126 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+		(uuid "26e529a4-36de-4161-9d1a-1e50eb9348e8")
+	)
 	(text "Vout = Vref(1+(R2/R1))  Where Vref = 1.23v"
 		(exclude_from_sim no)
 		(at 120.396 79.248 0)
@@ -10132,6 +10142,12 @@
 		(uuid "6b208d61-297f-4844-99d8-4f5368afd06d")
 	)
 	(junction
+		(at 198.12 118.11)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "6d479b4e-3b1f-4e2c-a89b-35869ae0ab5e")
+	)
+	(junction
 		(at 73.66 242.57)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -10332,6 +10348,10 @@
 	(no_connect
 		(at 220.98 105.41)
 		(uuid "52f25dfd-202c-4a85-aca3-bbd288b6f673")
+	)
+	(no_connect
+		(at 266.7 114.3)
+		(uuid "77b34776-ce42-4294-aea2-3fd57fcbde1b")
 	)
 	(no_connect
 		(at 158.75 273.05)
@@ -10829,6 +10849,16 @@
 	)
 	(wire
 		(pts
+			(xy 198.12 118.11) (xy 220.98 118.11)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1bb686c4-1281-4bb2-b058-ed6ce8c73221")
+	)
+	(wire
+		(pts
 			(xy 144.78 217.17) (xy 213.36 217.17)
 		)
 		(stroke
@@ -11239,7 +11269,7 @@
 	)
 	(wire
 		(pts
-			(xy 194.31 118.11) (xy 220.98 118.11)
+			(xy 190.5 118.11) (xy 198.12 118.11)
 		)
 		(stroke
 			(width 0)
@@ -12159,6 +12189,16 @@
 	)
 	(wire
 		(pts
+			(xy 198.12 121.92) (xy 198.12 118.11)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "82472e75-3468-4881-9059-78eff909f463")
+	)
+	(wire
+		(pts
 			(xy 328.93 55.88) (xy 332.74 55.88)
 		)
 		(stroke
@@ -12386,6 +12426,16 @@
 			(type default)
 		)
 		(uuid "8f24eb7c-41b4-4b5b-8e95-5d7be1c734e5")
+	)
+	(wire
+		(pts
+			(xy 191.77 121.92) (xy 198.12 121.92)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "8f818a40-c976-46d9-a35e-7780e02ddafe")
 	)
 	(wire
 		(pts
@@ -13828,7 +13878,7 @@
 		(uuid "73eb6f1e-c4d6-4d4b-9956-4c7707b94832")
 	)
 	(label "GPIO_1"
-		(at 194.31 118.11 0)
+		(at 190.5 118.11 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -14599,6 +14649,30 @@
 			)
 		)
 	)
+	(global_label "ESC_SPEED_PPM"
+		(shape output)
+		(at 191.77 121.92 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify right)
+		)
+		(uuid "91ead74f-4472-4be4-8921-638ec4fd24d1")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 173.1822 121.92 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
 	(global_label "COMPARATOR_INTERRUPT"
 		(shape output)
 		(at 325.12 127 180)
@@ -15268,30 +15342,6 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
-			)
-		)
-	)
-	(global_label "ESC_SPEED_PPM"
-		(shape output)
-		(at 266.7 114.3 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify left)
-		)
-		(uuid "f5651888-4eb4-4dc2-9903-b7f357e0d4b6")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 285.2878 114.3 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
 			)
 		)
 	)
