@@ -84,7 +84,7 @@ class dP_sensor {
   public:
     dP_sensor(const int sensePin, const float adc_max = 3.3) : ai(sensePin, adc_max) {}
 
-    dP_sensor_t sample_sensor();
+    float sample_sensor_V();
 
     const float FALLOVER_AIR_DENSITY = 1.176; // fallover value if sensor is not available
 

@@ -155,3 +155,15 @@ void task_manage_generator(void *pvParameters) {
         vTaskDelay(pdMS_TO_TICKS(1000));
     }
 }
+
+void task_sample_sensors(void *pvParameters) {
+    for (;;) {
+        float sensor_voltage = pitot.sample_sensor_V();
+        datastore.sensors.dP_sense_V = sensor_voltage;
+        datastore.sensors.dP_pressure_Pa = pitot.calc_diff_pressure_LIN(sensor_voltage);
+        datastore.sensors.dP_dense_gk_m3 = pitot.calculate_air_density(datastore.sensors.atmos_pressure_Pa, datastore.sensors.atmos_temp_C, datastore.sensors.atmos_humid_pc);
+        datastore.sensors.dP_airspeed_m_s = pitot.calculate_airspeed(datastore.sensors.dP_pressure_Pa, datastore.sensors.dP_dense_gk_m3);
+
+        vTaskDelay(pdMS_TO_TICKS(200));
+    }
+}

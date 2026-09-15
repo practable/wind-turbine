@@ -59,6 +59,7 @@ void setup() {
     xTaskCreate(task_print_data, "Task Print Data", 4096, NULL, 1, NULL);
     xTaskCreate(task_update_datastore, "Task Update Datastore", 2048, NULL, 2, NULL);
     xTaskCreate(task_manage_generator, "Task Manage Generator", 2048, NULL, 2, NULL);
+    xTaskCreate(task_sample_sensors, "Task Sample Sensors", 2048, NULL, 2, NULL);
 
     // Now the task scheduler, which takes over control of scheduling individual tasks, is automatically started.
     xTaskNotifyGive(servoTaskHandle); // make sure servo task starts
