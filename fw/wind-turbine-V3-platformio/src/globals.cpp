@@ -36,8 +36,18 @@ ESC esc(ESC_SPEED_PPM_PIN, ESC_ENABLE_PIN);
 // const uint32_t FAN_TIMEOUT_S = 300;   // 5 mins
 // const uint32_t ESC_TIMEOUT_S = 7200;  //2 hours
 
+// ADC
+// ADS1115_WE adc; = ADS1115_WE(I2C_ADDRESS);
+adc ADC; //
+
 // dP sensor
 dP_sensor pitot(DP_SENSOR_PIN, adc_Vref);
+
+// BME
+Adafruit_BME280 bme; //
+Adafruit_Sensor *bme_temp = bme.getTemperatureSensor();
+Adafruit_Sensor *bme_pressure = bme.getPressureSensor();
+Adafruit_Sensor *bme_humidity = bme.getHumiditySensor();
 
 const float fan_speed_max = 90;
 const float fan_speed_min = 0;

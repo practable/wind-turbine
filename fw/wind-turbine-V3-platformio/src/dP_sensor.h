@@ -36,6 +36,7 @@ Senserion SDP816-125Pa or SDP816-500Pa PinOut  (from back)
 #else
 #include <wProgram.h>
 #endif
+#define USE_FIXED_AIR_DENSITY 0 // 1 = use fixed air density, 0 = calculate air density from temp and humidity
 
 #define dP_SENSE_RANGE 500  // Pa    // should be 125 or 500 for these sensors
 #define dP_CURVE_SELECT LIN // SQRT or LIN
@@ -84,7 +85,7 @@ class dP_sensor {
   public:
     dP_sensor(const int sensePin, const float adc_max = 3.3) : ai(sensePin, adc_max) {}
 
-    float sample_sensor_V();
+    float sample_sensor_V(); // use to get voltage from direct analog input
 
     const float FALLOVER_AIR_DENSITY = 1.176; // fallover value if sensor is not available
 

@@ -142,24 +142,41 @@ void task_update_datastore(void *pvParameters) {
     }
 }
 
+#define GENERATOR_ADC_PIN ADS1115_COMP_0_GND
+#define DP_SENSOR_ADC_PIN ADS1115_COMP_1_GND
+
 void task_manage_generator(void *pvParameters) {
     for (;;) {
         datastore.sensors.gen_freq_hz = gen.get_frequency();
-        datastore.sensors.gen_volts_V = gen.sample_generator();
+        //  datastore.sensors.gen_volts_V = gen.sample_generator();
+        datastore.sensors.gen_volts_V = ADC.readChannel(GENERATOR_ADC_PIN); // new line to use i2c external ADC for generator voltage reading
         datastore.sensors.gen_acc_dHz_s = gen.calculate_accelleration();
         gen.speed_limiter(datastore.sensors.gen_freq_hz);
         gen.voltage_limiter(datastore.sensors.gen_volts_V);
         gen.accelleration_limiter(datastore.sensors.gen_acc_dHz_s);
         leds.voltage_to_led_display(datastore.sensors.gen_volts_V);
         //  Serial.printf("Remaining stack words (print): %u\n", uxTaskGetStackHighWaterMark(NULL));
-        vTaskDelay(pdMS_TO_TICKS(1000));
+        vTaskDelay(pdMS_TO_TICKS(200));
     }
 }
 
 void task_sample_sensors(void *pvParameters) {
     for (;;) {
-        float sensor_voltage = pitot.sample_sensor_V();
+        // get ambient temperature, pressure, humidity from BME280 sensor
+        sensors_event_t temp_event, pressure_event, humidity_event;
+        bme_temp->getEvent(&temp_event);
+        bme_pressure->getEvent(&pressure_event);
+        bme_humidity->getEvent(&humidity_event);
+
+        datastore.sensors.atmos_temp_C = temp_event.temperature;
+        datastore.sensors.atmos_pressure_Pa = pressure_event.pressure * 100; // convert hPa to Pa
+        datastore.sensors.atmos_humid_pc = humidity_event.relative_humidity;
+
+        // get differential pressure from pitot tube sensor
+        // float sensor_voltage = pitot.sample_sensor_V();
+        float sensor_voltage = ADC.readChannel(DP_SENSOR_ADC_PIN);
         datastore.sensors.dP_sense_V = sensor_voltage;
+        // Calculate airspeed from measured values
         datastore.sensors.dP_pressure_Pa = pitot.calc_diff_pressure_LIN(sensor_voltage);
         datastore.sensors.dP_dense_gk_m3 = pitot.calculate_air_density(datastore.sensors.atmos_pressure_Pa, datastore.sensors.atmos_temp_C, datastore.sensors.atmos_humid_pc);
         datastore.sensors.dP_airspeed_m_s = pitot.calculate_airspeed(datastore.sensors.dP_pressure_Pa, datastore.sensors.dP_dense_gk_m3);

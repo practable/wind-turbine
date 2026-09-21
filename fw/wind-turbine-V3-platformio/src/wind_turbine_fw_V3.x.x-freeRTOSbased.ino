@@ -16,13 +16,11 @@ void setup() {
     btStop();
     Serial.begin(115200);
     delay(2000);
-    Serial.println();
-    Serial.print(PROGRAM_NAME);
-    Serial.print(" V");
-    Serial.print(FIRMWARE_VERSION);
-    Serial.print(" by: ");
-    Serial.println(DEVELOPER);
+    Wire.begin();
+    print_program_info();
     // jsonRX.jsonBegin();
+    pinMode(SDA_DEPREC, INPUT); // only do this if tieing i2c bus' together.
+    pinMode(SCL_DEPREC, INPUT); // only do this if tieing i2c bus' together.
     esc.setup_ESC();
     esc.set_throttle(0);
 
@@ -31,6 +29,14 @@ void setup() {
 
     yawServo.set_position(yaw_servo_min);
     pitchServo.set_position(pitch_servo_min);
+
+    ADC.setup_ADC();
+
+    if (!bme.begin()) {
+        Serial.println(F("Could not find a valid BME280 sensor, check wiring!"));
+        while (1)
+            delay(10);
+    }
 
     leds.leds_init();
 
@@ -50,9 +56,8 @@ void setup() {
         }
     }
     // Set up tasks to run independently.  // typical statck assignment = 2048
-    xTaskCreate(task_enqueue_command, "Task Enqueue Command", 4096, NULL, 2,
-                NULL); // 8192 working stacksize // (functionName, humanName, stacksize, parameter, priority (0-3), task handle) `uxHighWaterMark = uxTaskGetStackHighWaterMark(NULL);`
-    xTaskCreate(task_dequeue_command, "Task Dequeue Command", 4096, NULL, 1, NULL); // (functionName, humanName, stacksize, parameter, priority (0-3), task handle) `uxHighWaterMark = uxTaskGetStackHighWaterMark(NULL);`
+    xTaskCreate(task_enqueue_command, "Task Enqueue Command", 4096, NULL, 2, NULL); // 8192 working stacksize // (functionName, humanName, stacksize, parameter, priority (0-3), task handle)
+    xTaskCreate(task_dequeue_command, "Task Dequeue Command", 4096, NULL, 1, NULL); // (functionName, humanName, stacksize, parameter, priority (0-3), task handle)
     xTaskCreate(task_run_statemachine, "Task Run State Machine", 4096, NULL, 1, NULL);
     xTaskCreate(task_run_servos, "Task Run Servos", 4096, NULL, 2, &servoTaskHandle); // was working at 2048 high priority as need to update quickly?
     xTaskCreate(task_run_esc, "Task Run ESC", 2048, NULL, 2, NULL);                   // was working at 2048

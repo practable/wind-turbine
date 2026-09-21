@@ -18,111 +18,12 @@
 
 // #pragma "Use ESP32 Version 3.x.x"
 
-// Imported Libraries
-#include <ArduinoJson.h> // installed version 6.21.5 [Arduino Library Manager]
-#include <WiFi.h>        // only here to turn off periferals
-#include <driver/pulse_cnt.h>
-#include <ledObject.h>
-
-// Included Headers (Called from within any JSON-state-machine header or class)
-
-#include "jsonMessenger.h" // jsonMessenger also relies on variables desifined in jsonConfig
-#include "stateMachine.h"
-
-// Other Headers
-// self contained
-#include "dP_sensor.h"  // self contained
-#include "esc.h"        // Self contained (dependency servoESP32)
-#include "jsonError.h"  // Self Contained
-#include "servoESP32.h" // self contained
-
-#include "ledCtrl.h" // self contained
-
-//
-#include "datastore.h"    // Dependent
-#include "generator.h"    // dependent on |datastore?|
-#include "jsonReporter.h" // Dependent
-
-#include "tasks.h"     // Dependent
-#include "utilities.h" // utilities may be shared
+#include "libs.h" // include all libraries used in project
 
 // Program Attributes
 #define PROGRAM_NAME "wind-turbine-freeRTOS"
 #define FIRMWARE_VERSION "3.0.0"
 #define DEVELOPER "Imogen-Wren"
-
-// Hardware Definitions
-// Interrupt Pins
-// On ESP32 all input pins can be used as interrupts
-// ESP32 Pins & IOs
-//      name   num  // [x] used?  Description
-#define GPIO36 36 // [x]        Input only (VP)
-#define GPIO39 39 // []         Input only (VN)
-#define GPIO34 34 // [x]         Input only
-#define GPIO35 35 // [x]         Input only
-#define GPIO32 32 // [x]         ADC, RTC       PWM GOOD
-#define GPIO33 33 // [x]         ADC, RTC       PWM GOOD
-#define GPIO25 25 // []-         DAC1, ADC     GOOD FOR PWM
-#define GPIO26 26 // []-         DAC2, ADC     GOOD FOR PWM
-#define GPIO27 27 // [x]         ADC            GOOD FOR PWM
-#define GPIO14 14 // [x]         ADC, HSPI CLK
-#define GPIO12 12 // [x]         ADC, HSPI MISO (boot strapping pin)   AVOID -> flash voltage selection
-#define GPIO13 13 // [x]         ADC, HSPI MOSI
-#define GPIO15 15 // [x]         ADC, HSPI CS (boot strapping pin)      AVOID -> bootstrapping
-#define GPIO2 2   // [x]         ADC, boot strapping pin, onboard LED   AVOID -> bootstrapping
-#define GPIO4 4   // [x]         ADC                                    AVOID ??
-#define GPIO16 16 // []         UART2 RX
-#define GPIO17 17 // [x]         UART2 TX
-#define GPIO5 5   // [x]         VSPI CS                                AVOID 6-11 -> internal flash  AVOID USING PWM/SERVO
-#define GPIO18 18 // []         VSPI CLK                                   AVOID USING PWM/SERVO
-#define GPIO19 19 // [x]         VSPI MISO                                      AVOID USING PWM/SERVO
-#define GPIO21 21 // [x]         I2C SDA
-#define GPIO22 22 // [x]         I2C SCL
-#define GPIO23 23 // [x]         VSPI MOSI                                   AVOID USING PWM/SERVO
-
-#define GPIO1 1 // UART0 TX (programming / serial)
-#define GPIO3 3 // UART0 RX (programming / serial)
-
-#define GPIO0 0 // Boot button, strapping pin
-
-#define SDA 21 // 27
-#define SCL 22 // 26
-
-#define SDA_DEPREC 27 // 21  // pin conflicts with GPIO 19, so not used for i2c, but set as INPUT for high impedence so MAIN and SPARE i2c can be shorted together to allow use of i2c header terminal blocks
-#define SCL_DEPREC 26 // 22
-
-// input pin / interrupt
-const int GENERATOR_PULSE_PIN = GPIO36;
-const int GENERATOR_V_PIN = GPIO34;
-const int DP_SENSOR_PIN = GPIO35;
-// output pins
-const int LOAD_ENABLE_PIN = GPIO4;
-const int YAW_PIN = GPIO2;    // strapping pin but this use should be fine
-const int PITCH_PIN = GPIO15; // strapping pin but should be fine
-const int CAP_ENABLE_PIN = GPIO14;
-const int ESC_ENABLE_PIN = GPIO13;
-const int ESC_SPEED_PPM_PIN = GPIO25; // GPIO25;  // GPIO25;// GPIO19; // WORKS GPIO25;  //GPIO19;
-const int INPUT_ONLY_MASK_PIN = GPIO19;
-// const int I2C_RESET_PIN = GPIO23; depreciated
-// const int I2C_MUX_PWR_PIN = GPIO32;
-
-const int OUTPUT_PINS[] = {LOAD_ENABLE_PIN, CAP_ENABLE_PIN, ESC_ENABLE_PIN}; // all these pins are used for servo YAW_PIN, PITCH_PIN, ESC_SPEED_PPM_PIN };  // array to allow looping through o/p pins
-
-// LED / Indicators
-// #define LED_BUILTIN 13
-const int BLUE_LED_PIN = GPIO33;   // Used as visible UI element, flashes when CMD received
-const int GREEN_LED_PIN = GPIO17;  // Power generation level indicator
-const int YELLOW_LED_PIN = GPIO12; // Power generation level indicator
-const int RED_LED_PIN = GPIO5;     // CHANGED DUE TO i2C ERROR GPIO5;   GPIO16;   // Power generation level indicator
-// LED pins will all be treated as ledObject::LEDS
-
-// Unused hardware pins
-// const int GPIO_1 = 3;
-// const int GPIO_2 = 13;
-
-// const int AI_1 = A1;
-// const int AI_2 = 36;
-// const int AI_3 = 39;
 
 // Limits & Timeouts
 #define LIMITS_ENABLED true
@@ -177,9 +78,20 @@ extern jsonError error;
 extern generator gen;
 // dP sensor
 extern dP_sensor pitot;
-
-// ESC consts
+// ESC
 extern ESC esc;
+// Extenal ADC
+extern adc ADC;
+// BME280 environment Sensor
+extern Adafruit_BME280 bme;
+
+extern Adafruit_Sensor *bme_temp; 
+extern Adafruit_Sensor *bme_pressure;
+extern Adafruit_Sensor *bme_humidity; 
+
+
+// extern ADS1115_WE adc;
+//= ADS1115_WE(I2C_ADDRESS);
 
 // extern const int ESC_MAX_PULSE_WIDTH;
 // extern const int ESC_MIN_PULSE_WIDTH;

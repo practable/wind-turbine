@@ -61,8 +61,12 @@ float dP_sensor::calculate_air_density(float pressure_Pa, float temp_degC, float
     // Approximate saturation vapor pressure
     float Psat = AIR_PSAT_A * fastExp(x);
 
-    // Final density
+// Final density
+#if defined(USE_FIXED_AIR_DENSITY) && USE_FIXED_AIR_DENSITY == 1
+    return FALLOVER_AIR_DENSITY;
+#else
     return (pressure_Pa / AIR_RD - AIR_VAPOR_COEFF * RH * Psat) / T;
+#endif
 }
 
 float dP_sensor::calculate_airspeed(float dP, float density) {
