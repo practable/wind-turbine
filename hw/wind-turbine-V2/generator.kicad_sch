@@ -3149,7 +3149,7 @@
 		)
 		(uuid "945d83ac-0a1f-400a-92fc-3294f42359b0")
 	)
-	(text "Lower to 10nF?\n\n- Removed entirely and it seems to work\n- Ensure ESP32 has filtering on pulse counter hardware input"
+	(text "100nF - too slow\n10nF -> not enough filtering (best so far)\n\n47n?\n39 -\n"
 		(exclude_from_sim no)
 		(at 92.964 126.492 0)
 		(effects

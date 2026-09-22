@@ -34,6 +34,11 @@ float dP_sensor::calc_diff_pressure_LIN(float voltage) {
     // Serial.print("offset: ");
     //  Serial.println(lin_offset);
     dP = (((float(scale_factor) * voltage) / Vadc_max) - lin_offset);
+    // function to reduce precision of result
+    // this didnt work at all
+    //   int32_t dP_int = (int32_t)(dP * 100.0f); // multiply by 100 to keep two decimal places
+    //   dP = (float)dP_int / 100.0f;
+
     return dP;
 }
 

@@ -38,7 +38,7 @@ Senserion SDP816-125Pa or SDP816-500Pa PinOut  (from back)
 #endif
 #define USE_FIXED_AIR_DENSITY 0 // 1 = use fixed air density, 0 = calculate air density from temp and humidity
 
-#define dP_SENSE_RANGE 500  // Pa    // should be 125 or 500 for these sensors
+#define dP_SENSE_RANGE 125  // Pa    // should be 125 or 500 for these sensors
 #define dP_CURVE_SELECT LIN // SQRT or LIN
 
 // SPEED_OFFSETS found via experimentation and comparason of reported values from MCU with Anemometer

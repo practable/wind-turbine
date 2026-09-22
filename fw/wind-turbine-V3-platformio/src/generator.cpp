@@ -28,11 +28,11 @@ void generator::setup_pulse_counter() {
     ESP_ERROR_CHECK(pcnt_new_channel(pcnt_unit, &chan_config, &pcnt_channel));
 
     // Count rising edges
-    ESP_ERROR_CHECK(pcnt_channel_set_edge_action(pcnt_channel, PCNT_CHANNEL_EDGE_ACTION_INCREASE, PCNT_CHANNEL_EDGE_ACTION_HOLD));
+    ESP_ERROR_CHECK(pcnt_channel_set_edge_action(pcnt_channel, PCNT_CHANNEL_EDGE_ACTION_INCREASE, PCNT_CHANNEL_EDGE_ACTION_HOLD)); // PCNT_CHANNEL_EDGE_ACTION_INCREASE, PCNT_CHANNEL_EDGE_ACTION_HOLD
 
     // Set glitch Filter
     pcnt_glitch_filter_config_t filter_config = {
-        .max_glitch_ns = 250,
+        .max_glitch_ns = 10000,
     };
     ESP_ERROR_CHECK(pcnt_unit_set_glitch_filter(pcnt_unit, &filter_config));
 
@@ -73,7 +73,7 @@ float generator::get_frequency() {
     }
 
     // frequency = pulses / seconds
-    float frequency = (float)count * 1000000.0f / (float)elapsed_us;
+    float frequency = ((float)count * 1000000.0f / (float)elapsed_us); // / 2.0f; // divide by 2 as we are counting both rising and falling edges NEW MOD 22/09/2026
 
     //  Serial.print("Count: ");
     //  Serial.print(count);
