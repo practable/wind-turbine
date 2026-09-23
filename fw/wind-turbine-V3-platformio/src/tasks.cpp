@@ -156,7 +156,7 @@ void task_manage_generator(void *pvParameters) {
         gen.accelleration_limiter(datastore.sensors.gen_acc_dHz_s);
         leds.voltage_to_led_display(datastore.sensors.gen_volts_V);
         //  Serial.printf("Remaining stack words (print): %u\n", uxTaskGetStackHighWaterMark(NULL));
-        vTaskDelay(pdMS_TO_TICKS(200));
+        vTaskDelay(pdMS_TO_TICKS(990));
     }
 }
 

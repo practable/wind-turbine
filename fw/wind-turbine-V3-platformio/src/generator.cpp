@@ -44,7 +44,11 @@ void generator::setup_pulse_counter() {
 }
 
 float generator::get_frequency() {
+
     static int64_t last_time = 0;
+    static float filtered_frequency = 0.0f;
+
+    constexpr float alpha = 0.6f;
 
     int count = 0;
 
@@ -63,26 +67,33 @@ float generator::get_frequency() {
     // First call: establish the timestamp
     if (last_time == 0) {
         last_time = now;
+        ESP_ERROR_CHECK(pcnt_unit_clear_count(pcnt_unit));
         return 0;
     }
 
     last_time = now;
 
     if (elapsed_us <= 0) {
-        return 0;
+        return filtered_frequency;
     }
 
     // frequency = pulses / seconds
     float frequency = ((float)count * 1000000.0f / (float)elapsed_us); // / 2.0f; // divide by 2 as we are counting both rising and falling edges NEW MOD 22/09/2026
 
-    //  Serial.print("Count: ");
-    //  Serial.print(count);
-    //  Serial.print("  Time: ");
-    // Serial.print(elapsed_us);
-    //  Serial.print(" us  Frequency: ");
-    //  Serial.println(frequency);
+    // Exponential moving average
+    filtered_frequency = alpha * frequency + (1.0f - alpha) * filtered_frequency;
 
-    return frequency;
+    //  Serial.print("count=");
+    //   Serial.print(count);
+    //   Serial.print(" elapsed=");
+    //  Serial.print(elapsed_us);
+    //   Serial.print(" freq=");
+    //   Serial.print(frequency);
+    //   Serial.print(" filter=");
+    //   Serial.println(filtered_frequency);
+
+    return filtered_frequency;
+    //  return frequency;
 }
 
 // New get frrequency (unconvinved)
