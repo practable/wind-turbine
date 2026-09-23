@@ -2,7 +2,7 @@
 // #pragma once
 
 // #include "globals.h"
-// #include "esc.h"
+
 #include "generator.h"
 
 // #define VOLTAGE_OFFSET -0.02
@@ -269,8 +269,9 @@ uint32_t lastSpeedWarn_mS = 0;
 int16_t generator::speed_limiter(float gen_frequency) {
     int16_t warn_level = 0;
     if (gen_frequency > TURBINE_SPEED_MAX_HZ) { // the the generator frequency is greater than the max limit
-        // stop_ESC();                                // stop the ESC now
-        speedWarn |= WARN_MSG; // set bit to alert that warning message should be sent
+                                                // esc.set_throttle_target(0);
+                                                // esc.esc_brake();                              // stop the ESC now
+        speedWarn |= WARN_MSG;                  // set bit to alert that warning message should be sent
         warn_level = 1;
     } else {
         speedWarn &= ~WARN_MSG; // else if speed is below max, clear bit  (could this be clearing it too quickly if message is not sent on first loop?)
@@ -323,7 +324,8 @@ uint32_t lastVoltInfo_mS = 0;
 int16_t generator::voltage_limiter(float gen_voltage) {
     int16_t warn_level = 0;
     if (gen_voltage > GENERATOR_V_MAX) {
-        // stop_ESC();
+        // esc.set_throttle_target(0);
+        // esc.esc_brake();
         voltWarn |= WARN_MSG;
         warn_level = 1;
     } else {
@@ -376,7 +378,8 @@ uint32_t lastAccWarn_mS = 0;
 int16_t generator::accelleration_limiter(float turbine_accelleration) {
     int16_t warn_level = 0;
     if (turbine_accelleration > TURBINE_ACC_MAX_dHZ_S) {
-        // stop_ESC();
+        // esc.set_throttle_target(0);
+        // esc.esc_brake();
         accWarn |= WARN_MSG;
         warn_level = 1;
     } else {

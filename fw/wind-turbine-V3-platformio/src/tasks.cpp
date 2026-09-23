@@ -151,9 +151,16 @@ void task_manage_generator(void *pvParameters) {
         //  datastore.sensors.gen_volts_V = gen.sample_generator();
         datastore.sensors.gen_volts_V = ADC.readChannel(GENERATOR_ADC_PIN); // new line to use i2c external ADC for generator voltage reading
         datastore.sensors.gen_acc_dHz_s = gen.calculate_accelleration();
-        gen.speed_limiter(datastore.sensors.gen_freq_hz);
-        gen.voltage_limiter(datastore.sensors.gen_volts_V);
-        gen.accelleration_limiter(datastore.sensors.gen_acc_dHz_s);
+        int16_t motor_cutout = 0;
+
+        motor_cutout += gen.accelleration_limiter(datastore.sensors.gen_acc_dHz_s);
+        motor_cutout += gen.speed_limiter(datastore.sensors.gen_freq_hz);
+        motor_cutout += gen.voltage_limiter(datastore.sensors.gen_volts_V);
+        if (motor_cutout > 0) {
+            esc.set_throttle_target(0);
+            esc.esc_brake();
+        }
+
         leds.voltage_to_led_display(datastore.sensors.gen_volts_V);
         //  Serial.printf("Remaining stack words (print): %u\n", uxTaskGetStackHighWaterMark(NULL));
         vTaskDelay(pdMS_TO_TICKS(990));
