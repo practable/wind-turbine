@@ -121,10 +121,10 @@ void update_json(const instrumentData_t &data) {
 
     // logData_t current_log = lifeLog.get_current();   // this line needs to be doing its thing elsewhere and putting its data into the datastore
 
-    jsonTX[life_n][F("motor_h")].set(float(data.lifetime.motor_hours) / 3600.0); //   current_log.motorSeconds + lifeCounters.motorSeconds
-    jsonTX[life_n][F("gen_rot")].set(data.lifetime.gen_rotations);               //   current_log.generatorRotations + gen_rotations
-    jsonTX[life_n][F("yaws")].set(data.lifetime.yaws_cmd);                       // current_log.yawsCommanded + lifeCounters.yawsCommanded
-    jsonTX[life_n][F("pitches")].set(data.lifetime.pitches_cmd);                 // current_log.pitchCommanded + lifeCounters.pitchCommanded
+    jsonTX[life_n][F("motor_h")].set(data.lifetime.motor_hours);   //   current_log.motorSeconds + lifeCounters.motorSeconds
+    jsonTX[life_n][F("gen_rot")].set(data.lifetime.gen_rotations); //   current_log.generatorRotations + gen_rotations
+    jsonTX[life_n][F("yaws")].set(data.lifetime.yaws_cmd);         // current_log.yawsCommanded + lifeCounters.yawsCommanded
+    jsonTX[life_n][F("pitches")].set(data.lifetime.pitches_cmd);   // current_log.pitchCommanded + lifeCounters.pitchCommanded
 
     // jsonTX[F("payload")][("meta")][F("samples")].set(num_samples);
     JsonArray timeArray = jsonTX[payload_n][F("meta")].createNestedArray("time");
