@@ -1,7 +1,13 @@
-#ifndef PERSISTANTLOG_H
-#define PERSISTANTLOG_H
+
+
+#ifndef persistantLog_H
+#define persistantLog_H
 
 #include <Arduino.h>
+
+#ifdef ESP32
+#include <Preferences.h>
+#endif
 
 #ifndef NUM_LOGS
 #define NUM_LOGS 10
@@ -47,35 +53,38 @@ class persistantLog {
 
   public:
     persistantLog();
-    ~persistantLog();
+    ~persistantLog(); // constructor for ESP32 NVS
 
     void init_log();
 
     void check_eeprom_length();
 
-    void print_stats(const logData_t &new_data);
+    void print_log(const logData_t &new_data); // prints the log data to Serial in JSON format
 
-    logData_t get_log(uint8_t log_IDX);
+    logData_t recall_log_from_mem(); //  searches through all logs and returns the latest valid log (highest recordID)
 
-    logData_t get_latest_log();
+    void update_current_log(logData_t *new_data); // updates the current log without writing to persistant storage
 
-    // Pointer version.
-    int16_t write_log(logData_t *new_data);
+    int16_t update_persistant_log(); // writes new data to persistant memory, using current_log as the source.
 
-    int16_t update_log();
+    int16_t write_persistant_log(logData_t *new_data); // writes new data to persistant memory using the provided reference as source  (pointer, why idk)
 
-    logData_t get_current();
+    logData_t return_current_log(); // returns the current log data (from RAM copy, not persistant memory)
 
-    // Pointer version.
-    void write_current(logData_t *new_data);
+    logData_t return_recalled_log(); // returns the last recalled log data (from RAM copy, not persistant memory)
 
     void struct_size_check();
 
   private:
+    logData_t get_log(uint8_t log_IDX); // physically gets specific log from index in memory
+
     logData_t current_log{};
     logData_t g_recalled_log{};
 
     uint8_t log_IDX = 0;
+#ifdef ESP32
+    Preferences persistentLogStorage;
+#endif
 };
 
 // ============================================================================

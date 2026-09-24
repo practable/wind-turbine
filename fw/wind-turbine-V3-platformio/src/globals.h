@@ -85,10 +85,37 @@ extern adc ADC;
 // BME280 environment Sensor
 extern Adafruit_BME280 bme;
 
-extern Adafruit_Sensor *bme_temp; 
+extern Adafruit_Sensor *bme_temp;
 extern Adafruit_Sensor *bme_pressure;
-extern Adafruit_Sensor *bme_humidity; 
+extern Adafruit_Sensor *bme_humidity;
 
+// Persistant Memory Objects
+
+// SecretObject
+extern secretObject memory;
+
+// Lifetime Logging this represents the actual memory object that is written to and read from
+extern persistantLog lifeLog;
+
+extern uint32_t lastMotorCountTime_mS; // global to track time since last motor count for lifetime logging
+
+extern logData_t lifeCounters; // global (local, outside library accumilators that are written to memory once every period)
+
+extern logData_t lifeRecall; // recalled data from persistant memory (this already exists local to library, why not just use that?)
+
+// Datastore should be the source of truth, so this will contain the total values. lifeCounters contains the accumilated values since the last write to persistant memory
+/*
+
+memory -> persistant data containing calibration & security data.
+lifeLog -> persistant data containing lifetime logging data
+datastore -> global data "source of truth" for all sensor and state data
+lifeCounters -> local accumilated data since last write to persistant memory
+lifeRecall -> last recalled persistant data from memory
+
+Lifetime stats displayed to user via jsonReporter -> datastore.lifetime = lifeRecall + lifeCounters
+
+
+*/
 
 // extern ADS1115_WE adc;
 //= ADS1115_WE(I2C_ADDRESS);

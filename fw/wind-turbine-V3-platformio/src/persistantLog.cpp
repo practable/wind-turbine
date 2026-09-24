@@ -60,7 +60,7 @@ FlashStorageClass<logData_t> *logs[] = {FLASH_LOG_LIST};
 // The actual Preferences instance is global to this implementation
 // rather than being exposed in the class header.
 
-extern Preferences persistentLogStorage;
+// extern Preferences persistentLogStorage;
 
 static constexpr const char *PERSISTENT_LOG_NAMESPACE = "persistLog";
 
@@ -107,7 +107,7 @@ void persistantLog::init_log() {
 
     // Recover the most recent valid record.
 
-    current_log = get_latest_log();
+    current_log = recall_log_from_mem();
 
     g_recalled_log = current_log;
 }
@@ -145,7 +145,7 @@ void persistantLog::check_eeprom_length() {
 // Print statistics
 // ============================================================================
 
-void persistantLog::print_stats(const logData_t &new_data) {
+void persistantLog::print_log(const logData_t &new_data) {
 
     Serial.print("{\"recordID\":");
     Serial.print(new_data.recordID);
@@ -169,7 +169,7 @@ void persistantLog::print_stats(const logData_t &new_data) {
 }
 
 // ============================================================================
-// Get record from storage
+// Get one specific record from storage
 // ============================================================================
 
 logData_t persistantLog::get_log(uint8_t _log_IDX) {
@@ -234,10 +234,10 @@ logData_t persistantLog::get_log(uint8_t _log_IDX) {
 }
 
 // ============================================================================
-// Find latest record
+// Find latest record in persistant memory
 // ============================================================================
 
-logData_t persistantLog::get_latest_log() {
+logData_t persistantLog::recall_log_from_mem() {
 
     bool data_valid = false;
 
@@ -298,12 +298,12 @@ logData_t persistantLog::get_latest_log() {
 }
 
 // ============================================================================
-// Write new log
+// Write new log to persistant memory
 // ============================================================================
 
-int16_t persistantLog::write_log(logData_t *new_data) {
+int16_t persistantLog::write_persistant_log(logData_t *new_data) {
 
-    if (new_data == nullptr) {
+    if (new_data == nullptr) { // not a pointer any longer, why did we want to check for nullptr?
         return -1;
     }
 
@@ -346,7 +346,7 @@ int16_t persistantLog::write_log(logData_t *new_data) {
 
     Serial.println(F("}"));
 
-    print_stats(*new_data);
+    print_log(*new_data);
 
     // ========================================================================
     // AVR
@@ -411,22 +411,22 @@ int16_t persistantLog::write_log(logData_t *new_data) {
 }
 
 // ============================================================================
-// Update current log
+// Update persistant log using current_log as the source
 // ============================================================================
 
-int16_t persistantLog::update_log() { return write_log(&current_log); }
+int16_t persistantLog::update_persistant_log() { return write_persistant_log(&current_log); }
 
 // ============================================================================
 // Get current log
 // ============================================================================
 
-logData_t persistantLog::get_current() { return current_log; }
+logData_t persistantLog::return_current_log() { return current_log; }
 
 // ============================================================================
 // Update current log without writing to persistent storage
 // ============================================================================
 
-void persistantLog::write_current(logData_t *new_data) {
+void persistantLog::update_current_log(logData_t *new_data) {
 
     if (new_data == nullptr) {
         return;

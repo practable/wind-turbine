@@ -79,3 +79,15 @@ float yaw_servo_target = yaw_servo_pos;
 float pitch_servo_target = pitch_servo_pos;
 
 instrumentData_t datastore{};
+
+// SecretObject
+secretObject memory;
+
+// Lifetime Logging this represents the actual memory object that is written to and read from
+persistantLog lifeLog;
+
+uint32_t lastMotorCountTime_mS; // global to track time since last motor count for lifetime logging
+
+logData_t lifeCounters; // global (local, outside library accumilators that are written to memory once every period)
+
+logData_t lifeRecall; // recalled data from persistant memory (this already exists local to library, why not just use that?)

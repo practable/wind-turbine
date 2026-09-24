@@ -22,8 +22,10 @@
 #include "dP_sensor.h" // self contained
 #include "esc.h"       // Self contained (dependency servoESP32)
 #include "esp32_PinDef.h"
-#include "jsonError.h"  // Self Contained
-#include "servoESP32.h" // self contained
+#include "jsonError.h"     // Self Contained
+#include "persistantLog.h" // Self contained
+#include "secretObject.h"  // Self contained
+#include "servoESP32.h"    // self contained
 
 #include "ledCtrl.h" // self contained
 

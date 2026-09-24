@@ -55,6 +55,8 @@ float generator::get_frequency() {
     // Read the counter
     ESP_ERROR_CHECK(pcnt_unit_get_count(pcnt_unit, &count));
 
+    pulse_accumulator += count; // seperate accumulator to keep track of total pulses counted since last record
+
     // Get current time in microseconds
     int64_t now = esp_timer_get_time();
 
@@ -241,6 +243,10 @@ float generator::calculate_accelleration() {
     // Serial.println(accelleration_dHz_S);
     return accelleration_dHz_S;
 }
+
+uint32_t generator::get_pulse_accumulator() { return pulse_accumulator; }
+
+void generator::reset_pulse_accumulator() { pulse_accumulator = 0; }
 
 // #define TURBINE_SPEED_WARNING_HZ 4000
 // #define TURBINE_SPEED_MAX_HZ 4500

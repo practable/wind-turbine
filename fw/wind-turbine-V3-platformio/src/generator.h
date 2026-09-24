@@ -85,6 +85,10 @@ class generator {
 
     float calculate_accelleration();
 
+    uint32_t get_pulse_accumulator();
+
+    void reset_pulse_accumulator();
+
     // #define TURBINE_SPEED_WARNING_HZ 4000
     // #define TURBINE_SPEED_MAX_HZ 4500
 
@@ -139,6 +143,8 @@ class generator {
     float adc_max = ADC_MAX_V;
 
     jsonError gen_error;
+
+    uint32_t pulse_accumulator = 0;
 };
 
 #endif

@@ -83,9 +83,12 @@ void task_run_servos(void *pvParameters) {
 void task_run_esc(void *pvParameters) {
     for (;;) {
         escStatus_t currentStatus = esc.ESC_loop();
-        if (currentStatus == ESC_DISABLED || currentStatus == ESC_STOPPED) {
+        if (currentStatus == ESC_STOPPED) {
             // do nothing
-        } else {
+        } else if (currentStatus == ESC_DISABLED) {
+            datastore.alarms.timeout = true;  // set timeout alarm if esc is disabled or stopped
+        } else {                              // motor assumed running, update motor seconds counter
+            datastore.alarms.timeout = false; // clear timeout alarm if esc is running
             if (millis() - lastMotorCountTime_mS >= 1000) {
                 lifeCounters.motorSeconds++;
                 lastMotorCountTime_mS = millis();
@@ -120,30 +123,30 @@ void task_update_datastore(void *pvParameters) {
         datastore.commands.yaw_servo_target = yawServo.get_target();
         datastore.commands.pitch_servo_target = pitchServo.get_target();
 
-        datastore.alarms.overacc;
-        datastore.alarms.overspeed;
-        datastore.alarms.overvolt;
-        datastore.alarms.timeout;
+        //   datastore.alarms.overacc;    // these are all updated in the generator task, so no need to update them here
+        //  datastore.alarms.overspeed;
+        //  datastore.alarms.overvolt;
+        //  datastore.alarms.timeout;     // updated by ESC task, so no need to update here
 
-        datastore.sensors.atmos_humid_pc;
-        datastore.sensors.atmos_temp_C;
-        datastore.sensors.atmos_pressure_Pa;
+        //  datastore.sensors.atmos_humid_pc;  // updated by sensor task, so no need to update here
+        // datastore.sensors.atmos_temp_C;
+        // datastore.sensors.atmos_pressure_Pa;
 
-        datastore.sensors.dP_pressure_Pa;
-        datastore.sensors.dP_airspeed_m_s;
-        datastore.sensors.dP_dense_gk_m3;
-        datastore.sensors.dP_sense_V;
+        //   datastore.sensors.dP_pressure_Pa;    // updated in sensor task, so no need to update here
+        //  datastore.sensors.dP_airspeed_m_s;
+        //  datastore.sensors.dP_dense_gk_m3;
+        //   datastore.sensors.dP_sense_V;
 
-        datastore.sensors.gen_acc_dHz_s;
-        datastore.sensors.gen_freq_hz;
-        datastore.sensors.gen_volts_V;
+        //   datastore.sensors.gen_acc_dHz_s;   // updated by generator task, so no need to update here
+        //   datastore.sensors.gen_freq_hz;
+        //   datastore.sensors.gen_volts_V;
 
-        datastore.sensors.timestamp_mS = millis();
+        //   datastore.sensors.timestamp_mS = millis();  // updated in sensor task, so no need to update here
 
-        datastore.lifetime.gen_rotations;
-        datastore.lifetime.motor_hours;
-        datastore.lifetime.pitches_cmd;
-        datastore.lifetime.yaws_cmd;
+        datastore.lifetime.gen_rotations = lifeCounters.generatorRotations + lifeRecall.generatorRotations;
+        datastore.lifetime.motor_hours = float(lifeCounters.motorSeconds + lifeRecall.motorSeconds) / 3600.0f;
+        datastore.lifetime.yaws_cmd = lifeCounters.yawsCommanded + lifeRecall.yawsCommanded;
+        datastore.lifetime.pitches_cmd = lifeCounters.pitchCommanded + lifeRecall.pitchCommanded;
 
         // Serial.printf("Remaining stack words (print): %u\n", uxTaskGetStackHighWaterMark(NULL));
         vTaskDelay(pdMS_TO_TICKS(500));
@@ -159,12 +162,17 @@ void task_manage_generator(void *pvParameters) {
         //  datastore.sensors.gen_volts_V = gen.sample_generator();
         datastore.sensors.gen_volts_V = ADC.readChannel(GENERATOR_ADC_PIN); // new line to use i2c external ADC for generator voltage reading
         datastore.sensors.gen_acc_dHz_s = gen.calculate_accelleration();
-        int16_t motor_cutout = 0;
 
-        motor_cutout += gen.accelleration_limiter(datastore.sensors.gen_acc_dHz_s);
-        motor_cutout += gen.speed_limiter(datastore.sensors.gen_freq_hz);
-        motor_cutout += gen.voltage_limiter(datastore.sensors.gen_volts_V);
-        if (motor_cutout > 0) {
+        lifeCounters.generatorRotations += gen.get_pulse_accumulator(); //
+        gen.reset_pulse_accumulator();                                  // reset the accumulator after reading it
+
+        // safety check for generator overspeed, overvoltage, and overaccelleration. If any of these are exceeded then the ESC is cut off and the fan is stopped.
+        // int16_t motor_cutout = 0;
+        datastore.alarms.overacc = gen.accelleration_limiter(datastore.sensors.gen_acc_dHz_s);
+        datastore.alarms.overspeed = gen.speed_limiter(datastore.sensors.gen_freq_hz);
+        datastore.alarms.overvolt = gen.voltage_limiter(datastore.sensors.gen_volts_V);
+
+        if (datastore.alarms.overacc || datastore.alarms.overspeed || datastore.alarms.overvolt) {
             esc.set_throttle_target(0);
             esc.esc_brake();
         }
@@ -196,22 +204,55 @@ void task_sample_sensors(void *pvParameters) {
         datastore.sensors.dP_dense_gk_m3 = pitot.calculate_air_density(datastore.sensors.atmos_pressure_Pa, datastore.sensors.atmos_temp_C, datastore.sensors.atmos_humid_pc);
         datastore.sensors.dP_airspeed_m_s = pitot.calculate_airspeed(datastore.sensors.dP_pressure_Pa, datastore.sensors.dP_dense_gk_m3);
 
+        datastore.sensors.timestamp_mS = millis();
+
         vTaskDelay(pdMS_TO_TICKS(200));
     }
 }
 
+// Datastore should be the source of truth, so this will contain the total values. lifeCounters contains the accumilated values since the last write to persistant memory
+/*
+
+memory -> persistant data containing calibration & security data.
+lifeLog -> persistant data containing lifetime logging data
+
+datastore -> global data "source of truth" for all sensor and state data
+lifeCounters -> local accumilated data since last write to persistant memory
+lifeRecall -> last recalled persistant data from memory
+
+Lifetime stats displayed to user via jsonReporter -> datastore.lifetime = lifeRecall + lifeCounters
+
+
+*/
+
 void task_update_lifelog(void *pvParameters) {
     for (;;) {
-        logData_t stats = lifeLog.get_current();
-        stats.motorSeconds += lifeCounters.motorSeconds;
-        stats.generatorRotations += gen_rotations;
-        stats.yawsCommanded += lifeCounters.yawsCommanded;
-        stats.pitchCommanded += lifeCounters.pitchCommanded;
-        lifeLog.write_log(stats);
-        lifeCounters = {}; // reset global counters
-        gen_rotations = 0;
-        error.json_error("info", "lifetime stats saved to persistant memory");
+        // logData_t stats = lifeLog.return_current_log();   // return current log from RAM (do we even need to do this? Should already have been recalled to lifeRecall at startup)
+        logData_t stats;                                                          // create a new logData_t structure to hold the updated stats
+        stats.motorSeconds = lifeCounters.motorSeconds + lifeRecall.motorSeconds; //
+        lifeCounters.motorSeconds = 0;                                            // reset global lifecounter.
 
-        vTaskDelay(pdMS_TO_TICKS(memory_update_period_mins * 60000)); // update every ~30 minutes
+        stats.generatorRotations = lifeCounters.generatorRotations + lifeRecall.generatorRotations;
+        lifeCounters.generatorRotations = 0; // reset global lifecounter.
+
+        stats.yawsCommanded = lifeCounters.yawsCommanded + lifeRecall.yawsCommanded;
+        lifeCounters.yawsCommanded = 0; // reset global lifecounter.
+
+        stats.pitchCommanded = lifeCounters.pitchCommanded + lifeRecall.pitchCommanded;
+        lifeCounters.pitchCommanded = 0; // reset global lifecounter.
+
+        lifeLog.write_persistant_log(&stats);
+        lifeCounters = {}; // reset global counters
+
+        lifeRecall = lifeLog.recall_log_from_mem(); // recall the latest log from persistant memory to update the global copy of the latest log
+
+        if (stats == lifeRecall) {
+            error.json_error("info", "lifetime stats saved to persistant memory");
+        } else {
+            error.json_error("error", "Error saving to persistant memory");
+        }
+        // error.json_error("info", "lifetime stats saved to persistant memory");
+
+        vTaskDelay(pdMS_TO_TICKS(LOGGING_PERIOD_mS)); // update every ~30 minutes
     }
 }

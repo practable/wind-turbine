@@ -16,7 +16,8 @@ void task_run_esc(void *pvParameters);
 void task_print_data(void *pvParameters);
 void task_update_datastore(void *pvParameters);
 void task_manage_generator(void *pvParameters);
-
 void task_sample_sensors(void *pvParameters);
+
+void task_update_lifelog(void *pvParameters);
 
 #endif
