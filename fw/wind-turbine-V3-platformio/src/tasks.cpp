@@ -82,7 +82,15 @@ void task_run_servos(void *pvParameters) {
 
 void task_run_esc(void *pvParameters) {
     for (;;) {
-        esc.ESC_loop();
+        escStatus_t currentStatus = esc.ESC_loop();
+        if (currentStatus == ESC_DISABLED || currentStatus == ESC_STOPPED) {
+            // do nothing
+        } else {
+            if (millis() - lastMotorCountTime_mS >= 1000) {
+                lifeCounters.motorSeconds++;
+                lastMotorCountTime_mS = millis();
+            }
+        }
         vTaskDelay(pdMS_TO_TICKS(10));
     }
 }
@@ -189,5 +197,21 @@ void task_sample_sensors(void *pvParameters) {
         datastore.sensors.dP_airspeed_m_s = pitot.calculate_airspeed(datastore.sensors.dP_pressure_Pa, datastore.sensors.dP_dense_gk_m3);
 
         vTaskDelay(pdMS_TO_TICKS(200));
+    }
+}
+
+void task_update_lifelog(void *pvParameters) {
+    for (;;) {
+        logData_t stats = lifeLog.get_current();
+        stats.motorSeconds += lifeCounters.motorSeconds;
+        stats.generatorRotations += gen_rotations;
+        stats.yawsCommanded += lifeCounters.yawsCommanded;
+        stats.pitchCommanded += lifeCounters.pitchCommanded;
+        lifeLog.write_log(stats);
+        lifeCounters = {}; // reset global counters
+        gen_rotations = 0;
+        error.json_error("info", "lifetime stats saved to persistant memory");
+
+        vTaskDelay(pdMS_TO_TICKS(memory_update_period_mins * 60000)); // update every ~30 minutes
     }
 }
