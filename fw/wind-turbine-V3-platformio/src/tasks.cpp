@@ -2,6 +2,8 @@
 #include "tasks.h"
 // #include "globals.h"
 
+void setup_x_tasks() {}
+
 void task_enqueue_command(void *pvParameters) {
     jsonStateData_t nextState_data;
     for (;;) {
@@ -94,7 +96,7 @@ void task_run_esc(void *pvParameters) {
                 lastMotorCountTime_mS = millis();
             }
         }
-        vTaskDelay(pdMS_TO_TICKS(10));
+        vTaskDelay(pdMS_TO_TICKS(100));
     }
 }
 

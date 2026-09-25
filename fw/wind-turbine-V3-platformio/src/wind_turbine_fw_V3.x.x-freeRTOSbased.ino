@@ -22,7 +22,6 @@ void setup() {
     pinMode(SDA_DEPREC, INPUT); // only do this if tieing i2c bus' together.
     pinMode(SCL_DEPREC, INPUT); // only do this if tieing i2c bus' together.
     esc.setup_ESC();
-    esc.set_throttle(0);
 
     yawServo.attach(YAW_PIN, MIN_SERVO_PULSE_WIDTH, MAX_SERVO_PULSE_WIDTH);
     pitchServo.attach(PITCH_PIN, MIN_SERVO_PULSE_WIDTH, MAX_SERVO_PULSE_WIDTH);
@@ -55,6 +54,7 @@ void setup() {
             delay(1000); // Halt at this point as is not possible to continue
         }
     }
+
     // Set up tasks to run independently.  // typical statck assignment = 2048
     xTaskCreate(task_enqueue_command, "Task Enqueue Command", 4096, NULL, 2, NULL); // 8192 working stacksize // (functionName, humanName, stacksize, parameter, priority (0-3), task handle)
     xTaskCreate(task_dequeue_command, "Task Dequeue Command", 4096, NULL, 1, NULL); // (functionName, humanName, stacksize, parameter, priority (0-3), task handle)

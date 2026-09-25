@@ -8,7 +8,7 @@
 
 */
 
-#pragma once
+// #pragma once
 
 // #include "globals.h"
 
@@ -37,9 +37,12 @@ typedef enum {
     ESC_INIT, // Initial State  (not used atm)
     ESC_DISABLED,
     ESC_ENABLED,
+    ESC_START,
+    ESC_RAMP,
     ESC_RUNNING,
     ESC_BUMP,
     ESC_STOPPING,
+    ESC_TIMEOUT,
     ESC_STOPPED
 } escStatus_t;
 
@@ -55,9 +58,9 @@ class ESC {
 
     ESC();
 
-    static const char esc_stateNames[8][12];
+    static const char esc_stateNames[10][12];
 
-    escStatus_t escStatus = ESC_DISABLED;
+    escStatus_t escStatus = ESC_INIT;
 
     int throttle_ppm_pin;
     int enable_pin;
@@ -87,13 +90,14 @@ class ESC {
 
     escStatus_t ESC_loop();
 
-  private:
+    private:
     servoESP32 servo; // generates PPM control signal
     int16_t currentThrottle = 0;
     int16_t targetThrottle = 0;
     uint32_t esc_active_time_mS; // Used for safety and power saving purposes
     uint32_t motorMillis = 0;    //                    // periodic accumulator to record total time throttle has been active
     uint32_t lastMotorCountTime_mS = 0;
+    bool ESC_disabled = false;
     const uint32_t fan_timeout_S = FAN_TIMEOUT_S;
     const uint32_t esc_timeout_S = ESC_TIMEOUT_S;
     const uint16_t throttle_max = ESC_UPPER_LIMIT;

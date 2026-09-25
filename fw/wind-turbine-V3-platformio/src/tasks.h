@@ -7,6 +7,7 @@
 
 #include "globals.h"
 
+void setup_x_tasks();
 // task prototypes for RTOS
 void task_enqueue_command(void *pvParameters);
 void task_dequeue_command(void *pvParameters);

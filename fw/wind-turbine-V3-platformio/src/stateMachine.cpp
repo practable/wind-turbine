@@ -67,9 +67,9 @@ void stateMachine::sm_state_set_fan(jsonStateData_t &stateData) {
         // Serial.println(absDiff(0.0, stateData.floatData));
 
         if (stateData.floatData > fan_speed_min) {
-            if (esc.get_status() == ESC_DISABLED) {
-                esc.enable_esc();
-            }
+            //  if (esc.get_status() == ESC_DISABLED) {   // this should happen inside class
+            //       esc.enable_esc();
+            // }
             if (stateData.floatData <= fan_speed_max && stateData.floatData > fan_speed_min) {
                 esc.set_throttle_target(stateData.floatData);
                 // fan_speed_target = stateData.floatData;
@@ -83,7 +83,7 @@ void stateMachine::sm_state_set_fan(jsonStateData_t &stateData) {
             }
         } else if (fabs(stateData.floatData) < 0.9 || stateData.floatData <= 0.0) { // is value is close to 0 then just set to zero and assume fan is stopping
             esc.set_throttle_target(0);
-            esc.esc_brake();
+            // esc.esc_brake();
         } else {
             error.json_error("WARNING", "Fan speed commanded out of range");
         }
