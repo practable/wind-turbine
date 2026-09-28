@@ -154,14 +154,14 @@ void stateMachine::sm_state_bump(jsonStateData_t &stateData) {
         Serial.println(F("state: BUMP"));
 #endif
         stateData.uInt++;
-        //   if (escStatus == ESC_DISABLED) {
-        //   enable_esc();
-        //    escStatus = ESC_ENABLED;
-        //  }
+        if (esc.get_status() == ESC_DISABLED) {
+            esc.enable_esc();
+        }
+        // all these functions are handled within class
         // esc_active_time_mS = millis();
         //   fan_speed_current = fan_speed_bump;  // function in main loop to slowly move esc towards target speed
         // esc.write(fan_speed_current);
-        //   escStatus = ESC_BUMP;
+        esc.start_bump(); //   = ESC_BUMP;
         lastState = smState;
     }
     smState = STATE_WAIT;
@@ -203,13 +203,13 @@ void stateMachine::sm_state_set_m_rntm(jsonStateData_t &stateData) {
         Serial.println(F("state: SET_MOTOR_RUNTIME"));
 #endif
         if (stateData.floatData >= 0) {
-            //  if (memory.check_secret(stateData.auth)) {
-            // logData_t stats = lifeLog.get_current();          // get the current stats
-            // stats.motorSeconds = stateData.floatData * 3600;  // update the value that needs to be updated
-            // lifeLog.write_log(stats);                         // write the updated value to memory
-            //  } else {
-            //    json_error("WARNING", "Incorrect Secret");
-            //   }
+            if (memory.check_secret(stateData.auth)) {
+                logData_t stats = lifeLog.return_current_log();  // get the current stats
+                stats.motorSeconds = stateData.floatData * 3600; // update the value that needs to be updated
+                lifeLog.write_persistant_log(&stats);            // write the updated value to memory
+            } else {
+                error.json_error("WARNING", "Incorrect Secret");
+            }
         } else {
             //  json_error("warning", "motor runtime data not in range");
         }
@@ -374,7 +374,7 @@ void stateMachine::sm_state_set_secret(jsonStateData_t &stateData) {
             smState = STATE_WAIT;
             return;
         } else {
-            //    memory.set_secret(stateData.msg);
+            memory.set_secret(stateData.msg);
         }
     }
     smState = STATE_WAIT;
@@ -399,8 +399,8 @@ void stateMachine::sm_state_info(jsonStateData_t &stateData) {
 #endif
         stateData.uInt++;
         lastState = smState;
-        //  sample_data();
-        //   update_json(1, smState);
+        // sample_data();
+        //    update_json(1, smState);
     }
 
     smState = STATE_WAIT;

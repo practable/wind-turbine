@@ -255,6 +255,6 @@ void task_update_lifelog(void *pvParameters) {
         }
         // error.json_error("info", "lifetime stats saved to persistant memory");
 
-        vTaskDelay(pdMS_TO_TICKS(LOGGING_PERIOD_mS)); // update every ~30 minutes
+        vTaskDelay(pdMS_TO_TICKS(600000)); // // for testing -> 10 minsupdate every ~30 minutes //  LOGGING_PERIOD_mS
     }
 }

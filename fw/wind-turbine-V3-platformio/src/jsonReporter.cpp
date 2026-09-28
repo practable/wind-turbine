@@ -92,7 +92,8 @@ void update_json(const instrumentData_t &data) {
     jsonTX[payload_n][F("gen")][F("freq")].set(floatBuffer);
     formatFloat(data.sensors.gen_volts_V, floatBuffer, 8, 3);
     jsonTX[payload_n][F("gen")][F("volts")].set(floatBuffer);
-    jsonTX[payload_n][F("gen")][F("acc")].set(data.sensors.gen_acc_dHz_s);
+    formatFloat(data.sensors.gen_acc_dHz_s, floatBuffer, 8, 3);
+    jsonTX[payload_n][F("gen")][F("acc")].set(floatBuffer);
 
     formatFloat(data.sensors.dP_sense_V, floatBuffer, 8, 3);
     jsonTX[payload_n][F("air")][F("voltage")].set(floatBuffer); // dP_sense_data.voltage);
@@ -121,7 +122,8 @@ void update_json(const instrumentData_t &data) {
 
     // logData_t current_log = lifeLog.get_current();   // this line needs to be doing its thing elsewhere and putting its data into the datastore
 
-    jsonTX[life_n][F("motor_h")].set(data.lifetime.motor_hours);   //   current_log.motorSeconds + lifeCounters.motorSeconds
+    formatFloat(data.lifetime.motor_hours, floatBuffer, 8, 3);
+    jsonTX[life_n][F("motor_h")].set(floatBuffer);                 //   current_log.motorSeconds + lifeCounters.motorSeconds
     jsonTX[life_n][F("gen_rot")].set(data.lifetime.gen_rotations); //   current_log.generatorRotations + gen_rotations
     jsonTX[life_n][F("yaws")].set(data.lifetime.yaws_cmd);         // current_log.yawsCommanded + lifeCounters.yawsCommanded
     jsonTX[life_n][F("pitches")].set(data.lifetime.pitches_cmd);   // current_log.pitchCommanded + lifeCounters.pitchCommanded

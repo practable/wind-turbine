@@ -82,6 +82,8 @@ float generator::get_frequency() {
     // frequency = pulses / seconds
     float frequency = ((float)count * 1000000.0f / (float)elapsed_us); // / 2.0f; // divide by 2 as we are counting both rising and falling edges NEW MOD 22/09/2026
 
+    generator_frequency = frequency; // this here to fix accelleration function;
+
     // Exponential moving average
     filtered_frequency = alpha * frequency + (1.0f - alpha) * filtered_frequency;
 

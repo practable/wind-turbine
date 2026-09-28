@@ -18,16 +18,24 @@ Further Development: Imogen Wren
 #pragma message "secretObject Compiled for SAMD"
 #include <FlashStorage.h> // for SAMD21
 FlashStorage(flash, secretObject::memStruc_t);
+#elif defined(ESP32)
+#pragma message "secretObject Compiled for ESP32"
 #endif
 
-secretObject::secretObject() {}
+secretObject::secretObject() {
+#ifdef ESP32
+    preferences.begin("secretObject", false);
+#endif
+}
 
 // Helper Functions
-void secretObject::memory_write(secretObject::memStruc_t new_data) { // System agnostic helper function for memory writes (only need to update this function to add additional methods for different systems)
+void secretObject::memory_write(secretObject::memStruc_t &new_data) { // System agnostic helper function for memory writes (only need to update this function to add additional methods for different systems)
 #ifdef __AVR__
-    EEPROM.put(EEPROM_START_ADDRESS, new_data);
+    EEPROM.put(EEPROM_START_ADDRESS, new_data); // chatGPT is saying this function passes by pointer, so should use *new_data but its wrong, its pass by reference so get *** robot
 #elif defined(ARDUINO_ARCH_SAMD) || defined(ARDUINO_ARCH_SAM)
     flash.write(new_data);
+#elif defined(ESP32)
+    preferences.putBytes("config", &new_data, sizeof(memStruc_t));
 #endif
 }
 
@@ -37,6 +45,11 @@ secretObject::memStruc_t secretObject::memory_get() {
     EEPROM.get(EEPROM_START_ADDRESS, recalled_data);
 #elif defined(ARDUINO_ARCH_SAMD) || defined(ARDUINO_ARCH_SAM)
     recalled_data = flash.read();
+#elif defined(ESP32)
+    size_t bytesRead = preferences.getBytes("config", &recalled_data, sizeof(memStruc_t));
+    if (bytesRead != sizeof(memStruc_t)) {
+        recalled_data = {};
+    }
 #endif
     return recalled_data;
 }

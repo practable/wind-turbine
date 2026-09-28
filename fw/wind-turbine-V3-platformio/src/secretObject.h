@@ -23,6 +23,10 @@ and recalled via an additional structure
 #include "WProgram.h"
 #endif
 
+#ifdef ESP32
+#include <Preferences.h>
+#endif
+
 // #include <FlashStorage_STM32.h>
 // #include <EEPROM.h>  -> moved to .cpp file to stop warnings
 
@@ -111,7 +115,7 @@ class secretObject {
 
     // Private Functions
     // helpers
-    void memory_write(secretObject::memStruc_t new_data); // System agnostic helper function for memory writes (only need to update this function to add additional methods for different systems)
+    void memory_write(secretObject::memStruc_t &new_data); // System agnostic helper function for memory writes (only need to update this function to add additional methods for different systems)
     secretObject::memStruc_t memory_get();
 
     bool cal_pre_check(secretObject::memStruc_t calStruc_t, const char *secret);
@@ -119,6 +123,10 @@ class secretObject {
     bool is_valid(uint8_t *valid, const uint8_t key); // compares the flag variable against a key value
     void print_bin(uint8_t binVal);                   // prints a 4 bit int as binary
     void settings_update_msg();                       // updates user that settings have been updated
+
+#ifdef ESP32
+    Preferences preferences;
+#endif
 };
 
 #endif

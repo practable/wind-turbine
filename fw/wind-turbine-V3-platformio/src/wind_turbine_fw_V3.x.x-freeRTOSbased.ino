@@ -44,6 +44,10 @@ void setup() {
     gen.enable_smoothing(); // enable smoothing capacitor
     gen.setup_pulse_counter();
 
+    // Set up memory and logging
+    memory.get_cal(); // no cal or settings for this experiment (yet) but treat get_cal as init function
+    lifeLog.init_log();
+
     // Create the queue which will have <QueueElements> number of elements, each of size `message_t` and pass the address to <QueueHandle>.
     QueueHandle = xQueueCreate(QueueElements, sizeof(jsonStateData_t));
 
