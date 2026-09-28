@@ -22,21 +22,28 @@ FlashStorage(flash, secretObject::memStruc_t);
 #pragma message "secretObject Compiled for ESP32"
 #endif
 
-secretObject::secretObject() {
+secretObject::secretObject() {}
+
+void secretObject::mem_begin() {
 #ifdef ESP32
     preferences.begin("secretObject", false);
 #endif
 }
 
 // Helper Functions
-void secretObject::memory_write(secretObject::memStruc_t &new_data) { // System agnostic helper function for memory writes (only need to update this function to add additional methods for different systems)
+int16_t secretObject::memory_write(secretObject::memStruc_t &new_data) { // System agnostic helper function for memory writes (only need to update this function to add additional methods for different systems)
 #ifdef __AVR__
     EEPROM.put(EEPROM_START_ADDRESS, new_data); // chatGPT is saying this function passes by pointer, so should use *new_data but its wrong, its pass by reference so get *** robot
 #elif defined(ARDUINO_ARCH_SAMD) || defined(ARDUINO_ARCH_SAM)
     flash.write(new_data);
 #elif defined(ESP32)
-    preferences.putBytes("config", &new_data, sizeof(memStruc_t));
+    Serial.print("Writing Memory -> ");
+    Serial.println(new_data.secret);
+    int16_t len = preferences.putBytes("config", &new_data, sizeof(new_data));
+    Serial.print("length written: ");
+    Serial.println(len);
 #endif
+    return len;
 }
 
 secretObject::memStruc_t secretObject::memory_get() {
@@ -172,9 +179,13 @@ void secretObject::set_secret(const char *secret) {
         cal.calValid = false; // cal cannot be valid if just writing signature
         cal.settingsValid = 0b0000;
         // EEPROM.put(EEPROM_START_ADDRESS, cal);
-        secretObject::memory_write(cal);
+        int16_t len = secretObject::memory_write(cal);
         // cal_store.write(cal);
-        Serial.println(F("{\"INFO\":\"secret set\"}"));
+        if (len == 0) {
+            Serial.println(F("{\"WARNING\":\"Error Writing Memory\"}"));
+        } else {
+            Serial.println(F("{\"INFO\":\"secret set\"}"));
+        }
     }
 }
 

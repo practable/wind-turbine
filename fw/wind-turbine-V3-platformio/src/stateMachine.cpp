@@ -211,7 +211,7 @@ void stateMachine::sm_state_set_m_rntm(jsonStateData_t &stateData) {
                 error.json_error("WARNING", "Incorrect Secret");
             }
         } else {
-            //  json_error("warning", "motor runtime data not in range");
+            error.json_error("warning", "motor runtime data not in range");
         }
         lastState = smState;
     }
@@ -268,16 +268,15 @@ void stateMachine::sm_state_set_pitch_cmd(jsonStateData_t &stateData) {
         Serial.println(F("state: SET_PITCH_CMD"));
 #endif
         if (stateData.signedInt >= 0) {
-            //  if (memory.check_secret(stateData.auth)) {
-            //     logData_t stats = lifeLog.get_current();     // get the current stats
-            //     stats.pitchCommanded = stateData.signedInt;  // update the value that needs to be updated
-            //     lifeCounters.pitchCommanded = 0;
-            //     lifeLog.write_log(stats);  // write the updated value to memory
-            //  } else {
-            //      json_error("WARNING", "Incorrect Secret");
-            //  }
+            if (memory.check_secret(stateData.auth)) {
+                logData_t stats = lifeLog.return_current_log(); // get the current stats
+                stats.pitchCommanded = stateData.signedInt;     // update the value that needs to be updated
+                lifeLog.write_persistant_log(&stats);           // write the updated value to memory
+            } else {
+                error.json_error("WARNING", "Incorrect Secret");
+            }
         } else {
-            //    json_error("warning", "Pitch Commanded data not in range");
+            error.json_error("warning", "motor runtime data not in range");
         }
         lastState = smState;
     }

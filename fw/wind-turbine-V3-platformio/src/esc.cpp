@@ -57,6 +57,8 @@ void ESC::start_bump() {
 
 void ESC::esc_brake() { escStatus = ESC_STOPPING; }
 
+void ESC::esc_alarm() { escStatus = ESC_ALARM; }
+
 void ESC::throttle_reset() {
     for (int i = 0; i < 60; i += 6) {
         servo.set_position(i);
@@ -95,7 +97,7 @@ float ESC::estimate_rpm(float escVal) {
     return escVal;
 }
 
-const char ESC::esc_stateNames[10][12] = {"INIT", "DISABLED", "ENABLED", "START", "RAMP", "RUNNING", "BUMP", "STOPPING", "TIMEOUT", "STOPPED"};
+const char ESC::esc_stateNames[11][12] = {"INIT", "DISABLED", "ENABLED", "START", "RAMP", "RUNNING", "BUMP", "STOPPING", "TIMEOUT", "ALARM", "STOPPED"};
 
 escStatus_t ESC::ESC_loop() {
 
@@ -105,9 +107,15 @@ escStatus_t ESC::ESC_loop() {
     //   Serial.print(" Throttle: ");
     //   Serial.println(currentThrottle);
 
+    if (escStatus == ESC_ALARM) {
+        servo.set_position(0);
+        currentThrottle = 0;
+        targetThrottle = 0;
+    }
+
     if (escStatus == ESC_DISABLED) {
         // Do nothing yet
-    }
+        }
 
     if (escStatus == ESC_START) {
         if (ESC_disabled) {
@@ -182,9 +190,14 @@ escStatus_t ESC::ESC_loop() {
     }
 
     if (escStatus == ESC_STOPPING) {
+        targetThrottle = 0;
         // check that everything is at 0?
         // this state probably not needed right now
-        escStatus = ESC_STOPPED;
+        if (currentThrottle > 0) {
+            escStatus = ESC_RAMP;
+        } else {
+            escStatus = ESC_STOPPED;
+        }
         return escStatus;
     }
 

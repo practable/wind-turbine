@@ -109,6 +109,8 @@ void persistantLog::init_log() {
 
     current_log = recall_log_from_mem();
 
+    persistantLog::print_log(current_log); // prints the log data to Serial in JSON format
+
     g_recalled_log = current_log;
 }
 
@@ -384,6 +386,9 @@ int16_t persistantLog::write_persistant_log(logData_t *new_data) {
 
     size_t bytesWritten = persistentLogStorage.putBytes(key, new_data, sizeof(logData_t));
 
+    Serial.print("Bytes Written: ");
+    Serial.println(bytesWritten);
+
     // Check that the complete structure was stored.
 
     if (bytesWritten != sizeof(logData_t)) {
@@ -391,6 +396,7 @@ int16_t persistantLog::write_persistant_log(logData_t *new_data) {
         Serial.println(F("{\"error\":\"Failed to write persistent log\"}"));
 
         return -1;
+    } else {
     }
 
 #else

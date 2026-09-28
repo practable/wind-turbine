@@ -30,12 +30,12 @@ and recalled via an additional structure
 // #include <FlashStorage_STM32.h>
 // #include <EEPROM.h>  -> moved to .cpp file to stop warnings
 
-#define SECRETOBJECT_VERSION "V2.0.0" // backwards compatable with 1.0.0? No Guarentee
+#define SECRETOBJECT_VERSION "V2.1.0" // backwards compatable with 1.0.0? No Guarentee 2.1.0 ported to ESP32 (still testing)
 #define EEPROM_START_ADDRESS 0x10     // define start point for any EEPROM persistant memory use
 #define FLASH_WRITES_MAX 25           // define number of writes untill firmware must be re-programmed
 #define SECRET_LEN_MAX 9
 
-#define PROGRAM_SIGNATURE 0x00AFF // // change this when re-writing firmware to enable overwrite of memStruc_t data
+#define PROGRAM_SIGNATURE 0xFFA // // change this when re-writing firmware to enable overwrite of memStruc_t data
 
 // #define MEMORY_OBJECT FlashStorage_STM32  // might actually just be EEPROM  // replace with suitable persistant memory object for platform
 //  Arduino SAMD21: FlashStorage    // untested
@@ -83,6 +83,8 @@ class secretObject {
         int16_t calData; // Scale factors / memStruc_t / offset data
     };
 
+    void mem_begin();
+
     bool cal_is_secure();
     bool cal_is_valid();
     bool settings_valid();
@@ -115,7 +117,7 @@ class secretObject {
 
     // Private Functions
     // helpers
-    void memory_write(secretObject::memStruc_t &new_data); // System agnostic helper function for memory writes (only need to update this function to add additional methods for different systems)
+    int16_t memory_write(secretObject::memStruc_t &new_data); // System agnostic helper function for memory writes (only need to update this function to add additional methods for different systems)
     secretObject::memStruc_t memory_get();
 
     bool cal_pre_check(secretObject::memStruc_t calStruc_t, const char *secret);

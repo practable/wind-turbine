@@ -43,6 +43,7 @@ typedef enum {
     ESC_BUMP,
     ESC_STOPPING,
     ESC_TIMEOUT,
+    ESC_ALARM,
     ESC_STOPPED
 } escStatus_t;
 
@@ -58,7 +59,7 @@ class ESC {
 
     ESC();
 
-    static const char esc_stateNames[10][12];
+    static const char esc_stateNames[11][12];
 
     escStatus_t escStatus = ESC_INIT;
 
@@ -82,6 +83,8 @@ class ESC {
 
     void esc_brake();
 
+    void esc_alarm();
+
     void throttle_reset();
     void disable_esc();
     void enable_esc();
@@ -90,7 +93,7 @@ class ESC {
 
     escStatus_t ESC_loop();
 
-    private:
+  private:
     servoESP32 servo; // generates PPM control signal
     int16_t currentThrottle = 0;
     int16_t targetThrottle = 0;

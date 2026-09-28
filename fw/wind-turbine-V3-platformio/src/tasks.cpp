@@ -85,7 +85,7 @@ void task_run_servos(void *pvParameters) {
 void task_run_esc(void *pvParameters) {
     for (;;) {
         escStatus_t currentStatus = esc.ESC_loop();
-        if (currentStatus == ESC_STOPPED) {
+        if (currentStatus == ESC_STOPPED || currentStatus == ESC_ALARM) {
             // do nothing
         } else if (currentStatus == ESC_DISABLED) {
             datastore.alarms.timeout = true;  // set timeout alarm if esc is disabled or stopped
@@ -106,7 +106,7 @@ void task_print_data(void *pvParameters) {
 
         update_json(datastore);
         // Serial.printf("Remaining stack words (print): %u\n", uxTaskGetStackHighWaterMark(NULL));
-        vTaskDelay(pdMS_TO_TICKS(1000));
+        vTaskDelay(pdMS_TO_TICKS(959)); // at 1000, prints are 1041 mS apart, so removing 41mS from delay
     }
 }
 
@@ -175,8 +175,7 @@ void task_manage_generator(void *pvParameters) {
         datastore.alarms.overvolt = gen.voltage_limiter(datastore.sensors.gen_volts_V);
 
         if (datastore.alarms.overacc || datastore.alarms.overspeed || datastore.alarms.overvolt) {
-            esc.set_throttle_target(0);
-            esc.esc_brake();
+            esc.esc_alarm();
         }
 
         leds.voltage_to_led_display(datastore.sensors.gen_volts_V);
