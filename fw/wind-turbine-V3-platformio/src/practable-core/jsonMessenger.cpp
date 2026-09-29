@@ -181,10 +181,19 @@ void jsonMessenger::jsonReadSerialLoop(jsonStateData_t &jsonRX_data) {
                     } else {
                         jsonRX_data.signedInt = jsonRXdoc[jsonStateMap[i].cmd].as<int16_t>();
                     }
-                    extract_secret = jsonRXdoc["auth"].as<const char *>();                                      // this will always use auth keyword
-                    jsonMessenger::safe_copy_string(jsonRX_data.auth, extract_secret, sizeof jsonRX_data.auth); //// new version using strcpy and wrapped in function
-                                                                                                                //  memcpy(jsonRX_data.auth, extract_secret, AUTH_MSG_LENGTH-1);  // old version using memcpy
-                                                                                                                //   jsonRX_data.auth[AUTH_MSG_LENGTH-1] = '\0';
+                    //  extract_secret = jsonRXdoc["auth"].as<const char *>();                                      // this will always use auth keyword
+                    JsonVariant auth = jsonRXdoc["auth"]; /// safer? method
+
+                    if (auth.is<const char *>()) {
+                        const char *extract_secret = auth.as<const char *>();
+
+                        jsonMessenger::safe_copy_string(jsonRX_data.auth, extract_secret,
+                                                        sizeof jsonRX_data.auth); //// new version using strcpy and wrapped in function
+                                                                                  //  memcpy(jsonRX_data.auth, extract_secret, AUTH_MSG_LENGTH-1);  // old version using memcpy
+                                                                                  //   jsonRX_data.auth[AUTH_MSG_LENGTH-1] = '\0';
+                    } else {
+                        jsonRX_data.auth[0] = '\0';
+                    }
 #if DEBUG_JSON_MESSENGER == true
                     Serial.print("data: ");
                     Serial.print(jsonRX_data.signedInt);
@@ -221,8 +230,8 @@ void jsonMessenger::jsonReadSerialLoop(jsonStateData_t &jsonRX_data) {
                     // then use similar method for auth msg
                     extract_secret = jsonRXdoc["auth"].as<const char *>();                                      // this will always use auth keyword
                     jsonMessenger::safe_copy_string(jsonRX_data.auth, extract_secret, sizeof jsonRX_data.auth); // new version using strcpy and wrapped in function
-                                                                                                                // memcpy(jsonRX_data.auth, extract_secret, AUTH_MSG_LENGTH-1);  old version using memcpy
-                                                                                                                // jsonRX_data.auth[AUTH_MSG_LENGTH-1] = '\0';
+                                                                                                                // memcpy(jsonRX_data.auth, extract_secret, AUTH_MSG_LENGTH-1);  old version using
+                                                                                                                // memcpy jsonRX_data.auth[AUTH_MSG_LENGTH-1] = '\0';
 #if DEBUG_JSON_MESSENGER == true
                     Serial.print("data: ");
                     Serial.print(jsonRX_data.msg);
@@ -266,10 +275,11 @@ const char *jsonMessenger::getDataType(dataTypes_t type) {
 
 const char *jsonMessenger::getStateEnum(stateDef_t state) { return stateNames[state]; }
 
-void jsonMessenger::printStateData(jsonStateData_t &data) { // Use -> to assess members of a pointer to a struct
-                                                            // Serial.print(F("state: "));
-                                                            // Serial.print(jsonMessenger::getCMDkey(data->stateEnum));   // this no longer works as there is no way to back translate the current state back into the command, but we can just
-                                                            // print the actual triggered state, though this is now saved in PROGMEM so is a pain. Excluding for now
+void jsonMessenger::printStateData(
+    jsonStateData_t &data) { // Use -> to assess members of a pointer to a struct
+                             // Serial.print(F("state: "));
+                             // Serial.print(jsonMessenger::getCMDkey(data->stateEnum));   // this no longer works as there is no way to back translate the current state back into
+                             // the command, but we can just print the actual triggered state, though this is now saved in PROGMEM so is a pain. Excluding for now
     Serial.print("stateEnum: ");
     Serial.println(jsonMessenger::getStateEnum(data.stateEnum));
     Serial.print(F(" dataType: "));

@@ -106,7 +106,7 @@ void task_print_data(void *pvParameters) {
 
         update_json(datastore);
         // Serial.printf("Remaining stack words (print): %u\n", uxTaskGetStackHighWaterMark(NULL));
-        vTaskDelay(pdMS_TO_TICKS(959)); // at 1000, prints are 1041 mS apart, so removing 41mS from delay
+        vTaskDelay(pdMS_TO_TICKS(957)); // at 1000, prints are 1041 mS apart, so removing 41mS from delay
     }
 }
 
