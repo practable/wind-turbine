@@ -202,11 +202,12 @@ void stateMachine::sm_state_set_m_rntm(jsonStateData_t &stateData) {
 #if DEBUG_STATES == true
         Serial.println(F("state: SET_MOTOR_RUNTIME"));
 #endif
-        if (stateData.floatData >= 0) {
+        if (stateData.signedInt >= 0) {
             if (memory.check_secret(stateData.auth)) {
-                logData_t stats = lifeLog.return_current_log();  // get the current stats
-                stats.motorSeconds = stateData.floatData * 3600; // update the value that needs to be updated
-                lifeLog.write_persistant_log(&stats);            // write the updated value to memory
+                logData_t stats = lifeLog.return_current_log(); // get the current stats
+                stats.motorSeconds = stateData.signedInt;       // update the value that needs to be updated
+                lifeLog.write_persistant_log(&stats);           // write the updated value to memory
+                lifeRecall.motorSeconds = stats.motorSeconds;
             } else {
                 error.json_error("WARNING", "Incorrect Secret");
             }
@@ -224,16 +225,18 @@ void stateMachine::sm_state_set_gen_rots(jsonStateData_t &stateData) {
         Serial.println(F("state: SET_GEN_ROTS"));
 #endif
         if (stateData.signedInt >= 0) {
-            //  if (memory.check_secret(stateData.auth)) {
-            //   logData_t stats = lifeLog.get_current();         // get the current stats
-            //   stats.generatorRotations = stateData.signedInt;  // update the value that needs to be updated
-            //   gen_rotations = 0;
-            //     lifeLog.write_log(stats);  // write the updated value to memory
-            //   } else {
-            //   json_error("WARNING", "Incorrect Secret");
-            // }
+            if (memory.check_secret(stateData.auth)) {
+                logData_t stats = lifeLog.return_current_log(); // get the current stats
+                stats.generatorRotations = stateData.signedInt; // update the value that needs to be updated
+                lifeLog.write_persistant_log(&stats);           // write the updated value to memory
+                lifeCounters.generatorRotations = 0;
+                lifeRecall.generatorRotations = stats.generatorRotations;
+                datastore.lifetime.motor_hours = 0;
+            } else {
+                error.json_error("WARNING", "Incorrect Secret");
+            }
         } else {
-            //  json_error("warning", "Generator Rotations data not in range");
+            error.json_error("warning", "Generator Rotations data not in range");
         }
         lastState = smState;
     }
@@ -246,16 +249,18 @@ void stateMachine::sm_state_set_yaws_cmd(jsonStateData_t &stateData) {
         Serial.println(F("state: SET_YAWS_CMD"));
 #endif
         if (stateData.signedInt >= 0) {
-            //   if (memory.check_secret(stateData.auth)) {
-            //    logData_t stats = lifeLog.get_current();    // get the current stats
-            //    stats.yawsCommanded = stateData.signedInt;  // update the value that needs to be updated
-            //    lifeCounters.yawsCommanded = 0;
-            //    lifeLog.write_log(stats);  // write the updated value to memory
-            // } else {
-            //    json_error("WARNING", "Incorrect Secret");
-            // }
+            if (memory.check_secret(stateData.auth)) {
+                logData_t stats = lifeLog.return_current_log(); // get the current stats
+                stats.yawsCommanded = stateData.signedInt;      // update the value that needs to be updated
+                lifeRecall.yawsCommanded = stats.yawsCommanded;
+                lifeCounters.yawsCommanded = 0;
+                datastore.lifetime.yaws_cmd = 0;
+                lifeLog.write_persistant_log(&stats); // write the updated value to memory
+            } else {
+                error.json_error("WARNING", "Incorrect Secret");
+            }
         } else {
-            //   json_error("warning", "Yaws Commanded data not in range");
+            error.json_error("warning", "Yaws Commanded data not in range");
         }
         lastState = smState;
     }
@@ -271,7 +276,10 @@ void stateMachine::sm_state_set_pitch_cmd(jsonStateData_t &stateData) {
             if (memory.check_secret(stateData.auth)) {
                 logData_t stats = lifeLog.return_current_log(); // get the current stats
                 stats.pitchCommanded = stateData.signedInt;     // update the value that needs to be updated
-                lifeLog.write_persistant_log(&stats);           // write the updated value to memory
+                lifeCounters.pitchCommanded = 0;
+                datastore.lifetime.pitches_cmd = 0;
+                lifeRecall.pitchCommanded = stats.pitchCommanded;
+                lifeLog.write_persistant_log(&stats); // write the updated value to memory
             } else {
                 error.json_error("WARNING", "Incorrect Secret");
             }
@@ -289,6 +297,7 @@ void stateMachine::sm_state_samplerate(jsonStateData_t &stateData) {
 #if DEBUG_STATES == true
         Serial.println(F("st: SAMPLERATE"));
 #endif
+        error.json_error("WARNING", "Sample Rate Update Disabled");
         lastState = smState;
     }
     if (stateData.uInt < 1 || stateData.uInt > 200) {
@@ -312,6 +321,7 @@ void stateMachine::sm_state_printrate(jsonStateData_t &stateData) {
 #if DEBUG_STATES == true
         Serial.println(F("st: PRINT RATE"));
 #endif
+        error.json_error("WARNING", "Print Rate Update Disabled");
         lastState = smState;
     }
     if (stateData.uInt < 1 || stateData.uInt > 50) {
@@ -338,6 +348,7 @@ void stateMachine::sm_state_start_stream(jsonStateData_t &stateData) {
         print_json_active = true;
         lastState = smState;
     }
+    print_json_active = true;
     // streaming_active = true;
     // samples_written = 0;  // start sampling again, wondering if this is the cause of the issues
     //  snapshot_timer_mS = jsonStateData_t.signedInt;
@@ -384,6 +395,7 @@ void stateMachine::sm_state_reset(jsonStateData_t &stateData) {
 #if DEBUG_STATES == true
         Serial.println(F("state: RESET"));
 #endif
+        error.json_error("WARNING", "Reset State Undefined");
         stateData.uInt++;
         lastState = smState;
     }
@@ -396,10 +408,9 @@ void stateMachine::sm_state_info(jsonStateData_t &stateData) {
 #if DEBUG_STATES == true
         Serial.println(F("state: help"));
 #endif
+        error.json_error("WARNING", "Info State Undefined");
         stateData.uInt++;
         lastState = smState;
-        // sample_data();
-        //    update_json(1, smState);
     }
 
     smState = STATE_WAIT;
@@ -415,7 +426,7 @@ void stateMachine::sm_state_help(jsonStateData_t &stateData) {
         lastState = smState;
     }
     // print_cmds();
-    //  print_cmds2();
+    print_cmds2();
     smState = STATE_WAIT;
 }
 

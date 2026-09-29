@@ -49,9 +49,9 @@ Adafruit_Sensor *bme_temp = bme.getTemperatureSensor();
 Adafruit_Sensor *bme_pressure = bme.getPressureSensor();
 Adafruit_Sensor *bme_humidity = bme.getHumiditySensor();
 
-const float fan_speed_max = 90;
+const float fan_speed_max = FAN_SPEED_MAX;
 const float fan_speed_min = 0;
-const float fan_speed_bump = 80;
+const float fan_speed_bump = FAN_BUMP_SPEED;
 const uint32_t bump_time_mS = 500;
 
 // escStatus_t escStatus = ESC_DISABLED;
@@ -67,10 +67,10 @@ servoESP32 pitchServo;
 const int MAX_SERVO_PULSE_WIDTH = 2500; // milliseconds
 const int MIN_SERVO_PULSE_WIDTH = 700;  // milliseconds
 
-const float yaw_servo_min = 0;
-const float yaw_servo_max = 180;
-const float pitch_servo_min = 0;
-const float pitch_servo_max = 180;
+const float yaw_servo_min = YAW_MIN;
+const float yaw_servo_max = YAW_MAX;
+const float pitch_servo_min = PITCH_MIN;
+const float pitch_servo_max = PITCH_MAX;
 
 float yaw_servo_pos = yaw_servo_min;
 float pitch_servo_pos = pitch_servo_min;

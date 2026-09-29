@@ -48,10 +48,8 @@ void setup() {
     memory.mem_begin();
     memory.get_cal(); // no cal or settings for this experiment (yet) but treat get_cal as init function
     lifeRecall = lifeLog.init_log();
-    Serial.println("PRINTING RECALLED DATA");
-    lifeLog.print_log(lifeRecall); // prints the log data to Serial in JSON format
-    Serial.println("was there anything there?");
-    delay(2000);
+    lifeLog.print_log(lifeRecall); // prints the log data to Serial in JSON format (checks that good data has been returned)
+    delay(2000);                   // Load bearing delay
     // Create the queue which will have <QueueElements> number of elements, each of size `message_t` and pass the address to <QueueHandle>.
     QueueHandle = xQueueCreate(QueueElements, sizeof(jsonStateData_t));
 
@@ -86,5 +84,3 @@ void loop() {
     // Serial.print(yawServo.servoTarget);
     // Serial.printf("Remaining stack words (loop): %u\n", uxTaskGetStackHighWaterMark(NULL));
 }
-
-void normal_setup() {}

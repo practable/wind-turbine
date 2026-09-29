@@ -12,6 +12,7 @@
 
 // #include "globals.h"
 
+#include "practable-core/limits.h"
 #include "servoESP32.h"
 
 #ifndef esc_h
@@ -23,15 +24,15 @@
 #include <wProgram.h>
 #endif
 
-#define FAN_TIMEOUT_S 300  // 5 mins
-#define ESC_TIMEOUT_S 7200 // 2 hours
+// #define FAN_TIMEOUT_S 300  // 5 mins
+// #define ESC_TIMEOUT_S 7200 // 2 hours
 
-#define FAN_SPEED_MAX 180
-#define FAN_BUMP_SPEED 60
+// #define FAN_SPEED_MAX 180
+// #define FAN_BUMP_SPEED 60
 
-#define ESC_UPPER_LIMIT FAN_SPEED_MAX
+#define ESC_UPPER_LIMIT FAN_SPEED_MAX //
 #define ESC_LOWER_LIMIT 0
-#define THROTTLE_BUMP_SPEED 90
+#define THROTTLE_BUMP_SPEED FAN_BUMP_SPEED
 
 typedef enum {
     ESC_INIT, // Initial State  (not used atm)

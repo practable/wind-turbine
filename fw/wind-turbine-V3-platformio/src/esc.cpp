@@ -5,6 +5,7 @@
 ESC::ESC() {}
 
 void ESC::setup_ESC(int speed_ppm_pin, int min_pulse, int max_pulse) {
+    pinMode(enable_pin, OUTPUT);
     ESC::disable_esc();
     // pinMode(ESC_SPEED_PPM_PIN, OUTPUT);
     if (!servo.is_attached()) {
@@ -16,6 +17,7 @@ void ESC::setup_ESC(int speed_ppm_pin, int min_pulse, int max_pulse) {
 }
 
 void ESC::setup_ESC() {
+    pinMode(enable_pin, OUTPUT);
     ESC::disable_esc();
     if (!servo.is_attached()) {
         servo.attach(throttle_ppm_pin, 1000, 2700);
@@ -72,7 +74,7 @@ void ESC::throttle_reset() {
 }
 
 void ESC::disable_esc() {
-    digitalWrite(enable_pin, HIGH); // disable fan
+    digitalWrite(enable_pin, HIGH); // disable esc
     ESC_disabled = true;
     escStatus = ESC_DISABLED;
 }
@@ -114,8 +116,10 @@ escStatus_t ESC::ESC_loop() {
     }
 
     if (escStatus == ESC_DISABLED) {
-        // Do nothing yet
-        }
+        //   if (digitalRead(enable_pin) == LOW) {     // I like this check but have not independently confirmed so disabling for now
+        //       ESC::disable_esc();
+        // }
+    }
 
     if (escStatus == ESC_START) {
         if (ESC_disabled) {
@@ -183,6 +187,11 @@ escStatus_t ESC::ESC_loop() {
         }
     }
 
+    if (escStatus == ESC_BUMP) {
+        escStatus = ESC_RAMP;
+        return escStatus;
+    }
+
     if (escStatus == ESC_TIMEOUT) {
         targetThrottle = 0;   // reassert
         escStatus = ESC_RAMP; // send back to ramp state to ramp down
@@ -231,8 +240,8 @@ escStatus_t ESC::ESC_loop() {
     if (escStatus != ESC_DISABLED) {
         if (currentThrottle > 20) {
             uint32_t currentTime = millis();
-            motorMillis = motorMillis + (currentTime - lastMotorCountTime_mS); // motor millis runs up and is tallyed into hours periodically User display can take the existing recalled values and add them together for user
-            lastMotorCountTime_mS = currentTime;
+            motorMillis = motorMillis + (currentTime - lastMotorCountTime_mS); // motor millis runs up and is tallyed into hours periodically User display can take the existing recalled values and add
+them together for user lastMotorCountTime_mS = currentTime;
         }
         if (escStatus == ESC_BUMP) {
             delay(1); // bug fix for more consistant operation when bumping

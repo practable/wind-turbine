@@ -44,7 +44,7 @@ void task_dequeue_command(void *pvParameters) {
             if (ret == pdPASS) {
                 // The message was successfully received
                 //   Serial.println("message dequeued");
-                jsonRX.printStateData(nextState_data);
+                // jsonRX.printStateData(nextState_data);
                 // print_json_state_data(nextState_data);
                 leds.flash_led(LED_BLUE);
                 sm.change_state(nextState_data.stateEnum);

@@ -5,7 +5,6 @@
 
 */
 
-#pragma once
 #include "Arduino.h"
 
 #ifndef jsonStateData_h
@@ -116,7 +115,7 @@ const jsonStateMapData_t jsonStateMap[] = {{"na", dataTypes_t::EMPTY, STATE_NULL
                                            {"bump", dataTypes_t::EMPTY, STATE_BUMP},
                                            {"load", dataTypes_t::BOOL, STATE_SET_LOAD},
                                            {"smooth", dataTypes_t::BOOL, STATE_SET_SMOOTHING},
-                                           {"mt_rntm", dataTypes_t::AUTH_FLOAT, STATE_MOTOR_RUNTIME},
+                                           {"mt_rntm", dataTypes_t::AUTH_INT, STATE_MOTOR_RUNTIME},
                                            {"gen_rot", dataTypes_t::AUTH_INT, STATE_GEN_ROTATIONS},
                                            {"yaw_cmd", dataTypes_t::AUTH_INT, STATE_YAW_CMNDED},
                                            {"ptch_cmd", dataTypes_t::AUTH_INT, STATE_PITCH_CMNDED},

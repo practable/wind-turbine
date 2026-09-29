@@ -387,8 +387,8 @@ int16_t persistantLog::write_persistant_log(logData_t *new_data) {
 
     size_t bytesWritten = persistentLogStorage.putBytes(key, new_data, sizeof(logData_t));
 
-    Serial.print("Bytes Written: ");
-    Serial.println(bytesWritten);
+    //   Serial.print("Bytes Written: ");
+    //  Serial.println(bytesWritten);
 
     // Check that the complete structure was stored.
 

@@ -5,6 +5,7 @@
 #define jsonStateMachine_h
 
 // #include "globals.h"
+#include "cmds.h"
 #include "jsonStateData.h"
 // 4. Define the state machine function prototypes.
 //    Any function that will be passed data from a user input will be passed the same jsonStateData_t structure as an argument.
