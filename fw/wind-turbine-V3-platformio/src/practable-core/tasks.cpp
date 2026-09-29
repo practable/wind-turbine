@@ -10,7 +10,7 @@ void task_enqueue_command(void *pvParameters) {
         jsonRX.jsonReadSerialLoop(nextState_data);
         if (nextState_data.cmd_received) {
             // jsonRX.printJSONdata(&nextState_data);
-            print_json_state_data(nextState_data);
+            //  print_json_state_data(nextState_data);
             // Check if the queue exists AND if there is any free space in the queue
             //   Serial.printf("Stack low water: %u bytes\n", uxTaskGetStackHighWaterMark(NULL) * 4);
             if (QueueHandle != NULL && uxQueueSpacesAvailable(QueueHandle) > 0) {
@@ -20,7 +20,7 @@ void task_enqueue_command(void *pvParameters) {
                 int ret = xQueueSend(QueueHandle, (void *)&nextState_data, 1000);
                 if (ret == pdTRUE) {
                     // The message was successfully sent.
-                    Serial.println("message enqueued");
+                    // Serial.println("message enqueued");
                 } else if (ret == errQUEUE_FULL) {
                     // Since we are checking uxQueueSpacesAvailable this should not occur, however if more than one task should
                     //   write into the same queue it can fill-up between the test and actual send attempt
@@ -40,10 +40,10 @@ void task_dequeue_command(void *pvParameters) {
         // The other approach is to use infinite time to wait defined by constant `portMAX_DELAY`:
         if (QueueHandle != NULL) {                                                // Sanity check just to make sure the queue actually exists
             int ret = xQueueReceive(QueueHandle, &nextState_data, portMAX_DELAY); // portMAX_DELAY
-            Serial.printf("Stack low water: %u bytes\n", uxTaskGetStackHighWaterMark(NULL) * 4);
+                                                                                  //   Serial.printf("Stack low water: %u bytes\n", uxTaskGetStackHighWaterMark(NULL) * 4);
             if (ret == pdPASS) {
                 // The message was successfully received
-                Serial.println("message dequeued");
+                //   Serial.println("message dequeued");
                 jsonRX.printStateData(nextState_data);
                 // print_json_state_data(nextState_data);
                 leds.flash_led(LED_BLUE);
@@ -162,7 +162,7 @@ void task_manage_generator(void *pvParameters) {
     for (;;) {
         datastore.sensors.gen_freq_hz = gen.get_frequency();
         //  datastore.sensors.gen_volts_V = gen.sample_generator();
-        datastore.sensors.gen_volts_V = ADC.readChannel(GENERATOR_ADC_PIN); // new line to use i2c external ADC for generator voltage reading
+        datastore.sensors.gen_volts_V = ADC.readChannel(GENERATOR_ADC_PIN) + GEN_VOLTAGE_OFFSET; // new line to use i2c external ADC for generator voltage reading
         datastore.sensors.gen_acc_dHz_s = gen.calculate_accelleration();
 
         lifeCounters.generatorRotations += gen.get_pulse_accumulator(); //

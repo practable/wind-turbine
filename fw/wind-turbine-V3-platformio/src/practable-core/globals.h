@@ -179,4 +179,6 @@ extern float pitch_servo_pos;
 extern float yaw_servo_target;
 extern float pitch_servo_target;
 
+extern const float GEN_VOLTAGE_OFFSET;
+
 #endif

@@ -38,7 +38,9 @@ struct logData_t {
     //
     // recordID and signature are persistence metadata and are deliberately
     // excluded from this comparison.
-    bool applicationDataEqual(const logData_t &other) const { return (motorSeconds == other.motorSeconds && generatorRotations == other.generatorRotations && yawsCommanded == other.yawsCommanded && pitchCommanded == other.pitchCommanded); }
+    bool applicationDataEqual(const logData_t &other) const {
+        return (motorSeconds == other.motorSeconds && generatorRotations == other.generatorRotations && yawsCommanded == other.yawsCommanded && pitchCommanded == other.pitchCommanded);
+    }
 
     bool operator==(const logData_t &other) const { return applicationDataEqual(other); }
 
@@ -55,7 +57,7 @@ class persistantLog {
     persistantLog();
     ~persistantLog(); // constructor for ESP32 NVS
 
-    void init_log();
+    logData_t init_log();
 
     void check_eeprom_length();
 

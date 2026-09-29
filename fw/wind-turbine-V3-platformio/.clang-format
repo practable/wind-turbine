@@ -1,3 +1,7 @@
 BasedOnStyle: LLVM
 IndentWidth: 4
-ColumnLimit: 240
+ColumnLimit: 200
+#BinPackArguments: false
+#BinPackParameters: false
+#BinPackArguments: false
+#BinPackParameters: false

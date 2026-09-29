@@ -11,9 +11,9 @@ e.g. In these states, the pulse state is blocking while it sends one wave out. T
 
 */
 
-#include "stateMachine.h"
+#include "jsonStateMachine.h"
 #include "globals.h"
-#include "stateDatatypes.h"
+#include "jsonStateData.h"
 // #include "jsonError.h"
 // #include "ArduinoJson.h"
 

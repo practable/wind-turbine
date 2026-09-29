@@ -78,6 +78,8 @@ float pitch_servo_pos = pitch_servo_min;
 float yaw_servo_target = yaw_servo_pos;
 float pitch_servo_target = pitch_servo_pos;
 
+extern const float GEN_VOLTAGE_OFFSET = -0.025;
+
 instrumentData_t datastore{};
 
 // SecretObject

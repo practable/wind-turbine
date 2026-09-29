@@ -1,8 +1,8 @@
 
 // included headers to pull datatypes
 
-#include "esc.h"            // Self contained (dependency servoESP32)
-#include "stateDatatypes.h" // self contained
+#include "esc.h"           // Self contained (dependency servoESP32)
+#include "jsonStateData.h" // self contained
 
 #ifndef datastore_h
 #define datastore_h

@@ -23,16 +23,16 @@
 // Each FlashStorage object occupies its own storage area.
 // ------------------------------------------------------------------------
 
-#define FLASH_LOG_LIST                                                                                                                                                                                                                         \
-    X(log_0)                                                                                                                                                                                                                                   \
-    X(log_1)                                                                                                                                                                                                                                   \
-    X(log_2)                                                                                                                                                                                                                                   \
-    X(log_3)                                                                                                                                                                                                                                   \
-    X(log_4)                                                                                                                                                                                                                                   \
-    X(log_5)                                                                                                                                                                                                                                   \
-    X(log_6)                                                                                                                                                                                                                                   \
-    X(log_7)                                                                                                                                                                                                                                   \
-    X(log_8)                                                                                                                                                                                                                                   \
+#define FLASH_LOG_LIST                                                                                                                                                                                 \
+    X(log_0)                                                                                                                                                                                           \
+    X(log_1)                                                                                                                                                                                           \
+    X(log_2)                                                                                                                                                                                           \
+    X(log_3)                                                                                                                                                                                           \
+    X(log_4)                                                                                                                                                                                           \
+    X(log_5)                                                                                                                                                                                           \
+    X(log_6)                                                                                                                                                                                           \
+    X(log_7)                                                                                                                                                                                           \
+    X(log_8)                                                                                                                                                                                           \
     X(log_9)
 
 #define X(name) FlashStorage(name, logData_t);
@@ -95,7 +95,7 @@ persistantLog::~persistantLog() {
 // Initialisation
 // ============================================================================
 
-void persistantLog::init_log() {
+logData_t persistantLog::init_log() {
 
 #ifdef ESP32
 
@@ -112,6 +112,7 @@ void persistantLog::init_log() {
     persistantLog::print_log(current_log); // prints the log data to Serial in JSON format
 
     g_recalled_log = current_log;
+    return current_log;
 }
 
 // ============================================================================

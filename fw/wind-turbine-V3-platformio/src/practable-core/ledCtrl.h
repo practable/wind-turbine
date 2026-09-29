@@ -14,7 +14,7 @@
 #endif
 
 #include "ledObject.h"
-#include "limits.h"
+#include "practable-core/limits.h"
 
 // Typedef for accessing LEDS[x] in a more user friendly way LEDS[LED_BLUE].turnOn(); etc
 typedef enum { LED_BLUE, LED_GREEN, LED_YELLOW, LED_RED } ledDef_t;

@@ -14,7 +14,7 @@
 // Included Headers (Called from within any JSON-state-machine header or class)
 
 #include "jsonMessenger.h" // jsonMessenger also relies on variables desifined in jsonConfig
-#include "stateMachine.h"
+#include "jsonStateMachine.h"
 
 // Other Headers
 // self contained

@@ -7,7 +7,8 @@
 
 // #define VOLTAGE_OFFSET -0.02
 
-generator::generator(int gen_V_sense_pin, float Vref, int gen_pulse_pin, int load_pin, int cap_pin) : ai(gen_V_sense_pin, Vref), gen_freq_pin(gen_pulse_pin), load_enable_pin(load_pin), cap_enable_pin(cap_pin) {}
+generator::generator(int gen_V_sense_pin, float Vref, int gen_pulse_pin, int load_pin, int cap_pin)
+    : ai(gen_V_sense_pin, Vref), gen_freq_pin(gen_pulse_pin), load_enable_pin(load_pin), cap_enable_pin(cap_pin) {}
 
 void generator::begin() {
     pinMode(cap_enable_pin, OUTPUT);

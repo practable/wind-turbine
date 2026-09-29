@@ -5,7 +5,7 @@
 #ifndef utilities_h
 #define utilities_h
 
-#include "globals.h"
+#include "practable-core/globals.h"
 
 void print_json_state_data(jsonStateData_t &data);
 
