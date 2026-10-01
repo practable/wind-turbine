@@ -34,15 +34,15 @@ _Run `{"help":1}` command and copy all functions into this document. Then run ea
 ## Help Command Response
 ```
 [x]         {"na     ":"EMPTY   ","desc":"n/a"}
-[x]         {"fan    ":"FLOAT   ","desc":"Set Fan Speed: 0 - 180"}                         // Hardware error, ESC does not power down when in disabled state, does not affect user
+[x]         {"fan    ":"FLOAT   ","desc":"Set Fan Speed: 0 - 180"}                  // Hardware error, ESC does not power down when in disabled state, does not affect user experience
 [x]         {"yaw    ":"FLOAT   ","desc":"Set Yaw Angle: 0 - 180 deg"}
 [x]         {"pitch  ":"FLOAT   ","desc":"Set Blade Pitch Angle: 0 - 180 deg"}
 [x]         {"stop   ":"EMPTY   ","desc":"Stop Fan (estop)"}
 [x]         {"bump   ":"EMPTY   ","desc":"Bump Fan Speed to Bump Speed"}
 [x]         {"load   ":"BOOL    ","desc":"Set load: True / False"}
 [x]         {"smooth ":"BOOL    ","desc":"Set Smoothing Caps: True / False"}
-[x]        {"mt_rntm":"AUTHINT ","desc":"Set/Reset Motor Runtime (S): INT & AUTH"}            // AUTHINT type will raise unhandled exception if "auth" is not passed alongside. 
-[x]        {"gen_rot":"AUTHINT ","desc":"Set/Reset Generator Rotations: INT & AUTH"}          // need to edit jsonMessenger to guard against this behaviour
+[x]        {"mt_rntm":"AUTHINT ","desc":"Set/Reset Motor Runtime (S): INT & AUTH"}            
+[x]        {"gen_rot":"AUTHINT ","desc":"Set/Reset Generator Rotations: INT & AUTH"}          
 [x]        {"yaw_cmd":"AUTHINT ","desc":"Set/Reset Yaws Commanded: INT & AUTH"}
 [x]        {"ptch_cmd":"AUTHINT ","desc":"Set/Reset Pitch Commanded: INT & AUTH"}
 [x]        {"sample ":"UINT    ","desc":"Set Samplerate in Hz (dflt: 1) DNU"}      //disabled and displays message
@@ -52,6 +52,6 @@ _Run `{"help":1}` command and copy all functions into this document. Then run ea
 [x]        {"secret ":"CSTRING ","desc":"set the secret word"}
 [x]        {"reset  ":"EMPTY   ","desc":"Reset to Default Condition NIY"}           //disabled and displays message
 [x]        {"info   ":"EMPTY   ","desc":"print sensor data & status NIY"}          //disabled and displays message
-[x]         {"help   ":"EMPTY   ","desc":"print commands list"}
+[x]        {"help   ":"EMPTY   ","desc":"print commands list"}
 
 ```
