@@ -33,7 +33,7 @@
                     <!-- <td class='current'>{{getFanRPM.toFixed(0)}}</td> -->
                     <td class='current'>{{getTurbineRPM.toFixed(0)}}</td>
                     <td class='current'>{{getVoltage.toFixed(2)}}</td>
-                    <td class='current'>{{getPitot.a.latest != null ? getPitot.a.latest.toFixed(1) : ''}}</td>
+                    <td class='current'>{{getPitotDisplay}}</td>
                 </tr>
             </tbody>
                             
@@ -126,6 +126,14 @@ export default {
             'getData'
             
         ]),
+        getPitotDisplay(){
+            try{
+                let val = this.getPitot.a.latest.toFixed(1);
+                return val;
+            } catch{
+                return this.getPitot.a.latest;
+            }
+        }
     },
     methods: {
         ...mapActions([
@@ -145,7 +153,7 @@ export default {
                 // fanRPM: (this.getFanRPM).toFixed(0),
                 turbineRPM: (this.getTurbineRPM).toFixed(0),
                 voltage: (this.getVoltage).toFixed(2),
-                pitot: (this.getPitot.a.latest).toFixed(1)};
+                pitot: this.getPitotDisplay};
             
             this.addData(new_snap);
             //this.snaps.push(new_snap);

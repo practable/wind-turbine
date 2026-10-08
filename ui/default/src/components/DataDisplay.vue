@@ -10,7 +10,7 @@
                 <!-- Labels for measured values with an svg pointer to the position that value is measured if necessary-->
                  <!-- Wind speed -->
                  
-                <p class='wind-speed-label' id='wind-speed-label-A'>{{ getPitot.a.latest.toFixed(1) }} m/s</p>
+                <p class='wind-speed-label' id='wind-speed-label-A'>{{ getPitotDisplay }} m/s</p>
                 <svg class='svg-data-pointer-wind-speed-A' id='wind-speed-A-label-datapointer' xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
                     <path
                         fill="black"
@@ -129,7 +129,6 @@ export default {
     },
     mounted(){
       
-      
     },
   computed:{
         ...mapGetters([
@@ -143,10 +142,18 @@ export default {
             'getYawInDeg',
             'getReportedSpeedPercentage'
         ]),
+        getPitotDisplay(){
+            try{
+                let val = this.getPitot.a.latest.toFixed(1);
+                return val;
+            } catch{
+                return this.getPitot.a.latest;
+            }
+        }
         
     },
     watch:{
-        
+       
     },
     methods:{
         ...mapActions([
