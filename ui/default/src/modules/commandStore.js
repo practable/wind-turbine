@@ -43,8 +43,7 @@ const commandStore = {
             console.log('STOP COMMAND SENT');
             if(state.dataSocket != null){
                 state.dataSocket.send(JSON.stringify({
-                    set: "state",
-                    to: "stop"
+                    stop:""
                 }));
             }
         },
