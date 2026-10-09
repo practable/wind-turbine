@@ -6,7 +6,7 @@
 */
 
 
-
+#include "esc.h"   //pulls datatypes from here
 
 
 #ifndef jsonReporter_h
@@ -18,13 +18,13 @@
 #include <wProgram.h>
 #endif
 
-#include "globals.h"
+//
+#include "datastore.h"
 
 
+extern bool print_json_active; //= false;
 
-void json_error(const char *level, const char *message);
 
-void json_error_data(const char *level, const char *message, const char *label, const int16_t data);
 
 // rounds a number to 2 decimal places
 // example: round(3.14159) -> 3.14
@@ -34,7 +34,7 @@ float round2(double value);
 void formatFloat(float value, char *buffer, size_t length, int decimalPlaces = 2);
 
 
-//void update_json(int16_t num_samples, stateDef_t currentState);
+void update_json(const instrumentData_t &data);
 
 
 #endif

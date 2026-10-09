@@ -3149,6 +3149,17 @@
 		)
 		(uuid "945d83ac-0a1f-400a-92fc-3294f42359b0")
 	)
+	(text "100nF - too slow\n10nF -> not enough filtering (best so far)\n\n47n?\n39 -\n"
+		(exclude_from_sim no)
+		(at 92.964 126.492 0)
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+			(justify left)
+		)
+		(uuid "de965e60-5903-4625-99bf-422a52fa4c17")
+	)
 	(junction
 		(at 111.76 181.61)
 		(diameter 0)
@@ -10884,7 +10895,7 @@
 		(in_bom yes)
 		(on_board yes)
 		(in_pos_files yes)
-		(dnp no)
+		(dnp yes)
 		(uuid "de4a424b-2ba2-4e4d-9567-add6787c7a00")
 		(property "Reference" "C8"
 			(at 83.566 122.428 0)

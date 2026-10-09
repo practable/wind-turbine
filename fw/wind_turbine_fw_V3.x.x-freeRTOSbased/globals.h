@@ -17,26 +17,38 @@
 #include <WiFi.h>         // only here to turn off periferals
 #include <ArduinoJson.h>  // installed version 6.21.5 [Arduino Library Manager]
 #include <ledObject.h>
+#include "driver/pulse_cnt.h"
+
 
 
 
 // Included Headers (Called from within any JSON-state-machine header or class)
+
 #include "jsonMessenger.h"  // jsonMessenger also relies on variables desifined in jsonConfig
 #include "stateMachine.h"
 
 
+
 // Other Headers
-#include "servoESP32.h"
-#include "esc.h"
-#include "jsonReporter.h"  //
+// self contained
+#include "servoESP32.h"   // self contained
+#include "esc.h"          // Self contained (dependency servoESP32)
+#include "jsonError.h"    // Self Contained
+#include "dP_sensor.h"    // self contained
+
+// 
+#include "datastore.h"     // Dependent
+#include "generator.h"    // dependent on |datastore?|
+#include "jsonReporter.h"  // Dependent
+
 #include "utilities.h"  // utilities may be shared
-#include "tasks.h"      // tasks only pulls from others
+#include "tasks.h"      // Dependent
 
 
 
 // Program Attributes
-#define PROGRAM_NAME "RTOS json-driven event machine"
-#define FIRMWARE_VERSION "0.0.0"
+#define PROGRAM_NAME "wind-turbine-freeRTOS"
+#define FIRMWARE_VERSION "3.0.0"
 #define DEVELOPER "Imogen-Wren"
 
 
@@ -85,19 +97,21 @@
 
 
 // input pin / interrupt
-const int COMPARATOR_INTERRUPT_PIN = GPIO36;
+const int GENERATOR_PULSE_PIN = GPIO36;
+const int GENERATOR_V_PIN = GPIO34;
+const int DP_SENSOR_PIN = GPIO35;
 // output pins
 const int LOAD_ENABLE_PIN = GPIO4;
 const int YAW_PIN = GPIO2;     // strapping pin but this use should be fine
 const int PITCH_PIN = GPIO15;  // strapping pin but should be fine
 const int CAP_ENABLE_PIN = GPIO14;
 const int ESC_ENABLE_PIN = GPIO13;
-const int ESC_SPEED_PPM_PIN = GPIO25; // GPIO25;  // GPIO25;// GPIO19; // WORKS GPIO25;  //GPIO19;
+const int ESC_SPEED_PPM_PIN = GPIO25;  // GPIO25;  // GPIO25;// GPIO19; // WORKS GPIO25;  //GPIO19;
 const int INPUT_ONLY_MASK_PIN = GPIO19;
 //const int I2C_RESET_PIN = GPIO23; depreciated
 //const int I2C_MUX_PWR_PIN = GPIO32;
 
-const int OUTPUT_PINS[] = { LOAD_ENABLE_PIN, CAP_ENABLE_PIN, ESC_ENABLE_PIN};   // all these pins are used for servo YAW_PIN, PITCH_PIN, ESC_SPEED_PPM_PIN };  // array to allow looping through o/p pins
+const int OUTPUT_PINS[] = { LOAD_ENABLE_PIN, CAP_ENABLE_PIN, ESC_ENABLE_PIN };  // all these pins are used for servo YAW_PIN, PITCH_PIN, ESC_SPEED_PPM_PIN };  // array to allow looping through o/p pins
 
 
 
@@ -142,8 +156,12 @@ const int RED_LED_PIN = GPIO5;      // CHANGED DUE TO i2C ERROR GPIO5;   GPIO16;
 #define EEPROM_ADDRESS 0xFF  // EEPROM location for calibration data if required
 
 // Debugging
-#define DEBUG_STATES true
+#define DEBUG_STATES false
 #define DEBUG_STATE_MACHINE true
+
+extern const float adc_Vref;
+
+extern instrumentData_t datastore;
 
 
 // globals for queue functions
@@ -156,7 +174,7 @@ extern const int QueueElements;  // = 10;
 extern jsonStateData_t nextState_data;
 extern const jsonStateData_t emptyData;
 
-extern TaskHandle_t servoTaskHandle; // = NULL;
+extern TaskHandle_t servoTaskHandle;  // = NULL;
 
 
 // Object Declaration (+ associated global vars)
@@ -167,16 +185,23 @@ extern jsonMessenger jsonRX;  // create a jsonMessenger object to handle command
 // stateMachine
 extern stateMachine sm;
 
+// JSONerror
+extern jsonError error;
+// Generator
+extern generator gen;
+// dP sensor
+extern dP_sensor pitot;
+
 
 // ESC consts
 extern ESC esc;
 
-extern const int ESC_MAX_PULSE_WIDTH;
-extern const int ESC_MIN_PULSE_WIDTH;
-extern const int ESC_UPPER_LIMIT;
-extern const int ESC_LOWER_LIMIT;
-extern const uint32_t FAN_TIMEOUT_S;   // 5 mins
-extern const uint32_t ESC_TIMEOUT_S;  //2 hours
+//extern const int ESC_MAX_PULSE_WIDTH;
+//extern const int ESC_MIN_PULSE_WIDTH;
+//extern const int ESC_UPPER_LIMIT;
+//extern const int ESC_LOWER_LIMIT;
+//extern const uint32_t FAN_TIMEOUT_S;   // 5 mins
+//extern const uint32_t ESC_TIMEOUT_S;  //2 hours
 
 extern const float fan_speed_max;
 extern const float fan_speed_min;
@@ -184,6 +209,7 @@ extern const float fan_speed_bump;
 extern const uint32_t bump_time_mS;
 
 // Example of state enum, can be more useful than bools as easily expanded to additional states
+/*
 typedef enum {
   ESC_INIT,  // Initial State  (not used atm)
   ESC_DISABLED,
@@ -203,9 +229,9 @@ static char esc_stateNames[][12] = {
   "STOPPING",
   "STOPPED"
 };
+*/
 
-
-extern escStatus_t escStatus;
+//extern escStatus_t escStatus;
 
 extern float fan_speed_target;
 extern float fan_speed_current;
@@ -217,12 +243,12 @@ extern uint32_t esc_active_time_mS;
 // Servo Stuff
 extern servoESP32 yawServo;
 extern servoESP32 pitchServo;
-extern const int MAX_SERVO_PULSE_WIDTH;   //= 2500;  //milliseconds
-extern const int MIN_SERVO_PULSE_WIDTH; // = //700;   //milliseconds
+extern const int MAX_SERVO_PULSE_WIDTH;  //= 2500;  //milliseconds
+extern const int MIN_SERVO_PULSE_WIDTH;  // = //700;   //milliseconds
 
-extern const float yaw_servo_min;     //= 0;
-extern const float yaw_servo_max;     //= 180;
-extern const float pitch_servo_min;   //= 0;
+extern const float yaw_servo_min;    //= 0;
+extern const float yaw_servo_max;    //= 180;
+extern const float pitch_servo_min;  //= 0;
 extern const float pitch_servo_max;  // = 180;
 
 

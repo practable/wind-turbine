@@ -61,12 +61,23 @@ public:
 
   void attach(uint16_t _min_pulse_width = 800, uint16_t _max_pulse_width = 2200);
 
-  void write(float angle);
+  // Set speed of servo_update()
+  void set_speed(uint8_t new_speed = 1);
+
+
+  bool is_attached();
+
+
 
   void write_mS(uint16_t pulse);
 
+  void set_position(float angle);  // Sets target and moves directly to position
+
   void set_target(float angle);  // set a target for servo position, then use servo_update to drive towards target at definitive rate
 
+  float get_target();
+
+  float get_position();
 
 
   void set_update_delay(uint32_t newDelay);
@@ -76,8 +87,10 @@ public:
 
 
 private:
+  void write(float angle);  // write new position to servo (0-180 deg)
   uint32_t update_delay_uS = 4;
   uint32_t last_update_uS = 0;
+  uint8_t speedDivisor = 1;
 };
 
 #endif

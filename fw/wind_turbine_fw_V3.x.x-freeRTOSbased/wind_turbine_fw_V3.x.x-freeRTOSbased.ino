@@ -22,18 +22,24 @@ void setup() {
   btStop();
   Serial.begin(115200);
   delay(2000);
+  Serial.println();
   Serial.print(PROGRAM_NAME);
   Serial.print(" V");
   Serial.print(FIRMWARE_VERSION);
   Serial.print(" by: ");
   Serial.println(DEVELOPER);
-  jsonRX.jsonBegin();
-  esc.attach(ESC_SPEED_PPM_PIN, ESC_MIN_PULSE_WIDTH, ESC_MAX_PULSE_WIDTH);
+  //jsonRX.jsonBegin();
+  esc.setup_ESC();
+  esc.set_throttle(0);
+
+
   yawServo.attach(YAW_PIN, MIN_SERVO_PULSE_WIDTH, MAX_SERVO_PULSE_WIDTH);
   pitchServo.attach(PITCH_PIN, MIN_SERVO_PULSE_WIDTH, MAX_SERVO_PULSE_WIDTH);
-  esc.write(0);
-  yawServo.write(yaw_servo_min);
-  pitchServo.write(pitch_servo_min);
+
+  yawServo.set_position(yaw_servo_min);
+  pitchServo.set_position(pitch_servo_min);
+
+  gen.setup_pulse_counter();
 
   // Create the queue which will have <QueueElements> number of elements, each of size `message_t` and pass the address to <QueueHandle>.
   QueueHandle = xQueueCreate(QueueElements, sizeof(jsonStateData_t));
@@ -49,8 +55,12 @@ void setup() {
   xTaskCreate(task_enqueue_command, "Task Enqueue Command", 4096, NULL, 2, NULL);  //8192 working stacksize // (functionName, humanName, stacksize, parameter, priority (0-3), task handle) `uxHighWaterMark = uxTaskGetStackHighWaterMark(NULL);`
   xTaskCreate(task_dequeue_command, "Task Dequeue Command", 4096, NULL, 1, NULL);  // (functionName, humanName, stacksize, parameter, priority (0-3), task handle) `uxHighWaterMark = uxTaskGetStackHighWaterMark(NULL);`
   xTaskCreate(task_run_statemachine, "Task Run State Machine", 4096, NULL, 1, NULL);
-  xTaskCreate(task_run_servos, "Task Run Servos", 4096, NULL, 3, &servoTaskHandle); // was working at 2048
-  xTaskCreate(task_run_esc, "Task Run ESC", 2048, NULL, 3, NULL); // was working at 2048
+  xTaskCreate(task_run_servos, "Task Run Servos", 4096, NULL, 2, &servoTaskHandle);  // was working at 2048 high priority as need to update quickly?
+  xTaskCreate(task_run_esc, "Task Run ESC", 2048, NULL, 2, NULL);                    // was working at 2048
+  xTaskCreate(task_print_data, "Task Print Data", 4096, NULL, 1, NULL);
+  xTaskCreate(task_update_datastore, "Task Update Datastore", 2048, NULL, 2, NULL);
+  xTaskCreate(task_manage_generator, "Task Manage Generator", 2048, NULL, 2, NULL);
+
   // Now the task scheduler, which takes over control of scheduling individual tasks, is automatically started.
   xTaskNotifyGive(servoTaskHandle);  // make sure servo task starts
 }
@@ -59,6 +69,6 @@ void setup() {
 void loop() {
   // loop free to do other work
   delay(1000);
- // Serial.print(yawServo.servoTarget);
-  // Serial.printf("Remaining stack words: %u\n", uxTaskGetStackHighWaterMark(NULL));
+  // Serial.print(yawServo.servoTarget);
+  //Serial.printf("Remaining stack words (loop): %u\n", uxTaskGetStackHighWaterMark(NULL));
 }

@@ -1,5 +1,6 @@
 
 #include "tasks.h"
+//#include "globals.h"
 
 
 void task_enqueue_command(void *pvParameters) {
@@ -81,14 +82,91 @@ void task_run_servos(void *pvParameters) {
     while (pitchState != 0 || yawState != 0) {
       pitchState = pitchServo.servo_update();
       yawState = yawServo.servo_update();
+      vTaskDelay(pdMS_TO_TICKS(1));
     }
-    //vTaskDelay(pdMS_TO_TICKS(1));
   }
 }
 
 
-void task_run_esc(void *pvParameters){
+void task_run_esc(void *pvParameters) {
+  for (;;) {
+    esc.ESC_loop();
+    vTaskDelay(pdMS_TO_TICKS(10));
+  }
+}
+
+void task_print_data(void *pvParameters) {
+  for (;;) {
+    datastore.sensors.timestamp_mS = millis();
+
+    update_json(datastore);
+    // Serial.printf("Remaining stack words (print): %u\n", uxTaskGetStackHighWaterMark(NULL));
+    vTaskDelay(pdMS_TO_TICKS(1000));
+  }
+}
+
+void task_update_datastore(void *pvParameters) {
+  for (;;) {
+    datastore.status.prog_state = sm.get_state();
+    datastore.status.fan_state = esc.get_status();
 
 
-  vTaskDelay(pdMS_TO_TICKS(10));
+    datastore.outputs.fan_speed = esc.get_current_throttle();
+    datastore.outputs.yaw_servo_pos = yawServo.get_position();
+    datastore.outputs.pitch_servo_pos = pitchServo.get_position();
+    datastore.outputs.dummy_load_state = gen.load_state;
+    datastore.outputs.smoothing_cap_state = gen.smooth_state;
+
+
+    datastore.commands.fan_target = esc.get_throttle_target();
+    datastore.commands.yaw_servo_target = yawServo.get_target();
+    datastore.commands.pitch_servo_target = pitchServo.get_target();
+
+    datastore.alarms.overacc;
+    datastore.alarms.overspeed;
+    datastore.alarms.overvolt;
+    datastore.alarms.timeout;
+
+
+    datastore.sensors.atmos_humid_pc;
+    datastore.sensors.atmos_temp_C;
+    datastore.sensors.atmos_pressure_Pa;
+
+    datastore.sensors.dP_pressure_Pa;
+    datastore.sensors.dP_airspeed_m_s;
+    datastore.sensors.dP_dense_gk_m3;
+    datastore.sensors.dP_sense_V;
+
+    datastore.sensors.gen_acc_dHz_s;
+    datastore.sensors.gen_freq_hz;
+    datastore.sensors.gen_volts_V;
+
+    datastore.sensors.timestamp_mS = millis();
+
+
+    datastore.lifetime.gen_rotations;
+    datastore.lifetime.motor_hours;
+    datastore.lifetime.pitches_cmd;
+    datastore.lifetime.yaws_cmd;
+
+
+    
+    
+
+    // Serial.printf("Remaining stack words (print): %u\n", uxTaskGetStackHighWaterMark(NULL));
+    vTaskDelay(pdMS_TO_TICKS(500));
+  }
+}
+
+void task_manage_generator(void *pvParameters) {
+  for (;;) {
+    datastore.sensors.gen_freq_hz = gen.get_frequency();
+    datastore.sensors.gen_volts_V = gen.sample_generator();
+    datastore.sensors.gen_acc_dHz_s = gen.calculate_accelleration();
+    //   gen.speed_limiter(datastore.sensors.gen_freq_hz);
+    //   gen.voltage_limiter(datastore.sensors.gen_volts_V);
+    //   gen.accelleration_limiter(datastore.sensors.gen_acc_dHz_s);
+    // Serial.printf("Remaining stack words (print): %u\n", uxTaskGetStackHighWaterMark(NULL));
+    vTaskDelay(pdMS_TO_TICKS(1000));
+  }
 }
