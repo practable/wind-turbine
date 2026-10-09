@@ -22,7 +22,7 @@
 
 // Program Attributes
 #define PROGRAM_NAME "wind-turbine-freeRTOS"
-#define FIRMWARE_VERSION "3.0.0"
+#define FIRMWARE_VERSION "3.0.1"
 #define DEVELOPER "Imogen-Wren"
 
 // Limits & Timeouts

@@ -88,21 +88,21 @@ void update_json(const instrumentData_t &data) {
     jsonTX[payload_n][F("fan")][F("target")].set(data.commands.fan_target);
     jsonTX[payload_n][F("fan")][F("state")].set(esc.esc_stateNames[data.status.fan_state]); // this conversion should not be done here
 
-    formatFloat(data.sensors.gen_freq_hz, floatBuffer, 8, 3);
-    jsonTX[payload_n][F("gen")][F("freq")].set(floatBuffer);
-    formatFloat(data.sensors.gen_volts_V, floatBuffer, 8, 3);
-    jsonTX[payload_n][F("gen")][F("volts")].set(floatBuffer);
-    formatFloat(data.sensors.gen_acc_dHz_s, floatBuffer, 8, 3);
-    jsonTX[payload_n][F("gen")][F("acc")].set(floatBuffer);
+    // formatFloat(data.sensors.gen_freq_hz, floatBuffer, 8, 3);
+    jsonTX[payload_n][F("gen")][F("freq")].set(data.sensors.gen_freq_hz);
+    // formatFloat(data.sensors.gen_volts_V, floatBuffer, 8, 3);
+    jsonTX[payload_n][F("gen")][F("volts")].set(data.sensors.gen_volts_V);
+    // formatFloat(data.sensors.gen_acc_dHz_s, floatBuffer, 8, 3);
+    jsonTX[payload_n][F("gen")][F("acc")].set(data.sensors.gen_acc_dHz_s);
 
-    formatFloat(data.sensors.dP_sense_V, floatBuffer, 8, 3);
-    jsonTX[payload_n][F("air")][F("voltage")].set(floatBuffer); // dP_sense_data.voltage);
-    formatFloat(data.sensors.dP_pressure_Pa, floatBuffer, 8, 3);
-    jsonTX[payload_n][F("air")][F("dP_Pa")].set(floatBuffer);
-    formatFloat(data.sensors.dP_dense_gk_m3, floatBuffer, 8, 3);
-    jsonTX[payload_n][F("air")][F("dense")].set(floatBuffer);
-    formatFloat(data.sensors.dP_airspeed_m_s, floatBuffer, 8, 3);
-    jsonTX[payload_n][F("air")][F("speed")].set(floatBuffer);
+    // formatFloat(data.sensors.dP_sense_V, floatBuffer, 8, 3);
+    jsonTX[payload_n][F("air")][F("voltage")].set(data.sensors.dP_sense_V); // dP_sense_data.voltage);
+    // formatFloat(data.sensors.dP_pressure_Pa, floatBuffer, 8, 3);
+    jsonTX[payload_n][F("air")][F("dP_Pa")].set(data.sensors.dP_pressure_Pa);
+    // formatFloat(data.sensors.dP_dense_gk_m3, floatBuffer, 8, 3);
+    jsonTX[payload_n][F("air")][F("dense")].set(data.sensors.dP_dense_gk_m3);
+    // formatFloat(data.sensors.dP_airspeed_m_s, floatBuffer, 8, 3);
+    jsonTX[payload_n][F("air")][F("speed")].set(data.sensors.dP_airspeed_m_s);
 
     // jsonTX[payload_n][F("air")][F("speed")].set(current_air_speed_one);
 
